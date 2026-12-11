@@ -1,0 +1,1259 @@
+1
+00:00:00,800 --> 00:00:04,470
+Look at this store. Today we help it choose the best plan for its stock.
+
+2
+00:00:04,920 --> 00:00:11,450
+This is part 7 of the simplex method. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:11,900 --> 00:00:15,480
+In this part, we meet a new problem: numbers that can be negative.
+
+4
+00:00:15,930 --> 00:00:20,370
+First we draw the store. Then we change the problem so that simplex can solve it.
+
+5
+00:00:20,820 --> 00:00:23,200
+First, let us meet the store and its story.
+
+6
+00:00:23,650 --> 00:00:27,140
+Look at this small food store. Its shelves hold boxes of stock.
+
+7
+00:00:27,590 --> 00:00:29,890
+Each day, two things can happen to this stock.
+
+8
+00:00:30,340 --> 00:00:35,730
+First, some stock may be lost. For example, fruit goes bad, or a box breaks.
+
+9
+00:00:36,180 --> 00:00:40,830
+Second, the store can trade stock with a supplier. It can buy stock, or sell it.
+
+10
+00:00:41,280 --> 00:00:45,260
+So each day the store decides two amounts: its stock change and its trade.
+
+11
+00:00:45,710 --> 00:00:49,780
+Now the limits. The store may lose at most three stock units in one day.
+
+12
+00:00:50,230 --> 00:00:55,230
+Stock is only lost here, never gained. So the stock change is never above zero.
+
+13
+00:00:55,680 --> 00:00:59,410
+There is also a fixed balance rule that links the trade and the stock change.
+
+14
+00:00:59,860 --> 00:01:04,440
+And to compare plans, the store gives each plan a score. A higher score is better.
+
+15
+00:01:04,890 --> 00:01:09,720
+So the store has two amounts, a loss limit of three, a balance rule, and a score.
+
+16
+00:01:10,170 --> 00:01:12,730
+Now let us put each piece on the screen and give it a name.
+
+17
+00:01:13,180 --> 00:01:17,230
+Look at the large blue meter on the left. It shows the stock change of one day.
+
+18
+00:01:17,680 --> 00:01:20,210
+The meter runs from zero down to negative three.
+
+19
+00:01:20,660 --> 00:01:23,290
+So the store cannot lose more than three stock units.
+
+20
+00:01:23,740 --> 00:01:28,260
+We call the stock change d. A loss of one unit means d equals negative one.
+
+21
+00:01:28,710 --> 00:01:32,740
+In the same way, a loss of three units means d equals negative three.
+
+22
+00:01:33,190 --> 00:01:35,600
+And no loss at all means d equals zero.
+
+23
+00:01:36,050 --> 00:01:40,020
+So d can be anywhere from negative three to zero, including both ends.
+
+24
+00:01:40,470 --> 00:01:44,210
+Before we go on, ask yourself: can d equal negative four?
+
+25
+00:01:44,660 --> 00:01:48,970
+The answer is no. That would be a loss of four units, and the limit is three.
+
+26
+00:01:49,420 --> 00:01:54,380
+Now look at the gold meter. The store also trades stock. We call the trade amount t.
+
+27
+00:01:54,830 --> 00:01:59,570
+A positive t means the store buys stock. A negative t means it sells stock.
+
+28
+00:02:00,020 --> 00:02:04,160
+The store follows a fixed balance rule: trade minus stock change equals one.
+
+29
+00:02:04,610 --> 00:02:08,650
+In symbols, t minus d equals one. See it written big in the middle.
+
+30
+00:02:09,100 --> 00:02:13,030
+Let us test it. If the stock change is zero, the trade must equal one.
+
+31
+00:02:13,480 --> 00:02:18,040
+One minus zero equals one. So with no loss, the store buys one unit.
+
+32
+00:02:18,490 --> 00:02:22,720
+Now say the stock change is negative one. Then the trade must equal zero.
+
+33
+00:02:23,170 --> 00:02:27,580
+Why? Zero minus negative one is zero plus one. That equals one.
+
+34
+00:02:28,030 --> 00:02:31,160
+So when the store loses one unit, it neither buys nor sells.
+
+35
+00:02:31,610 --> 00:02:36,780
+To compare plans, the store uses a score. The score equals negative d minus t.
+
+36
+00:02:37,230 --> 00:02:43,540
+For the first plan, d is zero and t is one. The score is zero minus one, negative one.
+
+37
+00:02:43,990 --> 00:02:50,400
+For the second plan, d is negative one and t is zero. The score is one minus zero, one.
+
+38
+00:02:50,850 --> 00:02:54,710
+A higher score is better. So the second plan is better than the first.
+
+39
+00:02:55,160 --> 00:02:57,670
+Our goal is to find the plan with the highest score.
+
+40
+00:02:58,120 --> 00:03:01,360
+Now let us write the whole model of the store, line by line.
+
+41
+00:03:01,810 --> 00:03:05,090
+First, the goal: maximize negative d minus t.
+
+42
+00:03:05,540 --> 00:03:08,690
+Second, the balance rule: t minus d equals one.
+
+43
+00:03:09,140 --> 00:03:12,890
+Third, the loss limit: d runs from negative three to zero.
+
+44
+00:03:13,340 --> 00:03:17,160
+And t may have either sign: buying is positive, selling is negative.
+
+45
+00:03:17,610 --> 00:03:21,590
+So the store's model has one goal, one balance rule, and one loss limit.
+
+46
+00:03:22,040 --> 00:03:25,740
+Now the problem. The simplex method uses a calculation table.
+
+47
+00:03:26,190 --> 00:03:29,400
+That table only works with variables that are zero or more.
+
+48
+00:03:29,850 --> 00:03:34,390
+But look at d. It is zero or negative. And t can be negative too.
+
+49
+00:03:34,840 --> 00:03:38,650
+A variable that may take negative values is called a signed variable.
+
+50
+00:03:39,100 --> 00:03:44,740
+In other words, a signed variable can carry a minus sign. This video is about such variables.
+
+51
+00:03:45,190 --> 00:03:50,050
+This is the important idea of this step. We describe a negative amount with a positive one.
+
+52
+00:03:50,500 --> 00:03:55,090
+We introduce a new number, u, for the amount lost. Look at the new blue loss meter.
+
+53
+00:03:55,540 --> 00:03:59,830
+We set d equal to negative u. So u is the loss, without the minus sign.
+
+54
+00:04:00,280 --> 00:04:03,620
+If nothing is lost, d is zero, and u is zero.
+
+55
+00:04:04,070 --> 00:04:08,710
+If d is negative one, u is one. If d is negative three, u is three.
+
+56
+00:04:09,160 --> 00:04:12,530
+So u runs from zero to three. It never becomes negative.
+
+57
+00:04:12,980 --> 00:04:18,890
+Every allowed stock change has a matching loss amount. For example, negative two becomes positive two.
+
+58
+00:04:19,339 --> 00:04:24,830
+Now we rewrite the balance. It is t minus d equals one. Replace d with negative u.
+
+59
+00:04:25,280 --> 00:04:28,760
+We get t minus, in brackets, negative u, equals one.
+
+60
+00:04:29,210 --> 00:04:34,010
+Subtracting negative u means adding u. So the balance becomes t plus u equals one.
+
+61
+00:04:34,460 --> 00:04:37,190
+Now the score. It is negative d minus t.
+
+62
+00:04:37,640 --> 00:04:41,280
+Since d equals negative u, negative d equals positive u.
+
+63
+00:04:41,730 --> 00:04:46,430
+So the score becomes u minus t. Look: no minus sign hides inside u any more.
+
+64
+00:04:46,880 --> 00:04:52,760
+Your turn. Say the store loses two units. Find u, then find t from t plus u equals one.
+
+65
+00:04:53,210 --> 00:05:00,210
+Your turn: find u and t on paper.
+
+66
+00:05:00,660 --> 00:05:05,730
+Let us check together. A loss of two units means d is negative two, so u is two.
+
+67
+00:05:06,180 --> 00:05:10,590
+The balance says t plus two equals one. Subtract two from both sides.
+
+68
+00:05:11,040 --> 00:05:16,190
+One minus two is negative one. So t equals negative one: the store sells one unit.
+
+69
+00:05:16,640 --> 00:05:22,180
+Check in the old form: negative one minus negative two equals negative one plus two, which is one.
+
+70
+00:05:22,630 --> 00:05:27,930
+So, remember: we replaced the stock change d by the loss u, and d equals negative u.
+
+71
+00:05:28,380 --> 00:05:33,580
+The loss u is now zero or more. But the trade t can still be positive or negative.
+
+72
+00:05:34,030 --> 00:05:37,200
+Next, we give buying and selling their own separate numbers.
+
+73
+00:05:37,650 --> 00:05:40,600
+Look at the gold trade meter. Its centre is zero.
+
+74
+00:05:41,050 --> 00:05:45,030
+Buying is on the right, in blue. Selling is on the left, in orange.
+
+75
+00:05:45,480 --> 00:05:48,070
+A trade of positive two means buying two units.
+
+76
+00:05:48,520 --> 00:05:51,060
+A trade of negative two means selling two units.
+
+77
+00:05:51,510 --> 00:05:56,430
+Why change t? Because the calculation table needs variables that are zero or more.
+
+78
+00:05:56,880 --> 00:06:00,810
+And t can be negative. So we need another way to describe buying and selling.
+
+79
+00:06:01,260 --> 00:06:05,690
+Here is the idea. We replace t with two numbers, called p and q.
+
+80
+00:06:06,140 --> 00:06:08,670
+Both p and q must be zero or more.
+
+81
+00:06:09,120 --> 00:06:12,310
+The number p measures buying. The number q measures selling.
+
+82
+00:06:12,760 --> 00:06:16,740
+See the two new meters under the trade meter: p in blue, q in orange.
+
+83
+00:06:17,190 --> 00:06:21,620
+The trade is buying minus selling. In symbols, t equals p minus q.
+
+84
+00:06:22,070 --> 00:06:26,700
+Let us test it. Buying two units means p equals two and q equals zero.
+
+85
+00:06:27,150 --> 00:06:31,940
+Then p minus q is two minus zero. That gives positive two, a purchase.
+
+86
+00:06:32,390 --> 00:06:36,750
+Now selling two units. This means p equals zero and q equals two.
+
+87
+00:06:37,200 --> 00:06:41,480
+Then p minus q is zero minus two. That gives negative two, a sale.
+
+88
+00:06:41,930 --> 00:06:45,880
+And for no trade, we choose p equal to zero and q equal to zero.
+
+89
+00:06:46,330 --> 00:06:49,750
+Their difference is zero. So the store neither buys nor sells.
+
+90
+00:06:50,200 --> 00:06:54,070
+So one signed number, t, became two numbers that are never negative.
+
+91
+00:06:54,520 --> 00:06:58,570
+Let us say the rule again in plain words: buying minus selling gives the trade.
+
+92
+00:06:59,020 --> 00:07:04,780
+Could p and q both be above zero? In maths, yes. Buying three and selling one gives two.
+
+93
+00:07:05,230 --> 00:07:08,860
+But that tells the same story as buying two. It only hides the meaning.
+
+94
+00:07:09,310 --> 00:07:13,590
+In our worked path, only one of p and q is above zero at a time.
+
+95
+00:07:14,040 --> 00:07:18,730
+This keeps the meaning clear: the store either buys, or sells, or does nothing.
+
+96
+00:07:19,180 --> 00:07:22,750
+Careful: many people think a negative trade is not allowed.
+
+97
+00:07:23,200 --> 00:07:29,050
+It is allowed. A negative t simply means selling. Only p and q must be zero or more.
+
+98
+00:07:29,500 --> 00:07:33,850
+Now let us return to the store balance. We changed it to t plus u equals one.
+
+99
+00:07:34,300 --> 00:07:38,970
+Replace t with p minus q. The balance becomes u plus p minus q equals one.
+
+100
+00:07:39,420 --> 00:07:42,890
+Look at the minus sign in front of q. Does it mean q is negative?
+
+101
+00:07:43,340 --> 00:07:48,950
+No. The minus sign belongs to the equation. The selling amount q is still zero or more.
+
+102
+00:07:49,400 --> 00:07:53,090
+We still need the loss limit. The loss u cannot be more than three.
+
+103
+00:07:53,540 --> 00:07:58,200
+The table works with equations, not with limits. So we add a number for the unused part.
+
+104
+00:07:58,650 --> 00:08:02,540
+We call it s, the unused loss. Look at the empty part of the blue meter.
+
+105
+00:08:02,990 --> 00:08:07,450
+The loss plus the unused loss equals three. So u plus s equals three.
+
+106
+00:08:07,900 --> 00:08:12,290
+For example, if u is one, s is two. One plus two equals three.
+
+107
+00:08:12,740 --> 00:08:16,960
+Before we go on, ask yourself: if u is three, what is s?
+
+108
+00:08:17,410 --> 00:08:20,410
+The answer is zero. The whole loss limit is used.
+
+109
+00:08:20,860 --> 00:08:22,990
+Now the score. It was u minus t.
+
+110
+00:08:23,440 --> 00:08:28,010
+Replace t with p minus q. We get u minus, in brackets, p minus q.
+
+111
+00:08:28,460 --> 00:08:33,600
+Removing the brackets changes both signs inside. So the score is u minus p plus q.
+
+112
+00:08:34,049 --> 00:08:40,799
+Look at the full model now. Two equations, and four working variables: u, p, q and s.
+
+113
+00:08:41,250 --> 00:08:45,130
+All four are zero or more. So the simplex table can handle them.
+
+114
+00:08:45,580 --> 00:08:50,540
+With two equations, we choose two variables to calculate. We set the other two to zero.
+
+115
+00:08:50,990 --> 00:08:56,120
+The two chosen variables are called basic variables. Together, they form a basis.
+
+116
+00:08:56,570 --> 00:09:02,100
+So, remember: t became p minus q, and the loss limit became u plus s equals three.
+
+117
+00:09:02,550 --> 00:09:07,410
+Our score is u minus p plus q, and every working variable is zero or more.
+
+118
+00:09:07,860 --> 00:09:11,250
+Next, we start with a simple allowed plan and improve its score.
+
+119
+00:09:11,700 --> 00:09:16,100
+Look at the two equations beside the graph. First, we need a starting plan.
+
+120
+00:09:16,550 --> 00:09:21,600
+Why start simple? Because simplex starts from an easy plan, then improves it step by step.
+
+121
+00:09:22,050 --> 00:09:24,580
+We begin with no stock loss and no selling.
+
+122
+00:09:25,030 --> 00:09:27,140
+So we set u to zero and q to zero.
+
+123
+00:09:27,590 --> 00:09:32,240
+Variables set to zero like this are called nonbasic. They wait outside the basis.
+
+124
+00:09:32,690 --> 00:09:36,010
+Now the first equation: u plus p minus q equals one.
+
+125
+00:09:36,460 --> 00:09:40,630
+Put both zeros into it. Zero plus p minus zero equals one.
+
+126
+00:09:41,080 --> 00:09:44,500
+So p equals one. The store begins by buying one unit.
+
+127
+00:09:44,950 --> 00:09:48,110
+Now the loss-limit equation: u plus s equals three.
+
+128
+00:09:48,560 --> 00:09:53,060
+Because u is zero, s equals three. All three loss units are still unused.
+
+129
+00:09:53,510 --> 00:09:58,790
+So our starting basis contains p and s, with p equal to one and s equal to three.
+
+130
+00:09:59,240 --> 00:10:02,930
+Both values are zero or more. So this plan is allowed.
+
+131
+00:10:03,380 --> 00:10:09,120
+Let us read it in the store's words. In the original terms, d equals zero and t equals one.
+
+132
+00:10:09,570 --> 00:10:13,050
+Check the balance: one minus zero equals one. Good.
+
+133
+00:10:13,500 --> 00:10:18,830
+Now look at the graph. Across is the loss u, from zero to three. Up is the trade t.
+
+134
+00:10:19,280 --> 00:10:23,970
+The slanted line shows every plan that keeps the balance: t equals one minus u.
+
+135
+00:10:24,420 --> 00:10:28,580
+See the glowing point at zero across and one up. That is our starting plan.
+
+136
+00:10:29,030 --> 00:10:32,130
+Now its score. The score is u minus p plus q.
+
+137
+00:10:32,580 --> 00:10:37,110
+Zero minus one plus zero equals negative one. That is our starting score.
+
+138
+00:10:37,560 --> 00:10:41,070
+Can we improve it? Let us watch what happens when we increase the loss u.
+
+139
+00:10:41,520 --> 00:10:45,060
+While selling stays at zero, the balance is u plus p equals one.
+
+140
+00:10:45,510 --> 00:10:48,210
+So each extra unit of u lets us reduce buying by one.
+
+141
+00:10:48,660 --> 00:10:53,600
+And look at the score: u goes up, and p goes down. Both changes help the score.
+
+142
+00:10:54,050 --> 00:10:57,810
+Let us try a small step. Set u to one half and p to one half.
+
+143
+00:10:58,260 --> 00:11:01,830
+One half plus one half equals one. So the balance still holds.
+
+144
+00:11:02,280 --> 00:11:06,410
+The score is one half minus one half plus zero. That equals zero.
+
+145
+00:11:06,860 --> 00:11:10,540
+Zero is better than negative one. So moving was a good idea.
+
+146
+00:11:10,990 --> 00:11:14,750
+How far can we go? Two variables must stay zero or more.
+
+147
+00:11:15,200 --> 00:11:19,560
+First, p equals one minus u. So p reaches zero when u equals one.
+
+148
+00:11:20,010 --> 00:11:24,680
+Second, s equals three minus u. So s reaches zero when u equals three.
+
+149
+00:11:25,130 --> 00:11:29,940
+Which comes first? One is smaller than three. So p stops us at u equal to one.
+
+150
+00:11:30,390 --> 00:11:34,670
+At u equal to one, p becomes zero. One plus zero equals one.
+
+151
+00:11:35,120 --> 00:11:39,860
+The loss-limit equation now gives s equal to two, because one plus two equals three.
+
+152
+00:11:40,310 --> 00:11:45,880
+Your turn. At u equal to one, p equals zero and q equals zero. What is the score?
+
+153
+00:11:46,330 --> 00:11:53,330
+Your turn: work out u minus p plus q.
+
+154
+00:11:53,780 --> 00:11:58,600
+Let us check together. One minus zero is one. One plus zero is still one.
+
+155
+00:11:59,050 --> 00:12:02,430
+So the score is one. It rose from negative one to positive one.
+
+156
+00:12:02,880 --> 00:12:05,890
+That is an improvement of two points, for one unit of loss.
+
+157
+00:12:06,340 --> 00:12:11,260
+Look at the graph again. The point now sits at one across and zero up: zero trade.
+
+158
+00:12:11,710 --> 00:12:15,030
+Buying has reached zero. We cannot reduce p any further.
+
+159
+00:12:15,480 --> 00:12:21,150
+In simplex, this change is called a pivot. The variable u enters the basis, and p leaves.
+
+160
+00:12:21,600 --> 00:12:26,340
+In other words, a pivot swaps one variable into the basis and one variable out of it.
+
+161
+00:12:26,790 --> 00:12:32,810
+The new basis contains u and s. The nonbasic variables are p and q, both zero.
+
+162
+00:12:33,260 --> 00:12:38,050
+So, remember: we started at a score of negative one, and one pivot brought us to one.
+
+163
+00:12:38,500 --> 00:12:42,650
+We may still improve the score. Next, we try the selling side of the trade.
+
+164
+00:12:43,100 --> 00:12:47,230
+Look at the glowing point where the trade is zero. We have reached u equal to one.
+
+165
+00:12:47,680 --> 00:12:52,360
+At this point, p and q are both zero. The store neither buys nor sells.
+
+166
+00:12:52,810 --> 00:12:57,680
+But the store can still lose more stock. Its limit is three, and we have used only one.
+
+167
+00:12:58,130 --> 00:13:03,190
+Three minus one is two. So two units of unused loss remain. Look at the blue meter.
+
+168
+00:13:03,640 --> 00:13:06,420
+Can we use them to improve the score? Let us find out.
+
+169
+00:13:06,870 --> 00:13:10,060
+Return to the balance: u plus p minus q equals one.
+
+170
+00:13:10,510 --> 00:13:14,990
+Buying has reached zero, so we keep p at zero. Now we let q increase.
+
+171
+00:13:15,440 --> 00:13:19,750
+Why q? Because the score has plus q in it. More selling adds to the score.
+
+172
+00:13:20,200 --> 00:13:23,550
+With p equal to zero, the balance is u minus q equals one.
+
+173
+00:13:24,000 --> 00:13:27,190
+Add q to both sides. Then u equals one plus q.
+
+174
+00:13:27,640 --> 00:13:32,200
+So every extra unit of selling needs one extra unit of loss, to keep the balance.
+
+175
+00:13:32,650 --> 00:13:35,930
+Let us try selling half a unit. Set q equal to one half.
+
+176
+00:13:36,380 --> 00:13:39,710
+Then u must equal one plus one half, which is one and a half.
+
+177
+00:13:40,160 --> 00:13:44,630
+Check: one and a half minus one half equals one. The balance still holds.
+
+178
+00:13:45,080 --> 00:13:50,330
+The score is u minus p plus q. One and a half minus zero plus one half equals two.
+
+179
+00:13:50,780 --> 00:13:53,410
+That is one point higher than our score at zero trade.
+
+180
+00:13:53,860 --> 00:13:58,690
+See the point on the graph? It has crossed below zero trade. The store now sells.
+
+181
+00:13:59,140 --> 00:14:04,310
+Your turn. Keep p at zero and set q equal to one. Find u, s and the score.
+
+182
+00:14:04,760 --> 00:14:11,760
+Your turn: find u, then s, then the score.
+
+183
+00:14:12,210 --> 00:14:16,200
+Let us check together. u equals one plus q, so u equals two.
+
+184
+00:14:16,650 --> 00:14:19,990
+Check the balance: two minus one equals one. Good.
+
+185
+00:14:20,440 --> 00:14:24,470
+The loss limit says two plus s equals three. So s equals one.
+
+186
+00:14:24,920 --> 00:14:28,490
+The score is two minus zero plus one. That equals three.
+
+187
+00:14:28,940 --> 00:14:31,510
+We have improved the score again, from two to three.
+
+188
+00:14:31,960 --> 00:14:35,080
+And we still have one unused loss unit, because s is one.
+
+189
+00:14:35,530 --> 00:14:40,660
+Notice the pattern. Each half unit of selling adds one point. So each full unit adds two.
+
+190
+00:14:41,110 --> 00:14:47,520
+In simplex terms, q is now the entering variable. The basic variables u and s change as q rises.
+
+191
+00:14:47,970 --> 00:14:52,420
+Look at the two meters beside the graph. u goes up with q. s goes down.
+
+192
+00:14:52,870 --> 00:14:55,460
+How far can q rise? Let us find the limit.
+
+193
+00:14:55,910 --> 00:14:59,160
+We know s equals three minus u, and u equals one plus q.
+
+194
+00:14:59,610 --> 00:15:04,260
+So s equals three minus one minus q. That gives s equals two minus q.
+
+195
+00:15:04,710 --> 00:15:09,310
+s must stay zero or more. So q can rise only until s reaches zero.
+
+196
+00:15:09,760 --> 00:15:12,400
+Two minus q equals zero when q equals two.
+
+197
+00:15:12,850 --> 00:15:16,320
+And u? It only grows with q, so u never stops us here.
+
+198
+00:15:16,770 --> 00:15:20,080
+So at q equal to two, q enters the basis and s leaves.
+
+199
+00:15:20,530 --> 00:15:23,820
+The new basis is u and q. This is our second pivot.
+
+200
+00:15:24,270 --> 00:15:28,660
+So, remember: we crossed zero trade, and selling kept raising the score.
+
+201
+00:15:29,110 --> 00:15:32,840
+The score went from one, to two, to three. And it is still rising.
+
+202
+00:15:33,290 --> 00:15:37,060
+Next, we reach that final point and prove it gives the highest score.
+
+203
+00:15:37,510 --> 00:15:42,060
+Look at the last unused loss unit. We are at u equal to two, with one unit remaining.
+
+204
+00:15:42,510 --> 00:15:45,230
+Let us finish the move. Increase u from two to three.
+
+205
+00:15:45,680 --> 00:15:48,480
+To keep the balance, increase selling q from one to two.
+
+206
+00:15:48,930 --> 00:15:54,490
+Now u equals three, p equals zero, and q equals two. See the point at the end of the line.
+
+207
+00:15:54,940 --> 00:15:58,450
+Before we trust this plan, we check it. First the balance.
+
+208
+00:15:58,900 --> 00:16:02,420
+Three plus zero minus two equals one. The rule holds.
+
+209
+00:16:02,870 --> 00:16:08,340
+Now the loss limit. u is three and s is zero. Three plus zero equals three.
+
+210
+00:16:08,790 --> 00:16:12,260
+So the blue meter is full. The store uses its whole loss limit.
+
+211
+00:16:12,710 --> 00:16:16,710
+This is the important part. Our answer is still written in the new variables.
+
+212
+00:16:17,160 --> 00:16:20,910
+The store does not know u, p and q. It knows d and t.
+
+213
+00:16:21,360 --> 00:16:26,300
+So we must recover the original variables. Remember: d equals negative u.
+
+214
+00:16:26,750 --> 00:16:31,840
+Since u equals three, d equals negative three. The store loses three stock units.
+
+215
+00:16:32,290 --> 00:16:36,730
+The trade t equals p minus q. Zero minus two equals negative two.
+
+216
+00:16:37,180 --> 00:16:41,780
+So the store sells two units. The negative sign tells us the direction: selling.
+
+217
+00:16:42,230 --> 00:16:47,360
+Check the original balance: t minus d. That is negative two minus negative three.
+
+218
+00:16:47,810 --> 00:16:52,690
+Subtracting negative three means adding three. Negative two plus three equals one.
+
+219
+00:16:53,140 --> 00:16:54,770
+So the original rule holds too.
+
+220
+00:16:55,220 --> 00:16:59,110
+Now calculate the original score. It is negative d minus t.
+
+221
+00:16:59,560 --> 00:17:02,330
+The opposite of negative three is positive three.
+
+222
+00:17:02,780 --> 00:17:05,069
+Subtracting negative two means adding two.
+
+223
+00:17:05,520 --> 00:17:09,010
+Three plus two equals five. Our final score is five.
+
+224
+00:17:09,460 --> 00:17:15,030
+Check with the new score too: u minus p plus q is three minus zero plus two, also five.
+
+225
+00:17:15,480 --> 00:17:19,030
+Both forms agree. So we did not lose a minus sign on the way.
+
+226
+00:17:19,480 --> 00:17:23,390
+But is five really the highest? We must check every u from zero to three.
+
+227
+00:17:23,839 --> 00:17:25,630
+Let us write the score using u alone.
+
+228
+00:17:26,079 --> 00:17:31,910
+The balance gives t plus u equals one. Subtract u from both sides: t equals one minus u.
+
+229
+00:17:32,360 --> 00:17:37,000
+Put that into the score u minus t. We get u minus, in brackets, one minus u.
+
+230
+00:17:37,450 --> 00:17:41,590
+Removing the brackets gives u minus one plus u. That equals two u minus one.
+
+231
+00:17:42,040 --> 00:17:45,390
+Look at the new gold line. It shows the score for every loss u.
+
+232
+00:17:45,840 --> 00:17:50,740
+So the score rises by two points for each extra unit of u. The line always goes up.
+
+233
+00:17:51,190 --> 00:17:55,370
+Before we go on, ask yourself: what is the score at u equal to zero?
+
+234
+00:17:55,820 --> 00:17:59,850
+Two times zero minus one is negative one. That was our starting score.
+
+235
+00:18:00,300 --> 00:18:05,020
+At u equal to one, two times one minus one is one. That was after the first pivot.
+
+236
+00:18:05,470 --> 00:18:10,480
+At u equal to two, two times two minus one is three. That was after selling one unit.
+
+237
+00:18:10,930 --> 00:18:16,690
+The loss u cannot be more than three. At u equal to three, two times three minus one equals five.
+
+238
+00:18:17,140 --> 00:18:21,800
+A line that always rises is highest at its right end. No smaller u gives more.
+
+239
+00:18:22,250 --> 00:18:27,730
+So five is the maximum. Let us say it again: the best score is five, at u equal to three.
+
+240
+00:18:28,180 --> 00:18:33,370
+Simplex shows the same thing. With the final basis, the score is five minus two s.
+
+241
+00:18:33,820 --> 00:18:37,430
+s is zero or more. So the score can never pass five.
+
+242
+00:18:37,880 --> 00:18:43,270
+So, remember: recover d and t, check the original rules, then prove the maximum.
+
+243
+00:18:43,720 --> 00:18:47,720
+Next, we try the same method in a new place, and we see a contrast.
+
+244
+00:18:48,170 --> 00:18:51,340
+Now let us use the same method in a new place: a library.
+
+245
+00:18:51,790 --> 00:18:55,960
+Why a second example? Because we learn a method well only when we use it again.
+
+246
+00:18:56,410 --> 00:18:58,920
+First, let us meet the library and its story.
+
+247
+00:18:59,370 --> 00:19:04,050
+Look at this small library. It has shelves of books, and it works with other libraries.
+
+248
+00:19:04,500 --> 00:19:08,640
+Each day, two things can change. First, some books may be lost.
+
+249
+00:19:09,090 --> 00:19:12,880
+For example, a book is damaged, or a reader never brings it back.
+
+250
+00:19:13,330 --> 00:19:18,960
+Second, the library can exchange books with other libraries. It can receive books, or send them out.
+
+251
+00:19:19,410 --> 00:19:24,290
+So the library decides two amounts each day: its stock change and its book transfer.
+
+252
+00:19:24,740 --> 00:19:29,050
+Now the limits. Look at the blue meter. It shows the stock change of one day.
+
+253
+00:19:29,500 --> 00:19:34,330
+It runs from zero down to negative four. So the library may lose at most four books.
+
+254
+00:19:34,780 --> 00:19:39,450
+The stock change is never above zero. Books are only lost here, never gained.
+
+255
+00:19:39,900 --> 00:19:45,810
+Before we go on, ask yourself: can the library lose five books? No, the limit is four.
+
+256
+00:19:46,260 --> 00:19:51,450
+The second limit is a fixed balance rule. The transfer minus the stock change must equal two.
+
+257
+00:19:51,900 --> 00:19:55,440
+Let us test it with one plan. Say the library loses one book.
+
+258
+00:19:55,890 --> 00:19:59,560
+Then the stock change is negative one, and the transfer must be one.
+
+259
+00:20:00,010 --> 00:20:05,420
+Why? One minus negative one is one plus one. That equals two. The rule holds.
+
+260
+00:20:05,870 --> 00:20:09,150
+So when one book is lost, the library receives one book.
+
+261
+00:20:09,600 --> 00:20:13,510
+What does the library want? Like the store, it compares plans with a score.
+
+262
+00:20:13,960 --> 00:20:19,180
+The score is the opposite of the stock change, minus the transfer. A higher score is better.
+
+263
+00:20:19,630 --> 00:20:24,280
+For this plan, the opposite of negative one is one. One minus one is zero.
+
+264
+00:20:24,730 --> 00:20:29,020
+So this plan has a score of zero. Our goal is the plan with the highest score.
+
+265
+00:20:29,470 --> 00:20:35,030
+So the library has two amounts to choose, a loss limit of four, a balance rule, and a score.
+
+266
+00:20:35,480 --> 00:20:39,460
+Now let us build its model, step by step, in the same way as for the store.
+
+267
+00:20:39,910 --> 00:20:43,460
+Look at the new graph. The library may lose at most four books.
+
+268
+00:20:43,910 --> 00:20:48,020
+Its stock change is called d again, and its transfer of books is called t.
+
+269
+00:20:48,470 --> 00:20:53,650
+A positive t means the library receives books. A negative t means it sends books out.
+
+270
+00:20:54,100 --> 00:20:59,490
+Its balance rule: transfer minus stock change equals two. So t minus d equals two.
+
+271
+00:20:59,940 --> 00:21:03,940
+Its score is again negative d minus t. A higher score is better.
+
+272
+00:21:04,390 --> 00:21:09,610
+So the model is: maximize negative d minus t, with t minus d equals two.
+
+273
+00:21:10,060 --> 00:21:13,500
+And d runs from negative four to zero, while t may have either sign.
+
+274
+00:21:13,950 --> 00:21:17,560
+First step, the same as before: replace d with negative u.
+
+275
+00:21:18,010 --> 00:21:21,750
+Then t plus u equals two. So t equals two minus u.
+
+276
+00:21:22,200 --> 00:21:24,130
+The loss u can run from zero to four.
+
+277
+00:21:24,580 --> 00:21:27,590
+See the blue line on the graph: t equals two minus u.
+
+278
+00:21:28,040 --> 00:21:32,490
+At u equal to zero, t equals two. The library receives two books.
+
+279
+00:21:32,940 --> 00:21:35,980
+The score there is zero minus two, which is negative two.
+
+280
+00:21:36,430 --> 00:21:41,180
+At u equal to two, t equals zero. The library neither receives nor sends books.
+
+281
+00:21:41,630 --> 00:21:47,130
+Look at the point where the line crosses zero transfer. Beyond two, the library sends books out.
+
+282
+00:21:47,580 --> 00:21:52,090
+Your turn. At u equal to four, find t and the score u minus t.
+
+283
+00:21:52,540 --> 00:21:59,540
+Your turn: find t, then the score.
+
+284
+00:21:59,990 --> 00:22:04,400
+Let us check together. t equals two minus four. That is negative two.
+
+285
+00:22:04,850 --> 00:22:06,670
+So the library sends two books out.
+
+286
+00:22:07,120 --> 00:22:13,760
+The score is four minus negative two. Subtracting negative two means adding two. Four plus two is six.
+
+287
+00:22:14,210 --> 00:22:16,530
+Now the proof, in the same way as for the store.
+
+288
+00:22:16,980 --> 00:22:21,430
+The score is u minus, in brackets, two minus u. That is two u minus two.
+
+289
+00:22:21,880 --> 00:22:26,850
+It rises by two points per book of loss. So the highest score is at u equal to four.
+
+290
+00:22:27,300 --> 00:22:30,240
+Check: two times four minus two equals six.
+
+291
+00:22:30,690 --> 00:22:35,450
+Read it in the library's words: d is negative four, and t is negative two.
+
+292
+00:22:35,900 --> 00:22:41,810
+Check the balance: negative two minus negative four equals negative two plus four, which is two.
+
+293
+00:22:42,260 --> 00:22:47,060
+So the library's best plan: lose four books, send two out, and score six.
+
+294
+00:22:47,510 --> 00:22:52,140
+Now a contrast. Suppose the library may lose at most one book instead of four.
+
+295
+00:22:52,590 --> 00:22:54,030
+Then u cannot be more than one.
+
+296
+00:22:54,480 --> 00:22:58,180
+At u equal to one, t equals two minus one, or positive one.
+
+297
+00:22:58,630 --> 00:23:02,850
+Every smaller u gives an even larger t. So the library never sends books out.
+
+298
+00:23:03,300 --> 00:23:05,730
+Its best score is one minus one, or zero.
+
+299
+00:23:06,180 --> 00:23:10,770
+Look at the graph: the point stops above zero transfer. It never crosses.
+
+300
+00:23:11,220 --> 00:23:14,330
+So the loss limit decides whether we ever cross zero trade.
+
+301
+00:23:14,780 --> 00:23:19,970
+In simplex words: here the selling variable q is never needed. It stays at zero.
+
+302
+00:23:20,420 --> 00:23:24,810
+Now two common mistakes. The first one: rejecting a negative trade.
+
+303
+00:23:25,260 --> 00:23:29,000
+A negative t is allowed. It means selling, or sending books out.
+
+304
+00:23:29,450 --> 00:23:34,120
+Only the working variables u, p, q and s must be zero or more.
+
+305
+00:23:34,570 --> 00:23:38,430
+The second mistake: forgetting the original signs when we read the answer.
+
+306
+00:23:38,880 --> 00:23:42,260
+Always recover d as negative u, and t as p minus q.
+
+307
+00:23:42,710 --> 00:23:45,910
+Then check the original balance, the loss limit and the score.
+
+308
+00:23:46,360 --> 00:23:48,090
+So, let us recap the whole lesson.
+
+309
+00:23:48,540 --> 00:23:53,690
+First, a signed variable can be negative. The simplex table cannot hold it directly.
+
+310
+00:23:54,140 --> 00:24:00,290
+A variable that is zero or less, like d, becomes minus a new variable: d equals negative u.
+
+311
+00:24:00,740 --> 00:24:06,240
+A variable that can have either sign, like t, becomes a difference: t equals p minus q.
+
+312
+00:24:06,690 --> 00:24:10,900
+Then simplex works as usual. Pivot after pivot, the score rises.
+
+313
+00:24:11,350 --> 00:24:16,360
+Our store's best plan: lose three stock units, sell two, and reach a score of five.
+
+314
+00:24:16,810 --> 00:24:22,380
+Once more: d equals negative three, t equals negative two, and the best score is five.
+
+315
+00:24:22,830 --> 00:24:26,710
+To practise this yourself, open the application with the link in the description.

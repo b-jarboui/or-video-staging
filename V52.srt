@@ -1,0 +1,287 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:09,830
+This is part 3 of Markov chains and random arrivals. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:10,280 --> 00:00:14,190
+Look at the bike request desk, where one worker handles requests one at a time.
+
+4
+00:00:14,640 --> 00:00:19,500
+Requests arrive at an average rate of six per hour, and they wait when the worker is busy.
+
+5
+00:00:19,950 --> 00:00:25,040
+Each request takes a random amount of time to serve, with an average of seven and a half minutes.
+
+6
+00:00:25,490 --> 00:00:29,760
+A state tells us where we are now, and here it counts requests waiting or being served.
+
+7
+00:00:30,210 --> 00:00:30,910
+Now we start.
+
+8
+00:00:31,360 --> 00:00:35,960
+To see what makes that count rise, follow the clock and watch each blue arrival mark appear.
+
+9
+00:00:36,410 --> 00:00:40,690
+Count the marks in the two half-hour windows: two in the first and four in the second.
+
+10
+00:00:41,140 --> 00:00:46,270
+We assume the arrival rate stays constant and counts in separate windows are independent of each other.
+
+11
+00:00:46,720 --> 00:00:52,540
+Under these assumptions, the count in a window follows a Poisson distribution, a rule for the chance of each count.
+
+12
+00:00:52,990 --> 00:00:59,070
+Equal windows have the same chances for each count, even when their actual counts differ, so let us find one chance.
+
+13
+00:00:59,520 --> 00:01:03,780
+Look at the empty half-hour window and imagine the worker planning how to use that time.
+
+14
+00:01:04,230 --> 00:01:08,730
+To find how often such a window stays empty, first work out its average number of arrivals.
+
+15
+00:01:09,180 --> 00:01:13,870
+Your turn: half an hour is one half of an hour, so multiply six by one half.
+
+16
+00:01:14,320 --> 00:01:21,320
+Your turn: find the average number of arrivals in half an hour.
+
+17
+00:01:21,770 --> 00:01:27,160
+Let us check together: six times one half is six divided by two, which gives three requests.
+
+18
+00:01:27,610 --> 00:01:33,530
+Three is the average across many half-hour windows, so an individual window can still have zero arrivals.
+
+19
+00:01:33,980 --> 00:01:40,430
+For zero arrivals, the Poisson rule puts the negative of that average inside the calculator function called exp.
+
+20
+00:01:40,880 --> 00:01:45,990
+Enter negative three and apply exp to get about zero point zero four nine eight.
+
+21
+00:01:46,440 --> 00:01:51,340
+Multiply by one hundred to get four point nine eight percent, or about five percent.
+
+22
+00:01:51,790 --> 00:01:57,030
+What does five percent mean here? We expect about five empty windows per hundred half-hour windows.
+
+23
+00:01:57,480 --> 00:02:02,770
+Use the average for the window you chose: three belongs to half an hour, and six belongs to an hour.
+
+24
+00:02:03,220 --> 00:02:08,320
+An empty window tells us the next request took longer to arrive, so let us look at the gap itself.
+
+25
+00:02:08,770 --> 00:02:13,490
+Look at the space between two blue marks, starting at one request and ending at the next.
+
+26
+00:02:13,940 --> 00:02:18,870
+That space is the gap, and its length tells us how many minutes passed between those requests.
+
+27
+00:02:19,320 --> 00:02:24,750
+To turn the arrival rate into an average gap, picture the requests spread across a long stretch of time.
+
+28
+00:02:25,200 --> 00:02:30,720
+Over that stretch there are about six arrivals for each hour, so use sixty minutes for every six arrivals.
+
+29
+00:02:31,170 --> 00:02:36,330
+Divide sixty by six to get ten minutes, since six groups of ten minutes make sixty minutes.
+
+30
+00:02:36,780 --> 00:02:40,580
+So ten minutes is the mean gap, which is another way to say the average gap.
+
+31
+00:02:41,030 --> 00:02:45,530
+Will the next request always arrive ten minutes later? It can arrive earlier or later.
+
+32
+00:02:45,980 --> 00:02:50,870
+Look at the short gap and the long gap: each is possible at the same rate of six per hour.
+
+33
+00:02:51,320 --> 00:02:56,160
+A gap lasts more than a chosen time whenever that much time passes with zero new arrivals.
+
+34
+00:02:56,610 --> 00:03:01,650
+We can therefore use the same exp rule for the gap, with the average count for that time inside it.
+
+35
+00:03:02,100 --> 00:03:06,460
+This pattern of gap lengths is called exponential, and its mean here is ten minutes.
+
+36
+00:03:06,910 --> 00:03:11,980
+The rate gives us the mean gap, and the empty-window rule lets us ask what happens after a quiet spell.
+
+37
+00:03:12,430 --> 00:03:17,520
+Look at the clock: five minutes have gone by without a request, and the worker is still waiting.
+
+38
+00:03:17,970 --> 00:03:22,780
+To see whether that changes the next five minutes, let us first find the chance for a fresh window.
+
+39
+00:03:23,230 --> 00:03:28,660
+Your turn: take the five-minute share of an hour and use six arrivals per hour to find the average count.
+
+40
+00:03:29,110 --> 00:03:36,110
+Your turn: work out the average number of arrivals in five minutes.
+
+41
+00:03:36,560 --> 00:03:41,350
+Five minutes is five divided by sixty hours, which reduces to one twelfth of an hour.
+
+42
+00:03:41,800 --> 00:03:45,900
+Six times one twelfth is six twelfths, or one half of a request on average.
+
+43
+00:03:46,350 --> 00:03:52,620
+For zero arrivals, exp of negative zero point five gives about zero point six zero six five.
+
+44
+00:03:53,070 --> 00:03:58,330
+Multiply by one hundred to get about sixty point six five percent for a quiet five minutes.
+
+45
+00:03:58,780 --> 00:04:03,830
+Counts in separate windows are independent, so the next five minutes stay quiet with that same chance.
+
+46
+00:04:04,280 --> 00:04:10,020
+This is called memorylessness: the time already spent waiting leaves the chances for the remaining wait unchanged.
+
+47
+00:04:10,470 --> 00:04:16,360
+So the next request is no closer just because five quiet minutes have passed, and the timer can start fresh.
+
+48
+00:04:16,810 --> 00:04:20,560
+We can now use that idea to build a model where the queue can change at any moment.
+
+49
+00:04:21,010 --> 00:04:25,900
+Look at the circles labeled zero, one and two, with more circles continuing to the right.
+
+50
+00:04:26,350 --> 00:04:31,740
+At two, one request is being served and one is waiting, so both requests count toward the state.
+
+51
+00:04:32,190 --> 00:04:36,640
+We draw arrows because a new request or a finished request changes that count by one.
+
+52
+00:04:37,090 --> 00:04:41,530
+From every state, a new request moves us one circle right at a rate of six per hour.
+
+53
+00:04:41,980 --> 00:04:46,360
+For a left arrow, we need the rate at which the worker finishes requests while busy.
+
+54
+00:04:46,810 --> 00:04:52,760
+We assume each service time is exponential with a mean of seven and a half minutes, independent of other times.
+
+55
+00:04:53,210 --> 00:04:58,020
+To find the busy rate, divide sixty minutes by seven and a half minutes per request.
+
+56
+00:04:58,470 --> 00:05:03,180
+Seven and a half times eight is sixty, so the busy rate is eight completions per hour.
+
+57
+00:05:03,630 --> 00:05:09,260
+From each positive count, one completion moves us one circle left, so label those arrows eight per hour.
+
+58
+00:05:09,710 --> 00:05:15,490
+Do the arrow labels give chances? They give rates per hour, and events can happen between any clock marks.
+
+59
+00:05:15,940 --> 00:05:20,960
+That is why we call this a continuous-time model: the clock can show any time when the count changes.
+
+60
+00:05:21,410 --> 00:05:26,210
+A request moves the count up and a completion moves it down, so let us follow both arrows.
+
+61
+00:05:26,660 --> 00:05:32,410
+Start at zero and follow the blue dot: the first request arrives, so zero plus one gives one.
+
+62
+00:05:32,860 --> 00:05:38,080
+Another arrives before service ends, so one plus one gives two, with one request still waiting.
+
+63
+00:05:38,530 --> 00:05:44,400
+The worker finishes the first request, so two minus one gives one, and the waiting request enters service.
+
+64
+00:05:44,850 --> 00:05:50,160
+Then the worker finishes the last request, so one minus one gives zero and the desk is empty.
+
+65
+00:05:50,610 --> 00:05:55,670
+Can we move left from zero? There is no request to finish, so the worker waits for an arrival.
+
+66
+00:05:56,120 --> 00:06:01,300
+Now look at a shop with one printer: jobs arrive independently at a steady average of four per hour.
+
+67
+00:06:01,750 --> 00:06:07,480
+Jobs wait for the printer, and each job takes an independent exponential service time averaging five minutes.
+
+68
+00:06:07,930 --> 00:06:14,350
+Sixty divided by five is twelve, since five times twelve is sixty, so the busy rate is twelve per hour.
+
+69
+00:06:14,800 --> 00:06:19,900
+Start at zero again: one print job takes us to one, and finishing it takes us back to zero.
+
+70
+00:06:20,350 --> 00:06:25,180
+Both models add one for each arrival and subtract one only when a job actually finishes.
+
+71
+00:06:25,630 --> 00:06:30,960
+Change the arrival window or either hourly rate, then step through the events and watch what changes.
+
+72
+00:06:31,410 --> 00:06:35,290
+To practise this yourself, open the application with the link in the description.

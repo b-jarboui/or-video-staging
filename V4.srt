@@ -1,0 +1,1091 @@
+1
+00:00:00,800 --> 00:00:03,610
+Look at this help desk, and at the three boxes above it.
+
+2
+00:00:04,059 --> 00:00:12,090
+This is part 4 of our series, from a decision to a linear program. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:12,540 --> 00:00:15,840
+Today we will plan the workers for this desk, at the lowest cost.
+
+4
+00:00:16,290 --> 00:00:18,950
+Each box shows one block of time in the working day.
+
+5
+00:00:19,400 --> 00:00:23,820
+Look at the number inside each box. It tells us how many workers the desk needs.
+
+6
+00:00:24,270 --> 00:00:27,180
+In the first block, the desk needs at least two workers.
+
+7
+00:00:27,630 --> 00:00:31,570
+The middle block is busier. So the desk needs at least four workers there.
+
+8
+00:00:32,020 --> 00:00:34,590
+In the last block, it needs at least three workers.
+
+9
+00:00:35,040 --> 00:00:37,760
+So the needs are two, four and three workers.
+
+10
+00:00:38,210 --> 00:00:42,510
+Why does this matter? Because too few workers means long queues for the customers.
+
+11
+00:00:42,960 --> 00:00:47,250
+But every worker also costs money. So we do not want too many workers either.
+
+12
+00:00:47,700 --> 00:00:50,730
+Our goal is to cover all three blocks at the lowest cost.
+
+13
+00:00:51,180 --> 00:00:54,620
+Now, how do people work here? Each worker comes for one shift.
+
+14
+00:00:55,070 --> 00:00:58,070
+A shift is the time a person works, from start to finish.
+
+15
+00:00:58,520 --> 00:01:02,670
+At this desk there are two kinds of shift: an early shift and a late shift.
+
+16
+00:01:03,120 --> 00:01:06,560
+We can choose how many workers start early, and how many start late.
+
+17
+00:01:07,010 --> 00:01:09,900
+A plan that shows when people work is called a roster.
+
+18
+00:01:10,350 --> 00:01:13,570
+So a roster answers one question: who works, and when?
+
+19
+00:01:14,020 --> 00:01:16,750
+Let us build one roster now, and then check if it works.
+
+20
+00:01:17,200 --> 00:01:21,450
+Look at the blue tokens. We place two blue worker tokens at the early start.
+
+21
+00:01:21,900 --> 00:01:26,290
+Now look at the orange tokens. We place three orange tokens at the late start.
+
+22
+00:01:26,740 --> 00:01:29,190
+The late start is at the beginning of the middle block.
+
+23
+00:01:29,640 --> 00:01:33,030
+We need short names for these two counts, because we are free to choose them.
+
+24
+00:01:33,480 --> 00:01:35,870
+We use the letter E for the number of early workers.
+
+25
+00:01:36,320 --> 00:01:39,560
+In the same way, we use the letter L for the number of late workers.
+
+26
+00:01:40,010 --> 00:01:45,210
+See the two counters under the tokens. For this roster, E is two and L is three.
+
+27
+00:01:45,660 --> 00:01:49,560
+Before we go on, ask yourself: can E be two and a half?
+
+28
+00:01:50,010 --> 00:01:52,990
+The answer is no. Half a person cannot come to work.
+
+29
+00:01:53,440 --> 00:01:58,230
+So both counts must be whole numbers: zero, one, two, and so on.
+
+30
+00:01:58,680 --> 00:02:01,890
+Zero is allowed. It means nobody takes that shift.
+
+31
+00:02:02,340 --> 00:02:06,390
+But a negative count is not allowed. Minus one worker makes no sense.
+
+32
+00:02:06,840 --> 00:02:12,560
+So, remember: E counts early workers, L counts late workers, and both are whole numbers.
+
+33
+00:02:13,010 --> 00:02:16,550
+Our first roster has two early workers and three late workers.
+
+34
+00:02:17,000 --> 00:02:19,890
+Next, we see which blocks these five workers cover.
+
+35
+00:02:20,340 --> 00:02:24,420
+Why do we need a picture of each shift? Because a shift is longer than one block.
+
+36
+00:02:24,870 --> 00:02:27,120
+Watch the bar grow from the first blue token.
+
+37
+00:02:27,570 --> 00:02:29,600
+The bar shows when that worker is on duty.
+
+38
+00:02:30,050 --> 00:02:33,620
+Look where it starts. The worker starts at the beginning of block one.
+
+39
+00:02:34,070 --> 00:02:37,610
+Now look where it goes. The worker keeps working through block two.
+
+40
+00:02:38,060 --> 00:02:41,340
+See the end of the bar? It stops before block three begins.
+
+41
+00:02:41,790 --> 00:02:45,640
+So one early shift covers two blocks: block one and block two.
+
+42
+00:02:46,090 --> 00:02:50,040
+The second early worker has the same shift. Watch the second blue bar.
+
+43
+00:02:50,490 --> 00:02:53,010
+Now watch the bar grow from the first orange token.
+
+44
+00:02:53,460 --> 00:02:57,200
+This worker starts in block two, and keeps working through block three.
+
+45
+00:02:57,650 --> 00:03:02,010
+So one late shift also covers two blocks: block two and block three.
+
+46
+00:03:02,460 --> 00:03:06,550
+The other two late workers have the same shift. Watch their two orange bars.
+
+47
+00:03:07,000 --> 00:03:09,610
+Now look at the middle block, the one shining gold.
+
+48
+00:03:10,060 --> 00:03:14,730
+Both colours appear there. Why? Because both groups are working at the same time.
+
+49
+00:03:15,180 --> 00:03:18,180
+When two shifts share the same time, we call this an overlap.
+
+50
+00:03:18,630 --> 00:03:21,550
+Overlap just means: the shifts cover the same block.
+
+51
+00:03:22,000 --> 00:03:24,930
+Here, the overlap is the middle block, block two.
+
+52
+00:03:25,380 --> 00:03:28,250
+Now let us count the people. How many rows do we see?
+
+53
+00:03:28,700 --> 00:03:32,860
+Two early workers plus three late workers. That is five different people.
+
+54
+00:03:33,310 --> 00:03:35,910
+Five people, five rows, five bars.
+
+55
+00:03:36,360 --> 00:03:39,690
+Each person has one shift, and each shift covers two blocks.
+
+56
+00:03:40,140 --> 00:03:43,870
+Look at this one blue bar. It passes through block one and block two.
+
+57
+00:03:44,320 --> 00:03:47,500
+So this person counts in block one, and also in block two.
+
+58
+00:03:47,950 --> 00:03:51,060
+But inside one block, we count that person only once.
+
+59
+00:03:51,510 --> 00:03:54,510
+The number of people working in a block is called its coverage.
+
+60
+00:03:54,960 --> 00:03:58,460
+In other words, coverage is the number of workers present in that block.
+
+61
+00:03:58,910 --> 00:04:02,180
+To find the coverage of a block, we count the bars that pass through it.
+
+62
+00:04:02,630 --> 00:04:06,660
+Before we go on, ask yourself: how many bars pass through block one?
+
+63
+00:04:07,110 --> 00:04:10,560
+Only the two blue bars. So the coverage of block one is two.
+
+64
+00:04:11,010 --> 00:04:15,670
+So, remember: each shift covers two blocks, and the shifts overlap in the middle.
+
+65
+00:04:16,120 --> 00:04:18,370
+Coverage counts the bars inside one block.
+
+66
+00:04:18,810 --> 00:04:21,579
+Next, we count the coverage of the busy middle block.
+
+67
+00:04:22,029 --> 00:04:24,480
+Look inside the gold box around the middle block.
+
+68
+00:04:24,930 --> 00:04:29,220
+Why start here? Because the middle block is the busiest, and it has the overlap.
+
+69
+00:04:29,670 --> 00:04:32,160
+The desk needs at least four workers in this block.
+
+70
+00:04:32,610 --> 00:04:35,730
+Now let us count the bars inside the box, colour by colour.
+
+71
+00:04:36,180 --> 00:04:39,620
+First the blue bars. Both blue bars pass through the box.
+
+72
+00:04:40,070 --> 00:04:44,340
+Those two workers started earlier, in block one. But they are still on duty.
+
+73
+00:04:44,790 --> 00:04:48,770
+Next the orange bars. All three orange bars pass through the box too.
+
+74
+00:04:49,220 --> 00:04:51,480
+Those three workers have just started their shift.
+
+75
+00:04:51,930 --> 00:04:55,180
+So how many workers are here? Two early plus three late.
+
+76
+00:04:55,630 --> 00:04:59,820
+Two plus three equals five. So the coverage of the middle block is five.
+
+77
+00:05:00,270 --> 00:05:05,030
+Is five enough? The desk needs four, and five is more than four. Yes.
+
+78
+00:05:05,480 --> 00:05:08,660
+How many extra workers? Five minus four equals one.
+
+79
+00:05:09,110 --> 00:05:11,630
+So the middle block has one more worker than it needs.
+
+80
+00:05:12,080 --> 00:05:15,520
+Careful: many people make a mistake here. Let us look at it.
+
+81
+00:05:15,970 --> 00:05:18,620
+What if we counted only the workers who start in this block?
+
+82
+00:05:19,070 --> 00:05:23,230
+Look at the dimmed blue tokens. We would count only the three orange workers.
+
+83
+00:05:23,680 --> 00:05:26,780
+Three is less than four. So we would think the desk was short.
+
+84
+00:05:27,230 --> 00:05:31,040
+That is wrong. It misses the two early workers who are still at the desk.
+
+85
+00:05:31,490 --> 00:05:33,700
+This is the important idea of this video.
+
+86
+00:05:34,150 --> 00:05:37,530
+Count everyone working in the block, not just the people who start there.
+
+87
+00:05:37,980 --> 00:05:42,670
+In other words, a worker who started earlier still counts, if the shift is still going.
+
+88
+00:05:43,120 --> 00:05:45,370
+Now let us write this as a rule for any roster.
+
+89
+00:05:45,820 --> 00:05:49,780
+In the middle block, every early worker and every late worker is present.
+
+90
+00:05:50,230 --> 00:05:52,270
+So the middle coverage is E plus L.
+
+91
+00:05:52,720 --> 00:05:56,480
+The desk needs at least four. So E plus L must be at least four.
+
+92
+00:05:56,930 --> 00:06:00,250
+We write: E plus L is greater than or equal to four.
+
+93
+00:06:00,700 --> 00:06:04,690
+This symbol means exactly four is enough, and more than four is allowed.
+
+94
+00:06:05,140 --> 00:06:06,850
+We call a rule like this a constraint.
+
+95
+00:06:07,300 --> 00:06:10,820
+A constraint is a rule that every roster we accept must follow.
+
+96
+00:06:11,270 --> 00:06:15,400
+Your turn. Take a roster with three early workers and two late workers.
+
+97
+00:06:15,850 --> 00:06:19,280
+How many people work in the middle block? Does it pass the constraint?
+
+98
+00:06:19,730 --> 00:06:26,730
+Your turn: add E and L, then compare the total with four.
+
+99
+00:06:27,180 --> 00:06:30,180
+Let us check together. E is three and L is two.
+
+100
+00:06:30,630 --> 00:06:34,010
+Three plus two equals five. Five is more than four.
+
+101
+00:06:34,460 --> 00:06:38,560
+So this roster also passes the middle constraint, with one extra worker.
+
+102
+00:06:39,010 --> 00:06:44,930
+So, remember: in the middle block, we count both groups. The rule is E plus L at least four.
+
+103
+00:06:45,380 --> 00:06:48,020
+Next, we check the two blocks at the ends of the day.
+
+104
+00:06:48,470 --> 00:06:52,190
+Why check the end blocks too? Because every block must have enough workers.
+
+105
+00:06:52,640 --> 00:06:55,880
+Look. We slide the gold box back to the first block.
+
+106
+00:06:56,330 --> 00:06:59,190
+Which bars pass through it? Only the two blue bars.
+
+107
+00:06:59,640 --> 00:07:03,470
+The late workers have not started yet. Their bars begin in block two.
+
+108
+00:07:03,920 --> 00:07:07,420
+So the coverage is two early workers plus zero late workers.
+
+109
+00:07:07,870 --> 00:07:10,020
+Two plus zero equals two workers.
+
+110
+00:07:10,470 --> 00:07:13,750
+The first block needs two. So two is exactly enough.
+
+111
+00:07:14,200 --> 00:07:17,940
+Notice something important. Only early workers can cover this block.
+
+112
+00:07:18,390 --> 00:07:21,790
+So the first rule is about E alone: E must be at least two.
+
+113
+00:07:22,240 --> 00:07:24,860
+We write: E is greater than or equal to two.
+
+114
+00:07:25,310 --> 00:07:27,320
+Now we slide the box to the last block.
+
+115
+00:07:27,770 --> 00:07:31,560
+The early workers have gone home. Their bars stop before this block.
+
+116
+00:07:32,010 --> 00:07:35,050
+Which bars pass through it? Only the three orange bars.
+
+117
+00:07:35,500 --> 00:07:39,150
+So the coverage is zero early workers plus three late workers.
+
+118
+00:07:39,600 --> 00:07:41,980
+Zero plus three equals three workers.
+
+119
+00:07:42,430 --> 00:07:46,220
+The last block needs three. So three is exactly enough again.
+
+120
+00:07:46,670 --> 00:07:49,750
+In the same way, only late workers can cover this block.
+
+121
+00:07:50,200 --> 00:07:53,600
+So the last rule is about L alone: L must be at least three.
+
+122
+00:07:54,050 --> 00:07:56,840
+We write: L is greater than or equal to three.
+
+123
+00:07:57,290 --> 00:07:59,050
+Now look at all three blocks together.
+
+124
+00:07:59,500 --> 00:08:02,450
+The coverage is two, five and three workers.
+
+125
+00:08:02,900 --> 00:08:05,320
+The needs are at least two, four and three.
+
+126
+00:08:05,770 --> 00:08:09,160
+Two meets two. Five meets four. Three meets three.
+
+127
+00:08:09,610 --> 00:08:12,670
+All three blocks pass. See the three green checks.
+
+128
+00:08:13,120 --> 00:08:16,280
+So our roster follows three constraints, one for each block.
+
+129
+00:08:16,730 --> 00:08:21,590
+Look under the blocks: E at least two, E plus L at least four, L at least three.
+
+130
+00:08:22,040 --> 00:08:24,040
+Careful: there is one more trap here.
+
+131
+00:08:24,490 --> 00:08:28,190
+An extra worker in one block cannot make up for a missing worker in another.
+
+132
+00:08:28,640 --> 00:08:32,590
+Your turn. Take a roster with one early worker and four late workers.
+
+133
+00:08:33,039 --> 00:08:35,280
+Count the first block. Does it pass?
+
+134
+00:08:35,730 --> 00:08:42,730
+Your turn: count the bars in block one, then compare with two.
+
+135
+00:08:43,179 --> 00:08:47,580
+Let us check together. Only early workers cover block one, and E is one.
+
+136
+00:08:48,030 --> 00:08:52,160
+So the coverage is one. But the first block needs two. It fails.
+
+137
+00:08:52,610 --> 00:08:57,430
+Look at the middle block of this roster: one plus four equals five. That is plenty.
+
+138
+00:08:57,880 --> 00:09:01,920
+But the extra late workers cannot help in block one. They have not started yet.
+
+139
+00:09:02,370 --> 00:09:06,040
+So this roster does not work. Every block must pass on its own.
+
+140
+00:09:06,490 --> 00:09:12,180
+So, remember: our first roster passes all three blocks, and each block has its own constraint.
+
+141
+00:09:12,630 --> 00:09:15,270
+Now that this roster works, let us see what it costs.
+
+142
+00:09:15,720 --> 00:09:20,080
+Why do we need the cost? Because many rosters work, and we want the cheapest one.
+
+143
+00:09:20,530 --> 00:09:22,820
+Look at the price tags beside the two shifts.
+
+144
+00:09:23,270 --> 00:09:25,130
+An early shift costs six coins.
+
+145
+00:09:25,580 --> 00:09:27,340
+A late shift costs five coins.
+
+146
+00:09:27,790 --> 00:09:31,830
+Look where each tag sits. It covers the whole bar, not one block.
+
+147
+00:09:32,280 --> 00:09:36,110
+Each price pays for the whole shift, even though the shift covers two blocks.
+
+148
+00:09:36,560 --> 00:09:39,400
+So we count each worker's pay once, not once per block.
+
+149
+00:09:39,850 --> 00:09:44,620
+Careful: if we paid per block, we would pay each worker twice. That is wrong.
+
+150
+00:09:45,070 --> 00:09:48,530
+Now let us compute the cost of our roster, one shift type at a time.
+
+151
+00:09:48,980 --> 00:09:52,100
+First the early shifts. We have two early workers.
+
+152
+00:09:52,550 --> 00:09:56,670
+Two times six equals twelve. So the early shifts cost twelve coins.
+
+153
+00:09:57,120 --> 00:09:59,890
+Next the late shifts. We have three late workers.
+
+154
+00:10:00,340 --> 00:10:04,570
+Three times five equals fifteen. So the late shifts cost fifteen coins.
+
+155
+00:10:05,020 --> 00:10:08,970
+Now we add the two parts. Twelve plus fifteen equals twenty-seven.
+
+156
+00:10:09,420 --> 00:10:12,010
+So this roster costs twenty-seven coins for the day.
+
+157
+00:10:12,460 --> 00:10:16,580
+We do not want to repeat this by hand for every roster. We need one rule.
+
+158
+00:10:17,030 --> 00:10:21,300
+For E early workers, the cost is six times E. We write six E.
+
+159
+00:10:21,750 --> 00:10:26,820
+In the same way, for L late workers, the cost is five times L. We write five L.
+
+160
+00:10:27,270 --> 00:10:30,730
+Adding both gives six E plus five L, in coins per day.
+
+161
+00:10:31,180 --> 00:10:35,250
+Look at the formula. The six belongs to E, and the five belongs to L.
+
+162
+00:10:35,700 --> 00:10:38,130
+We call this cost formula the objective function.
+
+163
+00:10:38,580 --> 00:10:41,850
+Objective means goal. Here our goal is the lowest cost.
+
+164
+00:10:42,300 --> 00:10:46,190
+So we want to minimise it. Minimise means make it as small as possible.
+
+165
+00:10:46,640 --> 00:10:50,050
+But careful: the cheapest roster must still cover every block.
+
+166
+00:10:50,500 --> 00:10:55,150
+So to minimise the cost means: find the lowest price that still covers every block.
+
+167
+00:10:55,600 --> 00:11:00,950
+Your turn. Take the roster with three early workers and two late workers. What does it cost?
+
+168
+00:11:01,400 --> 00:11:08,400
+Your turn: work out six E plus five L on paper.
+
+169
+00:11:08,850 --> 00:11:11,890
+Let us check together. Six times three is eighteen.
+
+170
+00:11:12,340 --> 00:11:13,640
+Five times two is ten.
+
+171
+00:11:14,090 --> 00:11:18,900
+Eighteen plus ten equals twenty-eight coins. That is one coin more than our twenty-seven.
+
+172
+00:11:19,350 --> 00:11:24,690
+And is this roster allowed? Look at the last block: only two late workers, but it needs three.
+
+173
+00:11:25,140 --> 00:11:28,500
+So that roster costs more, and it also fails the last block.
+
+174
+00:11:28,950 --> 00:11:31,630
+Now try adding one early worker to our first roster.
+
+175
+00:11:32,080 --> 00:11:34,630
+Twenty-seven plus six equals thirty-three coins.
+
+176
+00:11:35,080 --> 00:11:39,700
+The desk was already covered. So this extra shift only makes the roster cost more.
+
+177
+00:11:40,150 --> 00:11:45,700
+So, remember: the total cost is six E plus five L, and we want it as small as possible.
+
+178
+00:11:46,150 --> 00:11:50,120
+Our roster with two early and three late workers costs twenty-seven coins.
+
+179
+00:11:50,570 --> 00:11:54,180
+Next, we ask: is twenty-seven coins the cheapest we can do?
+
+180
+00:11:54,630 --> 00:11:58,760
+Look at the help desk coverage again: two, five and three workers.
+
+181
+00:11:59,210 --> 00:12:02,210
+Our question now: can we pay less than twenty-seven coins?
+
+182
+00:12:02,660 --> 00:12:06,120
+To pay less, we must remove a worker. So let us try.
+
+183
+00:12:06,570 --> 00:12:10,540
+First, look at the first block. Let us remove one early worker.
+
+184
+00:12:10,990 --> 00:12:14,700
+Two minus one equals one. Only one early worker is left.
+
+185
+00:12:15,150 --> 00:12:18,640
+The first block needs two. So it would be short by one worker.
+
+186
+00:12:19,090 --> 00:12:22,530
+So we cannot remove an early worker. We put that worker back.
+
+187
+00:12:22,980 --> 00:12:26,190
+Now look at the last block. Let us remove one late worker.
+
+188
+00:12:26,640 --> 00:12:30,190
+Three minus one equals two. Only two late workers are left.
+
+189
+00:12:30,640 --> 00:12:33,650
+The last block needs three. So it would be short too.
+
+190
+00:12:34,100 --> 00:12:37,700
+So we cannot remove a late worker either. We put that worker back.
+
+191
+00:12:38,150 --> 00:12:40,970
+This tells us something strong. Let us say it slowly.
+
+192
+00:12:41,420 --> 00:12:44,420
+Every roster that works needs at least two early workers.
+
+193
+00:12:44,870 --> 00:12:46,710
+And it needs at least three late workers.
+
+194
+00:12:47,160 --> 00:12:50,830
+Now look at the middle block. Two plus three already gives five.
+
+195
+00:12:51,280 --> 00:12:55,150
+Five is at least four. So those counts already cover the middle block.
+
+196
+00:12:55,600 --> 00:13:00,190
+So we need nothing more. Any other roster that works must add at least one paid shift.
+
+197
+00:13:00,640 --> 00:13:04,470
+And every extra shift costs money: six coins or five coins.
+
+198
+00:13:04,920 --> 00:13:09,800
+So two early workers and three late workers give the cheapest roster, at twenty-seven coins.
+
+199
+00:13:10,250 --> 00:13:12,300
+Let us read the answer again in real words.
+
+200
+00:13:12,750 --> 00:13:17,070
+The help desk should call two workers for the early shift and three for the late shift.
+
+201
+00:13:17,520 --> 00:13:22,350
+This roster covers every block, and it costs twenty-seven coins, the lowest possible.
+
+202
+00:13:22,800 --> 00:13:24,700
+Now let us look at the method we just used.
+
+203
+00:13:25,150 --> 00:13:27,950
+First, we gave the end blocks the workers they need.
+
+204
+00:13:28,400 --> 00:13:30,670
+Then we checked the middle, where the shifts overlap.
+
+205
+00:13:31,120 --> 00:13:34,280
+Here, the middle was already covered, so we were finished.
+
+206
+00:13:34,730 --> 00:13:38,400
+So, remember: start with the end blocks, then check the overlap.
+
+207
+00:13:38,850 --> 00:13:42,020
+But what if the middle is not covered? Let us see a second case.
+
+208
+00:13:42,470 --> 00:13:46,080
+Now let us use the same idea in a new place: a small bakery.
+
+209
+00:13:46,530 --> 00:13:50,150
+Before we use any formula, let us meet this bakery and its story.
+
+210
+00:13:50,600 --> 00:13:54,140
+Every day, people come to this bakery to buy fresh bread and cakes.
+
+211
+00:13:54,590 --> 00:13:58,670
+If too few people work behind the counter, the customers wait in a long line.
+
+212
+00:13:59,120 --> 00:14:03,610
+But the owner pays every worker. So she also wants to spend as little as possible.
+
+213
+00:14:04,060 --> 00:14:07,820
+Look at the bakery counter. Its day has the same three blocks of time.
+
+214
+00:14:08,270 --> 00:14:10,970
+It also has two shifts, just like the help desk.
+
+215
+00:14:11,420 --> 00:14:16,470
+The early shift covers blocks one and two. The late shift covers blocks two and three.
+
+216
+00:14:16,920 --> 00:14:22,300
+So what does the owner decide? She decides how many workers start early, and how many start late.
+
+217
+00:14:22,750 --> 00:14:27,020
+So her decision has the same form as at the help desk: two counts of workers.
+
+218
+00:14:27,470 --> 00:14:32,100
+Look at the needs. The bakery needs at least one, five and two workers.
+
+219
+00:14:32,550 --> 00:14:33,800
+Let us read them one by one.
+
+220
+00:14:34,250 --> 00:14:38,540
+In the first block, the bakery has just opened. It needs at least one worker.
+
+221
+00:14:38,990 --> 00:14:42,950
+In the last block, it is calmer again. It needs at least two workers.
+
+222
+00:14:43,400 --> 00:14:46,760
+So the middle block is very busy here: five workers.
+
+223
+00:14:47,210 --> 00:14:50,130
+That is lunch time, when most customers come to the counter.
+
+224
+00:14:50,580 --> 00:14:55,780
+Look at the price tags. An early shift costs four coins. A late shift costs three.
+
+225
+00:14:56,230 --> 00:14:59,350
+Each price pays for the whole shift, for both of its blocks.
+
+226
+00:14:59,800 --> 00:15:06,780
+So the bakery case is: three needs, one, five and two, and two prices, four and three.
+
+227
+00:15:07,230 --> 00:15:11,260
+Now let us build its model, step by step, as we did for the help desk.
+
+228
+00:15:11,710 --> 00:15:17,840
+First, the decision variables. E is the number of early workers, and L is the number of late workers.
+
+229
+00:15:18,290 --> 00:15:20,850
+Both are whole numbers, and neither can be negative.
+
+230
+00:15:21,300 --> 00:15:26,880
+Second, the goal. Four E is the cost of the early shifts, and three L the cost of the late shifts.
+
+231
+00:15:27,330 --> 00:15:30,500
+So the bakery cost formula is four E plus three L.
+
+232
+00:15:30,950 --> 00:15:35,440
+We want this cost as small as possible. So we minimise four E plus three L.
+
+233
+00:15:35,890 --> 00:15:38,640
+Third, the constraints, one for each block.
+
+234
+00:15:39,090 --> 00:15:43,730
+Block one: only early workers are there. So E is greater than or equal to one.
+
+235
+00:15:44,180 --> 00:15:49,420
+The middle block: both groups are there. So E plus L is greater than or equal to five.
+
+236
+00:15:49,870 --> 00:15:54,580
+Block three: only late workers are there. So L is greater than or equal to two.
+
+237
+00:15:55,030 --> 00:16:00,050
+So the bakery model is: minimise four E plus three L, with these three constraints.
+
+238
+00:16:00,500 --> 00:16:01,450
+Now we can solve it.
+
+239
+00:16:01,900 --> 00:16:04,870
+Let us follow our method. First, the end blocks.
+
+240
+00:16:05,320 --> 00:16:08,660
+Block one needs one worker, so we start with one early worker.
+
+241
+00:16:09,110 --> 00:16:12,580
+Block three needs two workers, so we start with two late workers.
+
+242
+00:16:13,030 --> 00:16:15,290
+Now we check the middle, where the shifts overlap.
+
+243
+00:16:15,740 --> 00:16:19,420
+One early plus two late. One plus two equals three workers.
+
+244
+00:16:19,870 --> 00:16:23,180
+But the middle needs five. Five minus three equals two.
+
+245
+00:16:23,630 --> 00:16:27,840
+So the middle block is short by two workers. Look at the two empty slots.
+
+246
+00:16:28,290 --> 00:16:32,680
+Who can fill them? Either shift can help, because both shifts cover the middle block.
+
+247
+00:16:33,130 --> 00:16:36,340
+So which shift should we add? Let us compare the price tags.
+
+248
+00:16:36,790 --> 00:16:42,090
+Early costs four coins. Late costs three coins. Late is cheaper, by one coin.
+
+249
+00:16:42,540 --> 00:16:45,040
+So each extra shift costs at least three coins.
+
+250
+00:16:45,490 --> 00:16:49,360
+So two extra shifts cost at least two times three, or six coins.
+
+251
+00:16:49,810 --> 00:16:52,470
+We can pay exactly that by adding two late workers.
+
+252
+00:16:52,920 --> 00:16:55,050
+Two plus two equals four late workers.
+
+253
+00:16:55,500 --> 00:16:58,200
+Now let us check every block again, one by one.
+
+254
+00:16:58,650 --> 00:17:02,820
+The first block still has one worker. It needs one. It passes.
+
+255
+00:17:03,270 --> 00:17:08,640
+In the middle, one plus four equals five workers. It needs five. It passes.
+
+256
+00:17:09,089 --> 00:17:13,339
+The last block has four workers. It needs two, so four is enough.
+
+257
+00:17:13,790 --> 00:17:18,280
+Your turn. One early worker and four late workers: what is the total cost?
+
+258
+00:17:18,730 --> 00:17:25,730
+Your turn: work out four E plus three L on paper.
+
+259
+00:17:26,180 --> 00:17:30,450
+Let us check together. One times four equals four coins for the early shift.
+
+260
+00:17:30,900 --> 00:17:33,730
+Four times three equals twelve coins for the late shifts.
+
+261
+00:17:34,180 --> 00:17:36,250
+Four plus twelve equals sixteen coins.
+
+262
+00:17:36,700 --> 00:17:40,860
+That is the lowest cost, because we used the cheapest shift to fill both gaps.
+
+263
+00:17:41,310 --> 00:17:46,130
+Before we go on, ask yourself: what if we had added two early workers instead?
+
+264
+00:17:46,580 --> 00:17:52,180
+Then we have three early and two late. Three times four is twelve. Two times three is six.
+
+265
+00:17:52,630 --> 00:17:57,150
+Twelve plus six is eighteen coins. That is two coins more than sixteen.
+
+266
+00:17:57,600 --> 00:18:02,310
+So the bakery should call one early worker and four late workers, for sixteen coins.
+
+267
+00:18:02,760 --> 00:18:04,150
+Let us recap the whole lesson.
+
+268
+00:18:04,600 --> 00:18:07,870
+A shift covers two blocks, so the shifts overlap in the middle.
+
+269
+00:18:08,320 --> 00:18:12,080
+In each block, count everyone working, not just the people who start there.
+
+270
+00:18:12,530 --> 00:18:16,590
+Each block gives one constraint, and the total cost is the objective function.
+
+271
+00:18:17,040 --> 00:18:20,800
+To find the cheapest roster, start with the workers the end blocks need.
+
+272
+00:18:21,250 --> 00:18:24,470
+Then check the overlap, and fill any gap with the cheapest shift.
+
+273
+00:18:24,920 --> 00:18:28,810
+To practise this yourself, open the application with the link in the description.

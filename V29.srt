@@ -1,0 +1,1095 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:04,810
+This is part 2 of network optimization.
+
+3
+00:00:05,260 --> 00:00:09,190
+If you have not watched part 1, watch it first: the link is in the description.
+
+4
+00:00:09,640 --> 00:00:11,660
+Look at this small university campus.
+
+5
+00:00:12,110 --> 00:00:15,020
+There are four buildings that need to share a computer network.
+
+6
+00:00:15,470 --> 00:00:18,360
+We call these buildings S, A, B and T.
+
+7
+00:00:18,810 --> 00:00:21,930
+The university wants to connect them using underground cables.
+
+8
+00:00:22,380 --> 00:00:24,470
+Look at the thin lines between the buildings.
+
+9
+00:00:24,920 --> 00:00:27,660
+Each line shows a possible place to install a cable.
+
+10
+00:00:28,110 --> 00:00:30,830
+The number beside each line gives its length in metres.
+
+11
+00:00:31,280 --> 00:00:33,940
+From building S to building A, we need two metres.
+
+12
+00:00:34,390 --> 00:00:36,490
+From S to B, we need five metres.
+
+13
+00:00:36,940 --> 00:00:39,720
+Between A and B, we need only one metre.
+
+14
+00:00:40,170 --> 00:00:42,360
+From A to T, we need six metres.
+
+15
+00:00:42,810 --> 00:00:45,550
+Finally, from B to T, we need two metres.
+
+16
+00:00:46,000 --> 00:00:48,850
+These cables can carry information in both directions.
+
+17
+00:00:49,300 --> 00:00:51,040
+So we do not need arrows on our map.
+
+18
+00:00:51,490 --> 00:00:52,200
+Now we start.
+
+19
+00:00:52,650 --> 00:00:56,600
+Our goal is to connect every building using the smallest total length of cable.
+
+20
+00:00:57,050 --> 00:00:58,530
+Why do we want the smallest length?
+
+21
+00:00:58,980 --> 00:01:01,980
+Shorter total cable length means less material to install.
+
+22
+00:01:02,430 --> 00:01:04,840
+Imagine that we install every possible cable.
+
+23
+00:01:05,290 --> 00:01:06,510
+Let us add their lengths together.
+
+24
+00:01:06,960 --> 00:01:08,670
+Two plus five equals seven.
+
+25
+00:01:09,120 --> 00:01:10,740
+Seven plus one equals eight.
+
+26
+00:01:11,190 --> 00:01:13,040
+Eight plus six equals fourteen.
+
+27
+00:01:13,490 --> 00:01:15,920
+Fourteen plus two equals sixteen metres.
+
+28
+00:01:16,370 --> 00:01:19,020
+Notice that we count each installed cable only once.
+
+29
+00:01:19,470 --> 00:01:22,610
+A cable from S to A is also a connection from A to S.
+
+30
+00:01:23,060 --> 00:01:24,950
+We do not need to count its length twice.
+
+31
+00:01:25,400 --> 00:01:29,390
+So sixteen metres would connect everything, but perhaps we can use less.
+
+32
+00:01:29,840 --> 00:01:34,320
+Remember our goal: every building connected, with the smallest total cable length.
+
+33
+00:01:34,770 --> 00:01:36,810
+Now let us see which cables we can remove.
+
+34
+00:01:37,260 --> 00:01:39,250
+Look at buildings S, A and B.
+
+35
+00:01:39,700 --> 00:01:42,380
+These three buildings are connected by three cables.
+
+36
+00:01:42,830 --> 00:01:44,870
+Let us follow a message through these buildings.
+
+37
+00:01:45,320 --> 00:01:46,560
+It travels from S to A.
+
+38
+00:01:47,010 --> 00:01:48,330
+Then it travels from A to B.
+
+39
+00:01:48,780 --> 00:01:50,800
+Finally, it returns from B to S.
+
+40
+00:01:51,250 --> 00:01:54,950
+We have returned to our starting building without using the same cable twice.
+
+41
+00:01:55,400 --> 00:01:57,150
+This closed route is called a cycle.
+
+42
+00:01:57,600 --> 00:01:59,440
+Why is a cycle important in our problem?
+
+43
+00:01:59,890 --> 00:02:03,300
+Because we can remove one cable without disconnecting these buildings.
+
+44
+00:02:03,750 --> 00:02:05,950
+Let us remove the cable between S and B.
+
+45
+00:02:06,400 --> 00:02:07,760
+Can S still communicate with B?
+
+46
+00:02:08,210 --> 00:02:10,610
+Yes, the message can travel through building A.
+
+47
+00:02:11,060 --> 00:02:12,220
+Now look at building T.
+
+48
+00:02:12,670 --> 00:02:14,850
+We can connect it using the cable from B to T.
+
+49
+00:02:15,300 --> 00:02:17,900
+Let us keep these three cables and remove the others.
+
+50
+00:02:18,350 --> 00:02:18,950
+Your turn.
+
+51
+00:02:19,400 --> 00:02:23,430
+Calculate the total length of the cables SA, AB and BT.
+
+52
+00:02:23,880 --> 00:02:30,880
+Your turn: add 2, 1 and 2 metres.
+
+53
+00:02:31,330 --> 00:02:32,270
+Let us check together.
+
+54
+00:02:32,720 --> 00:02:34,260
+Two plus one equals three.
+
+55
+00:02:34,710 --> 00:02:36,800
+Three plus two equals five metres.
+
+56
+00:02:37,250 --> 00:02:40,590
+So all four buildings are connected using five metres of cable.
+
+57
+00:02:41,040 --> 00:02:43,860
+Notice that our selected cables do not form a cycle.
+
+58
+00:02:44,310 --> 00:02:47,190
+A connected network without a cycle is called a tree.
+
+59
+00:02:47,640 --> 00:02:50,580
+When it includes every building, we call it a spanning tree.
+
+60
+00:02:51,030 --> 00:02:53,600
+The word spanning means that it reaches every building.
+
+61
+00:02:54,050 --> 00:02:57,190
+A spanning tree with four buildings always has three cables.
+
+62
+00:02:57,640 --> 00:03:01,970
+In general, n buildings need exactly n minus one cables in a spanning tree.
+
+63
+00:03:02,420 --> 00:03:04,880
+But is our five metre tree the shortest possible one?
+
+64
+00:03:05,330 --> 00:03:07,470
+We need a reliable way to answer that question.
+
+65
+00:03:07,920 --> 00:03:11,210
+Remember: a spanning tree connects everything without a cycle.
+
+66
+00:03:11,660 --> 00:03:14,580
+Next, we will learn how to find the shortest spanning tree.
+
+67
+00:03:15,030 --> 00:03:18,360
+We want a method that works even when a campus has many buildings.
+
+68
+00:03:18,810 --> 00:03:21,170
+One such method is called Kruskal's algorithm.
+
+69
+00:03:21,620 --> 00:03:24,840
+An algorithm is a set of steps that we follow to solve a problem.
+
+70
+00:03:25,290 --> 00:03:27,910
+Kruskal's method starts with no installed cables.
+
+71
+00:03:28,360 --> 00:03:31,740
+First, we arrange the possible cables from shortest to longest.
+
+72
+00:03:32,190 --> 00:03:33,750
+Look at the five cable cards.
+
+73
+00:03:34,200 --> 00:03:36,890
+AB comes first because its length is one metre.
+
+74
+00:03:37,340 --> 00:03:40,230
+SA and BT come next, with two metres each.
+
+75
+00:03:40,680 --> 00:03:42,800
+Then comes SB, with five metres.
+
+76
+00:03:43,250 --> 00:03:45,070
+Finally, AT has six metres.
+
+77
+00:03:45,520 --> 00:03:49,340
+Now we take the shortest available cable that joins two separate groups.
+
+78
+00:03:49,790 --> 00:03:51,030
+Let us begin with AB.
+
+79
+00:03:51,480 --> 00:03:53,720
+Buildings A and B are not connected yet.
+
+80
+00:03:54,170 --> 00:03:56,930
+So we install AB and add one metre to our total.
+
+81
+00:03:57,380 --> 00:04:00,110
+Look at the two buildings inside the same coloured region.
+
+82
+00:04:00,560 --> 00:04:03,560
+They now form one connected group, also called a component.
+
+83
+00:04:04,010 --> 00:04:05,580
+Next, we examine SA.
+
+84
+00:04:06,030 --> 00:04:09,470
+Building S is outside the connected group containing A and B.
+
+85
+00:04:09,920 --> 00:04:11,140
+So we install SA.
+
+86
+00:04:11,590 --> 00:04:13,540
+One plus two equals three metres.
+
+87
+00:04:13,990 --> 00:04:16,750
+Now S, A and B belong to the same component.
+
+88
+00:04:17,200 --> 00:04:19,040
+Next, we examine BT.
+
+89
+00:04:19,490 --> 00:04:21,800
+Building T is still outside that component.
+
+90
+00:04:22,250 --> 00:04:24,170
+So this cable connects our last building.
+
+91
+00:04:24,620 --> 00:04:26,710
+Three plus two equals five metres.
+
+92
+00:04:27,160 --> 00:04:28,540
+Count the installed cables.
+
+93
+00:04:28,990 --> 00:04:30,350
+One, two, three.
+
+94
+00:04:30,800 --> 00:04:33,230
+All four buildings are connected, so we stop.
+
+95
+00:04:33,680 --> 00:04:35,770
+What would happen if we also installed SB?
+
+96
+00:04:36,220 --> 00:04:39,550
+It would create a cycle, because S and B are already connected.
+
+97
+00:04:40,000 --> 00:04:44,540
+Remember the rule: choose the shortest available cable joining two different components.
+
+98
+00:04:44,990 --> 00:04:47,940
+Never add a cable between buildings that are already connected.
+
+99
+00:04:48,390 --> 00:04:52,310
+Kruskal gives us a minimum spanning tree with a total length of five metres.
+
+100
+00:04:52,760 --> 00:04:54,420
+Now let us find it in a different way.
+
+101
+00:04:54,870 --> 00:04:57,270
+Kruskal builds separate groups and then joins them.
+
+102
+00:04:57,720 --> 00:05:00,300
+But we can also grow one connected group from the beginning.
+
+103
+00:05:00,750 --> 00:05:03,060
+This second method is called Prim's algorithm.
+
+104
+00:05:03,510 --> 00:05:06,230
+Look at our campus again, with no installed cables.
+
+105
+00:05:06,680 --> 00:05:08,690
+We choose one building as our starting point.
+
+106
+00:05:09,140 --> 00:05:10,420
+Let us start at building S.
+
+107
+00:05:10,870 --> 00:05:12,880
+Our connected group contains only S.
+
+108
+00:05:13,330 --> 00:05:15,920
+Which cables can take us from this group to a new building?
+
+109
+00:05:16,370 --> 00:05:18,340
+SA can reach A using two metres.
+
+110
+00:05:18,790 --> 00:05:20,970
+SB can reach B using five metres.
+
+111
+00:05:21,420 --> 00:05:22,810
+Two is smaller than five.
+
+112
+00:05:23,260 --> 00:05:26,220
+So we install SA and bring A into our connected group.
+
+113
+00:05:26,670 --> 00:05:28,420
+Our total is now two metres.
+
+114
+00:05:28,870 --> 00:05:31,090
+Look at the blue region containing S and A.
+
+115
+00:05:31,540 --> 00:05:33,990
+We must find the cheapest cable leaving this region.
+
+116
+00:05:34,440 --> 00:05:36,290
+AB reaches B using one metre.
+
+117
+00:05:36,740 --> 00:05:39,610
+SB also reaches B, but needs five metres.
+
+118
+00:05:40,060 --> 00:05:41,960
+AT reaches T using six metres.
+
+119
+00:05:42,410 --> 00:05:44,090
+The smallest length is one metre.
+
+120
+00:05:44,540 --> 00:05:45,750
+So we install AB.
+
+121
+00:05:46,200 --> 00:05:48,130
+Two plus one equals three metres.
+
+122
+00:05:48,580 --> 00:05:51,450
+Now only building T remains outside our connected group.
+
+123
+00:05:51,900 --> 00:05:52,500
+Your turn.
+
+124
+00:05:52,950 --> 00:05:54,900
+Should we connect T using AT or BT?
+
+125
+00:05:55,350 --> 00:06:02,350
+Your turn: choose between AT = 6 m and BT = 2 m.
+
+126
+00:06:02,800 --> 00:06:03,870
+Let us check your choice.
+
+127
+00:06:04,320 --> 00:06:07,640
+Two metres is less than six metres, so we choose BT.
+
+128
+00:06:08,090 --> 00:06:10,180
+Three plus two equals five metres.
+
+129
+00:06:10,630 --> 00:06:13,050
+All four buildings are connected, so we stop.
+
+130
+00:06:13,500 --> 00:06:17,880
+Notice that Prim selected SA first, but Kruskal selected AB first.
+
+131
+00:06:18,330 --> 00:06:20,770
+Both methods found the same minimum spanning tree.
+
+132
+00:06:21,220 --> 00:06:25,650
+Remember: Prim always selects the shortest cable leaving the growing connected group.
+
+133
+00:06:26,100 --> 00:06:28,410
+Now we will understand why that choice is safe.
+
+134
+00:06:28,860 --> 00:06:31,890
+Now we come to the important idea behind both methods.
+
+135
+00:06:32,340 --> 00:06:35,660
+Why can we choose a short cable without testing every complete tree?
+
+136
+00:06:36,110 --> 00:06:38,500
+Look at our campus before we connect building T.
+
+137
+00:06:38,950 --> 00:06:40,900
+Imagine drawing a boundary around T.
+
+138
+00:06:41,350 --> 00:06:43,000
+Building T is on one side.
+
+139
+00:06:43,450 --> 00:06:46,140
+Buildings S, A and B are on the other side.
+
+140
+00:06:46,590 --> 00:06:49,720
+This separation of the buildings into two groups is called a cut.
+
+141
+00:06:50,170 --> 00:06:52,440
+A cut does not mean that we physically cut a cable.
+
+142
+00:06:52,890 --> 00:06:55,240
+It simply divides the buildings into two groups.
+
+143
+00:06:55,690 --> 00:06:58,110
+Any spanning tree must connect these two groups.
+
+144
+00:06:58,560 --> 00:07:02,310
+Otherwise, building T cannot communicate with the rest of the campus.
+
+145
+00:07:02,760 --> 00:07:04,760
+Look at the cables that cross our boundary.
+
+146
+00:07:05,210 --> 00:07:07,140
+There are only two possible cables.
+
+147
+00:07:07,590 --> 00:07:10,490
+AT crosses the boundary and has a length of six metres.
+
+148
+00:07:10,940 --> 00:07:14,710
+BT also crosses the boundary, but has a length of two metres.
+
+149
+00:07:15,160 --> 00:07:16,580
+Which crossing cable is shorter?
+
+150
+00:07:17,030 --> 00:07:18,090
+BT is shorter.
+
+151
+00:07:18,540 --> 00:07:20,280
+Let us see how much cable it saves.
+
+152
+00:07:20,730 --> 00:07:22,820
+Six minus two equals four metres.
+
+153
+00:07:23,270 --> 00:07:26,330
+Now imagine a spanning tree that uses AT instead of BT.
+
+154
+00:07:26,780 --> 00:07:28,970
+Its other two cables are SA and AB.
+
+155
+00:07:29,420 --> 00:07:31,350
+Two plus one equals three metres.
+
+156
+00:07:31,800 --> 00:07:33,970
+Three plus six equals nine metres.
+
+157
+00:07:34,420 --> 00:07:36,590
+So that tree uses nine metres of cable.
+
+158
+00:07:37,040 --> 00:07:39,570
+Remove AT and building T becomes disconnected.
+
+159
+00:07:40,020 --> 00:07:42,830
+Add BT and building T becomes connected again.
+
+160
+00:07:43,280 --> 00:07:46,750
+The new total is three plus two, which equals five metres.
+
+161
+00:07:47,200 --> 00:07:49,980
+We have saved four metres without losing any connection.
+
+162
+00:07:50,430 --> 00:07:53,450
+This example explains a general rule called the cut property.
+
+163
+00:07:53,900 --> 00:07:58,050
+A shortest cable crossing a cut belongs to at least one minimum spanning tree.
+
+164
+00:07:58,500 --> 00:08:02,380
+For Prim, the cut separates the growing group from all remaining buildings.
+
+165
+00:08:02,830 --> 00:08:06,640
+For Kruskal, we can separate one connected component from the other buildings.
+
+166
+00:08:07,090 --> 00:08:09,560
+Both methods use this rule to make safe choices.
+
+167
+00:08:10,010 --> 00:08:14,000
+If two crossing cables share the smallest length, either can be a safe choice.
+
+168
+00:08:14,450 --> 00:08:18,430
+Remember: choose a shortest cable crossing the boundary between the groups.
+
+169
+00:08:18,880 --> 00:08:23,370
+This rule helps us find the minimum spanning tree without examining every possible tree.
+
+170
+00:08:23,820 --> 00:08:26,670
+Now let us apply our method in a completely different place.
+
+171
+00:08:27,120 --> 00:08:29,600
+Imagine a small farm with four water stations.
+
+172
+00:08:30,050 --> 00:08:32,750
+We call these stations P, Q, R and U.
+
+173
+00:08:33,200 --> 00:08:36,770
+The farmer wants to connect every station using underground water pipes.
+
+174
+00:08:37,220 --> 00:08:39,890
+Water can travel in either direction through these pipes.
+
+175
+00:08:40,340 --> 00:08:42,710
+Look at the possible pipe routes on the farm map.
+
+176
+00:08:43,159 --> 00:08:45,880
+The pipe between P and Q is three metres long.
+
+177
+00:08:46,330 --> 00:08:49,270
+The pipe between P and R is four metres long.
+
+178
+00:08:49,720 --> 00:08:52,660
+The pipe between Q and R is five metres long.
+
+179
+00:08:53,110 --> 00:08:56,140
+The pipe between Q and U is six metres long.
+
+180
+00:08:56,590 --> 00:08:59,390
+The pipe between R and U is seven metres long.
+
+181
+00:08:59,840 --> 00:09:03,870
+The farmer wants every station connected using the smallest total pipe length.
+
+182
+00:09:04,320 --> 00:09:07,740
+For this example, we consider only connections and pipe lengths.
+
+183
+00:09:08,190 --> 00:09:10,710
+We do not need extra pipes for emergency backup.
+
+184
+00:09:11,160 --> 00:09:13,960
+We can treat this problem exactly like our campus problem.
+
+185
+00:09:14,410 --> 00:09:17,990
+Let each station be a point and each possible pipe be a connection.
+
+186
+00:09:18,440 --> 00:09:22,060
+Because there are four stations, our spanning tree will have three pipes.
+
+187
+00:09:22,510 --> 00:09:24,390
+Let us use Kruskal's method to choose them.
+
+188
+00:09:24,840 --> 00:09:27,580
+First, we arrange the pipes from shortest to longest.
+
+189
+00:09:28,030 --> 00:09:32,660
+Look at the cards: three, four, five, six and seven metres.
+
+190
+00:09:33,110 --> 00:09:35,530
+The shortest pipe is PQ, at three metres.
+
+191
+00:09:35,980 --> 00:09:38,970
+P and Q belong to different components, so we connect them.
+
+192
+00:09:39,420 --> 00:09:41,030
+Our total is three metres.
+
+193
+00:09:41,480 --> 00:09:44,210
+Next, we examine PR, at four metres.
+
+194
+00:09:44,660 --> 00:09:46,660
+Station R is not connected to P yet.
+
+195
+00:09:47,110 --> 00:09:49,980
+So we install PR and bring R into the connected group.
+
+196
+00:09:50,430 --> 00:09:52,620
+Three plus four equals seven metres.
+
+197
+00:09:53,070 --> 00:09:55,020
+Now look at the three connected stations.
+
+198
+00:09:55,470 --> 00:09:57,660
+P can reach Q, and P can reach R.
+
+199
+00:09:58,110 --> 00:09:59,970
+Can Q reach R without a direct pipe?
+
+200
+00:10:00,420 --> 00:10:03,040
+Yes, water can travel from Q through P to R.
+
+201
+00:10:03,490 --> 00:10:05,830
+This detail will help us make our next decision.
+
+202
+00:10:06,280 --> 00:10:10,790
+Remember: we have connected three stations using two pipes and seven metres.
+
+203
+00:10:11,240 --> 00:10:13,280
+Now let us examine the next shortest pipe.
+
+204
+00:10:13,730 --> 00:10:17,170
+The next shortest pipe is QR, with a length of five metres.
+
+205
+00:10:17,620 --> 00:10:20,180
+It is shorter than both remaining pipes to station U.
+
+206
+00:10:20,630 --> 00:10:21,900
+Does that mean we should install it?
+
+207
+00:10:22,350 --> 00:10:24,500
+This is where many students make a mistake.
+
+208
+00:10:24,950 --> 00:10:28,380
+They choose the next shortest connection without checking the connected groups.
+
+209
+00:10:28,830 --> 00:10:30,940
+Look carefully at stations Q and R.
+
+210
+00:10:31,390 --> 00:10:33,280
+They already belong to the same component.
+
+211
+00:10:33,730 --> 00:10:37,120
+Installing QR would create a cycle through Q, P and R.
+
+212
+00:10:37,570 --> 00:10:40,070
+It would use more pipe without connecting a new station.
+
+213
+00:10:40,520 --> 00:10:41,700
+So we reject QR.
+
+214
+00:10:42,150 --> 00:10:44,550
+Notice that our total remains seven metres.
+
+215
+00:10:45,000 --> 00:10:47,200
+We have not added the length of the rejected pipe.
+
+216
+00:10:47,650 --> 00:10:50,730
+Now we examine the next pipe, QU, at six metres.
+
+217
+00:10:51,180 --> 00:10:53,660
+Station U is still outside our connected group.
+
+218
+00:10:54,110 --> 00:10:56,210
+So QU connects two different components.
+
+219
+00:10:56,660 --> 00:10:57,270
+Your turn.
+
+220
+00:10:57,720 --> 00:11:00,290
+Calculate the total pipe length after adding QU.
+
+221
+00:11:00,740 --> 00:11:07,740
+Your turn: add 3, 4 and 6 metres.
+
+222
+00:11:08,190 --> 00:11:09,130
+Let us check together.
+
+223
+00:11:09,580 --> 00:11:11,270
+Three plus four equals seven.
+
+224
+00:11:11,720 --> 00:11:14,220
+Seven plus six equals thirteen metres.
+
+225
+00:11:14,670 --> 00:11:17,110
+So the farmer needs thirteen metres of pipe.
+
+226
+00:11:17,560 --> 00:11:18,970
+Look at the completed network.
+
+227
+00:11:19,420 --> 00:11:22,490
+All four stations are connected by exactly three pipes.
+
+228
+00:11:22,940 --> 00:11:23,930
+There is no cycle.
+
+229
+00:11:24,380 --> 00:11:26,730
+Let us check our last choice using the cut property.
+
+230
+00:11:27,180 --> 00:11:28,830
+Draw a boundary around station U.
+
+231
+00:11:29,280 --> 00:11:32,030
+QU crosses this boundary with a length of six metres.
+
+232
+00:11:32,480 --> 00:11:35,790
+RU also crosses the boundary, with a length of seven metres.
+
+233
+00:11:36,240 --> 00:11:37,770
+Six is smaller than seven.
+
+234
+00:11:38,220 --> 00:11:40,380
+So QU is the shortest crossing pipe.
+
+235
+00:11:40,830 --> 00:11:43,200
+We could also start Prim's method at station P.
+
+236
+00:11:43,650 --> 00:11:47,310
+First, PQ is shorter than PR, so we choose PQ.
+
+237
+00:11:47,760 --> 00:11:51,460
+Then PR is shorter than QR and QU, so we choose PR.
+
+238
+00:11:51,910 --> 00:11:55,150
+Finally, QU is shorter than RU, so we choose QU.
+
+239
+00:11:55,600 --> 00:11:58,910
+We obtain the same three pipes and the same thirteen metres.
+
+240
+00:11:59,360 --> 00:12:02,300
+Our farm example shows why checking components matters.
+
+241
+00:12:02,750 --> 00:12:06,550
+A short connection is not useful when it creates an unnecessary cycle.
+
+242
+00:12:07,000 --> 00:12:12,480
+Remember: the goal is the shortest connected tree, not simply the shortest individual connections.
+
+243
+00:12:12,930 --> 00:12:14,830
+Let us bring together everything we have learned.
+
+244
+00:12:15,280 --> 00:12:17,250
+Look again at our four campus buildings.
+
+245
+00:12:17,700 --> 00:12:21,050
+We wanted every building connected with the smallest total cable length.
+
+246
+00:12:21,500 --> 00:12:23,630
+The solution was a minimum spanning tree.
+
+247
+00:12:24,080 --> 00:12:26,510
+Spanning means that the tree reaches every building.
+
+248
+00:12:26,960 --> 00:12:30,010
+Minimum means that its total length is as small as possible.
+
+249
+00:12:30,460 --> 00:12:32,860
+A tree connects everything without forming a cycle.
+
+250
+00:12:33,310 --> 00:12:36,830
+For four buildings, a spanning tree has exactly three cables.
+
+251
+00:12:37,280 --> 00:12:39,860
+For n buildings, it has n minus one cables.
+
+252
+00:12:40,310 --> 00:12:43,160
+We learned two methods for finding a minimum spanning tree.
+
+253
+00:12:43,610 --> 00:12:46,620
+Kruskal examines connections in increasing order of length.
+
+254
+00:12:47,070 --> 00:12:50,360
+It accepts a connection only when it joins two different components.
+
+255
+00:12:50,810 --> 00:12:53,960
+Prim starts from one building and grows a single connected group.
+
+256
+00:12:54,410 --> 00:12:57,970
+It chooses the shortest connection from that group to a building outside it.
+
+257
+00:12:58,420 --> 00:13:00,350
+Both methods rely on the cut property.
+
+258
+00:13:00,800 --> 00:13:04,670
+A shortest connection across a cut can be included in a minimum spanning tree.
+
+259
+00:13:05,120 --> 00:13:09,270
+For our campus, the selected cables were AB, SA and BT.
+
+260
+00:13:09,720 --> 00:13:12,320
+One plus two plus two equals five metres.
+
+261
+00:13:12,770 --> 00:13:16,810
+For our farm, the selected pipes were PQ, PR and QU.
+
+262
+00:13:17,260 --> 00:13:20,390
+Three plus four plus six equals thirteen metres.
+
+263
+00:13:20,840 --> 00:13:24,320
+These methods work on connected networks with many more points.
+
+264
+00:13:24,770 --> 00:13:26,640
+But remember what we are trying to minimize.
+
+265
+00:13:27,090 --> 00:13:29,870
+We minimize the total length of the installed connections.
+
+266
+00:13:30,320 --> 00:13:34,510
+We are not necessarily finding the shortest route between every pair of buildings.
+
+267
+00:13:34,960 --> 00:13:38,690
+And if the network cannot connect every point, no spanning tree exists.
+
+268
+00:13:39,140 --> 00:13:41,470
+So first check that everything can be connected.
+
+269
+00:13:41,920 --> 00:13:45,050
+Then choose useful short connections without creating cycles.
+
+270
+00:13:45,500 --> 00:13:49,600
+Finally, check that every point is connected and add the selected lengths.
+
+271
+00:13:50,050 --> 00:13:52,930
+Try growing the campus tree yourself using Kruskal's method.
+
+272
+00:13:53,380 --> 00:13:56,150
+Then reset the network and grow it using Prim's method.
+
+273
+00:13:56,600 --> 00:13:59,960
+Try drawing a cut and identifying its shortest crossing cable.
+
+274
+00:14:00,410 --> 00:14:04,300
+To practise this yourself, open the application with the link in the description.

@@ -1,0 +1,1187 @@
+1
+00:00:00,800 --> 00:00:02,120
+Look at this small road map.
+
+2
+00:00:02,570 --> 00:00:04,840
+We are going to help a driver find the quickest route.
+
+3
+00:00:05,290 --> 00:00:08,520
+The driver starts at junction S and wants to reach junction T.
+
+4
+00:00:08,970 --> 00:00:12,800
+Between these two junctions, we have two other junctions, A and B.
+
+5
+00:00:13,250 --> 00:00:15,260
+Look at the arrows connecting the junctions.
+
+6
+00:00:15,710 --> 00:00:18,460
+Each arrow represents a road that we can travel along.
+
+7
+00:00:18,910 --> 00:00:20,750
+Careful: these are one-way roads.
+
+8
+00:00:21,200 --> 00:00:24,350
+We can travel in the direction of an arrow, but not against it.
+
+9
+00:00:24,800 --> 00:00:26,850
+Now look at the numbers beside the arrows.
+
+10
+00:00:27,300 --> 00:00:29,910
+These numbers tell us how many minutes each road takes.
+
+11
+00:00:30,360 --> 00:00:32,360
+From S to A, we need two minutes.
+
+12
+00:00:32,810 --> 00:00:34,830
+From S to B, we need five minutes.
+
+13
+00:00:35,280 --> 00:00:37,350
+From A to B, we need one minute.
+
+14
+00:00:37,800 --> 00:00:39,890
+From A to T, we need six minutes.
+
+15
+00:00:40,340 --> 00:00:42,420
+And from B to T, we need two minutes.
+
+16
+00:00:42,870 --> 00:00:44,460
+Now let us try our first route.
+
+17
+00:00:44,910 --> 00:00:48,020
+We leave S, travel through A, and arrive at T.
+
+18
+00:00:48,470 --> 00:00:49,910
+How long does this journey take?
+
+19
+00:00:50,360 --> 00:00:52,220
+The first road takes two minutes.
+
+20
+00:00:52,670 --> 00:00:54,520
+The second road takes six minutes.
+
+21
+00:00:54,970 --> 00:00:56,880
+Two plus six equals eight minutes.
+
+22
+00:00:57,330 --> 00:01:00,000
+So this route takes eight minutes from start to finish.
+
+23
+00:01:00,450 --> 00:01:02,420
+But is eight minutes the quickest possible time?
+
+24
+00:01:02,870 --> 00:01:05,700
+Look at junction B. Perhaps another route is quicker.
+
+25
+00:01:06,150 --> 00:01:09,340
+A large road map may contain thousands of possible routes.
+
+26
+00:01:09,790 --> 00:01:13,100
+We need a reliable method that avoids testing every complete route.
+
+27
+00:01:13,550 --> 00:01:15,560
+Today, we learn Dijkstra's algorithm.
+
+28
+00:01:16,010 --> 00:01:19,330
+An algorithm is simply a series of steps for solving a problem.
+
+29
+00:01:19,780 --> 00:01:23,910
+Dijkstra's algorithm finds the shortest route when all road times are nonnegative.
+
+30
+00:01:24,360 --> 00:01:27,780
+Here, shortest means quickest, because our numbers measure time.
+
+31
+00:01:28,230 --> 00:01:32,810
+So, remember: the arrows give the direction, and the numbers give the travel time.
+
+32
+00:01:33,260 --> 00:01:36,260
+Our goal is the smallest total travel time from S to T.
+
+33
+00:01:36,710 --> 00:01:39,210
+Now let us prepare the map for our calculations.
+
+34
+00:01:39,660 --> 00:01:42,680
+We need a way to remember the quickest journey we have found so far.
+
+35
+00:01:43,130 --> 00:01:45,700
+Look at the small empty space beside each junction.
+
+36
+00:01:46,150 --> 00:01:48,030
+We will use this space to write a number.
+
+37
+00:01:48,480 --> 00:01:49,910
+This number is called a label.
+
+38
+00:01:50,360 --> 00:01:53,410
+A label gives the best travel time from S that we currently know.
+
+39
+00:01:53,860 --> 00:01:55,570
+First, look at junction S.
+
+40
+00:01:56,020 --> 00:01:57,790
+The driver is already standing there.
+
+41
+00:01:58,240 --> 00:02:00,310
+How many minutes are needed to reach S from S?
+
+42
+00:02:00,760 --> 00:02:03,400
+Zero minutes, because we have not travelled anywhere.
+
+43
+00:02:03,850 --> 00:02:05,490
+So we give S the label zero.
+
+44
+00:02:05,940 --> 00:02:07,670
+Now look at the other three junctions.
+
+45
+00:02:08,120 --> 00:02:12,410
+Although we inspected a route earlier, we start our algorithm with fresh labels.
+
+46
+00:02:12,860 --> 00:02:16,340
+We write the infinity symbol beside A, B, and T.
+
+47
+00:02:16,790 --> 00:02:20,480
+Here, infinity means that the algorithm has not yet found a route there.
+
+48
+00:02:20,930 --> 00:02:23,700
+It does not mean that reaching the junction is impossible.
+
+49
+00:02:24,150 --> 00:02:26,240
+Now let us explore the roads leaving S.
+
+50
+00:02:26,690 --> 00:02:28,250
+Look at the blue arrow from S to A.
+
+51
+00:02:28,700 --> 00:02:30,430
+We start with zero minutes at S.
+
+52
+00:02:30,880 --> 00:02:32,530
+Travelling to A adds two minutes.
+
+53
+00:02:32,980 --> 00:02:34,740
+Zero plus two equals two.
+
+54
+00:02:35,190 --> 00:02:37,630
+So we replace the infinity beside A with two.
+
+55
+00:02:38,080 --> 00:02:41,210
+We also write S as the junction immediately before A.
+
+56
+00:02:41,660 --> 00:02:43,800
+In the same way, look at the arrow from S to B.
+
+57
+00:02:44,250 --> 00:02:46,260
+Zero plus five equals five.
+
+58
+00:02:46,710 --> 00:02:49,740
+So we give B the label five and remember S before B.
+
+59
+00:02:50,190 --> 00:02:51,920
+Can we reach T directly from S?
+
+60
+00:02:52,370 --> 00:02:54,850
+No, because there is no arrow from S to T.
+
+61
+00:02:55,300 --> 00:02:57,370
+So T keeps its infinity label for now.
+
+62
+00:02:57,820 --> 00:03:00,680
+Look at A and B. Their labels are written in pencil.
+
+63
+00:03:01,130 --> 00:03:04,110
+We may discover quicker routes and change these numbers later.
+
+64
+00:03:04,560 --> 00:03:08,710
+We call these tentative labels. Tentative means that the number can still change.
+
+65
+00:03:09,160 --> 00:03:12,830
+So we currently know a two-minute route to A and a five-minute route to B.
+
+66
+00:03:13,280 --> 00:03:15,120
+The label at S is already final.
+
+67
+00:03:15,570 --> 00:03:18,490
+Next, we decide which of the other junctions to explore.
+
+68
+00:03:18,940 --> 00:03:21,160
+Now we need to choose the next junction carefully.
+
+69
+00:03:21,610 --> 00:03:23,260
+Look at the three tentative labels.
+
+70
+00:03:23,710 --> 00:03:26,710
+A has two, B has five, and T has infinity.
+
+71
+00:03:27,160 --> 00:03:28,480
+Which one has the smallest label?
+
+72
+00:03:28,930 --> 00:03:30,660
+Junction A, with two minutes.
+
+73
+00:03:31,110 --> 00:03:33,440
+Here is the important rule of Dijkstra's algorithm.
+
+74
+00:03:33,890 --> 00:03:37,180
+Always choose the unfinished junction with the smallest tentative label.
+
+75
+00:03:37,630 --> 00:03:39,310
+We can now make the label at A final.
+
+76
+00:03:39,760 --> 00:03:41,240
+We call this settling a junction.
+
+77
+00:03:41,690 --> 00:03:44,820
+Once a junction is settled, its quickest travel time is known.
+
+78
+00:03:45,270 --> 00:03:46,670
+See the green ring around A.
+
+79
+00:03:47,120 --> 00:03:49,140
+Now we explore every road leaving A.
+
+80
+00:03:49,590 --> 00:03:51,630
+First, look at the arrow from A to B.
+
+81
+00:03:52,080 --> 00:03:54,150
+We already know how to reach A in two minutes.
+
+82
+00:03:54,600 --> 00:03:56,720
+The road from A to B takes one more minute.
+
+83
+00:03:57,170 --> 00:04:00,430
+Your turn. How long does the journey from S through A to B take?
+
+84
+00:04:00,880 --> 00:04:07,880
+Your turn: add two minutes and one minute.
+
+85
+00:04:08,330 --> 00:04:09,270
+Let us check together.
+
+86
+00:04:09,720 --> 00:04:11,560
+Two plus one equals three minutes.
+
+87
+00:04:12,010 --> 00:04:13,650
+Look at the old label beside B.
+
+88
+00:04:14,100 --> 00:04:17,779
+It says five minutes, because we first travelled directly from S.
+
+89
+00:04:18,230 --> 00:04:19,970
+But three is smaller than five.
+
+90
+00:04:20,420 --> 00:04:21,959
+So the route through A is quicker.
+
+91
+00:04:22,410 --> 00:04:24,700
+Five minus three equals two minutes saved.
+
+92
+00:04:25,150 --> 00:04:27,810
+We erase the five and write three beside B.
+
+93
+00:04:28,260 --> 00:04:31,930
+We must also change the junction immediately before B from S to A.
+
+94
+00:04:32,380 --> 00:04:34,840
+This previous junction is called the predecessor.
+
+95
+00:04:35,290 --> 00:04:38,980
+The predecessor helps us remember the actual route, not just its time.
+
+96
+00:04:39,430 --> 00:04:42,060
+So B now has label three and predecessor A.
+
+97
+00:04:42,510 --> 00:04:46,730
+Careful: whenever we improve a label, we must also update its predecessor.
+
+98
+00:04:47,180 --> 00:04:48,880
+Now look at the other road leaving A.
+
+99
+00:04:49,330 --> 00:04:51,480
+The road from A to T takes six minutes.
+
+100
+00:04:51,930 --> 00:04:53,840
+Two plus six equals eight minutes.
+
+101
+00:04:54,290 --> 00:04:57,720
+Eight is smaller than infinity, so T receives the label eight.
+
+102
+00:04:58,170 --> 00:05:00,160
+We write A as the predecessor of T.
+
+103
+00:05:00,610 --> 00:05:02,460
+So A is settled at two minutes.
+
+104
+00:05:02,910 --> 00:05:05,890
+B has improved from five to three, and T now has eight.
+
+105
+00:05:06,340 --> 00:05:09,190
+Next, we compare the remaining tentative labels again.
+
+106
+00:05:09,640 --> 00:05:10,810
+Look at the road map now.
+
+107
+00:05:11,260 --> 00:05:14,280
+Two junctions have green rings. These are S and A.
+
+108
+00:05:14,730 --> 00:05:16,280
+We have already settled both of them.
+
+109
+00:05:16,730 --> 00:05:18,800
+The remaining junctions are B and T.
+
+110
+00:05:19,250 --> 00:05:20,800
+B has the tentative label three.
+
+111
+00:05:21,250 --> 00:05:22,800
+T has the tentative label eight.
+
+112
+00:05:23,250 --> 00:05:24,350
+Which label is smaller?
+
+113
+00:05:24,800 --> 00:05:27,150
+Three is smaller than eight, so we choose B.
+
+114
+00:05:27,600 --> 00:05:29,040
+We settle B at three minutes.
+
+115
+00:05:29,490 --> 00:05:33,270
+Remember our rule: choose the smallest label among the unfinished junctions.
+
+116
+00:05:33,720 --> 00:05:35,600
+Now look at the only road leaving B.
+
+117
+00:05:36,050 --> 00:05:38,300
+This road leads to our destination, T.
+
+118
+00:05:38,750 --> 00:05:40,280
+We can reach B in three minutes.
+
+119
+00:05:40,730 --> 00:05:43,150
+From B, we need another two minutes to reach T.
+
+120
+00:05:43,600 --> 00:05:46,520
+Your turn. Calculate the new travel time to T.
+
+121
+00:05:46,970 --> 00:05:53,970
+Your turn: add the label of B and the road time to T.
+
+122
+00:05:54,420 --> 00:05:55,760
+Let us check the calculation.
+
+123
+00:05:56,210 --> 00:05:58,220
+Three plus two equals five minutes.
+
+124
+00:05:58,670 --> 00:06:00,300
+The old label at T is eight.
+
+125
+00:06:00,750 --> 00:06:03,890
+Five is smaller than eight, so we replace eight with five.
+
+126
+00:06:04,340 --> 00:06:06,640
+Eight minus five equals three minutes saved.
+
+127
+00:06:07,090 --> 00:06:10,590
+And which junction comes immediately before T on this improved route?
+
+128
+00:06:11,040 --> 00:06:14,470
+Junction B, so we replace predecessor A with predecessor B.
+
+129
+00:06:14,920 --> 00:06:17,080
+Now T is the only unfinished junction.
+
+130
+00:06:17,530 --> 00:06:20,470
+Its label is five, so we settle T at five minutes.
+
+131
+00:06:20,920 --> 00:06:22,720
+But why can we trust this final number?
+
+132
+00:06:23,170 --> 00:06:24,380
+This is an important point.
+
+133
+00:06:24,830 --> 00:06:27,790
+Every road time in our problem is zero or greater.
+
+134
+00:06:28,240 --> 00:06:31,670
+Travelling along another road cannot reduce the time we have already spent.
+
+135
+00:06:32,120 --> 00:06:34,540
+Look at the moment when we settled A at two minutes.
+
+136
+00:06:34,990 --> 00:06:38,150
+The other known unfinished route was already five minutes long.
+
+137
+00:06:38,600 --> 00:06:42,090
+Continuing that route could never make its total time smaller than two.
+
+138
+00:06:42,540 --> 00:06:45,890
+Any new route must first reach an unfinished junction from a settled one.
+
+139
+00:06:46,340 --> 00:06:49,100
+We have already checked the roads leaving the settled junctions.
+
+140
+00:06:49,550 --> 00:06:52,450
+None gives a smaller tentative label than the one we selected.
+
+141
+00:06:52,900 --> 00:06:56,720
+Adding more nonnegative road times cannot improve upon that smallest label.
+
+142
+00:06:57,170 --> 00:06:59,810
+That is why the smallest tentative label becomes final.
+
+143
+00:07:00,260 --> 00:07:04,390
+Careful: this reasoning does not work for every network with negative numbers.
+
+144
+00:07:04,840 --> 00:07:07,850
+Dijkstra's algorithm requires nonnegative road times.
+
+145
+00:07:08,300 --> 00:07:11,400
+So B is settled at three, and T is settled at five.
+
+146
+00:07:11,850 --> 00:07:13,460
+We now know the quickest travel time.
+
+147
+00:07:13,910 --> 00:07:17,130
+Next, we recover the route that gives us those five minutes.
+
+148
+00:07:17,580 --> 00:07:19,240
+We have found the quickest travel time.
+
+149
+00:07:19,690 --> 00:07:21,510
+But the driver needs more than a number.
+
+150
+00:07:21,960 --> 00:07:24,760
+The driver needs to know exactly which roads to follow.
+
+151
+00:07:25,210 --> 00:07:27,300
+This is why we recorded the predecessors.
+
+152
+00:07:27,750 --> 00:07:29,210
+Look at our destination, T.
+
+153
+00:07:29,660 --> 00:07:32,680
+Its final label is five, and its predecessor is B.
+
+154
+00:07:33,130 --> 00:07:35,420
+This tells us that the last road comes from B.
+
+155
+00:07:35,870 --> 00:07:37,740
+Now move our attention backwards to B.
+
+156
+00:07:38,190 --> 00:07:39,830
+Look at the predecessor beside B.
+
+157
+00:07:40,280 --> 00:07:42,560
+It is A, because we improved B through A.
+
+158
+00:07:43,010 --> 00:07:45,090
+So the driver reaches A before reaching B.
+
+159
+00:07:45,540 --> 00:07:46,330
+Now look at A.
+
+160
+00:07:46,780 --> 00:07:49,330
+Its predecessor is S, our starting junction.
+
+161
+00:07:49,780 --> 00:07:51,290
+We have arrived back at the start.
+
+162
+00:07:51,740 --> 00:07:54,190
+Notice the order in which we found these junctions.
+
+163
+00:07:54,640 --> 00:07:58,120
+First T, then B, then A, and finally S.
+
+164
+00:07:58,570 --> 00:08:00,140
+We were reading the route backwards.
+
+165
+00:08:00,590 --> 00:08:02,040
+Now let us reverse that order.
+
+166
+00:08:02,490 --> 00:08:07,460
+The actual journey starts at S, then visits A, then B, and finally T.
+
+167
+00:08:07,910 --> 00:08:09,440
+Look at the three golden roads.
+
+168
+00:08:09,890 --> 00:08:11,510
+Let us check their total travel time.
+
+169
+00:08:11,960 --> 00:08:13,960
+From S to A, we need two minutes.
+
+170
+00:08:14,410 --> 00:08:16,530
+From A to B, we need one more minute.
+
+171
+00:08:16,980 --> 00:08:18,820
+Two plus one equals three minutes.
+
+172
+00:08:19,270 --> 00:08:21,400
+From B to T, we need another two minutes.
+
+173
+00:08:21,850 --> 00:08:23,850
+Three plus two equals five minutes.
+
+174
+00:08:24,300 --> 00:08:26,940
+Our route gives exactly the final label at T.
+
+175
+00:08:27,390 --> 00:08:29,810
+So the calculation and the recovered route agree.
+
+176
+00:08:30,260 --> 00:08:33,039
+Now let us compare this answer with the other possible routes.
+
+177
+00:08:33,490 --> 00:08:36,840
+Our first route through A directly to T took two plus six minutes.
+
+178
+00:08:37,289 --> 00:08:38,270
+That was eight minutes.
+
+179
+00:08:38,720 --> 00:08:41,610
+What about travelling directly from S to B, then to T?
+
+180
+00:08:42,059 --> 00:08:44,260
+That journey takes five plus two minutes.
+
+181
+00:08:44,710 --> 00:08:46,680
+Five plus two equals seven minutes.
+
+182
+00:08:47,130 --> 00:08:48,630
+Look at our three complete routes.
+
+183
+00:08:49,080 --> 00:08:52,140
+Their travel times are eight, seven, and five minutes.
+
+184
+00:08:52,590 --> 00:08:54,750
+Which is the smallest? Five minutes.
+
+185
+00:08:55,200 --> 00:08:57,580
+So the quickest route is S, A, B, T.
+
+186
+00:08:58,030 --> 00:09:01,480
+The driver saves three minutes compared with our first eight-minute route.
+
+187
+00:09:01,930 --> 00:09:04,530
+Remember: the final label gives the quickest time.
+
+188
+00:09:04,980 --> 00:09:07,640
+The predecessors tell us which roads produce that time.
+
+189
+00:09:08,090 --> 00:09:10,490
+Now let us use the same method in a different place.
+
+190
+00:09:10,940 --> 00:09:12,380
+Look inside this warehouse.
+
+191
+00:09:12,830 --> 00:09:16,920
+A small robot must carry a package from the loading station to the packing station.
+
+192
+00:09:17,370 --> 00:09:20,720
+The loading station is P, and the packing station is D.
+
+193
+00:09:21,170 --> 00:09:23,940
+The robot can also pass through stations Q and R.
+
+194
+00:09:24,390 --> 00:09:27,130
+The marked passages are one-way, just like our roads.
+
+195
+00:09:27,580 --> 00:09:29,370
+Now look at the travel times in minutes.
+
+196
+00:09:29,820 --> 00:09:32,310
+From P to Q, the robot needs four minutes.
+
+197
+00:09:32,760 --> 00:09:34,910
+From P to R, it needs two minutes.
+
+198
+00:09:35,360 --> 00:09:37,140
+From R to Q, it needs one minute.
+
+199
+00:09:37,590 --> 00:09:39,610
+From R to D, it needs six minutes.
+
+200
+00:09:40,060 --> 00:09:42,180
+And from Q to D, it needs two minutes.
+
+201
+00:09:42,630 --> 00:09:45,780
+Our goal is to deliver the package in the shortest possible time.
+
+202
+00:09:46,230 --> 00:09:48,590
+Let us turn the warehouse into a simple network.
+
+203
+00:09:49,040 --> 00:09:52,570
+Each station becomes a point, and each passage becomes an arrow.
+
+204
+00:09:53,020 --> 00:09:55,180
+First, we give P the label zero.
+
+205
+00:09:55,630 --> 00:09:57,600
+We give the other three stations infinity.
+
+206
+00:09:58,050 --> 00:10:00,870
+Now we settle P and explore its outgoing arrows.
+
+207
+00:10:01,320 --> 00:10:03,790
+For Q, zero plus four equals four.
+
+208
+00:10:04,240 --> 00:10:06,840
+So Q receives label four and predecessor P.
+
+209
+00:10:07,290 --> 00:10:09,750
+For R, zero plus two equals two.
+
+210
+00:10:10,200 --> 00:10:12,670
+So R receives label two and predecessor P.
+
+211
+00:10:13,120 --> 00:10:15,320
+Which unfinished station has the smallest label?
+
+212
+00:10:15,770 --> 00:10:18,120
+R, because two is smaller than four.
+
+213
+00:10:18,570 --> 00:10:19,990
+We settle R at two minutes.
+
+214
+00:10:20,440 --> 00:10:21,980
+Now look at the arrow from R to Q.
+
+215
+00:10:22,430 --> 00:10:24,270
+Two plus one equals three minutes.
+
+216
+00:10:24,720 --> 00:10:26,730
+Three is smaller than the old label four.
+
+217
+00:10:27,180 --> 00:10:30,400
+So Q receives the new label three and predecessor R.
+
+218
+00:10:30,850 --> 00:10:32,790
+Next, look at the arrow from R to D.
+
+219
+00:10:33,240 --> 00:10:35,150
+Two plus six equals eight minutes.
+
+220
+00:10:35,600 --> 00:10:37,850
+We give D the label eight and predecessor R.
+
+221
+00:10:38,300 --> 00:10:40,030
+Compare the two unfinished stations.
+
+222
+00:10:40,480 --> 00:10:42,320
+Q has three, and D has eight.
+
+223
+00:10:42,770 --> 00:10:44,800
+Three is smaller, so we settle Q.
+
+224
+00:10:45,250 --> 00:10:47,400
+From Q to D, we need two more minutes.
+
+225
+00:10:47,850 --> 00:10:49,850
+Three plus two equals five minutes.
+
+226
+00:10:50,300 --> 00:10:52,870
+Five is smaller than eight, so we improve D.
+
+227
+00:10:53,320 --> 00:10:56,390
+Its new label is five, and its new predecessor is Q.
+
+228
+00:10:56,840 --> 00:10:58,410
+We settle D at five minutes.
+
+229
+00:10:58,860 --> 00:11:01,280
+Now follow the predecessors backwards from D.
+
+230
+00:11:01,730 --> 00:11:04,490
+D leads back to Q, Q to R, and R to P.
+
+231
+00:11:04,940 --> 00:11:08,440
+The robot must travel from P through R and Q, then reach D.
+
+232
+00:11:08,890 --> 00:11:12,450
+Two plus one equals three, and three plus two equals five.
+
+233
+00:11:12,900 --> 00:11:15,640
+So the quickest warehouse delivery takes five minutes.
+
+234
+00:11:16,090 --> 00:11:19,090
+The setting is different, but the method is exactly the same.
+
+235
+00:11:19,540 --> 00:11:22,450
+Next, let us see what happens when one travel time changes.
+
+236
+00:11:22,900 --> 00:11:25,430
+In real life, travel times sometimes change.
+
+237
+00:11:25,880 --> 00:11:29,600
+Imagine that workers are repairing one passage inside our warehouse.
+
+238
+00:11:30,050 --> 00:11:31,540
+Look at the passage from R to Q.
+
+239
+00:11:31,990 --> 00:11:33,210
+It used to take one minute.
+
+240
+00:11:33,660 --> 00:11:35,010
+Now it takes five minutes.
+
+241
+00:11:35,460 --> 00:11:37,470
+All the other travel times remain the same.
+
+242
+00:11:37,920 --> 00:11:39,660
+Will the robot still use the same route?
+
+243
+00:11:40,110 --> 00:11:42,070
+We should not simply keep the old answer.
+
+244
+00:11:42,520 --> 00:11:45,390
+Let us run Dijkstra's algorithm again with the new road time.
+
+245
+00:11:45,840 --> 00:11:49,430
+First, reset the labels and remove the old predecessor markers.
+
+246
+00:11:49,880 --> 00:11:52,660
+We give P zero and every other station infinity.
+
+247
+00:11:53,110 --> 00:11:56,290
+From P, zero plus four gives Q the label four.
+
+248
+00:11:56,740 --> 00:11:58,860
+Zero plus two gives R the label two.
+
+249
+00:11:59,310 --> 00:12:01,570
+Both stations have P as their predecessor.
+
+250
+00:12:02,020 --> 00:12:04,310
+R has the smaller label, so we settle R.
+
+251
+00:12:04,760 --> 00:12:06,860
+Now look at the changed passage from R to Q.
+
+252
+00:12:07,310 --> 00:12:10,210
+Your turn. Calculate the new time to Q through R.
+
+253
+00:12:10,660 --> 00:12:13,880
+Then decide whether we should replace Q's current label of four.
+
+254
+00:12:14,330 --> 00:12:21,330
+Your turn: calculate two plus five and compare the result with four.
+
+255
+00:12:21,780 --> 00:12:22,730
+Let us check together.
+
+256
+00:12:23,180 --> 00:12:25,230
+Two plus five equals seven minutes.
+
+257
+00:12:25,680 --> 00:12:27,160
+Seven is greater than four.
+
+258
+00:12:27,610 --> 00:12:30,280
+So travelling through R does not improve the label at Q.
+
+259
+00:12:30,730 --> 00:12:33,760
+We keep Q at four, and its predecessor remains P.
+
+260
+00:12:34,210 --> 00:12:36,020
+Now we check the passage from R to D.
+
+261
+00:12:36,470 --> 00:12:38,390
+Two plus six equals eight minutes.
+
+262
+00:12:38,840 --> 00:12:41,220
+So D receives label eight and predecessor R.
+
+263
+00:12:41,670 --> 00:12:44,090
+Which unfinished station has the smallest label now?
+
+264
+00:12:44,540 --> 00:12:46,430
+Q has four, and D has eight.
+
+265
+00:12:46,880 --> 00:12:48,290
+We settle Q at four minutes.
+
+266
+00:12:48,740 --> 00:12:50,930
+From Q to D, we need another two minutes.
+
+267
+00:12:51,380 --> 00:12:53,160
+Four plus two equals six minutes.
+
+268
+00:12:53,610 --> 00:12:56,910
+Six is smaller than eight, so D receives the label six.
+
+269
+00:12:57,360 --> 00:12:59,160
+Its predecessor changes from R to Q.
+
+270
+00:12:59,610 --> 00:13:01,690
+Finally, we settle D at six minutes.
+
+271
+00:13:02,140 --> 00:13:04,250
+Now follow the predecessors backwards.
+
+272
+00:13:04,700 --> 00:13:06,190
+From D, we find Q.
+
+273
+00:13:06,640 --> 00:13:08,140
+From Q, we find P.
+
+274
+00:13:08,590 --> 00:13:10,890
+So the new quickest route is P, Q, D.
+
+275
+00:13:11,340 --> 00:13:13,120
+Four plus two equals six minutes.
+
+276
+00:13:13,570 --> 00:13:16,690
+The old route would now take two plus five, then another two.
+
+277
+00:13:17,140 --> 00:13:20,770
+Two plus five equals seven, and seven plus two equals nine.
+
+278
+00:13:21,220 --> 00:13:23,580
+Our new route takes six minutes instead of nine.
+
+279
+00:13:24,030 --> 00:13:26,310
+Nine minus six equals three minutes saved.
+
+280
+00:13:26,760 --> 00:13:30,560
+This example shows why we must compare numbers before replacing a label.
+
+281
+00:13:31,010 --> 00:13:34,470
+We replace a tentative label only when the new travel time is smaller.
+
+282
+00:13:34,920 --> 00:13:37,600
+If we keep a label, we also keep its predecessor.
+
+283
+00:13:38,050 --> 00:13:39,940
+Now let us remember the complete method.
+
+284
+00:13:40,390 --> 00:13:44,290
+First, give the starting junction zero and all other junctions infinity.
+
+285
+00:13:44,740 --> 00:13:48,480
+Then choose the unfinished junction with the smallest tentative label and settle it.
+
+286
+00:13:48,930 --> 00:13:50,560
+Check each road leaving that junction.
+
+287
+00:13:51,010 --> 00:13:53,010
+Add its final label to the time of the road.
+
+288
+00:13:53,460 --> 00:13:58,090
+If the result improves an unfinished junction's label, update its label and predecessor.
+
+289
+00:13:58,540 --> 00:14:03,440
+Repeat these steps until the destination is settled or no reachable unfinished junction remains.
+
+290
+00:14:03,890 --> 00:14:07,470
+If the destination remains at infinity, there is no directed route to it.
+
+291
+00:14:07,920 --> 00:14:11,670
+If the destination is settled, its final label gives the quickest travel time.
+
+292
+00:14:12,120 --> 00:14:16,060
+Follow the predecessors backwards, then reverse their order to obtain the route.
+
+293
+00:14:16,510 --> 00:14:19,780
+Remember that every road time must be nonnegative for this method.
+
+294
+00:14:20,230 --> 00:14:24,730
+The same method works for roads, warehouse passages, and many other networks.
+
+295
+00:14:25,180 --> 00:14:28,950
+Try changing a road time and predicting which junction will be settled next.
+
+296
+00:14:29,400 --> 00:14:32,220
+Then use the predecessor markers to recover your new route.
+
+297
+00:14:32,670 --> 00:14:36,560
+To practise this yourself, open the application with the link in the description.

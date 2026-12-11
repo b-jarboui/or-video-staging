@@ -1,0 +1,1243 @@
+1
+00:00:00,800 --> 00:00:05,110
+Today we learn a new idea of linear programming. It is called duality.
+
+2
+00:00:05,560 --> 00:00:09,530
+Let us remember our case. You may know this bakery from earlier videos.
+
+3
+00:00:09,980 --> 00:00:12,970
+We present it again from the start, so everything is on the screen.
+
+4
+00:00:13,420 --> 00:00:16,540
+Look at this small bakery. It makes two kinds of trays.
+
+5
+00:00:16,990 --> 00:00:21,060
+The blue trays are standard trays. The orange trays are rich trays.
+
+6
+00:00:21,510 --> 00:00:25,340
+Now look at the coin tags. A standard tray earns three coins.
+
+7
+00:00:25,790 --> 00:00:27,520
+A rich tray earns two coins.
+
+8
+00:00:27,970 --> 00:00:32,250
+Can the baker make as many trays as he likes? No. Look behind the counter.
+
+9
+00:00:32,700 --> 00:00:35,620
+The blue stock is enough for at most four standard trays.
+
+10
+00:00:36,070 --> 00:00:38,950
+The orange stock is enough for at most three rich trays.
+
+11
+00:00:39,400 --> 00:00:42,950
+And look at the purple mixer. It has only five slots each day.
+
+12
+00:00:43,400 --> 00:00:46,810
+Each tray, standard or rich, takes one mixer slot.
+
+13
+00:00:47,260 --> 00:00:51,140
+Let x be the number of standard trays, and y the number of rich trays.
+
+14
+00:00:51,590 --> 00:00:54,520
+So the baker wants to maximize three x plus two y.
+
+15
+00:00:54,970 --> 00:00:59,630
+The limits are: x at most four, y at most three, and x plus y at most five.
+
+16
+00:01:00,080 --> 00:01:04,090
+And x and y cannot be negative. We cannot bake minus two trays.
+
+17
+00:01:04,540 --> 00:01:09,170
+Careful: four and three are separate limits. They do not mean seven trays.
+
+18
+00:01:09,620 --> 00:01:12,160
+The mixer allows only five trays in total.
+
+19
+00:01:12,610 --> 00:01:13,310
+Now we start.
+
+20
+00:01:13,760 --> 00:01:17,740
+Why do we need a new idea? Because we want to know what each resource is worth.
+
+21
+00:01:18,190 --> 00:01:22,590
+So let us imagine a buyer. The buyer wants to buy all the bakery's resources.
+
+22
+00:01:23,040 --> 00:01:24,950
+Look at the buyer beside the empty table.
+
+23
+00:01:25,400 --> 00:01:27,810
+The buyer must make a fair offer. Why?
+
+24
+00:01:28,260 --> 00:01:32,380
+If the offer is too low, the baker says no and simply bakes the trays.
+
+25
+00:01:32,830 --> 00:01:36,560
+So for each kind of tray, the buyer must pay at least what that tray earns.
+
+26
+00:01:37,010 --> 00:01:41,040
+Now the buyer needs a price for each resource. Let us give each price a letter.
+
+27
+00:01:41,490 --> 00:01:43,930
+Let u be the price of one unit of standard stock.
+
+28
+00:01:44,380 --> 00:01:46,600
+Let v be the price of one unit of rich stock.
+
+29
+00:01:47,050 --> 00:01:49,350
+Let w be the price of one mixer slot.
+
+30
+00:01:49,800 --> 00:01:51,890
+All three prices are in coins per unit.
+
+31
+00:01:52,340 --> 00:01:57,170
+See the three glowing price tags: u in blue, v in orange, w in purple.
+
+32
+00:01:57,620 --> 00:02:00,200
+So now we have two problems about the same bakery.
+
+33
+00:02:00,650 --> 00:02:05,020
+The baker's problem is called the primal. Primal means first, or original.
+
+34
+00:02:05,470 --> 00:02:09,229
+The buyer's problem is called the dual. Dual means its partner problem.
+
+35
+00:02:09,680 --> 00:02:11,860
+The primal chooses how many trays to make.
+
+36
+00:02:12,310 --> 00:02:14,600
+The dual chooses a price for each resource.
+
+37
+00:02:15,050 --> 00:02:19,040
+Before we go on, ask yourself: what does the letter w stand for?
+
+38
+00:02:19,490 --> 00:02:22,370
+The answer: w is the price of one mixer slot.
+
+39
+00:02:22,820 --> 00:02:27,800
+So, remember: the primal counts trays, and the dual puts prices on resources.
+
+40
+00:02:28,250 --> 00:02:31,810
+Next, we find the first rule that the buyer's prices must obey.
+
+41
+00:02:32,260 --> 00:02:36,850
+Why do we need rules for the prices? Because the buyer cannot choose just any prices.
+
+42
+00:02:37,300 --> 00:02:39,840
+Look at one blue standard tray moving through the bakery.
+
+43
+00:02:40,290 --> 00:02:44,170
+What does it use? One unit of standard stock, and one mixer slot.
+
+44
+00:02:44,620 --> 00:02:48,740
+It uses no rich stock. See, the orange container stays untouched.
+
+45
+00:02:49,190 --> 00:02:53,120
+Now look at the balance scale. The tray's resources go on the left side.
+
+46
+00:02:53,570 --> 00:02:56,480
+The three coins that the tray earns go on the right side.
+
+47
+00:02:56,930 --> 00:03:00,590
+The buyer pays u for the standard stock, and w for the mixer slot.
+
+48
+00:03:01,040 --> 00:03:04,530
+So the resources of one standard tray are worth u plus w.
+
+49
+00:03:04,980 --> 00:03:06,210
+Let us try some prices.
+
+50
+00:03:06,660 --> 00:03:10,840
+Suppose standard stock costs one coin, and a mixer slot costs one coin.
+
+51
+00:03:11,290 --> 00:03:14,860
+Then the resources are worth one plus one. That is two coins.
+
+52
+00:03:15,310 --> 00:03:18,040
+But the baker earns three coins by baking this tray.
+
+53
+00:03:18,490 --> 00:03:22,180
+Is two less than three? Yes. So the offer is too low.
+
+54
+00:03:22,630 --> 00:03:25,850
+The baker would rather bake the tray. See the red cross.
+
+55
+00:03:26,300 --> 00:03:28,620
+Now let us raise the mixer price to two coins.
+
+56
+00:03:29,070 --> 00:03:30,940
+One plus two equals three coins.
+
+57
+00:03:31,390 --> 00:03:34,740
+Now the offer is three coins, and the tray earns three coins.
+
+58
+00:03:35,190 --> 00:03:38,820
+Look, the scale is balanced. The offer covers the earnings.
+
+59
+00:03:39,270 --> 00:03:43,320
+A higher offer would also work. But the buyer does not want to spend extra.
+
+60
+00:03:43,770 --> 00:03:46,610
+So now we write the rule with letters, for any prices.
+
+61
+00:03:47,060 --> 00:03:49,020
+u plus w must be at least three.
+
+62
+00:03:49,470 --> 00:03:53,100
+In symbols: u plus w is greater than or equal to three.
+
+63
+00:03:53,550 --> 00:03:57,520
+A rule like this is a constraint. A constraint is a rule we must obey.
+
+64
+00:03:57,970 --> 00:04:00,980
+Because it belongs to the dual, we call it a dual constraint.
+
+65
+00:04:01,430 --> 00:04:07,210
+Before we go on, ask yourself: do the prices u equals two and w equals one pass?
+
+66
+00:04:07,660 --> 00:04:12,510
+Two plus one equals three. Three is at least three. So yes, they pass.
+
+67
+00:04:12,960 --> 00:04:17,120
+Notice one more thing. One tray type in the primal gives one rule in the dual.
+
+68
+00:04:17,570 --> 00:04:22,670
+So, remember: the standard tray gives the dual constraint u plus w is at least three.
+
+69
+00:04:23,120 --> 00:04:26,930
+Next, we do the same for the rich tray, and we find a faster way.
+
+70
+00:04:27,380 --> 00:04:29,980
+Now follow one orange rich tray through the bakery.
+
+71
+00:04:30,430 --> 00:04:33,550
+It uses one unit of rich stock, and one mixer slot.
+
+72
+00:04:34,000 --> 00:04:35,520
+It uses no standard stock.
+
+73
+00:04:35,970 --> 00:04:39,690
+The buyer pays v for the rich stock, and w for the mixer slot.
+
+74
+00:04:40,140 --> 00:04:43,330
+So together, these resources are worth v plus w.
+
+75
+00:04:43,780 --> 00:04:48,600
+Let us test one offer. Rich stock costs zero, and a mixer slot costs two coins.
+
+76
+00:04:49,050 --> 00:04:51,110
+Zero plus two equals two coins.
+
+77
+00:04:51,560 --> 00:04:55,400
+A rich tray earns two coins. So this offer covers its earnings.
+
+78
+00:04:55,850 --> 00:04:59,600
+So our second dual constraint is: v plus w is at least two.
+
+79
+00:05:00,050 --> 00:05:05,060
+Now a question. Must we follow a tray every time? No. There is a faster way.
+
+80
+00:05:05,510 --> 00:05:08,530
+Look at this table. It holds all the bakery numbers.
+
+81
+00:05:08,980 --> 00:05:13,140
+The rows are the resources: standard stock, rich stock, and the mixer.
+
+82
+00:05:13,590 --> 00:05:17,680
+The columns are the products: x for standard trays, and y for rich trays.
+
+83
+00:05:18,130 --> 00:05:19,900
+This is the important part of the lesson.
+
+84
+00:05:20,350 --> 00:05:24,330
+Look at the x column, the standard tray column. Read it from top to bottom.
+
+85
+00:05:24,780 --> 00:05:27,250
+Its numbers are one, zero, and one.
+
+86
+00:05:27,700 --> 00:05:30,770
+They tell us what one standard tray uses from each resource.
+
+87
+00:05:31,220 --> 00:05:33,880
+Now we multiply each number by the price of its row.
+
+88
+00:05:34,330 --> 00:05:37,810
+One times u, plus zero times v, plus one times w.
+
+89
+00:05:38,260 --> 00:05:43,320
+That gives u plus w. The tray earns three, so u plus w must be at least three.
+
+90
+00:05:43,770 --> 00:05:46,080
+This is the same rule that we found with the scale.
+
+91
+00:05:46,530 --> 00:05:51,090
+Your turn. Read the y column, the rich tray column, and build its rule.
+
+92
+00:05:51,540 --> 00:05:58,540
+Your turn: multiply each number in the y column by its price, then add.
+
+93
+00:05:58,990 --> 00:06:03,210
+Let us check together. The y column holds zero, one, and one.
+
+94
+00:06:03,660 --> 00:06:08,870
+Zero times u is zero. One times v is v. One times w is w.
+
+95
+00:06:09,320 --> 00:06:12,630
+So we get v plus w. The rich tray earns two.
+
+96
+00:06:13,080 --> 00:06:17,100
+So v plus w must be at least two. The same rule as before.
+
+97
+00:06:17,550 --> 00:06:21,930
+So here is the key rule. To build a dual constraint, read down a product column.
+
+98
+00:06:22,380 --> 00:06:25,880
+In other words: one column of the table gives one rule for the buyer.
+
+99
+00:06:26,330 --> 00:06:31,120
+Careful: do not read across a row. A row belongs to a resource, not a product.
+
+100
+00:06:31,570 --> 00:06:35,210
+So, remember: each product column gives one dual constraint.
+
+101
+00:06:35,660 --> 00:06:40,200
+Next, we ask what the buyer wants: the cheapest offer that obeys both rules.
+
+102
+00:06:40,650 --> 00:06:44,460
+Why does the buyer care about the total? Because the buyer pays for every unit.
+
+103
+00:06:44,910 --> 00:06:50,220
+Look at the amounts: four units of standard stock, three of rich stock, five mixer slots.
+
+104
+00:06:50,670 --> 00:06:55,760
+Let us try one offer: u equals one, v equals zero, and w equals two.
+
+105
+00:06:56,210 --> 00:06:59,060
+Look at the receipt. We fill it one line at a time.
+
+106
+00:06:59,510 --> 00:07:03,950
+Four standard-stock units, at one coin each. Four times one is four coins.
+
+107
+00:07:04,400 --> 00:07:09,080
+Three rich-stock units, at zero coins each. Three times zero is zero.
+
+108
+00:07:09,530 --> 00:07:13,930
+Five mixer slots, at two coins each. Five times two is ten coins.
+
+109
+00:07:14,380 --> 00:07:18,340
+Now we add. Four plus zero plus ten equals fourteen coins.
+
+110
+00:07:18,790 --> 00:07:21,690
+But is this offer allowed? Let us check our two rules.
+
+111
+00:07:22,140 --> 00:07:28,020
+First rule: u plus w. One plus two is three. At least three, so it passes.
+
+112
+00:07:28,470 --> 00:07:34,320
+Second rule: v plus w. Zero plus two is two. At least two, so it passes.
+
+113
+00:07:34,770 --> 00:07:37,990
+So this offer is valid, and it costs fourteen coins.
+
+114
+00:07:38,440 --> 00:07:43,910
+Now let us try another offer: u equals three, v equals two, and w equals zero.
+
+115
+00:07:44,360 --> 00:07:50,280
+Check the rules. Three plus zero is three. Two plus zero is two. Both pass.
+
+116
+00:07:50,730 --> 00:07:54,950
+Your turn. What is the total price of this second offer? Use the receipt.
+
+117
+00:07:55,400 --> 00:08:02,400
+Your turn: work out four u plus three v plus five w on paper.
+
+118
+00:08:02,850 --> 00:08:05,600
+Let us check together. Four times three is twelve.
+
+119
+00:08:06,050 --> 00:08:09,680
+Three times two is six. Five times zero is zero.
+
+120
+00:08:10,130 --> 00:08:13,140
+Twelve plus six plus zero equals eighteen coins.
+
+121
+00:08:13,590 --> 00:08:18,540
+Which offer does the buyer prefer? Fourteen is less than eighteen. So the first one.
+
+122
+00:08:18,990 --> 00:08:21,310
+So the buyer wants the smallest total price.
+
+123
+00:08:21,760 --> 00:08:25,990
+We write the dual goal: minimize four u plus three v plus five w.
+
+124
+00:08:26,440 --> 00:08:30,510
+Look: the numbers four, three and five are the bakery's limits.
+
+125
+00:08:30,960 --> 00:08:33,470
+Now a big question. How low can the buyer go?
+
+126
+00:08:33,919 --> 00:08:38,720
+Here is the key idea. Every valid offer costs at least what any allowed plan earns.
+
+127
+00:08:39,169 --> 00:08:43,380
+Why? Because each tray's resources are priced to cover that tray's earnings.
+
+128
+00:08:43,830 --> 00:08:45,690
+This fact is called weak duality.
+
+129
+00:08:46,140 --> 00:08:50,590
+In other words: a valid offer is never cheaper than an allowed baking plan.
+
+130
+00:08:51,040 --> 00:08:54,020
+Let us test it. Look at the graph of the bakery plans.
+
+131
+00:08:54,470 --> 00:08:58,860
+See the gold corner at four, one: four standard trays and one rich tray.
+
+132
+00:08:59,310 --> 00:09:02,850
+Is it allowed? Four is at most four. One is at most three.
+
+133
+00:09:03,300 --> 00:09:08,160
+Four plus one is five mixer slots. Five is at most five. So yes.
+
+134
+00:09:08,610 --> 00:09:12,960
+Now the earnings. Four times three is twelve. One times two is two.
+
+135
+00:09:13,410 --> 00:09:15,680
+Twelve plus two equals fourteen coins.
+
+136
+00:09:16,130 --> 00:09:19,570
+So the bakery can earn fourteen, and the buyer can pay fourteen.
+
+137
+00:09:20,020 --> 00:09:23,480
+By weak duality, no valid offer can cost less than fourteen.
+
+138
+00:09:23,930 --> 00:09:28,130
+And no plan can earn more than fourteen, because this offer covers every plan.
+
+139
+00:09:28,580 --> 00:09:31,310
+So fourteen is the best value for both sides.
+
+140
+00:09:31,760 --> 00:09:35,230
+When the two best values are equal, we call this strong duality.
+
+141
+00:09:35,680 --> 00:09:40,340
+Look at the two gold badges: bakery maximum fourteen, buyer minimum fourteen.
+
+142
+00:09:40,790 --> 00:09:46,090
+So, remember: the buyer minimizes, the baker maximizes, and both meet at fourteen.
+
+143
+00:09:46,540 --> 00:09:50,920
+Next, we ask a new question: why must the prices be zero or more?
+
+144
+00:09:51,370 --> 00:09:56,010
+So far, all our prices were zero or more. But why? Let us see.
+
+145
+00:09:56,460 --> 00:10:00,560
+Look at the scale. The bakery uses three of its four standard-stock units.
+
+146
+00:10:01,010 --> 00:10:04,070
+Three is at most four. So the plan respects the limit.
+
+147
+00:10:04,520 --> 00:10:06,440
+Now we give the stock a price of one coin.
+
+148
+00:10:06,890 --> 00:10:09,950
+The stock used is worth three times one, three coins.
+
+149
+00:10:10,400 --> 00:10:13,340
+The stock available is worth four times one, four coins.
+
+150
+00:10:13,790 --> 00:10:17,570
+Three is still less than four. So the comparison keeps its direction.
+
+151
+00:10:18,020 --> 00:10:21,910
+The available stock is worth at least as much as the stock used. Good.
+
+152
+00:10:22,360 --> 00:10:25,180
+Now let us try a negative price: minus one coin.
+
+153
+00:10:25,630 --> 00:10:27,980
+Three times minus one equals minus three.
+
+154
+00:10:28,430 --> 00:10:30,610
+Four times minus one equals minus four.
+
+155
+00:10:31,060 --> 00:10:34,600
+Look at the number line. Minus three is to the right of minus four.
+
+156
+00:10:35,050 --> 00:10:39,230
+So minus three is greater than minus four. The comparison has flipped.
+
+157
+00:10:39,680 --> 00:10:43,030
+Now more stock has a smaller value. That makes no sense here.
+
+158
+00:10:43,480 --> 00:10:47,600
+It breaks our idea that the available resources cover the value of what we use.
+
+159
+00:10:48,050 --> 00:10:50,910
+So a negative number flips the direction of a comparison.
+
+160
+00:10:51,360 --> 00:10:56,340
+Let us give names. When we maximize, an upper limit, with at most, is called a cap.
+
+161
+00:10:56,790 --> 00:10:59,890
+For a cap, the dual price must be zero or greater.
+
+162
+00:11:00,340 --> 00:11:03,680
+Why would we ever need a lower limit? Let us see a small new case.
+
+163
+00:11:04,130 --> 00:11:06,820
+Imagine the baker signs a contract with a farmer.
+
+164
+00:11:07,270 --> 00:11:10,230
+The farmer delivers standard stock to the bakery every day.
+
+165
+00:11:10,680 --> 00:11:14,650
+In the contract, the baker promises to use at least four units each day.
+
+166
+00:11:15,100 --> 00:11:17,910
+So now the limit is not a top. It is a bottom.
+
+167
+00:11:18,360 --> 00:11:21,210
+Now a different rule: we must use at least four units.
+
+168
+00:11:21,660 --> 00:11:23,590
+A lower limit like this is called a floor.
+
+169
+00:11:24,040 --> 00:11:27,450
+Suppose we use five units. Five is greater than four.
+
+170
+00:11:27,900 --> 00:11:31,960
+Multiply both by minus one. Minus five is less than minus four.
+
+171
+00:11:32,410 --> 00:11:36,210
+So with a negative price, the floor now points the same way as a cap.
+
+172
+00:11:36,660 --> 00:11:40,150
+So for a floor, the dual price must be zero or below.
+
+173
+00:11:40,600 --> 00:11:42,740
+Now the farmer changes the contract a little.
+
+174
+00:11:43,190 --> 00:11:47,940
+The baker must use exactly four units each day. No more, and no less.
+
+175
+00:11:48,390 --> 00:11:51,590
+Finally, a rule that asks for exactly four units.
+
+176
+00:11:52,040 --> 00:11:57,390
+Before we go on, ask yourself: what happens to four equals four, times minus one?
+
+177
+00:11:57,840 --> 00:12:03,210
+Minus four equals minus four. An equality stays true, whatever number we multiply by.
+
+178
+00:12:03,660 --> 00:12:06,650
+So its price may be positive, negative, or zero.
+
+179
+00:12:07,100 --> 00:12:12,110
+We call this an unrestricted price. Unrestricted means: any sign is allowed.
+
+180
+00:12:12,560 --> 00:12:15,660
+Let us say the three sign rules again, in simple words.
+
+181
+00:12:16,110 --> 00:12:20,990
+A cap gives a price of zero or more. A floor gives a price of zero or less.
+
+182
+00:12:21,440 --> 00:12:23,520
+An exact rule gives a price of any sign.
+
+183
+00:12:23,970 --> 00:12:27,590
+So, remember: the kind of limit decides the sign of its price.
+
+184
+00:12:28,040 --> 00:12:33,400
+Next, we look at the other side: the original variables decide the direction of each dual rule.
+
+185
+00:12:33,850 --> 00:12:37,740
+Why look at the variables now? Because they control the second half of the dual.
+
+186
+00:12:38,190 --> 00:12:41,120
+Resource limits decide the signs of the dual prices.
+
+187
+00:12:41,570 --> 00:12:45,530
+The signs of the original variables decide the directions of the dual rules.
+
+188
+00:12:45,980 --> 00:12:47,900
+Let us use a small case from our bakery.
+
+189
+00:12:48,350 --> 00:12:52,500
+Think of the standard tray. We decide x, how many standard trays to bake.
+
+190
+00:12:52,950 --> 00:12:56,250
+Each standard tray earns three coins, as we saw at the start.
+
+191
+00:12:56,700 --> 00:13:01,410
+Now suppose the buyer prices standard stock at two coins and a mixer slot at two coins.
+
+192
+00:13:01,860 --> 00:13:05,630
+So the resources of one tray are priced at two plus two, four coins.
+
+193
+00:13:06,080 --> 00:13:09,720
+Let us take one product, x. Each unit earns three coins.
+
+194
+00:13:10,170 --> 00:13:12,990
+The resources of one unit are priced at four coins.
+
+195
+00:13:13,440 --> 00:13:16,130
+Look at the slider. We start at x equals two.
+
+196
+00:13:16,580 --> 00:13:19,120
+Earnings: two times three is six coins.
+
+197
+00:13:19,570 --> 00:13:22,590
+Resource value: two times four is eight coins.
+
+198
+00:13:23,040 --> 00:13:27,830
+Eight is more than six. So the resources cover the earnings. See the green check.
+
+199
+00:13:28,280 --> 00:13:31,550
+Four is at least three, and this works for every positive x.
+
+200
+00:13:32,000 --> 00:13:36,000
+So for a variable that is zero or more, the dual rule says at least.
+
+201
+00:13:36,450 --> 00:13:39,620
+Now imagine a variable that can only be zero or below.
+
+202
+00:13:40,070 --> 00:13:43,380
+It is not a number of trays. Think of it as a cut in an order.
+
+203
+00:13:43,830 --> 00:13:46,250
+Let us move the slider to x equals minus two.
+
+204
+00:13:46,700 --> 00:13:49,690
+Earnings: minus two times three is minus six.
+
+205
+00:13:50,140 --> 00:13:53,270
+Resource value: minus two times four is minus eight.
+
+206
+00:13:53,720 --> 00:13:56,940
+Look at the number line. Minus eight is below minus six.
+
+207
+00:13:57,390 --> 00:14:01,450
+So the resource value does not cover the earnings. See the red cross.
+
+208
+00:14:01,900 --> 00:14:04,440
+The at-least rule fails for a negative variable.
+
+209
+00:14:04,890 --> 00:14:08,030
+Let us try a smaller resource value: two coins per unit.
+
+210
+00:14:08,480 --> 00:14:10,850
+Two is at most three, the earning per unit.
+
+211
+00:14:11,300 --> 00:14:13,300
+Minus two times two is minus four.
+
+212
+00:14:13,750 --> 00:14:17,780
+Minus four is above minus six. So now the comparison works.
+
+213
+00:14:18,230 --> 00:14:22,220
+So for a variable that is zero or below, the dual rule says at most.
+
+214
+00:14:22,670 --> 00:14:27,350
+Finally, a free variable. Free means it can be above or below zero.
+
+215
+00:14:27,800 --> 00:14:32,220
+At least fails for negative values. At most fails for positive values.
+
+216
+00:14:32,670 --> 00:14:36,290
+So only an exact rule, with equals, works for both signs.
+
+217
+00:14:36,740 --> 00:14:39,150
+Before we go on, ask yourself a question.
+
+218
+00:14:39,600 --> 00:14:43,780
+Our tray amounts are zero or more. What kind of dual rules do they give?
+
+219
+00:14:44,230 --> 00:14:48,930
+At-least rules. That is why the bakery dual says u plus w is at least three.
+
+220
+00:14:49,380 --> 00:14:54,320
+Let us say it again: positive variables give at least, negative variables give at most.
+
+221
+00:14:54,770 --> 00:14:56,530
+And free variables give equals.
+
+222
+00:14:56,980 --> 00:15:01,520
+So, remember: the sign of each variable decides the direction of its dual rule.
+
+223
+00:15:01,970 --> 00:15:05,820
+Next, we try something surprising: we build the dual of the buyer's problem.
+
+224
+00:15:06,270 --> 00:15:09,930
+Why do this? Because it shows that the two problems are true partners.
+
+225
+00:15:10,380 --> 00:15:12,050
+Look at the buyer's problem on the board.
+
+226
+00:15:12,500 --> 00:15:15,330
+Minimize four u plus three v plus five w.
+
+227
+00:15:15,780 --> 00:15:21,580
+With u plus w at least three, v plus w at least two, and all prices zero or more.
+
+228
+00:15:22,030 --> 00:15:25,120
+Now we treat this as a new primal, and we build its dual.
+
+229
+00:15:25,570 --> 00:15:29,940
+The buyer's problem has two constraints. So its dual has two variables.
+
+230
+00:15:30,390 --> 00:15:31,710
+Let us call them x and y.
+
+231
+00:15:32,160 --> 00:15:34,860
+The right sides of the two rules are three and two.
+
+232
+00:15:35,310 --> 00:15:39,890
+They become the earnings. So the new goal is: maximize three x plus two y.
+
+233
+00:15:40,340 --> 00:15:42,980
+Now we read down each price column, as before.
+
+234
+00:15:43,430 --> 00:15:47,630
+Look at the u column. It holds one and zero. Its cost is four.
+
+235
+00:15:48,080 --> 00:15:52,520
+So one x plus zero y is at most four. That is, x is at most four.
+
+236
+00:15:52,970 --> 00:15:57,490
+In the same way, the v column holds zero and one. Its cost is three.
+
+237
+00:15:57,940 --> 00:15:59,250
+So y is at most three.
+
+238
+00:15:59,700 --> 00:16:05,800
+The w column holds one and one. Its cost is five. So x plus y is at most five.
+
+239
+00:16:06,250 --> 00:16:11,190
+Look at what we found: maximize three x plus two y, with the same three limits.
+
+240
+00:16:11,640 --> 00:16:13,260
+It is the bakery problem again!
+
+241
+00:16:13,710 --> 00:16:17,870
+So the dual of the dual is the primal. They are partners in both directions.
+
+242
+00:16:18,320 --> 00:16:22,350
+So, remember: build the dual twice, and you come back to the start.
+
+243
+00:16:22,800 --> 00:16:26,650
+Now let us use the same idea in a new place: a small printing shop.
+
+244
+00:16:27,100 --> 00:16:29,900
+Look at the shop. It prints posters and cards.
+
+245
+00:16:30,350 --> 00:16:34,390
+Every day, the owner decides how many posters and how many cards to print.
+
+246
+00:16:34,840 --> 00:16:38,620
+Each poster earns four coins. Each card earns two coins.
+
+247
+00:16:39,070 --> 00:16:42,040
+Which earns more? The poster, by two coins.
+
+248
+00:16:42,490 --> 00:16:46,110
+But the shop cannot print as many as it likes. It has three limits.
+
+249
+00:16:46,560 --> 00:16:48,840
+Poster stock allows at most two posters.
+
+250
+00:16:49,290 --> 00:16:51,240
+Card stock allows at most four cards.
+
+251
+00:16:51,690 --> 00:16:55,730
+And the printer has three slots. Each poster or card takes one slot.
+
+252
+00:16:56,180 --> 00:17:01,520
+Careful: two and four are separate limits. The printer allows only three items in total.
+
+253
+00:17:01,970 --> 00:17:04,589
+Now let us build the owner's model, step by step.
+
+254
+00:17:05,040 --> 00:17:08,900
+Let x be the number of posters, and y the number of cards, each day.
+
+255
+00:17:09,349 --> 00:17:13,000
+Each poster earns four coins, and each card earns two coins.
+
+256
+00:17:13,450 --> 00:17:16,140
+So the owner wants to maximize four x plus two y.
+
+257
+00:17:16,589 --> 00:17:19,450
+Poster stock gives the first limit: x is at most two.
+
+258
+00:17:19,900 --> 00:17:22,829
+Card stock gives the second limit: y is at most four.
+
+259
+00:17:23,280 --> 00:17:26,560
+The printer gives the third limit: x plus y is at most three.
+
+260
+00:17:27,010 --> 00:17:30,860
+And x and y cannot be negative. So both are zero or more.
+
+261
+00:17:31,310 --> 00:17:33,840
+So this is the shop's primal: the owner's problem.
+
+262
+00:17:34,290 --> 00:17:37,400
+Now imagine a buyer who wants to buy all the shop's resources.
+
+263
+00:17:37,850 --> 00:17:41,930
+The offer must be fair. If it is too low, the owner simply prints.
+
+264
+00:17:42,380 --> 00:17:48,780
+First, give each resource a price: u for poster stock, v for card stock, w for printer slots.
+
+265
+00:17:49,230 --> 00:17:53,260
+The buyer pays for two poster units, four card units, and three slots.
+
+266
+00:17:53,710 --> 00:17:58,020
+So the buyer's goal is: minimize two u plus four v plus three w.
+
+267
+00:17:58,470 --> 00:18:00,180
+Now read down the product columns.
+
+268
+00:18:00,630 --> 00:18:05,260
+Look at the shop's table. The rows are poster stock, card stock, and the printer.
+
+269
+00:18:05,710 --> 00:18:11,520
+The x column holds one, zero, one. The y column holds zero, one, one.
+
+270
+00:18:11,970 --> 00:18:15,520
+A poster uses one unit of poster stock and one printer slot.
+
+271
+00:18:15,970 --> 00:18:19,460
+So u plus w must be at least four, the poster's earnings.
+
+272
+00:18:19,910 --> 00:18:23,240
+A card uses one unit of card stock and one printer slot.
+
+273
+00:18:23,690 --> 00:18:27,010
+So v plus w must be at least two, the card's earnings.
+
+274
+00:18:27,460 --> 00:18:30,710
+All limits are caps, so all prices are zero or more.
+
+275
+00:18:31,160 --> 00:18:35,700
+Let us test the offer u equals two, v equals zero, w equals two.
+
+276
+00:18:36,150 --> 00:18:39,550
+First rule: two plus two is four. It passes.
+
+277
+00:18:40,000 --> 00:18:43,560
+Second rule: zero plus two is two. It passes.
+
+278
+00:18:44,010 --> 00:18:46,760
+Your turn. What is the total payment for this offer?
+
+279
+00:18:47,210 --> 00:18:54,210
+Your turn: work out two u plus four v plus three w on paper.
+
+280
+00:18:54,660 --> 00:18:57,340
+Let us check together. Two times two is four.
+
+281
+00:18:57,790 --> 00:19:01,250
+Four times zero is zero. Three times two is six.
+
+282
+00:19:01,700 --> 00:19:04,270
+Four plus zero plus six equals ten coins.
+
+283
+00:19:04,720 --> 00:19:07,540
+So the buyer has a valid offer that costs ten coins.
+
+284
+00:19:07,990 --> 00:19:12,150
+So, remember: in the printing shop, a valid offer costs ten coins.
+
+285
+00:19:12,600 --> 00:19:15,110
+Next, we check whether the shop can really earn ten.
+
+286
+00:19:15,560 --> 00:19:20,020
+Why check the shop? Because by weak duality, the shop can never earn more than ten.
+
+287
+00:19:20,470 --> 00:19:23,720
+If a plan earns exactly ten, both sides are at their best.
+
+288
+00:19:24,170 --> 00:19:27,830
+Look at the production counter. Let us try two posters and one card.
+
+289
+00:19:28,280 --> 00:19:32,220
+Two posters use both units of poster stock. Two is at most two.
+
+290
+00:19:32,670 --> 00:19:36,500
+One card uses one of the four card-stock units. One is at most four.
+
+291
+00:19:36,950 --> 00:19:40,640
+Two plus one is three printer slots. Three is at most three.
+
+292
+00:19:41,090 --> 00:19:42,740
+So this plan obeys every limit.
+
+293
+00:19:43,190 --> 00:19:48,150
+Your turn. How much does this plan earn? Posters earn four, cards earn two.
+
+294
+00:19:48,600 --> 00:19:55,600
+Your turn: work out four x plus two y for two posters and one card.
+
+295
+00:19:56,050 --> 00:20:00,360
+Let us check together. Two posters earn two times four, eight coins.
+
+296
+00:20:00,810 --> 00:20:03,330
+One card earns one times two, two coins.
+
+297
+00:20:03,780 --> 00:20:05,690
+Eight plus two equals ten coins.
+
+298
+00:20:06,140 --> 00:20:08,680
+So the shop earns ten, and the buyer pays ten.
+
+299
+00:20:09,130 --> 00:20:12,070
+Look at the two gold badges. The values match.
+
+300
+00:20:12,520 --> 00:20:17,910
+Because they match, both are best. No plan earns more, and no valid offer costs less.
+
+301
+00:20:18,360 --> 00:20:21,040
+This is strong duality again, in a new setting.
+
+302
+00:20:21,490 --> 00:20:23,220
+So, let us recap the whole lesson.
+
+303
+00:20:23,670 --> 00:20:27,950
+Each resource gets a price. Each product column gives one dual constraint.
+
+304
+00:20:28,400 --> 00:20:33,280
+A cap gives a price of zero or more. A floor gives a price of zero or less.
+
+305
+00:20:33,730 --> 00:20:35,990
+An exact rule allows a price of any sign.
+
+306
+00:20:36,440 --> 00:20:40,190
+The sign of each original variable decides the direction of its dual rule.
+
+307
+00:20:40,640 --> 00:20:43,890
+Any valid offer costs at least what any allowed plan earns.
+
+308
+00:20:44,340 --> 00:20:49,400
+And at the best, the two values are equal: fourteen for the bakery, ten for the shop.
+
+309
+00:20:49,850 --> 00:20:54,540
+When both problems have a best answer, the best plan and the cheapest valid offer meet.
+
+310
+00:20:54,990 --> 00:20:58,210
+This is the central idea of linear programming duality.
+
+311
+00:20:58,660 --> 00:21:02,550
+To practise this yourself, open the application with the link in the description.

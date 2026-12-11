@@ -1,0 +1,287 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:10,490
+This is part 4 of Simulation and Testing an Operating Policy. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:10,940 --> 00:00:16,309
+Look at Friday on the calendar, when the campus desk manager must post the roster, or work schedule.
+
+4
+00:00:16,760 --> 00:00:22,290
+The manager can keep the base roster or pay twelve coins for one extra clerk during the busiest hour.
+
+5
+00:00:22,740 --> 00:00:27,620
+We already know how to give both rosters the same arrivals and service times for a fair comparison.
+
+6
+00:00:28,070 --> 00:00:28,780
+Now we start.
+
+7
+00:00:29,230 --> 00:00:33,740
+Look at the clock above the line, because we need to agree on when each student's wait begins.
+
+8
+00:00:34,190 --> 00:00:39,030
+A student joins at twelve oh two and starts getting help at twelve oh six, four minutes later.
+
+9
+00:00:39,480 --> 00:00:44,090
+We subtract two from six to get four minutes, and the clock stops when the clerk starts helping.
+
+10
+00:00:44,540 --> 00:00:49,290
+We add the waits and divide by the number of students to get the mean, or average, wait.
+
+11
+00:00:49,740 --> 00:00:54,770
+Our target is a mean below five minutes, so a mean of exactly five misses the target.
+
+12
+00:00:55,220 --> 00:00:59,980
+Now that we know what to measure, let's see whether our simulation can reproduce the waits we recorded.
+
+13
+00:01:00,430 --> 00:01:05,209
+Before we use the simulation to choose a roster, let's check how well it describes the desk today.
+
+14
+00:01:05,660 --> 00:01:10,040
+Look across the bottom for the hour students joined, then look up for their mean wait in minutes.
+
+15
+00:01:10,490 --> 00:01:14,710
+The blue line shows waits we recorded at the desk with the base roster in place.
+
+16
+00:01:15,160 --> 00:01:20,530
+The orange line shows waits from the simulation, a computer model of the line under that same roster.
+
+17
+00:01:20,980 --> 00:01:26,230
+At the busiest hour, the blue point is at seven minutes, and the orange point is at six point eight.
+
+18
+00:01:26,680 --> 00:01:31,000
+Your turn. How far apart are the blue and orange points at the busiest hour?
+
+19
+00:01:31,450 --> 00:01:38,450
+Your turn: subtract the simulated wait from the recorded wait.
+
+20
+00:01:38,900 --> 00:01:44,030
+Let's check together. Seven point zero minus six point eight equals zero point two minutes.
+
+21
+00:01:44,480 --> 00:01:48,900
+So at the busiest hour, the model gives a mean wait two tenths of a minute shorter.
+
+22
+00:01:49,350 --> 00:01:53,880
+Check the other hours too, because a close match at one hour can hide a large gap elsewhere.
+
+23
+00:01:54,330 --> 00:01:59,250
+Both peak points sit above five minutes, and their small gap gives us a first check of the model.
+
+24
+00:01:59,700 --> 00:02:03,980
+Now let's look ahead to the next busy hour and decide which two staffing plans to test.
+
+25
+00:02:04,430 --> 00:02:08,740
+We need an estimate of how many students will arrive before we decide when to pay for help.
+
+26
+00:02:09,190 --> 00:02:13,740
+Look at the twelve student markers beneath the busiest hour on the next schedule we have to post.
+
+27
+00:02:14,190 --> 00:02:19,300
+We expect twelve arrivals during that hour, though the exact times when students might join can vary.
+
+28
+00:02:19,750 --> 00:02:24,230
+Let's draw the base shifts first, so we can see who is already at the desk during the peak.
+
+29
+00:02:24,680 --> 00:02:29,660
+Follow the blue shift bar through the busy hour. The first roster keeps this coverage as planned.
+
+30
+00:02:30,110 --> 00:02:35,020
+In the second roster, the orange bar puts an extra clerk beside the clerk already at the desk.
+
+31
+00:02:35,470 --> 00:02:40,330
+The orange bar lasts one hour, starting when the busy hour begins and ending when that hour ends.
+
+32
+00:02:40,780 --> 00:02:45,580
+One clerk times one hour gives one extra clerk-hour, which is one hour of work for one person.
+
+33
+00:02:46,030 --> 00:02:51,250
+One extra clerk-hour at twelve coins per clerk-hour costs twelve coins each time we add that shift.
+
+34
+00:02:51,700 --> 00:02:57,000
+Why keep the arrival times the same in both simulations? Then the difference comes from changing the roster.
+
+35
+00:02:57,450 --> 00:03:03,140
+Both rosters face twelve expected arrivals, and the extra roster buys one hour of help for twelve coins.
+
+36
+00:03:03,590 --> 00:03:08,420
+Now let's take both rosters to days we saved for testing and compare their waits side by side.
+
+37
+00:03:08,870 --> 00:03:13,910
+Let's use three held-out days, which are days we set aside and did not use to build the simulation.
+
+38
+00:03:14,360 --> 00:03:19,670
+Look across each row. We give both rosters the same arrivals and the same service times that day.
+
+39
+00:03:20,120 --> 00:03:26,300
+The base roster gives daily means of seven, eight, and six minutes. The extra roster gives four each day.
+
+40
+00:03:26,750 --> 00:03:31,810
+First we subtract within each row. Seven minus four is three minutes saved on the first day.
+
+41
+00:03:32,260 --> 00:03:37,580
+Eight minus four saves four minutes on day two. Six minus four saves two minutes on day three.
+
+42
+00:03:38,030 --> 00:03:42,800
+Add three plus four to get seven, then add two to get nine minutes across the three differences.
+
+43
+00:03:43,250 --> 00:03:48,620
+Nine divided by three is three, so buying the extra hour saves three minutes on average in this test.
+
+44
+00:03:49,070 --> 00:03:54,910
+For the base roster, seven plus eight is fifteen. Add six to get twenty-one, then divide by three.
+
+45
+00:03:55,360 --> 00:04:02,440
+That gives seven minutes. For the extra roster, four plus four plus four is twelve, and twelve divided by three is four.
+
+46
+00:04:02,890 --> 00:04:07,850
+The extra roster meets the target in this test, with a mean of four minutes for twelve extra coins.
+
+47
+00:04:08,300 --> 00:04:14,150
+The paired ninety-five percent interval runs from zero point five two to five point four eight minutes saved.
+
+48
+00:04:14,600 --> 00:04:19,630
+That range shows uncertainty in the saving. Next we'll test the extra roster on a busier hour.
+
+49
+00:04:20,079 --> 00:04:25,650
+Before posting Friday's roster, let's see whether the extra clerk can still meet the target on a busier day.
+
+50
+00:04:26,100 --> 00:04:30,950
+Look at the twelve arrivals from our forecast, then watch three more students join during the same hour.
+
+51
+00:04:31,400 --> 00:04:37,000
+Twelve plus three equals fifteen, so the desk now has fifteen students arriving in that one busy hour.
+
+52
+00:04:37,450 --> 00:04:41,720
+We keep the extra clerk for one hour and change only the arrivals for this trial.
+
+53
+00:04:42,170 --> 00:04:47,020
+Look at the orange point. The simulation now gives a mean wait of five point two minutes.
+
+54
+00:04:47,470 --> 00:04:51,890
+Your turn. Does five point two meet our target, and how far is it from five?
+
+55
+00:04:52,340 --> 00:04:59,340
+Your turn: compare 5.2 minutes with the 5-minute target.
+
+56
+00:04:59,790 --> 00:05:06,010
+Let's check together. Five point two minus five point zero equals zero point two minutes above the target.
+
+57
+00:05:06,460 --> 00:05:11,600
+So the extra roster misses the target in this trial, even with a second clerk during the busy hour.
+
+58
+00:05:12,050 --> 00:05:17,330
+Would exactly five pass? The target says below five, so five minutes would also miss it.
+
+59
+00:05:17,780 --> 00:05:22,930
+The extra roster passed at twelve arrivals in our test and missed at fifteen in this busier trial.
+
+60
+00:05:23,380 --> 00:05:27,900
+That result gives us a reason to watch real waits closely when we try the roster at the desk.
+
+61
+00:05:28,350 --> 00:05:33,010
+For Friday, let's post the extra clerk for a two-week trial so we can see what happens at the desk.
+
+62
+00:05:33,460 --> 00:05:38,740
+Look at the two weeks on the calendar. Each marked hour gets one extra clerk and costs twelve coins.
+
+63
+00:05:39,190 --> 00:05:44,120
+We time each student who joins during those busy hours, from joining the line until help starts.
+
+64
+00:05:44,570 --> 00:05:48,710
+At the end, we add all those waits and divide by the number of students we timed.
+
+65
+00:05:49,160 --> 00:05:54,750
+If the measured mean reaches five minutes or more, we reopen the roster decision and check what changed.
+
+66
+00:05:55,200 --> 00:06:01,300
+Now picture a bike rental desk expecting nine renters at noon. Its mean wait must also stay below five minutes.
+
+67
+00:06:01,750 --> 00:06:06,620
+The manager can keep one worker or buy one hour of help for six coins during that busy hour.
+
+68
+00:06:07,070 --> 00:06:13,020
+On a held-out day, both simulated rosters face the same renters. Their mean waits are six and four minutes.
+
+69
+00:06:13,470 --> 00:06:19,280
+Six minus four gives two minutes saved, and four is below five, so the extra hour passes this test.
+
+70
+00:06:19,730 --> 00:06:25,400
+Choose a roster by testing both on held-out days. Then raise arrivals in steps until the target fails.
+
+71
+00:06:25,850 --> 00:06:30,940
+Use the results to choose a short trial, then use real waits to decide whether to review the schedule.
+
+72
+00:06:31,390 --> 00:06:35,270
+To practise this yourself, open the application with the link in the description.

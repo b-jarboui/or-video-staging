@@ -1,0 +1,1303 @@
+1
+00:00:00,800 --> 00:00:04,980
+Look at this bakery. It makes blue standard trays and gold rich trays.
+
+2
+00:00:05,430 --> 00:00:08,730
+This is part 5 of duality and sensitivity analysis.
+
+3
+00:00:09,180 --> 00:00:13,100
+If you have not watched part 1, watch it first: the link is in the description.
+
+4
+00:00:13,550 --> 00:00:16,700
+Let us remember our case. We present it again from the start.
+
+5
+00:00:17,150 --> 00:00:21,450
+It is a small bakery in a town. Every day it bakes trays for its customers.
+
+6
+00:00:21,900 --> 00:00:23,740
+All trays go through one large mixer.
+
+7
+00:00:24,190 --> 00:00:27,470
+Each day the baker decides how many trays of each kind to make.
+
+8
+00:00:27,920 --> 00:00:32,210
+Each standard tray earns three coins. Each rich tray earns two coins.
+
+9
+00:00:32,659 --> 00:00:34,650
+Our goal is the highest total profit.
+
+10
+00:00:35,100 --> 00:00:38,240
+Let x count standard trays, and let y count rich trays.
+
+11
+00:00:38,690 --> 00:00:42,760
+Both amounts must be zero or more. We cannot make minus one tray.
+
+12
+00:00:43,210 --> 00:00:47,970
+So profit is three x plus two y. We want to maximize three x plus two y.
+
+13
+00:00:48,420 --> 00:00:51,140
+Now the limits. Look at the two stock containers.
+
+14
+00:00:51,590 --> 00:00:55,180
+They hold the ingredients. Each kind of tray has its own container.
+
+15
+00:00:55,630 --> 00:01:00,220
+At first, there is stock for four standard trays. So x is at most four.
+
+16
+00:01:00,670 --> 00:01:04,170
+There is stock for three rich trays. So y is at most three.
+
+17
+00:01:04,620 --> 00:01:09,650
+And look at the mixer. It holds five trays. So x plus y is at most five.
+
+18
+00:01:10,100 --> 00:01:13,780
+Each tray, standard or rich, uses one place in the mixer.
+
+19
+00:01:14,230 --> 00:01:18,780
+Together with the two axes, these three lines close the green region of allowed plans.
+
+20
+00:01:19,230 --> 00:01:25,700
+So the model is: maximize three x plus two y, with these three limits, and x and y zero or more.
+
+21
+00:01:26,150 --> 00:01:31,700
+The best plan was four standard trays and one rich tray. See the green point at four, one.
+
+22
+00:01:32,150 --> 00:01:35,280
+Let us compute its profit. Four times three equals twelve.
+
+23
+00:01:35,730 --> 00:01:39,950
+One times two equals two. Twelve plus two equals fourteen coins.
+
+24
+00:01:40,400 --> 00:01:43,050
+So the old best plan earns fourteen coins a day.
+
+25
+00:01:43,500 --> 00:01:46,930
+Why was it the best? Let us compare it with another corner, two, three.
+
+26
+00:01:47,380 --> 00:01:53,300
+Two times three is six. Three times two is six. Six plus six is twelve coins.
+
+27
+00:01:53,750 --> 00:01:57,380
+Fourteen is more than twelve. The other corners earn even less.
+
+28
+00:01:57,830 --> 00:01:58,540
+Now we start.
+
+29
+00:01:58,990 --> 00:02:03,560
+Today, something changes. Standard stock falls from four trays to only one.
+
+30
+00:02:04,010 --> 00:02:07,180
+Rich stock stays at three. The mixer still holds five.
+
+31
+00:02:07,630 --> 00:02:11,670
+Look at the blue line. It slides from four to one, and the region shrinks.
+
+32
+00:02:12,120 --> 00:02:15,410
+Why does this matter? Because the old plan may now break a rule.
+
+33
+00:02:15,860 --> 00:02:19,620
+Four standard trays need stock for four. We have stock for only one.
+
+34
+00:02:20,070 --> 00:02:22,450
+So we must check the plan again, with numbers.
+
+35
+00:02:22,900 --> 00:02:25,020
+To check limits, we use unused amounts.
+
+36
+00:02:25,470 --> 00:02:29,260
+Call unused standard stock s one. Call unused rich stock s two.
+
+37
+00:02:29,710 --> 00:02:31,590
+Call unused mixer space s three.
+
+38
+00:02:32,040 --> 00:02:35,410
+In an allowed plan, each unused amount must be zero or more.
+
+39
+00:02:35,860 --> 00:02:39,210
+Why? A container cannot have less than nothing left inside.
+
+40
+00:02:39,660 --> 00:02:42,700
+With these unused amounts, each limit becomes an exact total.
+
+41
+00:02:43,150 --> 00:02:45,400
+Standard trays plus s one equals one.
+
+42
+00:02:45,850 --> 00:02:48,020
+Rich trays plus s two equals three.
+
+43
+00:02:48,470 --> 00:02:51,970
+Standard trays plus rich trays plus s three equals five.
+
+44
+00:02:52,420 --> 00:02:55,840
+Look at the three equations. Each one has its own unused amount.
+
+45
+00:02:56,290 --> 00:02:59,650
+Our calculation table does not solve for every variable at once.
+
+46
+00:03:00,100 --> 00:03:04,530
+It chooses some variables to calculate. This chosen set is called the basis.
+
+47
+00:03:04,980 --> 00:03:07,760
+The variables outside the basis are set to zero.
+
+48
+00:03:08,210 --> 00:03:11,380
+Before the change, the basis was x, y and s two.
+
+49
+00:03:11,830 --> 00:03:16,820
+So s one and s three were zero. The standard stock and the mixer were fully used.
+
+50
+00:03:17,270 --> 00:03:21,500
+We keep this same basis for now. So s one and s three stay at zero.
+
+51
+00:03:21,950 --> 00:03:26,460
+Why keep it? Because it was the best basis. We hope a small repair is enough.
+
+52
+00:03:26,910 --> 00:03:31,030
+The first equation now gives x equal to one. That is one standard tray.
+
+53
+00:03:31,480 --> 00:03:37,680
+Your turn. The mixer equation is one plus y equals five. Find y, then find s two.
+
+54
+00:03:38,130 --> 00:03:45,130
+Your turn: find y, then s two from y plus s two equals three.
+
+55
+00:03:45,580 --> 00:03:50,060
+Let us check together. One plus y equals five. So y equals four.
+
+56
+00:03:50,510 --> 00:03:53,720
+Rich stock allows three trays, but the plan uses four.
+
+57
+00:03:54,170 --> 00:03:58,350
+Three minus four equals negative one. So s two equals negative one.
+
+58
+00:03:58,800 --> 00:04:03,160
+Look at the red meter. Unused stock is below zero. That is impossible.
+
+59
+00:04:03,610 --> 00:04:06,560
+It means we use one rich tray of stock that we do not have.
+
+60
+00:04:07,010 --> 00:04:09,420
+A plan that breaks a rule is called infeasible.
+
+61
+00:04:09,870 --> 00:04:13,590
+Infeasible just means: the bakery cannot really make this plan.
+
+62
+00:04:14,040 --> 00:04:18,670
+See the point at one, four. It sits above the rich line, and it turns red.
+
+63
+00:04:19,120 --> 00:04:22,860
+But here is a surprise. The profit check of the table still looks fine.
+
+64
+00:04:23,310 --> 00:04:27,120
+No profit move looks better. We will calculate this in the next steps.
+
+65
+00:04:27,570 --> 00:04:30,200
+So profit looks fine, but one limit is broken.
+
+66
+00:04:30,650 --> 00:04:34,110
+A method called dual simplex handles exactly this situation.
+
+67
+00:04:34,560 --> 00:04:38,340
+It repairs the broken limit, and it keeps the profit check satisfied.
+
+68
+00:04:38,790 --> 00:04:44,950
+So, remember: the stock fell, the old basis gives a negative s two, and the plan is infeasible.
+
+69
+00:04:45,400 --> 00:04:49,250
+Next, we find the broken row and decide which variable must leave.
+
+70
+00:04:49,700 --> 00:04:52,840
+Look at the red rich-stock meter. It shows negative one.
+
+71
+00:04:53,290 --> 00:04:57,240
+So our plan needs one fewer rich tray. But how do we get there in the table?
+
+72
+00:04:57,690 --> 00:05:01,690
+First, we write each basic variable using only s one and s three.
+
+73
+00:05:02,140 --> 00:05:07,240
+Why? Because s one and s three are outside the basis. They are the ones we can move.
+
+74
+00:05:07,690 --> 00:05:11,110
+Look at the first equation. x plus s one equals one.
+
+75
+00:05:11,560 --> 00:05:15,680
+Subtract s one from both sides. So x equals one minus s one.
+
+76
+00:05:16,130 --> 00:05:20,070
+Now the mixer equation. x plus y plus s three equals five.
+
+77
+00:05:20,520 --> 00:05:25,510
+Move x and s three to the right side. So y equals five minus x minus s three.
+
+78
+00:05:25,960 --> 00:05:29,970
+Now put in x equals one minus s one. Five minus one gives four.
+
+79
+00:05:30,420 --> 00:05:32,540
+And taking away minus s one adds s one.
+
+80
+00:05:32,990 --> 00:05:35,710
+So y equals four plus s one minus s three.
+
+81
+00:05:36,160 --> 00:05:41,480
+Check it: with s one and s three at zero, y equals four. That matches our plan.
+
+82
+00:05:41,930 --> 00:05:45,620
+Now the rich stock equation. y plus s two must equal three.
+
+83
+00:05:46,070 --> 00:05:50,840
+Replace y. Four plus s one minus s three plus s two equals three.
+
+84
+00:05:51,290 --> 00:05:55,530
+Subtract four from both sides. Three minus four equals negative one.
+
+85
+00:05:55,980 --> 00:05:59,600
+So s two plus s one minus s three equals negative one.
+
+86
+00:06:00,050 --> 00:06:02,470
+Look at this row. We call it the broken row.
+
+87
+00:06:02,920 --> 00:06:08,080
+When s one and s three are zero, it gives s two equal to negative one. That is not allowed.
+
+88
+00:06:08,530 --> 00:06:12,350
+This is the important part. Here is the first rule of dual simplex.
+
+89
+00:06:12,800 --> 00:06:18,030
+Look for a basic variable below zero. Choose its row, because that value breaks a rule.
+
+90
+00:06:18,480 --> 00:06:21,710
+The basic variable in this broken row must leave the basis.
+
+91
+00:06:22,160 --> 00:06:26,420
+We call it the leaving variable. Leaving means: it goes out of the basis.
+
+92
+00:06:26,870 --> 00:06:30,530
+Here, the leaving variable is s two, the unused rich stock.
+
+93
+00:06:30,980 --> 00:06:35,480
+Before we go on, ask yourself: why s two, and not x or y?
+
+94
+00:06:35,930 --> 00:06:40,240
+The answer: x is one and y is four. Only s two is below zero.
+
+95
+00:06:40,690 --> 00:06:43,720
+Now a new question. Which variable should replace s two?
+
+96
+00:06:44,170 --> 00:06:46,840
+We need a change that raises s two up to zero.
+
+97
+00:06:47,290 --> 00:06:51,850
+Rewrite the row. s two equals negative one minus s one plus s three.
+
+98
+00:06:52,300 --> 00:06:54,290
+Look at the minus sign in front of s one.
+
+99
+00:06:54,740 --> 00:06:59,140
+If s one grows, s two becomes even smaller. That makes the problem worse.
+
+100
+00:06:59,590 --> 00:07:01,900
+Now look at the plus sign in front of s three.
+
+101
+00:07:02,350 --> 00:07:07,040
+If s three grows, s two grows too. It can climb from negative one to zero.
+
+102
+00:07:07,490 --> 00:07:11,180
+See the meter: s one pushes it down, s three pushes it up.
+
+103
+00:07:11,630 --> 00:07:13,910
+So s three is a possible replacement.
+
+104
+00:07:14,360 --> 00:07:16,720
+Does this make sense for the bakery? Let us think.
+
+105
+00:07:17,170 --> 00:07:20,510
+More unused mixer space means fewer trays inside the mixer.
+
+106
+00:07:20,960 --> 00:07:25,760
+We need fewer rich trays. The plan asks for four, but rich stock allows three.
+
+107
+00:07:26,210 --> 00:07:28,910
+Taking out one rich tray frees one mixer space.
+
+108
+00:07:29,360 --> 00:07:33,240
+So s three rises by one. That is exactly the movement we need.
+
+109
+00:07:33,690 --> 00:07:37,460
+Careful: a common mistake is to choose any variable from the broken row.
+
+110
+00:07:37,910 --> 00:07:42,900
+Look at the broken row again: s two plus s one minus s three equals negative one.
+
+111
+00:07:43,350 --> 00:07:48,600
+Only a negative entry in this row can repair it. Here, that is the minus one in front of s three.
+
+112
+00:07:49,050 --> 00:07:51,180
+Let us say this rule again, in other words.
+
+113
+00:07:51,630 --> 00:07:56,370
+With every variable on the left side, only a minus sign can pull the value back up.
+
+114
+00:07:56,820 --> 00:08:00,730
+So, remember: the broken row gives the leaving variable, s two.
+
+115
+00:08:01,180 --> 00:08:05,760
+And its negative entries give the possible replacements. Here, only s three.
+
+116
+00:08:06,210 --> 00:08:08,660
+Next, we check what this change does to profit.
+
+117
+00:08:09,110 --> 00:08:11,700
+We found the broken row and the leaving variable.
+
+118
+00:08:12,150 --> 00:08:15,680
+Now we choose the variable that repairs it, without spoiling profit.
+
+119
+00:08:16,130 --> 00:08:20,530
+Why care about profit? Because we want the repaired plan to also be the best plan.
+
+120
+00:08:20,980 --> 00:08:26,430
+First, the current numbers. The kept basis gives one standard tray and four rich trays.
+
+121
+00:08:26,880 --> 00:08:32,490
+Your turn. What profit does this plan calculate? Standard earns three, rich earns two.
+
+122
+00:08:32,940 --> 00:08:39,940
+Your turn: compute one times three plus four times two.
+
+123
+00:08:40,390 --> 00:08:43,309
+Let us check together. One times three equals three.
+
+124
+00:08:43,760 --> 00:08:47,320
+Four times two equals eight. Three plus eight equals eleven.
+
+125
+00:08:47,770 --> 00:08:49,820
+So the table calculates eleven coins.
+
+126
+00:08:50,270 --> 00:08:54,770
+But careful: this plan is not allowed. So these eleven coins are not real.
+
+127
+00:08:55,220 --> 00:08:58,620
+Now let us write profit as a formula in s one and s three.
+
+128
+00:08:59,070 --> 00:09:03,700
+Profit equals three x plus two y. We replace x and y with their formulas.
+
+129
+00:09:04,150 --> 00:09:07,530
+Look at the first part. Three times, one minus s one.
+
+130
+00:09:07,980 --> 00:09:09,700
+That gives three minus three s one.
+
+131
+00:09:10,150 --> 00:09:14,380
+Now the second part. Two times, four plus s one minus s three.
+
+132
+00:09:14,830 --> 00:09:17,630
+That gives eight plus two s one minus two s three.
+
+133
+00:09:18,080 --> 00:09:20,740
+Now we add them. Three plus eight is eleven.
+
+134
+00:09:21,190 --> 00:09:24,290
+Minus three s one plus two s one is minus s one.
+
+135
+00:09:24,740 --> 00:09:26,870
+And minus two s three stays as it is.
+
+136
+00:09:27,320 --> 00:09:30,620
+So profit equals eleven minus s one minus two s three.
+
+137
+00:09:31,070 --> 00:09:34,720
+Look at the numbers in front of s one and s three. They have a name.
+
+138
+00:09:35,170 --> 00:09:40,030
+A net gain tells us how profit changes when a variable outside the basis rises by one.
+
+139
+00:09:40,480 --> 00:09:42,820
+The net gain of s one is negative one coin.
+
+140
+00:09:43,270 --> 00:09:45,910
+The net gain of s three is negative two coins.
+
+141
+00:09:46,360 --> 00:09:50,010
+So raising either one would lower profit. No move gives more money.
+
+142
+00:09:50,460 --> 00:09:54,370
+Both net gains are zero or less. We call them nonpositive.
+
+143
+00:09:54,820 --> 00:09:57,090
+This is the profit test, and it passes.
+
+144
+00:09:57,540 --> 00:10:01,140
+But remember: passing the profit test does not make the plan allowed.
+
+145
+00:10:01,590 --> 00:10:04,880
+Now we join both ideas. Look at the broken row again.
+
+146
+00:10:05,330 --> 00:10:08,770
+s two plus s one minus s three equals negative one.
+
+147
+00:10:09,220 --> 00:10:14,920
+The entry for s one is plus one. Raising s one makes s two worse. So s one cannot enter.
+
+148
+00:10:15,370 --> 00:10:20,230
+The entry for s three is minus one. So s three is the only eligible variable.
+
+149
+00:10:20,680 --> 00:10:23,220
+Eligible means: allowed to enter the basis.
+
+150
+00:10:23,670 --> 00:10:28,950
+Now the ratio test. For each eligible variable, divide its net gain by its row entry.
+
+151
+00:10:29,400 --> 00:10:34,080
+For s three, the net gain is negative two. The row entry is negative one.
+
+152
+00:10:34,530 --> 00:10:37,880
+Negative two divided by negative one equals positive two.
+
+153
+00:10:38,330 --> 00:10:40,130
+So the ratio for s three is two.
+
+154
+00:10:40,580 --> 00:10:45,170
+If several variables were eligible, we would compare their ratios and choose the smallest.
+
+155
+00:10:45,620 --> 00:10:49,800
+Why the smallest? It keeps every new net gain nonpositive after the pivot.
+
+156
+00:10:50,250 --> 00:10:52,960
+So the profit test stays passed while we repair the row.
+
+157
+00:10:53,410 --> 00:10:56,680
+Here only s three qualifies, so its ratio of two wins.
+
+158
+00:10:57,130 --> 00:11:00,330
+Careful: the ratio is not the number of trays to remove.
+
+159
+00:11:00,780 --> 00:11:02,950
+It only helps us choose the entering variable.
+
+160
+00:11:03,400 --> 00:11:06,350
+So how far do we move? The broken row tells us.
+
+161
+00:11:06,800 --> 00:11:10,120
+At the pivot, s two leaves the basis and becomes zero.
+
+162
+00:11:10,570 --> 00:11:16,030
+s one stays outside, at zero. Then the row says minus s three equals negative one.
+
+163
+00:11:16,480 --> 00:11:19,910
+So s three equals one. We need one unused mixer space.
+
+164
+00:11:20,360 --> 00:11:23,190
+In real words: one rich tray leaves the mixer.
+
+165
+00:11:23,640 --> 00:11:27,710
+So, remember: s three enters the basis, and s two leaves.
+
+166
+00:11:28,160 --> 00:11:32,220
+The entering variable comes from the negative entries, with the smallest ratio.
+
+167
+00:11:32,670 --> 00:11:35,620
+Next, we make this exchange and read the new plan.
+
+168
+00:11:36,070 --> 00:11:40,900
+Look at the red point at one standard tray and four rich trays. We repair it now.
+
+169
+00:11:41,350 --> 00:11:44,090
+Let s three enter the basis, and let s two leave.
+
+170
+00:11:44,540 --> 00:11:49,770
+This exchange is called a pivot. A pivot swaps one variable in, and one variable out.
+
+171
+00:11:50,220 --> 00:11:55,720
+After the pivot, x, y and s three are basic. s one and s two are zero.
+
+172
+00:11:56,170 --> 00:11:58,730
+Let us read each value, one equation at a time.
+
+173
+00:11:59,180 --> 00:12:04,240
+First, the broken row: s two plus s one minus s three equals negative one.
+
+174
+00:12:04,690 --> 00:12:09,660
+Set s one and s two to zero. It becomes minus s three equals negative one.
+
+175
+00:12:10,110 --> 00:12:13,830
+Divide both sides by negative one. So s three equals one.
+
+176
+00:12:14,280 --> 00:12:17,920
+Now the standard stock equation. x plus s one equals one.
+
+177
+00:12:18,370 --> 00:12:22,440
+Because s one is zero, x equals one. We use all the standard stock.
+
+178
+00:12:22,890 --> 00:12:26,800
+Next, the rich stock equation. y plus s two equals three.
+
+179
+00:12:27,250 --> 00:12:31,290
+Because s two is zero, y equals three. We use all the rich stock.
+
+180
+00:12:31,740 --> 00:12:36,020
+Look at the graph. The point slides down from one, four to one, three.
+
+181
+00:12:36,470 --> 00:12:41,410
+Now check the mixer. One standard tray plus three rich trays equals four trays.
+
+182
+00:12:41,860 --> 00:12:45,090
+The mixer holds five. Five minus four equals one.
+
+183
+00:12:45,540 --> 00:12:49,470
+That is one free space, and it matches s three equals one. Good.
+
+184
+00:12:49,920 --> 00:12:51,320
+Now look at the three meters.
+
+185
+00:12:51,770 --> 00:12:56,440
+Standard unused is zero. Rich unused is zero. Mixer unused is one.
+
+186
+00:12:56,890 --> 00:13:00,580
+Every unused amount is zero or more. No meter is red.
+
+187
+00:13:01,030 --> 00:13:04,620
+So the repaired plan is feasible. Every rule is satisfied.
+
+188
+00:13:05,070 --> 00:13:10,830
+Your turn. The repaired plan is one standard tray and three rich trays. What is its profit?
+
+189
+00:13:11,280 --> 00:13:18,280
+Your turn: compute one times three plus three times two.
+
+190
+00:13:18,730 --> 00:13:22,150
+Let us check together. One standard tray earns three coins.
+
+191
+00:13:22,600 --> 00:13:25,670
+Three rich trays earn three times two, six coins.
+
+192
+00:13:26,120 --> 00:13:30,130
+Three plus six equals nine. The repaired plan earns nine coins.
+
+193
+00:13:30,580 --> 00:13:35,340
+Nine is less than the old fourteen. That makes sense: we have much less standard stock.
+
+194
+00:13:35,790 --> 00:13:39,100
+Now a question. The plan is allowed, but is it the best?
+
+195
+00:13:39,550 --> 00:13:43,360
+Another allowed plan might earn more. So we do the profit test again.
+
+196
+00:13:43,810 --> 00:13:46,230
+The new rows give x equals one minus s one.
+
+197
+00:13:46,680 --> 00:13:48,510
+And y equals three minus s two.
+
+198
+00:13:48,960 --> 00:13:52,700
+Three times, one minus s one, gives three minus three s one.
+
+199
+00:13:53,150 --> 00:13:57,170
+Two times, three minus s two, gives six minus two s two.
+
+200
+00:13:57,620 --> 00:13:59,840
+Add them. Three plus six is nine.
+
+201
+00:14:00,290 --> 00:14:03,910
+So profit equals nine minus three s one minus two s two.
+
+202
+00:14:04,360 --> 00:14:08,870
+The two net gains are negative three and negative two. Both are nonpositive.
+
+203
+00:14:09,320 --> 00:14:14,650
+What does that mean? Profit starts at nine, and we only subtract amounts that are zero or more.
+
+204
+00:14:15,100 --> 00:14:16,980
+So profit can never be more than nine.
+
+205
+00:14:17,430 --> 00:14:23,750
+Both tests pass. First, the basic values one, three and one are all zero or more.
+
+206
+00:14:24,200 --> 00:14:26,590
+Second, every net gain is nonpositive.
+
+207
+00:14:27,040 --> 00:14:29,290
+Therefore, the repaired plan is optimal.
+
+208
+00:14:29,740 --> 00:14:34,140
+Optimal means best. Nine coins is the maximum profit under the new limits.
+
+209
+00:14:34,590 --> 00:14:36,920
+Let us read the answer again, in real words.
+
+210
+00:14:37,370 --> 00:14:42,020
+The bakery makes one standard tray and three rich trays, and earns nine coins a day.
+
+211
+00:14:42,470 --> 00:14:47,090
+Look at the dashed profit line. It touches the region only at the corner one, three.
+
+212
+00:14:47,540 --> 00:14:50,760
+So the graph agrees: one, three is the best corner.
+
+213
+00:14:51,210 --> 00:14:56,540
+So, remember: one pivot repaired the old basis. We did not start again from zero.
+
+214
+00:14:56,990 --> 00:14:58,830
+That saves work when a limit changes.
+
+215
+00:14:59,280 --> 00:15:02,310
+Next, we test a limit that no plan can satisfy.
+
+216
+00:15:02,760 --> 00:15:05,440
+We repaired the bakery when standard stock fell to one.
+
+217
+00:15:05,890 --> 00:15:09,180
+But what if a limit is impossible? Can dual simplex notice it?
+
+218
+00:15:09,630 --> 00:15:14,100
+Imagine a wrong data entry. The standard stock limit is typed as negative one.
+
+219
+00:15:14,550 --> 00:15:19,190
+This is only a test. We use it to see how dual simplex finds impossible rules.
+
+220
+00:15:19,640 --> 00:15:23,970
+Look at the blue line. It moves left, past the vertical axis, to negative one.
+
+221
+00:15:24,420 --> 00:15:27,770
+See the green region? It fades away. Nothing is left.
+
+222
+00:15:28,220 --> 00:15:31,930
+Our standard stock rule becomes x plus s one equals negative one.
+
+223
+00:15:32,380 --> 00:15:36,030
+Remember that x counts standard trays. It cannot be negative.
+
+224
+00:15:36,480 --> 00:15:39,510
+The unused standard stock s one also cannot be negative.
+
+225
+00:15:39,960 --> 00:15:44,210
+So what is the smallest possible left side? Let us try the smallest values.
+
+226
+00:15:44,660 --> 00:15:47,240
+x equals zero, and s one equals zero.
+
+227
+00:15:47,690 --> 00:15:49,820
+Zero plus zero equals zero.
+
+228
+00:15:50,270 --> 00:15:53,620
+But the rule wants negative one. Zero is not negative one.
+
+229
+00:15:54,070 --> 00:15:58,300
+Larger values only make the left side bigger. So it moves further away.
+
+230
+00:15:58,750 --> 00:16:03,450
+So no allowed values can satisfy this rule. The problem has no feasible plan.
+
+231
+00:16:03,900 --> 00:16:06,440
+Now let us see what the dual simplex table says.
+
+232
+00:16:06,890 --> 00:16:10,750
+With x basic, the row gives x equals negative one minus s one.
+
+233
+00:16:11,200 --> 00:16:15,170
+The basic value of x is negative one. So this row is broken.
+
+234
+00:16:15,620 --> 00:16:20,420
+Let us apply our rule again. Choose a negative entry in this row, to bring in a replacement.
+
+235
+00:16:20,870 --> 00:16:23,710
+Look at the row: x plus s one equals negative one.
+
+236
+00:16:24,160 --> 00:16:27,750
+The only entry outside the basis is the plus one in front of s one.
+
+237
+00:16:28,200 --> 00:16:32,790
+Is there a negative entry? No. So no eligible entering variable exists.
+
+238
+00:16:33,240 --> 00:16:37,320
+Check it with the bakery idea. Raising s one makes x even more negative.
+
+239
+00:16:37,770 --> 00:16:39,410
+It can never bring x up to zero.
+
+240
+00:16:39,860 --> 00:16:41,480
+So dual simplex stops here.
+
+241
+00:16:41,930 --> 00:16:46,650
+This row proves the problem is infeasible. No plan satisfies all the rules.
+
+242
+00:16:47,100 --> 00:16:49,180
+Here is the second rule, the stopping rule.
+
+243
+00:16:49,630 --> 00:16:53,400
+A broken row with no negative entry means: no plan exists.
+
+244
+00:16:53,850 --> 00:16:58,240
+Said in other words: if nothing can push the value up, the rules cannot all hold.
+
+245
+00:16:58,690 --> 00:17:01,580
+Careful: do not confuse this with a low-profit plan.
+
+246
+00:17:02,030 --> 00:17:06,970
+A low-profit plan still exists. An infeasible problem has no allowed plan at all.
+
+247
+00:17:07,420 --> 00:17:09,740
+Let us compare the two cases side by side.
+
+248
+00:17:10,190 --> 00:17:14,930
+With standard stock of one, the bakery made one standard tray and three rich trays.
+
+249
+00:17:15,380 --> 00:17:16,780
+That plan earned nine coins.
+
+250
+00:17:17,230 --> 00:17:20,480
+With a stock limit of negative one, there is no plan to price.
+
+251
+00:17:20,930 --> 00:17:25,810
+So the difference is not profit. The difference is whether the rules can be satisfied at all.
+
+252
+00:17:26,260 --> 00:17:30,340
+So, remember: a broken row with a negative entry can be repaired.
+
+253
+00:17:30,790 --> 00:17:34,900
+A broken row with no negative entry proves that the problem is infeasible.
+
+254
+00:17:35,350 --> 00:17:38,930
+Next, we use the same method in a new place: a print shop.
+
+255
+00:17:39,380 --> 00:17:42,310
+Now let us use the same repair method outside the bakery.
+
+256
+00:17:42,760 --> 00:17:45,330
+This is a new case, so we present it from the start.
+
+257
+00:17:45,780 --> 00:17:50,220
+Look at this print shop. It makes blue plain posters and gold colour posters.
+
+258
+00:17:50,670 --> 00:17:54,720
+It is a small shop in a town. Every day it prints posters for customers.
+
+259
+00:17:55,170 --> 00:17:58,530
+Each day the owner decides how many posters of each kind to print.
+
+260
+00:17:58,980 --> 00:18:03,520
+Each plain poster earns five coins. Each colour poster earns two coins.
+
+261
+00:18:03,970 --> 00:18:06,330
+The goal is the highest total profit for the day.
+
+262
+00:18:06,780 --> 00:18:10,230
+Let x count plain posters, and let y count colour posters.
+
+263
+00:18:10,680 --> 00:18:14,850
+Both amounts must be zero or more. We cannot print minus one poster.
+
+264
+00:18:15,300 --> 00:18:20,160
+So profit is five x plus two y. We want to maximize five x plus two y.
+
+265
+00:18:20,610 --> 00:18:22,600
+Now the limits. There are three of them.
+
+266
+00:18:23,050 --> 00:18:28,030
+Look at the printer. It holds six posters. So x plus y is at most six.
+
+267
+00:18:28,480 --> 00:18:32,080
+Each poster, plain or colour, uses one place in the printer.
+
+268
+00:18:32,530 --> 00:18:36,400
+There is paper for three plain posters. So x is at most three.
+
+269
+00:18:36,850 --> 00:18:40,770
+And there is paper for four colour posters. So y is at most four.
+
+270
+00:18:41,220 --> 00:18:46,490
+Look at the graph. The three lines and the two axes close the green region of allowed plans.
+
+271
+00:18:46,940 --> 00:18:53,400
+So the model is: maximize five x plus two y, with these three limits, and x and y zero or more.
+
+272
+00:18:53,850 --> 00:18:57,120
+Which allowed plan earns the most? Let us compare two corners.
+
+273
+00:18:57,570 --> 00:19:01,640
+The corner two, four means two plain posters and four colour posters.
+
+274
+00:19:02,090 --> 00:19:07,620
+Two times five is ten. Four times two is eight. Ten plus eight is eighteen coins.
+
+275
+00:19:08,070 --> 00:19:09,680
+Now the corner three, three.
+
+276
+00:19:10,130 --> 00:19:14,540
+The best plan was three plain and three colour posters. See the green point.
+
+277
+00:19:14,990 --> 00:19:18,790
+Three times five equals fifteen. Three times two equals six.
+
+278
+00:19:19,240 --> 00:19:21,720
+Fifteen plus six equals twenty-one coins.
+
+279
+00:19:22,170 --> 00:19:25,970
+Twenty-one is more than eighteen. The other corners earn even less.
+
+280
+00:19:26,420 --> 00:19:30,920
+So before any change, the best plan is three and three, with twenty-one coins.
+
+281
+00:19:31,370 --> 00:19:37,100
+Call unused plain paper s one, unused colour paper s two, and unused printer space s three.
+
+282
+00:19:37,550 --> 00:19:39,420
+So the limits become exact totals.
+
+283
+00:19:39,870 --> 00:19:42,290
+Plain posters plus s one equals three.
+
+284
+00:19:42,740 --> 00:19:45,130
+Colour posters plus s two equals four.
+
+285
+00:19:45,580 --> 00:19:49,380
+Plain posters plus colour posters plus s three equals six.
+
+286
+00:19:49,830 --> 00:19:55,330
+In the best plan, plain paper and the printer are full. So s one and s three are zero.
+
+287
+00:19:55,780 --> 00:20:00,520
+Colour paper has four minus three, one poster left. So s two equals one.
+
+288
+00:20:00,970 --> 00:20:05,090
+So the basis, the set we calculate, is x, y and s two.
+
+289
+00:20:05,540 --> 00:20:11,010
+Now plain paper falls from three posters to one. We keep the old basis: x, y and s two.
+
+290
+00:20:11,460 --> 00:20:14,950
+So the plain paper row now says x plus s one equals one.
+
+291
+00:20:15,400 --> 00:20:17,670
+The plain paper row gives one plain poster.
+
+292
+00:20:18,120 --> 00:20:24,180
+Your turn. The printer row says one plus y equals six. Find y, then find s two.
+
+293
+00:20:24,630 --> 00:20:31,630
+Your turn: find y, then s two from y plus s two equals four.
+
+294
+00:20:32,080 --> 00:20:36,340
+Let us check together. One plus y equals six, so y equals five.
+
+295
+00:20:36,790 --> 00:20:40,670
+But colour paper allows four. Four minus five equals negative one.
+
+296
+00:20:41,120 --> 00:20:45,190
+So s two equals negative one. See the red point at one, five.
+
+297
+00:20:45,640 --> 00:20:47,830
+Step one of the rule: find the broken row.
+
+298
+00:20:48,280 --> 00:20:53,830
+It is s two plus s one minus s three equals negative one. The same shape as the bakery.
+
+299
+00:20:54,280 --> 00:20:58,060
+Step two: look for negative entries. Only s three has one.
+
+300
+00:20:58,510 --> 00:21:00,800
+So s three enters, and s two leaves.
+
+301
+00:21:01,250 --> 00:21:02,490
+Now the profit formula.
+
+302
+00:21:02,940 --> 00:21:08,780
+As in the bakery, x equals one minus s one, and y equals five plus s one minus s three.
+
+303
+00:21:09,230 --> 00:21:14,790
+Five times, one minus s one, plus two times, five plus s one minus s three.
+
+304
+00:21:15,240 --> 00:21:18,330
+That gives fifteen minus three s one minus two s three.
+
+305
+00:21:18,780 --> 00:21:22,540
+Both net gains are nonpositive. So the profit test passes.
+
+306
+00:21:22,990 --> 00:21:27,850
+The ratio for s three is negative two divided by negative one, which equals two.
+
+307
+00:21:28,300 --> 00:21:32,390
+After the pivot, s three equals one. One printer space stays empty.
+
+308
+00:21:32,840 --> 00:21:38,470
+The repaired plan is one plain poster and four colour posters. The point drops to one, four.
+
+309
+00:21:38,920 --> 00:21:43,610
+Now the profit. One times five equals five. Four times two equals eight.
+
+310
+00:21:44,060 --> 00:21:46,550
+Five plus eight equals thirteen coins.
+
+311
+00:21:47,000 --> 00:21:51,390
+The new profit formula is thirteen minus five s one minus two s two.
+
+312
+00:21:51,840 --> 00:21:56,020
+Both net gains are nonpositive. So thirteen coins is the maximum.
+
+313
+00:21:56,470 --> 00:22:01,570
+In real words: the shop prints one plain and four colour posters, for thirteen coins.
+
+314
+00:22:02,020 --> 00:22:03,640
+Same method, new numbers.
+
+315
+00:22:04,090 --> 00:22:05,730
+Now let us recap the whole lesson.
+
+316
+00:22:06,180 --> 00:22:09,880
+Dual simplex first chooses a row with a negative basic value.
+
+317
+00:22:10,330 --> 00:22:14,650
+Then it looks at the negative entries in that row, compares ratios, and pivots.
+
+318
+00:22:15,100 --> 00:22:18,930
+After the pivot, check whether every basic value is zero or more.
+
+319
+00:22:19,380 --> 00:22:25,180
+Then confirm that every net gain stays nonpositive. When both tests pass, the plan is optimal.
+
+320
+00:22:25,630 --> 00:22:30,150
+If a broken row has no negative entry, stop. The problem is infeasible.
+
+321
+00:22:30,600 --> 00:22:35,190
+Look at the bakery graph one last time. The standard stock limit moves from four to one.
+
+322
+00:22:35,640 --> 00:22:38,860
+Watch the best point move from four, one to one, three.
+
+323
+00:22:39,310 --> 00:22:44,670
+Then the limit moves below zero. No number of trays that is zero or more can satisfy it.
+
+324
+00:22:45,120 --> 00:22:50,510
+Careful: a common mistake is to keep an old best plan after a stock change, without checking it.
+
+325
+00:22:50,960 --> 00:22:55,450
+Always check feasibility first. Then use the profit test to confirm the maximum.
+
+326
+00:22:55,900 --> 00:22:59,790
+To practise this yourself, open the application with the link in the description.

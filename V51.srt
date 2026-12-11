@@ -1,0 +1,191 @@
+1
+00:00:00,800 --> 00:00:06,500
+Look at the bike on the inspection stand. The workshop needs to decide whether this bike can go back into service.
+
+2
+00:00:06,950 --> 00:00:14,460
+This is part 2 of Markov chains and random arrivals. If you have not watched part 1, watch it first. The link is in the description.
+
+3
+00:00:14,910 --> 00:00:23,690
+Let us remember our case. A Markov chain gives the chances of what happens next from the bike's current situation. Here, we start with one bike waiting for inspection.
+
+4
+00:00:24,140 --> 00:00:30,920
+Follow the green arrow from the stand. The bike passes with chance one half. It is now cleared and can go back into service.
+
+5
+00:00:31,370 --> 00:00:38,210
+Follow the red arrow next. The bike is scrapped with chance one quarter. It leaves the workshop without going back into service.
+
+6
+00:00:38,660 --> 00:00:46,780
+Now follow the blue arrow. With chance one quarter, the bike comes back for a retest. Each time it returns, the same three chances apply.
+
+7
+00:00:47,230 --> 00:00:55,130
+Do these three arrows cover every outcome? One half is two quarters. Two quarters plus one quarter plus one quarter makes four quarters, or one.
+
+8
+00:00:55,580 --> 00:01:01,410
+Now we start. We want to find the chance this bike eventually clears and how many inspections it takes to leave.
+
+9
+00:01:01,860 --> 00:01:08,100
+First, we need the picture to show where the bike goes after it leaves. Look at the little arrow going from cleared back to cleared.
+
+10
+00:01:08,550 --> 00:01:15,150
+The one on that arrow means the bike stays cleared with certainty. That arrow is a self-loop because it leads back to the same place.
+
+11
+00:01:15,600 --> 00:01:23,190
+Scrapped also has a self-loop with chance one. Cleared and scrapped are absorbing states. Once a bike reaches either state, it stays there.
+
+12
+00:01:23,640 --> 00:01:31,920
+So cleared and scrapped end inspection. The blue arrow is the only way to need another inspection. Next, we follow that arrow across several rounds.
+
+13
+00:01:32,370 --> 00:01:37,580
+Look at the blue loop. We want to know how much of the starting group still needs an inspection after each round.
+
+14
+00:01:38,030 --> 00:01:46,500
+Imagine many bikes starting together. They all need a first inspection, so the blue strip starts full. The strip tracks the share of all the starting bikes.
+
+15
+00:01:46,950 --> 00:01:55,110
+After the first inspection, one quarter needs a retest. Watch the blue strip shrink to a quarter of its starting length. That quarter enters round two.
+
+16
+00:01:55,560 --> 00:02:04,110
+In round two, only that blue quarter faces inspection. One quarter of that quarter comes back again. We multiply one quarter by one quarter.
+
+17
+00:02:04,560 --> 00:02:12,330
+One times one is one. Four times four is sixteen. So after round two, one sixteenth of the starting group still needs inspection.
+
+18
+00:02:12,780 --> 00:02:17,360
+Your turn. After round three, what is one quarter of the blue share that entered that round?
+
+19
+00:02:17,810 --> 00:02:24,810
+Your turn. Multiply one sixteenth by one quarter on paper.
+
+20
+00:02:25,260 --> 00:02:34,120
+Let us check together. One times one is one. Sixteen times four is sixty-four. So one sixty-fourth of the starting group needs a fourth inspection.
+
+21
+00:02:34,570 --> 00:02:41,750
+Which share does the one quarter describe in round three? It describes the bikes entering that round. The strip shows their share of the starting group.
+
+22
+00:02:42,200 --> 00:02:50,000
+Each inspection leaves one quarter of the previous blue share. As we keep taking a quarter, the share of bikes still in inspection approaches zero.
+
+23
+00:02:50,450 --> 00:02:59,970
+So the blue shares after rounds one, two, and three are one quarter, one sixteenth, and one sixty-fourth. The chance of staying in inspection forever is zero.
+
+24
+00:03:00,420 --> 00:03:07,890
+We know how the group still in inspection shrinks. Next, we will count the bikes that clear, including the ones that clear after a retest.
+
+25
+00:03:08,340 --> 00:03:15,340
+Look at the green branches. We need all the ways a bike can clear. Some bikes pass right away, and others pass after a retest.
+
+26
+00:03:15,790 --> 00:03:24,120
+The first green branch has chance one half. To clear in round two, a bike first returns with chance one quarter. Then it passes with chance one half.
+
+27
+00:03:24,570 --> 00:03:32,510
+Multiply those chances. One times one is one. Four times two is eight. So one eighth of the starting bikes clear on their second inspection.
+
+28
+00:03:32,960 --> 00:03:40,750
+We could keep drawing later branches. To count them together, look at where the blue arrow lands. It brings the bike back to the same inspection stand.
+
+29
+00:03:41,200 --> 00:03:47,930
+Let p be the total chance of eventually clearing from that stand. After a retest sends the bike back, it has that same chance p.
+
+30
+00:03:48,380 --> 00:03:57,090
+The first inspection gives one half for an immediate pass. It gives one quarter times p for clearance after returning. A scrapped bike adds zero to clearance.
+
+31
+00:03:57,540 --> 00:04:05,420
+Put those two ways to clear together. We get p equals one half plus p divided by four. The second term covers every later pass.
+
+32
+00:04:05,870 --> 00:04:13,590
+Subtract p divided by four from both sides. On the left, four quarters of p minus one quarter of p leaves three quarters of p.
+
+33
+00:04:14,040 --> 00:04:23,660
+So three quarters of p equals one half. Multiply both sides by four thirds. On the left, three quarters times four thirds equals twelve twelfths, or one.
+
+34
+00:04:24,110 --> 00:04:32,110
+On the right, one half times four thirds is four sixths. Divide both numbers by two to get two thirds. So p equals two thirds.
+
+35
+00:04:32,560 --> 00:04:41,820
+Which number answers our question about eventual clearance? Two thirds. One half is the chance of clearing on the first inspection. Two thirds includes later passes.
+
+36
+00:04:42,270 --> 00:04:50,680
+So we split the problem by what happens on the first inspection. The return branch uses the same chance p. Next, we count the inspections themselves.
+
+37
+00:04:51,130 --> 00:04:58,720
+Look at the counter beside the inspection stand. Even a bike that leaves on its first inspection uses one inspection. Start the counter at one.
+
+38
+00:04:59,170 --> 00:05:06,210
+Let t be the average number of inspections from the stand until the bike clears or is scrapped. Only a return adds more inspections.
+
+39
+00:05:06,660 --> 00:05:14,600
+On that blue branch, the bike starts from the stand again. So it needs t more inspections on average. That branch happens one quarter of the time.
+
+40
+00:05:15,050 --> 00:05:22,530
+Your turn. Start with the one inspection every bike gets. What equation do we get when we add the average contribution from the return branch?
+
+41
+00:05:22,980 --> 00:05:29,980
+Your turn. Write the equation for t.
+
+42
+00:05:30,430 --> 00:05:40,160
+Let us check. The return contributes one quarter times t, so t equals one plus t divided by four. Subtract t divided by four from both sides.
+
+43
+00:05:40,610 --> 00:05:49,620
+Four quarters of t minus one quarter of t leaves three quarters of t. So three quarters of t equals one. Multiply both sides by four thirds.
+
+44
+00:05:50,070 --> 00:05:59,050
+Three quarters times four thirds is twelve twelfths, or one. One times four thirds is four thirds. So we get four thirds inspections per bike on average.
+
+45
+00:05:59,500 --> 00:06:06,590
+Can a single bike have four thirds of an inspection? It has a whole number. Four thirds describes the average across many bikes.
+
+46
+00:06:07,040 --> 00:06:16,120
+Now look at a shop testing returned lamps. Each test accepts one quarter, rejects one quarter, and sends half back. The same chances apply to each repeat.
+
+47
+00:06:16,570 --> 00:06:42,190
+Let a be the chance a lamp eventually gets accepted. Then a equals one quarter plus half of a. Subtract half of a from both sides. Half of a equals one quarter. Double both sides. Two quarters equals one half, so half the lamps eventually get accepted. For the average number of tests, write t equals one plus half of t. Subtract half of t from both sides. Half of t equals one. Double both sides to get two tests on average.
+
+48
+00:06:42,640 --> 00:07:01,720
+Use the first test to split up either question. Count every route to acceptance for the chance, and include the first test in the average. Try changing the bike's retest chance and advancing the rounds. Compare the shares and inspection counts you see with the first-step answers. To practise this yourself, open the application with the link in the description.

@@ -1,0 +1,239 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:10,450
+This is part 2 of Dynamic Programming, Scheduling and Games. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:10,900 --> 00:00:15,290
+Look at the print shop. The press prints the pages, and the binder puts them together.
+
+4
+00:00:15,740 --> 00:00:21,990
+Three jobs, A, B and C, are ready at minute zero. Each job needs the press before the binder.
+
+5
+00:00:22,440 --> 00:00:25,870
+Job A needs two minutes on the press and five minutes on the binder.
+
+6
+00:00:26,320 --> 00:00:29,590
+Job B needs four minutes on the press and one minute on the binder.
+
+7
+00:00:30,040 --> 00:00:33,480
+Job C needs three minutes on the press and four minutes on the binder.
+
+8
+00:00:33,930 --> 00:00:39,090
+Each machine handles one job at a time. The binder follows the same job order as the press.
+
+9
+00:00:39,540 --> 00:00:43,800
+We choose that order so the shop can finish all three jobs as early as possible.
+
+10
+00:00:44,250 --> 00:00:49,020
+Look at the two lanes. The right edge of the last binder block shows when all the work is done.
+
+11
+00:00:49,470 --> 00:00:54,680
+That time from minute zero to the final finish is called the makespan. We want the shortest makespan.
+
+12
+00:00:55,130 --> 00:00:59,390
+Now we start. Let us see how a job can be ready to bind and still have to wait.
+
+13
+00:00:59,840 --> 00:01:05,069
+Look at the order A, C, B above the lanes. We will use it to see where waiting occurs.
+
+14
+00:01:05,519 --> 00:01:11,860
+First, A starts printing at zero. Zero plus two is two, so A is ready to bind at minute two.
+
+15
+00:01:12,310 --> 00:01:18,130
+The binder is free at minute two. Two plus five is seven, so A finishes binding at minute seven.
+
+16
+00:01:18,580 --> 00:01:25,020
+Meanwhile, C starts printing when A leaves the press. Two plus three is five, so C is printed at five.
+
+17
+00:01:25,470 --> 00:01:30,990
+Your turn. C is printed at five, and A leaves the binder at seven. When can C start binding?
+
+18
+00:01:31,440 --> 00:01:38,440
+Your turn: choose the minute when C can start binding.
+
+19
+00:01:38,890 --> 00:01:43,480
+Look at the two marks. At five, C is ready, but A still needs the binder.
+
+20
+00:01:43,930 --> 00:01:49,900
+Seven comes later than five, so C starts binding at seven. Seven minus five gives two minutes of waiting.
+
+21
+00:01:50,350 --> 00:01:55,320
+Notice who waits. C waits beside the binder, and the press starts B at minute five.
+
+22
+00:01:55,770 --> 00:02:00,970
+B needs four minutes on the press. Five plus four is nine, so B is printed at minute nine.
+
+23
+00:02:01,420 --> 00:02:06,460
+For any job, binding starts at the later of its print finish and the previous binder finish.
+
+24
+00:02:06,910 --> 00:02:10,729
+We now know how to draw a schedule. Next, we need a way to choose an order.
+
+25
+00:02:11,180 --> 00:02:15,130
+Testing orders one at a time can take a long time when the shop has many jobs.
+
+26
+00:02:15,580 --> 00:02:20,250
+Look at the three open slots. We can fill a slot at either end before filling the middle.
+
+27
+00:02:20,700 --> 00:02:26,270
+First, scan the press times. A needs two, B needs four, and C needs three minutes.
+
+28
+00:02:26,720 --> 00:02:31,010
+Two is smaller than three and four. A has the shortest time on the press.
+
+29
+00:02:31,460 --> 00:02:36,810
+Now scan the binder times. A needs five, B needs one, and C needs four minutes.
+
+30
+00:02:37,260 --> 00:02:41,990
+One is smaller than two. So B's binding time is the shortest time across both machines.
+
+31
+00:02:42,440 --> 00:02:47,320
+This is the important choice. We place B first, but we place it in the last slot.
+
+32
+00:02:47,770 --> 00:02:52,470
+Set B's card aside once its slot is filled. Its two times leave the next comparison.
+
+33
+00:02:52,920 --> 00:02:58,150
+Now compare A's two and five with C's three and four. The smallest time left is two.
+
+34
+00:02:58,600 --> 00:03:03,640
+That two is on the press, so A goes into the earliest open slot, which is the first slot.
+
+35
+00:03:04,090 --> 00:03:09,680
+We compare both machines before choosing a job. Then the machine with the shortest time tells us where it goes.
+
+36
+00:03:10,130 --> 00:03:14,660
+A is at the front and B is at the back. Next, let us check why B goes there.
+
+37
+00:03:15,110 --> 00:03:19,690
+Look again at B's card. It needs four minutes on the press and just one minute on the binder.
+
+38
+00:03:20,140 --> 00:03:24,750
+If B went first, the binder would wait four minutes before it could do that one minute of work.
+
+39
+00:03:25,200 --> 00:03:29,570
+At the end, B adds just one minute once the binder is free and B is printed.
+
+40
+00:03:30,020 --> 00:03:35,510
+Here is Johnson's rule for these two machines. Find the shortest time among all jobs still without a slot.
+
+41
+00:03:35,960 --> 00:03:41,350
+If it is a press time, use the first open slot. If it is a binder time, use the last.
+
+42
+00:03:41,800 --> 00:03:45,620
+A common mistake is to put the job with the shortest time at the front every time.
+
+43
+00:03:46,070 --> 00:03:52,010
+Remember which machine gave you that time. An early press slot and a late binder slot follow different choices.
+
+44
+00:03:52,460 --> 00:03:58,140
+Your turn. A is first and B is last. Where does C go, and when does C finish binding?
+
+45
+00:03:58,590 --> 00:04:05,590
+Your turn: place C and add its binding time to minute seven.
+
+46
+00:04:06,040 --> 00:04:11,890
+C goes in the middle, the only open slot. It starts binding at seven, and seven plus four is eleven.
+
+47
+00:04:12,340 --> 00:04:17,269
+So the order is A, C, B. The binder has finished A at seven and C at eleven.
+
+48
+00:04:17,720 --> 00:04:22,480
+Next, we will finish B and compare all six orders to see how well this choice works.
+
+49
+00:04:22,930 --> 00:04:28,460
+Look at B. It is printed at nine, but C uses the binder until eleven. B starts at eleven.
+
+50
+00:04:28,910 --> 00:04:34,380
+Eleven plus one is twelve. The binder finishes A at seven, C at eleven, and B at twelve.
+
+51
+00:04:34,830 --> 00:04:42,630
+Now compare the orders that start with A. A, B, C takes thirteen minutes. A, C, B takes twelve.
+
+52
+00:04:43,080 --> 00:04:48,400
+Starting with B gives fifteen minutes for B, A, C and sixteen for B, C, A.
+
+53
+00:04:48,850 --> 00:04:54,750
+Starting with C gives thirteen minutes for C, A, B and fourteen for C, B, A.
+
+54
+00:04:55,200 --> 00:05:01,000
+Twelve is the smallest of the six. So the shop finishes earliest by printing and binding A, C, B.
+
+55
+00:05:01,450 --> 00:05:06,120
+Look at this laundry. Two loads are ready. Each goes through the washer and then the dryer.
+
+56
+00:05:06,570 --> 00:05:11,810
+Towels take three minutes to wash and one to dry. Shirts take two to wash and four to dry.
+
+57
+00:05:12,260 --> 00:05:18,180
+We want both loads done as early as possible. One minute on the dryer is shortest, so towels go last.
+
+58
+00:05:18,630 --> 00:05:25,070
+Shirts finish washing at two and drying at six. Towels finish washing at five and leave the dryer at seven.
+
+59
+00:05:25,520 --> 00:05:31,260
+Choose the shortest time left and place its job at the end that matches the machine. Then read the last finish.
+
+60
+00:05:31,710 --> 00:05:35,590
+To practise this yourself, open the application with the link in the description.

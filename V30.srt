@@ -1,0 +1,815 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:04,780
+This is part 3 of network optimization.
+
+3
+00:00:05,230 --> 00:00:09,150
+If you have not watched part 1, watch it first: the link is in the description.
+
+4
+00:00:09,600 --> 00:00:13,640
+Look at this small water network, with a pump on the left and a tank on the right.
+
+5
+00:00:14,090 --> 00:00:19,270
+Water leaves the pump at S, passes through valves A and B, and reaches the tank at T.
+
+6
+00:00:19,720 --> 00:00:23,680
+The numbers beside the pipes tell us how much water each pipe can carry per minute.
+
+7
+00:00:24,130 --> 00:00:27,910
+The pipe from S to A can carry three units, and S to B can carry two.
+
+8
+00:00:28,360 --> 00:00:32,630
+Now look at the middle pipe, from A to B, with a capacity of two units.
+
+9
+00:00:33,080 --> 00:00:37,100
+The pipe from A to T carries at most two units, and B to T carries three.
+
+10
+00:00:37,550 --> 00:00:42,140
+We want to send as much water as possible from S to T, without breaking any limit.
+
+11
+00:00:42,590 --> 00:00:47,660
+Remember, each arrow shows an allowed direction, and each number gives the pipe's capacity.
+
+12
+00:00:48,110 --> 00:00:48,820
+Now we start.
+
+13
+00:00:49,270 --> 00:00:53,070
+First, we need a connected path that takes water from the pump to the tank.
+
+14
+00:00:53,520 --> 00:00:57,330
+Look at the blue path through S, A, B, and finally T.
+
+15
+00:00:57,780 --> 00:01:01,280
+Its three pipes have capacities of three, two, and three.
+
+16
+00:01:01,730 --> 00:01:03,540
+Which pipe has the smallest capacity?
+
+17
+00:01:03,990 --> 00:01:07,110
+The middle pipe, from A to B, can carry only two units.
+
+18
+00:01:07,560 --> 00:01:11,820
+This smallest capacity is called the bottleneck, because it limits the whole path.
+
+19
+00:01:12,270 --> 00:01:15,090
+So let us send two units along every pipe on this path.
+
+20
+00:01:15,540 --> 00:01:19,620
+Look at valve A: two units arrive, and exactly two units leave.
+
+21
+00:01:20,070 --> 00:01:23,860
+In the same way, two units arrive at B, and two units leave B.
+
+22
+00:01:24,310 --> 00:01:27,280
+Water does not disappear or build up inside either valve.
+
+23
+00:01:27,730 --> 00:01:32,080
+Our tank now receives two units per minute, and every pipe respects its capacity.
+
+24
+00:01:32,530 --> 00:01:37,040
+Before sending more water, we must find out how much space remains inside each pipe.
+
+25
+00:01:37,490 --> 00:01:41,490
+Now we want to increase our flow, without sending too much water through any pipe.
+
+26
+00:01:41,940 --> 00:01:43,720
+Look closely at the pipe from S to A.
+
+27
+00:01:44,170 --> 00:01:48,170
+Its capacity is three units, but two units are already passing through it.
+
+28
+00:01:48,620 --> 00:01:50,490
+How much more water can this pipe carry?
+
+29
+00:01:50,940 --> 00:01:53,360
+We subtract the current flow from the capacity.
+
+30
+00:01:53,810 --> 00:01:57,530
+Three minus two equals one, so one extra unit can still pass.
+
+31
+00:01:57,980 --> 00:01:59,510
+Look at the middle pipe from A to B.
+
+32
+00:01:59,960 --> 00:02:03,200
+Its capacity is two, and its current flow is also two.
+
+33
+00:02:03,650 --> 00:02:07,930
+Two minus two equals zero, so this pipe cannot carry any extra water.
+
+34
+00:02:08,380 --> 00:02:10,960
+We call the remaining space the residual capacity.
+
+35
+00:02:11,410 --> 00:02:15,880
+Residual capacity simply tells us how much extra flow we can send in that direction.
+
+36
+00:02:16,330 --> 00:02:19,940
+Let us calculate the residual capacity of every remaining pipe.
+
+37
+00:02:20,390 --> 00:02:23,700
+Look at the pipe from B to T, with a capacity of three units.
+
+38
+00:02:24,150 --> 00:02:27,670
+Two units already pass through it, so three minus two leaves one.
+
+39
+00:02:28,120 --> 00:02:31,640
+Now look at the unused pipe from S to B, with a capacity of two.
+
+40
+00:02:32,090 --> 00:02:35,730
+No water passes through it yet, so two minus zero equals two.
+
+41
+00:02:36,180 --> 00:02:40,600
+Your turn: the pipe from A to T has capacity two and current flow zero.
+
+42
+00:02:41,050 --> 00:02:48,050
+Your turn: calculate its residual capacity.
+
+43
+00:02:48,500 --> 00:02:51,060
+Let us check together by subtracting zero from two.
+
+44
+00:02:51,510 --> 00:02:54,910
+We get two, so the unused pipe can carry two extra units.
+
+45
+00:02:55,360 --> 00:03:00,880
+Look at the five residual capacities: one, two, zero, two, and one.
+
+46
+00:03:01,330 --> 00:03:06,150
+A pipe with zero residual capacity cannot accept extra flow in its forward direction.
+
+47
+00:03:06,600 --> 00:03:09,300
+So these numbers show where we can send more water directly.
+
+48
+00:03:09,750 --> 00:03:13,600
+But there is another possibility, and it will help us change our earlier choices.
+
+49
+00:03:14,050 --> 00:03:16,370
+Look again at the two units passing from A to B.
+
+50
+00:03:16,820 --> 00:03:21,160
+We chose to send those units through B, but that choice does not have to remain fixed.
+
+51
+00:03:21,610 --> 00:03:24,940
+Suppose we want to change where one of those units goes after reaching A.
+
+52
+00:03:25,390 --> 00:03:29,120
+Can we reduce the flow from A to B and send that unit directly towards T?
+
+53
+00:03:29,570 --> 00:03:33,080
+Yes, because the pipe from A to T still has space for two units.
+
+54
+00:03:33,530 --> 00:03:37,590
+To represent this possible change, we draw a purple arrow from B back to A.
+
+55
+00:03:38,040 --> 00:03:42,550
+We call this a reverse arc, meaning an arrow that allows us to undo earlier flow.
+
+56
+00:03:43,000 --> 00:03:47,320
+It is not a new physical pipe, and water does not actually travel backwards.
+
+57
+00:03:47,770 --> 00:03:50,820
+The purple arrow represents a change to our earlier plan.
+
+58
+00:03:51,270 --> 00:03:55,370
+Using one unit on this arrow reduces the original flow from A to B by one.
+
+59
+00:03:55,820 --> 00:03:59,110
+So the reverse arc gives us permission to change a previous choice.
+
+60
+00:03:59,560 --> 00:04:02,590
+Now we need to calculate how much flow we are allowed to undo.
+
+61
+00:04:03,040 --> 00:04:05,660
+How much of our earlier flow from A to B could we undo?
+
+62
+00:04:06,110 --> 00:04:08,740
+Look at the two blue units already inside that pipe.
+
+63
+00:04:09,190 --> 00:04:12,540
+We could remove one unit, or we could remove both units.
+
+64
+00:04:12,990 --> 00:04:16,390
+But we cannot remove three, because only two units are present.
+
+65
+00:04:16,839 --> 00:04:20,329
+So the reverse arc from B to A has a residual capacity of two.
+
+66
+00:04:20,779 --> 00:04:25,260
+In the same way, the reverse arcs A to S and T to B each have capacity two.
+
+67
+00:04:25,710 --> 00:04:30,650
+The unused pipes have zero reverse capacity, because there is no earlier flow to undo.
+
+68
+00:04:31,100 --> 00:04:35,030
+Now look at all the green forward arrows and purple reverse arrows together.
+
+69
+00:04:35,480 --> 00:04:40,160
+This picture is called the residual network, and it shows the changes still available to us.
+
+70
+00:04:40,610 --> 00:04:45,360
+Remember the rule: forward capacity is original capacity minus current flow.
+
+71
+00:04:45,810 --> 00:04:49,580
+Reverse capacity is the current flow, because that is what we can undo.
+
+72
+00:04:50,030 --> 00:04:53,700
+With both kinds of arrows available, we can now search for another path.
+
+73
+00:04:54,150 --> 00:04:57,080
+Now let us find a path that can carry more water to the tank.
+
+74
+00:04:57,530 --> 00:05:00,290
+Look at the green arrows from S to B and from B to T.
+
+75
+00:05:00,740 --> 00:05:02,980
+Their residual capacities are two and one.
+
+76
+00:05:03,430 --> 00:05:05,170
+Which of these numbers gives the bottleneck?
+
+77
+00:05:05,620 --> 00:05:09,470
+One is smaller than two, so we can send one extra unit along this path.
+
+78
+00:05:09,920 --> 00:05:12,470
+The flow on S to B increases from zero to one.
+
+79
+00:05:12,920 --> 00:05:15,410
+The flow on B to T increases from two to three.
+
+80
+00:05:15,860 --> 00:05:18,810
+Our total flow increases from two to three units per minute.
+
+81
+00:05:19,260 --> 00:05:22,260
+Look at the updated residual capacities along this path.
+
+82
+00:05:22,710 --> 00:05:25,380
+S to B now has two minus one, which equals one.
+
+83
+00:05:25,830 --> 00:05:30,080
+B to T has three minus three, which equals zero, so it is now full.
+
+84
+00:05:30,530 --> 00:05:34,140
+We have improved our plan, but another path may still be available.
+
+85
+00:05:34,590 --> 00:05:38,510
+This is the important part of our method, so look carefully at the purple arrow.
+
+86
+00:05:38,960 --> 00:05:42,500
+We can follow the path S to B, then B to A, then A to T.
+
+87
+00:05:42,950 --> 00:05:46,310
+Its three residual capacities are one, two, and two.
+
+88
+00:05:46,760 --> 00:05:49,560
+Your turn: find the smallest of these three numbers.
+
+89
+00:05:50,010 --> 00:05:57,010
+Your turn: how much extra flow can this path carry?
+
+90
+00:05:57,460 --> 00:06:01,560
+The smallest number is one, so we increase the total flow by one unit.
+
+91
+00:06:02,010 --> 00:06:05,140
+On S to B, the original flow increases from one to two.
+
+92
+00:06:05,590 --> 00:06:10,010
+On the reverse arc, we subtract one from two, leaving one unit on A to B.
+
+93
+00:06:10,460 --> 00:06:13,570
+On A to T, we add one to zero, giving one unit.
+
+94
+00:06:14,020 --> 00:06:18,190
+At A, two units arrive, and one plus one equals two units leaving.
+
+95
+00:06:18,640 --> 00:06:23,020
+At B, two plus one equals three units arriving, and three leave towards T.
+
+96
+00:06:23,470 --> 00:06:27,930
+Our total flow is four, and undoing one earlier choice has helped us send more water.
+
+97
+00:06:28,380 --> 00:06:32,230
+We have four units reaching T, but let us check whether we can send even more.
+
+98
+00:06:32,680 --> 00:06:37,130
+Look at S to A, where three minus two leaves one unit of residual capacity.
+
+99
+00:06:37,580 --> 00:06:40,480
+Look at A to T, where two minus one also leaves one.
+
+100
+00:06:40,930 --> 00:06:44,680
+Both arrows have residual capacity one, so their bottleneck is one.
+
+101
+00:06:45,130 --> 00:06:48,480
+We send one additional unit along S to A and A to T.
+
+102
+00:06:48,930 --> 00:06:51,930
+The original flow from S to A increases from two to three.
+
+103
+00:06:52,380 --> 00:06:55,350
+The original flow from A to T increases from one to two.
+
+104
+00:06:55,800 --> 00:06:58,920
+Our total flow increases from four to five units per minute.
+
+105
+00:06:59,370 --> 00:07:03,810
+At A, three units arrive, and one plus two equals three units leaving.
+
+106
+00:07:04,260 --> 00:07:08,450
+At B, one plus two equals three units arriving, and three units leave.
+
+107
+00:07:08,900 --> 00:07:14,110
+Every pipe respects its capacity, and both valves have equal arriving and leaving flows.
+
+108
+00:07:14,560 --> 00:07:18,530
+Now we have a valid flow of five, but is five really the largest possible?
+
+109
+00:07:18,980 --> 00:07:22,910
+To answer that question, we return to the residual network and start at S.
+
+110
+00:07:23,360 --> 00:07:27,310
+The pipe from S to A is carrying three units out of its capacity of three.
+
+111
+00:07:27,760 --> 00:07:31,970
+Three minus three equals zero, so no extra flow can move from S to A.
+
+112
+00:07:32,420 --> 00:07:35,850
+In the same way, the pipe from S to B has two minus two remaining.
+
+113
+00:07:36,300 --> 00:07:39,990
+That is also zero, so no extra flow can leave S in that direction.
+
+114
+00:07:40,440 --> 00:07:44,170
+Can we reach any other valve from S using a positive residual capacity?
+
+115
+00:07:44,620 --> 00:07:49,000
+No, we cannot, because neither outgoing arrow has any capacity remaining.
+
+116
+00:07:49,450 --> 00:07:53,080
+Let us draw a dividing line between S and the other three points.
+
+117
+00:07:53,530 --> 00:07:58,120
+This division is called a cut, because it separates the source S from the destination T.
+
+118
+00:07:58,570 --> 00:08:03,630
+On the left side, we have only S, and on the right, A, B, and T.
+
+119
+00:08:04,080 --> 00:08:06,660
+The residual network tells us where to place this cut.
+
+120
+00:08:07,110 --> 00:08:11,940
+Next, we use the original pipe capacities to prove that our flow cannot become larger.
+
+121
+00:08:12,390 --> 00:08:16,550
+Look at the gold dividing line, and notice the two original pipes that cross it.
+
+122
+00:08:17,000 --> 00:08:20,980
+The pipe from S to A has capacity three, and S to B has capacity two.
+
+123
+00:08:21,430 --> 00:08:23,700
+Why are these numbers important for our final answer?
+
+124
+00:08:24,150 --> 00:08:28,280
+Every unit reaching T must first cross this dividing line from the source side.
+
+125
+00:08:28,730 --> 00:08:32,000
+The two pipes together can carry at most three plus two units.
+
+126
+00:08:32,450 --> 00:08:36,299
+Three plus two equals five, so the capacity of this cut is five.
+
+127
+00:08:36,750 --> 00:08:40,309
+No valid flow can send more than five units per minute through this cut.
+
+128
+00:08:40,760 --> 00:08:44,300
+Now look at our actual flow, which is also five units per minute.
+
+129
+00:08:44,750 --> 00:08:48,240
+We have reached the upper limit, so no larger flow is possible.
+
+130
+00:08:48,690 --> 00:08:52,310
+Five is therefore the maximum flow, and our cut is a minimum cut.
+
+131
+00:08:52,760 --> 00:08:57,690
+Remember, any cut gives an upper limit, and a matching flow proves that limit is reached.
+
+132
+00:08:58,140 --> 00:09:02,110
+Let us understand why this rule also works when a cut is far away from the source.
+
+133
+00:09:02,560 --> 00:09:06,740
+Now let us use the same method in a different setting, with boxes instead of water.
+
+134
+00:09:07,190 --> 00:09:10,200
+Look at this warehouse, where we want to send boxes to a shop.
+
+135
+00:09:10,650 --> 00:09:15,690
+Boxes leave warehouse S, travel through stations C and D, and arrive at shop T.
+
+136
+00:09:16,140 --> 00:09:19,530
+Each road can carry only a certain number of boxes in one hour.
+
+137
+00:09:19,980 --> 00:09:24,000
+The road from S to C can carry four boxes, and S to D can carry two.
+
+138
+00:09:24,450 --> 00:09:27,550
+Look at the road from C to D, which can carry two boxes.
+
+139
+00:09:28,000 --> 00:09:31,920
+The road from C to T can carry two boxes, and D to T can carry one.
+
+140
+00:09:32,370 --> 00:09:35,010
+All roads are one-way, following the arrows on the screen.
+
+141
+00:09:35,460 --> 00:09:39,110
+Our goal is to deliver as many boxes as possible every hour.
+
+142
+00:09:39,560 --> 00:09:43,100
+We have six places available on the two roads leaving the warehouse.
+
+143
+00:09:43,550 --> 00:09:47,940
+But six available places at the warehouse do not guarantee six deliveries at the shop.
+
+144
+00:09:48,390 --> 00:09:52,230
+Let us follow complete paths and see how many boxes can really arrive.
+
+145
+00:09:52,680 --> 00:09:55,960
+First, let us try the path from S through C and D to T.
+
+146
+00:09:56,410 --> 00:09:59,010
+Look at the three road capacities along this path.
+
+147
+00:09:59,460 --> 00:10:03,500
+We have four, two, and one, so the smallest capacity is one.
+
+148
+00:10:03,950 --> 00:10:06,590
+The bottleneck allows us to send one box per hour.
+
+149
+00:10:07,040 --> 00:10:09,530
+Now every road on this path carries one box.
+
+150
+00:10:09,980 --> 00:10:14,170
+Let us calculate the remaining forward capacities before choosing another path.
+
+151
+00:10:14,620 --> 00:10:17,150
+On S to C, four minus one equals three.
+
+152
+00:10:17,600 --> 00:10:19,990
+On C to D, two minus one equals one.
+
+153
+00:10:20,440 --> 00:10:23,180
+On D to T, one minus one equals zero.
+
+154
+00:10:23,630 --> 00:10:27,440
+The unused roads S to D and C to T each still have capacity two.
+
+155
+00:10:27,890 --> 00:10:31,720
+We can deliver one box, but the road from D to T is already full.
+
+156
+00:10:32,170 --> 00:10:35,690
+To deliver more boxes, let us see whether we can change our first choice.
+
+157
+00:10:36,140 --> 00:10:39,390
+Look at the road from C to D, where we already send one box.
+
+158
+00:10:39,840 --> 00:10:44,130
+We could undo that one box, so the reverse arc from D to C has capacity one.
+
+159
+00:10:44,580 --> 00:10:48,630
+Now consider the path from S to D, back to C, and finally to T.
+
+160
+00:10:49,080 --> 00:10:54,610
+Your turn: its residual capacities are two, one, and two, so how much can we add?
+
+161
+00:10:55,060 --> 00:11:02,060
+Your turn: find the bottleneck of this path.
+
+162
+00:11:02,510 --> 00:11:06,380
+The smallest number is one, so we can increase our total flow by one.
+
+163
+00:11:06,830 --> 00:11:09,300
+The flow from S to D changes from zero to one.
+
+164
+00:11:09,750 --> 00:11:12,910
+The original flow from C to D decreases from one to zero.
+
+165
+00:11:13,360 --> 00:11:15,810
+The flow from C to T changes from zero to one.
+
+166
+00:11:16,260 --> 00:11:20,300
+Now one box travels through C to T, and another travels through D to T.
+
+167
+00:11:20,750 --> 00:11:25,570
+Both stations have one box arriving and one leaving, and our total delivery is two.
+
+168
+00:11:26,020 --> 00:11:30,530
+The reverse arc helped us rearrange our deliveries without breaking any road capacity.
+
+169
+00:11:30,980 --> 00:11:34,610
+We still have room on the road from S to C, so let us check that route.
+
+170
+00:11:35,060 --> 00:11:38,630
+Its residual capacity is four minus one, which equals three.
+
+171
+00:11:39,080 --> 00:11:42,300
+The road from C to T has two minus one, which equals one.
+
+172
+00:11:42,750 --> 00:11:46,640
+The smaller number is one, so this path can deliver one additional box.
+
+173
+00:11:47,090 --> 00:11:49,570
+We increase the flow from S to C from one to two.
+
+174
+00:11:50,020 --> 00:11:52,790
+We also increase the flow from C to T from one to two.
+
+175
+00:11:53,240 --> 00:11:56,600
+Our total delivery increases from two to three boxes per hour.
+
+176
+00:11:57,050 --> 00:12:01,630
+At C, two boxes arrive and two leave, so the station is balanced.
+
+177
+00:12:02,080 --> 00:12:06,800
+At D, one box arrives and one leaves, so this station is also balanced.
+
+178
+00:12:07,250 --> 00:12:10,900
+Notice that both roads leaving the warehouse still have unused capacity.
+
+179
+00:12:11,350 --> 00:12:15,240
+But unused capacity near the source does not mean we can reach the destination.
+
+180
+00:12:15,690 --> 00:12:19,760
+Now we examine the complete residual network to see where our deliveries are limited.
+
+181
+00:12:20,210 --> 00:12:24,800
+Look at the residual network, and let us follow every available direction starting from S.
+
+182
+00:12:25,250 --> 00:12:29,740
+We can reach C, because four minus two leaves two units of residual capacity.
+
+183
+00:12:30,190 --> 00:12:33,510
+We can also reach D, because two minus one leaves one unit.
+
+184
+00:12:33,960 --> 00:12:36,780
+But C to T has two minus two, which equals zero.
+
+185
+00:12:37,230 --> 00:12:40,520
+And D to T has one minus one, which also equals zero.
+
+186
+00:12:40,970 --> 00:12:45,030
+So we can reach S, C, and D, but we cannot reach T.
+
+187
+00:12:45,480 --> 00:12:49,450
+This time, our cut separates the shop from the warehouse and both stations.
+
+188
+00:12:49,900 --> 00:12:54,080
+Look at the original capacities crossing the cut towards T: two and one.
+
+189
+00:12:54,530 --> 00:12:58,030
+Two plus one equals three, so this cut has capacity three.
+
+190
+00:12:58,480 --> 00:13:03,400
+Our actual delivery is three, and the cut proves that no larger delivery is possible.
+
+191
+00:13:03,850 --> 00:13:07,500
+Notice the difference: our water example was limited near the pump.
+
+192
+00:13:07,950 --> 00:13:12,560
+Here, the limitation is near the shop, but the same rule proves the maximum flow.
+
+193
+00:13:13,010 --> 00:13:17,010
+Let us finish by remembering how we found the maximum flow in both networks.
+
+194
+00:13:17,460 --> 00:13:22,560
+First, find a path from the source to the destination using positive residual capacities.
+
+195
+00:13:23,010 --> 00:13:28,160
+Find its smallest residual capacity, because this bottleneck tells us how much flow we can add.
+
+196
+00:13:28,610 --> 00:13:34,320
+Increase the original flow on forward arcs, and decrease the original flow when using reverse arcs.
+
+197
+00:13:34,770 --> 00:13:38,710
+Then calculate the new residual capacities and search for another path.
+
+198
+00:13:39,160 --> 00:13:44,390
+Remember, a reverse arc allows us to improve an earlier choice instead of keeping it forever.
+
+199
+00:13:44,840 --> 00:13:49,840
+When no residual path reaches the destination, find all points still reachable from the source.
+
+200
+00:13:50,290 --> 00:13:54,440
+Place those points on one side of the cut, and all other points on the other side.
+
+201
+00:13:54,890 --> 00:13:59,990
+Add the original capacities of arrows crossing from the source side towards the destination side.
+
+202
+00:14:00,440 --> 00:14:08,030
+Careful: cut capacity uses original capacities, not residual capacities, and excludes arrows crossing in the opposite direction.
+
+203
+00:14:08,480 --> 00:14:13,940
+A flow equal to its cut capacity proves both answers are best: maximum flow and minimum cut.
+
+204
+00:14:14,390 --> 00:14:18,280
+To practise this yourself, open the application with the link in the description.

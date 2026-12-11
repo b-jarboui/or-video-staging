@@ -1,0 +1,967 @@
+1
+00:00:00,800 --> 00:00:05,820
+Imagine that you own a small bakery. A customer asks for a ten-kilogram sack of flour.
+
+2
+00:00:06,270 --> 00:00:14,260
+This is part 3 of the series: from a decision to a linear program. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:14,710 --> 00:00:18,150
+Today we will fill this sack together, in the cheapest possible way.
+
+4
+00:00:18,600 --> 00:00:23,220
+First we look at the flours. Then we write the rules. Then we find the best blend.
+
+5
+00:00:23,670 --> 00:00:27,710
+Your shop has two types of flour. They differ in protein and in price.
+
+6
+00:00:28,160 --> 00:00:32,610
+Protein is one part of the flour. Bakers need it for good, strong bread.
+
+7
+00:00:33,060 --> 00:00:37,700
+Look at the blue container. This is Flour A. It contains ten percent protein.
+
+8
+00:00:38,150 --> 00:00:43,170
+Now look at the orange container. This is Flour B. It contains thirty percent protein.
+
+9
+00:00:43,620 --> 00:00:47,380
+See the price cards. Flour A costs two coins per kilogram.
+
+10
+00:00:47,830 --> 00:00:52,510
+Flour B costs four coins per kilogram. So Flour B is twice as expensive.
+
+11
+00:00:52,960 --> 00:00:58,260
+Which flour has more protein? Flour B, three times more. But it also costs more.
+
+12
+00:00:58,710 --> 00:01:00,610
+Now look at the order card above the scale.
+
+13
+00:01:01,060 --> 00:01:04,709
+The customer wants at least eighteen percent protein in the finished sack.
+
+14
+00:01:05,160 --> 00:01:08,850
+At least means eighteen percent or more. Less is not allowed.
+
+15
+00:01:09,300 --> 00:01:12,480
+And you, the owner, want to spend as little money as possible.
+
+16
+00:01:12,930 --> 00:01:16,510
+So we have one goal, the lowest cost, and some rules to follow.
+
+17
+00:01:16,960 --> 00:01:20,410
+We must decide how many kilograms of each flour to put in the sack.
+
+18
+00:01:20,860 --> 00:01:23,390
+This kind of problem is called linear programming.
+
+19
+00:01:23,840 --> 00:01:27,530
+Linear programming finds the best choice while we follow certain rules.
+
+20
+00:01:27,980 --> 00:01:32,780
+Here, the best choice means the lowest cost. Our rules are about weight and protein.
+
+21
+00:01:33,230 --> 00:01:36,610
+Why do we need names? Because the two amounts are not known yet.
+
+22
+00:01:37,060 --> 00:01:40,180
+Let the letter x stand for the weight of Flour A, in kilograms.
+
+23
+00:01:40,630 --> 00:01:44,700
+In the same way, let the letter y stand for the weight of Flour B, in kilograms.
+
+24
+00:01:45,150 --> 00:01:49,210
+See the x beside the blue container, and the y beside the orange container.
+
+25
+00:01:49,660 --> 00:01:52,190
+Our job is to find good numbers for x and y.
+
+26
+00:01:52,640 --> 00:01:58,090
+Now a question. Can x be minus two? No. A negative weight of flour makes no sense.
+
+27
+00:01:58,540 --> 00:02:02,450
+So x must be zero or more. And y must be zero or more.
+
+28
+00:02:02,900 --> 00:02:06,690
+Next, the weight. The sack must weigh exactly ten kilograms.
+
+29
+00:02:07,140 --> 00:02:11,410
+So the two weights together must equal ten. We write: x plus y equals ten.
+
+30
+00:02:11,860 --> 00:02:14,200
+Let us try two blends. Look at the scale.
+
+31
+00:02:14,650 --> 00:02:20,710
+Seven kilograms of A plus three kilograms of B. Seven plus three is ten. The sack is full.
+
+32
+00:02:21,160 --> 00:02:26,470
+Now five kilograms of A plus five kilograms of B. Five plus five is also ten.
+
+33
+00:02:26,920 --> 00:02:30,860
+Both blends fill the sack. But are they good enough? We do not know yet.
+
+34
+00:02:31,310 --> 00:02:33,590
+We still need to check their protein and their cost.
+
+35
+00:02:34,040 --> 00:02:39,480
+Before we go on, ask yourself: do eight kilograms of A and three of B fill the sack?
+
+36
+00:02:39,930 --> 00:02:44,460
+The answer is no. Eight plus three is eleven, one kilogram too much.
+
+37
+00:02:44,910 --> 00:02:49,410
+So, remember: x plus y equals ten, and x and y are zero or more.
+
+38
+00:02:49,860 --> 00:02:52,960
+Next, we learn how much protein each flour really gives.
+
+39
+00:02:53,410 --> 00:02:57,160
+Here is a small trap. The weight of flour is not the weight of protein.
+
+40
+00:02:57,610 --> 00:03:02,320
+Why does this matter? Because the customer's rule is about protein, not about flour.
+
+41
+00:03:02,770 --> 00:03:05,370
+Look at three kilograms of Flour A on this scale.
+
+42
+00:03:05,820 --> 00:03:09,350
+Its protein is shown in a darker blue. The rest is pale blue.
+
+43
+00:03:09,800 --> 00:03:13,410
+Flour A contains ten percent protein. What does ten percent mean?
+
+44
+00:03:13,860 --> 00:03:17,000
+It means ten parts out of every one hundred parts are protein.
+
+45
+00:03:17,450 --> 00:03:21,700
+See the block. It has one hundred small squares, and ten of them are dark blue.
+
+46
+00:03:22,150 --> 00:03:27,230
+To calculate with ten percent, we divide ten by one hundred. This gives zero point one.
+
+47
+00:03:27,680 --> 00:03:30,700
+Now we multiply three kilograms by zero point one.
+
+48
+00:03:31,150 --> 00:03:36,960
+Three times zero point one is zero point three. So we get zero point three kilograms of protein.
+
+49
+00:03:37,410 --> 00:03:42,990
+The rest is other material. Three minus zero point three equals two point seven kilograms.
+
+50
+00:03:43,440 --> 00:03:48,570
+Let us check the total. Zero point three plus two point seven equals three kilograms.
+
+51
+00:03:49,020 --> 00:03:53,840
+So three kilograms of Flour A hold only zero point three kilograms of protein.
+
+52
+00:03:54,290 --> 00:03:58,550
+The protein is part of the flour. It is not an extra weight added to the flour.
+
+53
+00:03:59,000 --> 00:04:02,480
+In the same way, let us place three kilograms of Flour B on the scale.
+
+54
+00:04:02,930 --> 00:04:08,400
+Flour B contains thirty percent protein. Thirty divided by one hundred gives zero point three.
+
+55
+00:04:08,850 --> 00:04:12,980
+Three times zero point three equals zero point nine kilograms of protein.
+
+56
+00:04:13,430 --> 00:04:18,430
+The other material weighs three minus zero point nine. That is two point one kilograms.
+
+57
+00:04:18,880 --> 00:04:24,350
+Again, we check the total. Zero point nine plus two point one equals three kilograms.
+
+58
+00:04:24,800 --> 00:04:28,810
+Now look at the two blocks side by side. Both weigh three kilograms.
+
+59
+00:04:29,260 --> 00:04:34,800
+But the orange block has zero point nine of protein. The blue block has only zero point three.
+
+60
+00:04:35,250 --> 00:04:41,090
+Zero point nine is three times zero point three. So Flour B gives three times as much protein.
+
+61
+00:04:41,540 --> 00:04:46,220
+This is why we mix. Flour B gives protein, but Flour A is cheaper.
+
+62
+00:04:46,670 --> 00:04:50,010
+A good blend uses just enough of B, and fills the rest with A.
+
+63
+00:04:50,460 --> 00:04:55,330
+Your turn. How much protein is in five kilograms of Flour B? Take a pen.
+
+64
+00:04:55,780 --> 00:05:02,780
+Your turn: multiply five by zero point three on paper.
+
+65
+00:05:03,230 --> 00:05:08,350
+Let us check together. Flour B is thirty percent protein, so we use zero point three.
+
+66
+00:05:08,800 --> 00:05:11,600
+Five times zero point three is one point five.
+
+67
+00:05:12,050 --> 00:05:16,400
+So five kilograms of Flour B hold one point five kilograms of protein.
+
+68
+00:05:16,850 --> 00:05:18,930
+Now we write the same idea with letters.
+
+69
+00:05:19,380 --> 00:05:24,080
+For x kilograms of Flour A, the protein weight is zero point one times x.
+
+70
+00:05:24,530 --> 00:05:29,100
+For y kilograms of Flour B, the protein weight is zero point three times y.
+
+71
+00:05:29,550 --> 00:05:32,470
+See the two formulas, one blue and one orange.
+
+72
+00:05:32,920 --> 00:05:36,220
+We add these two protein weights to find the protein in the whole sack.
+
+73
+00:05:36,670 --> 00:05:41,020
+So, remember: protein weight equals flour weight times the protein share.
+
+74
+00:05:41,470 --> 00:05:46,060
+In other words, multiply the kilograms by the percent, divided by one hundred.
+
+75
+00:05:46,510 --> 00:05:49,920
+Next, we use this idea to meet the customer's protein rule.
+
+76
+00:05:50,370 --> 00:05:54,350
+Now we know how to find the protein weight. Let us return to the customer's order.
+
+77
+00:05:54,800 --> 00:05:59,540
+The sack must contain at least eighteen percent protein. What does that mean in kilograms?
+
+78
+00:05:59,990 --> 00:06:05,250
+Eighteen divided by one hundred is zero point one eight. This is the share of protein we need.
+
+79
+00:06:05,700 --> 00:06:10,820
+Our sack weighs ten kilograms. Ten times zero point one eight equals one point eight.
+
+80
+00:06:11,270 --> 00:06:15,320
+So the finished sack must hold at least one point eight kilograms of protein.
+
+81
+00:06:15,770 --> 00:06:19,700
+Look at the protein scale. See the green mark at one point eight kilograms?
+
+82
+00:06:20,150 --> 00:06:23,070
+This green mark is the smallest protein weight we accept.
+
+83
+00:06:23,520 --> 00:06:27,590
+Our total protein is zero point one x, plus zero point three y.
+
+84
+00:06:28,040 --> 00:06:30,880
+This total must be at least one point eight kilograms.
+
+85
+00:06:31,330 --> 00:06:33,770
+We can also write this rule with the full sack weight.
+
+86
+00:06:34,220 --> 00:06:37,640
+On the left, zero point one x plus zero point three y.
+
+87
+00:06:38,090 --> 00:06:41,870
+On the right, zero point one eight times the quantity x plus y.
+
+88
+00:06:42,320 --> 00:06:44,660
+The left side must be at least the right side.
+
+89
+00:06:45,110 --> 00:06:50,340
+Why x plus y? Because x plus y is the whole sack. It equals ten kilograms.
+
+90
+00:06:50,790 --> 00:06:56,080
+And zero point one eight times ten is again one point eight. So both forms say the same thing.
+
+91
+00:06:56,530 --> 00:06:59,620
+Careful: many people make a mistake with percentages here.
+
+92
+00:07:00,070 --> 00:07:03,570
+They take ten percent and thirty percent, and simply average them.
+
+93
+00:07:04,020 --> 00:07:08,230
+Ten plus thirty is forty. Forty divided by two is twenty percent.
+
+94
+00:07:08,680 --> 00:07:11,950
+But twenty percent is right only when the two flour weights are equal.
+
+95
+00:07:12,400 --> 00:07:15,970
+Let us test eight kilograms of A and two kilograms of B.
+
+96
+00:07:16,420 --> 00:07:22,500
+Eight times zero point one is zero point eight. Two times zero point three is zero point six.
+
+97
+00:07:22,950 --> 00:07:28,350
+Together that is one point four kilograms. And one point four out of ten is fourteen percent.
+
+98
+00:07:28,800 --> 00:07:32,840
+Fourteen percent, not twenty. So the simple average is wrong here.
+
+99
+00:07:33,290 --> 00:07:37,240
+So we always work with kilograms of protein, never with a simple average.
+
+100
+00:07:37,690 --> 00:07:41,220
+Now a question: how little of the expensive Flour B can we use?
+
+101
+00:07:41,670 --> 00:07:44,750
+This is the important part of the lesson. Let us go slowly.
+
+102
+00:07:45,200 --> 00:07:49,860
+We start with the cheapest sack: ten kilograms of Flour A, and no Flour B.
+
+103
+00:07:50,310 --> 00:07:53,560
+Ten times zero point one equals one kilogram of protein.
+
+104
+00:07:54,010 --> 00:07:59,100
+We need one point eight. One point eight minus one leaves zero point eight kilograms missing.
+
+105
+00:07:59,550 --> 00:08:03,000
+So we must add protein, but keep the sack at ten kilograms.
+
+106
+00:08:03,450 --> 00:08:08,200
+Here is the trick. We swap one kilogram of Flour A for one kilogram of Flour B.
+
+107
+00:08:08,650 --> 00:08:13,510
+Look at the scale. The sack still weighs ten kilograms. But the protein goes up.
+
+108
+00:08:13,960 --> 00:08:18,950
+By how much? We lose zero point one of protein, and we gain zero point three.
+
+109
+00:08:19,400 --> 00:08:25,810
+Zero point three minus zero point one is zero point two. So each swap adds zero point two kilograms.
+
+110
+00:08:26,260 --> 00:08:31,570
+After one swap, we have one point two kilograms. After two swaps, one point four.
+
+111
+00:08:32,020 --> 00:08:36,990
+After three swaps, one point six. After four swaps, we reach one point eight.
+
+112
+00:08:37,440 --> 00:08:40,490
+See the scale touch the green mark after the fourth orange block.
+
+113
+00:08:40,940 --> 00:08:46,310
+We can also calculate this directly. Zero point eight divided by zero point two equals four.
+
+114
+00:08:46,760 --> 00:08:49,150
+So we need at least four kilograms of Flour B.
+
+115
+00:08:49,600 --> 00:08:55,230
+Your turn. Check the blend seven kilograms of A and three of B. Is there enough protein?
+
+116
+00:08:55,680 --> 00:09:02,680
+Your turn: work out zero point one times seven, plus zero point three times three.
+
+117
+00:09:03,130 --> 00:09:07,250
+Let us check together. Seven times zero point one is zero point seven.
+
+118
+00:09:07,700 --> 00:09:10,470
+Three times zero point three is zero point nine.
+
+119
+00:09:10,920 --> 00:09:15,700
+Zero point seven plus zero point nine equals one point six kilograms of protein.
+
+120
+00:09:16,150 --> 00:09:20,180
+Is one point six at least one point eight? No. It is too low.
+
+121
+00:09:20,630 --> 00:09:23,650
+So seven of A and three of B fails the protein rule.
+
+122
+00:09:24,100 --> 00:09:28,760
+So, remember: four kilograms of B is the smallest amount that gives enough protein.
+
+123
+00:09:29,210 --> 00:09:33,700
+In other words, three kilograms of B is not enough, but four kilograms is.
+
+124
+00:09:34,150 --> 00:09:36,940
+Next, we compare the cost of the blends that pass.
+
+125
+00:09:37,390 --> 00:09:41,990
+We need at least four kilograms of Flour B. But many blends still pass this rule.
+
+126
+00:09:42,440 --> 00:09:46,590
+Five of B, six of B, even ten of B. Which one is the cheapest?
+
+127
+00:09:47,040 --> 00:09:50,310
+To see all the choices at once, let us put the blends on a graph.
+
+128
+00:09:50,760 --> 00:09:57,330
+Look at the axes. Across, we have kilograms of Flour A. Up, we have kilograms of Flour B.
+
+129
+00:09:57,780 --> 00:10:02,970
+Now look at the blue diagonal line. It joins ten on the up axis and ten on the across axis.
+
+130
+00:10:03,420 --> 00:10:07,130
+Every point on this line is a blend that weighs exactly ten kilograms.
+
+131
+00:10:07,580 --> 00:10:12,690
+For example, the point seven, three means seven kilograms of A and three of B.
+
+132
+00:10:13,140 --> 00:10:16,380
+We checked this blend a moment ago. Its protein was too low.
+
+133
+00:10:16,830 --> 00:10:18,440
+So we mark it with a red cross.
+
+134
+00:10:18,890 --> 00:10:24,670
+The point six, four means six kilograms of A and four of B. It meets the protein rule.
+
+135
+00:10:25,120 --> 00:10:29,000
+See the green part of the line, from six, four up to zero, ten.
+
+136
+00:10:29,450 --> 00:10:32,900
+The green part shows every ten-kilogram blend with enough protein.
+
+137
+00:10:33,350 --> 00:10:35,510
+Only points on this green part are allowed.
+
+138
+00:10:35,960 --> 00:10:39,870
+Why not points away from the line? Because they do not weigh ten kilograms.
+
+139
+00:10:40,320 --> 00:10:44,040
+Enough protein is only half the job. Now we compare the prices.
+
+140
+00:10:44,490 --> 00:10:49,380
+Flour A costs two coins per kilogram. Flour B costs four coins per kilogram.
+
+141
+00:10:49,830 --> 00:10:53,160
+So the total cost is two times x, plus four times y.
+
+142
+00:10:53,610 --> 00:10:56,440
+We write: C equals two x plus four y.
+
+143
+00:10:56,890 --> 00:11:00,260
+This calculation has a name. We call it the objective function.
+
+144
+00:11:00,710 --> 00:11:05,020
+Objective means goal. Here our goal is to make this cost as small as possible.
+
+145
+00:11:05,470 --> 00:11:08,530
+Now let us walk along the green line, one swap at a time.
+
+146
+00:11:08,980 --> 00:11:12,980
+Each swap takes out one kilogram of A, and puts in one kilogram of B.
+
+147
+00:11:13,430 --> 00:11:17,470
+We save two coins on Flour A. But we pay four coins for Flour B.
+
+148
+00:11:17,920 --> 00:11:21,870
+Four minus two equals two. So each swap adds two coins to the cost.
+
+149
+00:11:22,320 --> 00:11:26,530
+So more Flour B means a higher cost. Going up the green line costs more.
+
+150
+00:11:26,980 --> 00:11:30,200
+So we want the smallest amount of B that still meets the protein rule.
+
+151
+00:11:30,650 --> 00:11:35,470
+That amount is four kilograms. Ten minus four leaves six kilograms of Flour A.
+
+152
+00:11:35,920 --> 00:11:37,840
+Look at the gold point at six, four.
+
+153
+00:11:38,290 --> 00:11:43,610
+Now we calculate its price. Six kilograms of A at two coins each is twelve coins.
+
+154
+00:11:44,060 --> 00:11:48,560
+Four kilograms of B at four coins each is four times four, sixteen coins.
+
+155
+00:11:49,010 --> 00:11:51,420
+Twelve plus sixteen equals twenty-eight coins.
+
+156
+00:11:51,870 --> 00:11:54,590
+So the blend six and four costs twenty-eight coins.
+
+157
+00:11:55,040 --> 00:11:59,650
+Let us compare it with another good blend: five kilograms of A and five of B.
+
+158
+00:12:00,100 --> 00:12:05,270
+First its protein. Five times zero point one, plus five times zero point three.
+
+159
+00:12:05,720 --> 00:12:10,180
+That is zero point five plus one point five, or two kilograms of protein.
+
+160
+00:12:10,630 --> 00:12:15,880
+Two divided by ten, times one hundred, gives twenty percent. So it has enough protein.
+
+161
+00:12:16,330 --> 00:12:20,530
+Your turn. What does the blend five and five cost? Use the cost rule.
+
+162
+00:12:20,980 --> 00:12:27,980
+Your turn: work out two times five, plus four times five.
+
+163
+00:12:28,430 --> 00:12:32,280
+Let us check together. Two times five is ten coins for Flour A.
+
+164
+00:12:32,730 --> 00:12:35,150
+Four times five is twenty coins for Flour B.
+
+165
+00:12:35,600 --> 00:12:37,680
+Ten plus twenty equals thirty coins.
+
+166
+00:12:38,130 --> 00:12:42,570
+Which is cheaper, thirty or twenty-eight? Twenty-eight, by two coins.
+
+167
+00:12:43,020 --> 00:12:46,560
+That fits what we found: one more kilogram of B adds two coins.
+
+168
+00:12:47,010 --> 00:12:49,780
+Any blend higher on the green line would cost even more.
+
+169
+00:12:50,230 --> 00:12:54,850
+So the cheapest good blend is six kilograms of A and four kilograms of B.
+
+170
+00:12:55,300 --> 00:12:59,820
+Let us read it again: six kilograms of A, four of B, twenty-eight coins.
+
+171
+00:13:00,270 --> 00:13:04,440
+So, remember: the cheapest blend uses just enough of the expensive flour.
+
+172
+00:13:04,890 --> 00:13:08,510
+Next, we check this answer carefully. Then we try a new product.
+
+173
+00:13:08,960 --> 00:13:14,170
+Before we accept an answer, we always check it. Why? A small error can cost money.
+
+174
+00:13:14,620 --> 00:13:18,260
+We check three things: the weight, the protein and the price.
+
+175
+00:13:18,710 --> 00:13:23,170
+Our blend uses six kilograms of Flour A and four kilograms of Flour B.
+
+176
+00:13:23,620 --> 00:13:28,820
+First, the weight. Six plus four equals ten kilograms. The weight is correct.
+
+177
+00:13:29,270 --> 00:13:34,590
+Second, the protein. Six times zero point one equals zero point six kilograms.
+
+178
+00:13:35,040 --> 00:13:38,340
+Four times zero point three equals one point two kilograms.
+
+179
+00:13:38,790 --> 00:13:43,220
+Zero point six plus one point two equals one point eight kilograms of protein.
+
+180
+00:13:43,670 --> 00:13:48,520
+To find the percentage, divide one point eight by ten. This gives zero point one eight.
+
+181
+00:13:48,970 --> 00:13:53,810
+Multiply by one hundred, and we get eighteen percent. The protein rule is met.
+
+182
+00:13:54,260 --> 00:13:59,680
+Notice: it is exactly eighteen percent. At least eighteen allows exactly eighteen.
+
+183
+00:14:00,130 --> 00:14:05,930
+Third, the price. Six times two is twelve coins. Four times four is sixteen coins.
+
+184
+00:14:06,380 --> 00:14:10,010
+Twelve plus sixteen is twenty-eight coins. Every check passes.
+
+185
+00:14:10,460 --> 00:14:15,690
+So you put six kilograms of A and four of B in the sack. It costs twenty-eight coins.
+
+186
+00:14:16,140 --> 00:14:19,850
+Now let us use the same method for a different product: a snack mix.
+
+187
+00:14:20,300 --> 00:14:24,510
+First, let us meet this new case from the start. Look at this small snack shop.
+
+188
+00:14:24,960 --> 00:14:29,100
+A customer comes in. She wants one bag of snack mix for a family party.
+
+189
+00:14:29,550 --> 00:14:34,890
+Imagine making five kilograms of snack mix. It must contain at least twenty-eight percent nuts.
+
+190
+00:14:35,340 --> 00:14:38,980
+At least means twenty-eight percent or more. Less is not allowed.
+
+191
+00:14:39,430 --> 00:14:42,880
+Why nuts? Nuts are the part of the mix that customers like most.
+
+192
+00:14:43,330 --> 00:14:48,480
+Look at the two containers. Mix A contains twenty percent nuts and costs one coin per kilogram.
+
+193
+00:14:48,930 --> 00:14:52,710
+Mix B contains forty percent nuts and costs three coins per kilogram.
+
+194
+00:14:53,160 --> 00:14:59,080
+Which mix is cheaper? Mix A. Which has more nuts? Mix B. Just like the two flours.
+
+195
+00:14:59,530 --> 00:15:02,890
+So the question is the same: how much of each, for the lowest cost?
+
+196
+00:15:03,340 --> 00:15:08,150
+So this case has one goal, the lowest cost, and two limits: the weight and the nuts.
+
+197
+00:15:08,600 --> 00:15:13,570
+Before we calculate, let us build its model, step by step, as we did for the flour.
+
+198
+00:15:14,020 --> 00:15:17,630
+What do we decide? How many kilograms of each mix go into the bag.
+
+199
+00:15:18,080 --> 00:15:21,200
+These amounts are not known yet. So we give each one a letter.
+
+200
+00:15:21,650 --> 00:15:25,590
+Let x be the kilograms of Mix A. Let y be the kilograms of Mix B.
+
+201
+00:15:26,040 --> 00:15:30,090
+See the x beside the blue container, and the y beside the orange container.
+
+202
+00:15:30,540 --> 00:15:36,000
+A negative weight makes no sense. So x is zero or more, and y is zero or more.
+
+203
+00:15:36,450 --> 00:15:41,970
+Now the goal. Mix A costs one coin per kilogram. Mix B costs three coins per kilogram.
+
+204
+00:15:42,420 --> 00:15:45,380
+So the cost is one times x, plus three times y.
+
+205
+00:15:45,830 --> 00:15:50,800
+We write: C equals x plus three y. We want this cost as small as possible.
+
+206
+00:15:51,250 --> 00:15:55,430
+Next, the weight limit. The bag must weigh exactly five kilograms.
+
+207
+00:15:55,880 --> 00:16:00,510
+So the two weights together must equal five. We write: x plus y equals five.
+
+208
+00:16:00,960 --> 00:16:05,010
+The last limit is about nuts. It works like the protein rule for the flour.
+
+209
+00:16:05,460 --> 00:16:11,460
+Twenty percent is zero point two. So x kilograms of Mix A hold zero point two x of nuts.
+
+210
+00:16:11,910 --> 00:16:17,710
+Forty percent is zero point four. So y kilograms of Mix B hold zero point four y of nuts.
+
+211
+00:16:18,160 --> 00:16:22,810
+Together, the nuts must reach twenty-eight percent of the bag. How many kilograms is that?
+
+212
+00:16:23,260 --> 00:16:28,250
+First, the nuts we need. Twenty-eight divided by one hundred is zero point two eight.
+
+213
+00:16:28,700 --> 00:16:33,460
+Your turn. How many kilograms of nuts must five kilograms of snack mix contain?
+
+214
+00:16:33,910 --> 00:16:40,910
+Your turn: multiply five by zero point two eight.
+
+215
+00:16:41,360 --> 00:16:45,850
+Let us check together. Five times zero point two eight equals one point four.
+
+216
+00:16:46,300 --> 00:16:49,970
+So the container must hold at least one point four kilograms of nuts.
+
+217
+00:16:50,420 --> 00:16:55,880
+So the nut rule is: zero point two x plus zero point four y is at least one point four.
+
+218
+00:16:56,330 --> 00:16:59,670
+Let us read the whole model. Minimize x plus three y.
+
+219
+00:17:00,120 --> 00:17:04,660
+The rules: x plus y equals five, the nut rule, and no negative amounts.
+
+220
+00:17:05,109 --> 00:17:07,780
+Now the case is ready. Now we start solving it.
+
+221
+00:17:08,230 --> 00:17:12,119
+Now, in the same way, we start with five kilograms of the cheaper Mix A.
+
+222
+00:17:12,569 --> 00:17:18,670
+Twenty divided by one hundred is zero point two. Five times zero point two is one kilogram of nuts.
+
+223
+00:17:19,119 --> 00:17:24,319
+We need one point four. One point four minus one leaves zero point four kilograms missing.
+
+224
+00:17:24,770 --> 00:17:30,390
+Now we swap. Each kilogram moved from A to B changes zero point two into zero point four.
+
+225
+00:17:30,840 --> 00:17:37,600
+Zero point four minus zero point two is zero point two. So each swap adds zero point two kilograms of nuts.
+
+226
+00:17:38,050 --> 00:17:42,520
+Divide the missing zero point four by zero point two. The answer is two.
+
+227
+00:17:42,970 --> 00:17:46,540
+So we need two swaps. That means two kilograms of Mix B.
+
+228
+00:17:46,990 --> 00:17:49,880
+And five minus two leaves three kilograms of Mix A.
+
+229
+00:17:50,330 --> 00:17:54,700
+Let us check the nuts. Three times zero point two is zero point six.
+
+230
+00:17:55,150 --> 00:17:57,820
+Two times zero point four is zero point eight.
+
+231
+00:17:58,270 --> 00:18:03,920
+Zero point six plus zero point eight equals one point four kilograms. The nut rule is met.
+
+232
+00:18:04,370 --> 00:18:09,540
+Now the cost. Three times one is three coins. Two times three is six coins.
+
+233
+00:18:09,990 --> 00:18:12,070
+Three plus six equals nine coins.
+
+234
+00:18:12,520 --> 00:18:17,600
+So the cheapest good snack mix is three kilograms of A and two of B, for nine coins.
+
+235
+00:18:18,050 --> 00:18:19,690
+Now let us recap the whole lesson.
+
+236
+00:18:20,140 --> 00:18:22,680
+In both examples, the idea is the same.
+
+237
+00:18:23,130 --> 00:18:26,670
+Start with the cheaper ingredient. Then add just enough of the richer one.
+
+238
+00:18:27,120 --> 00:18:31,550
+In other words: use the expensive ingredient only as much as the rule needs.
+
+239
+00:18:32,000 --> 00:18:35,470
+Name the amounts. Write the rules. Find what is missing.
+
+240
+00:18:35,920 --> 00:18:39,440
+Then find the lowest cost. And at the end, check every rule.
+
+241
+00:18:39,890 --> 00:18:43,870
+That is the heart of linear programming: the best choice that respects every rule.
+
+242
+00:18:44,320 --> 00:18:48,210
+To practise this yourself, open the application with the link in the description.

@@ -1,0 +1,1531 @@
+1
+00:00:00,800 --> 00:00:02,580
+Imagine that you own a small bakery.
+
+2
+00:00:03,030 --> 00:00:06,640
+Today we will find the best daily plan for it, using only a picture.
+
+3
+00:00:07,090 --> 00:00:11,860
+First we draw the plans. Then we draw the limits. Then we find the best plan.
+
+4
+00:00:12,310 --> 00:00:16,800
+Every day, the bakery makes two products: standard trays and rich trays.
+
+5
+00:00:17,250 --> 00:00:22,370
+Look at the cards. The blue card is for standard trays, the orange card for rich trays.
+
+6
+00:00:22,820 --> 00:00:27,110
+Each standard tray earns three coins. Each rich tray earns two coins.
+
+7
+00:00:27,560 --> 00:00:30,820
+Which one earns more? The standard tray, by one coin.
+
+8
+00:00:31,270 --> 00:00:35,180
+So why not make only standard trays? Because the bakery has limits.
+
+9
+00:00:35,630 --> 00:00:38,990
+The ingredients and the mixer limit how many trays we can make.
+
+10
+00:00:39,440 --> 00:00:42,540
+We will meet each limit, one at a time, in the next steps.
+
+11
+00:00:42,990 --> 00:00:46,150
+Our goal: find the daily plan that earns the most coins.
+
+12
+00:00:46,600 --> 00:00:49,850
+Now let us turn a plan into a picture. Look at this graph.
+
+13
+00:00:50,300 --> 00:00:52,770
+Across the bottom, we count standard trays.
+
+14
+00:00:53,220 --> 00:00:55,240
+Up the side, we count rich trays.
+
+15
+00:00:55,690 --> 00:00:59,980
+We call the number of standard trays x. We call the number of rich trays y.
+
+16
+00:01:00,430 --> 00:01:02,620
+So x goes across, and y goes up.
+
+17
+00:01:03,070 --> 00:01:06,640
+Let us place one plan: two standard trays and one rich tray.
+
+18
+00:01:07,090 --> 00:01:09,590
+Start at zero, at the bottom left of the graph.
+
+19
+00:01:10,040 --> 00:01:12,550
+Move two steps right, for two standard trays.
+
+20
+00:01:13,000 --> 00:01:15,090
+Then move one step up, for one rich tray.
+
+21
+00:01:15,540 --> 00:01:20,340
+See the glowing point? We write it as two, one, with two numbers inside brackets.
+
+22
+00:01:20,790 --> 00:01:24,620
+The first number is always x. The second number is always y.
+
+23
+00:01:25,070 --> 00:01:28,460
+So this point means: two standard trays and one rich tray.
+
+24
+00:01:28,910 --> 00:01:33,260
+Before we go on, ask yourself: what plan is the point one, two?
+
+25
+00:01:33,710 --> 00:01:39,200
+The answer: one standard tray and two rich trays. One step right, two steps up.
+
+26
+00:01:39,650 --> 00:01:42,320
+So every point on the graph is a different daily plan.
+
+27
+00:01:42,770 --> 00:01:46,820
+Remember: a point is a plan. Across is x, up is y.
+
+28
+00:01:47,270 --> 00:01:51,970
+But not every point is a plan we can really make. Next, we draw our first limit.
+
+29
+00:01:52,420 --> 00:01:56,500
+Why do we need limits on the graph? Because some points are plans we cannot make.
+
+30
+00:01:56,950 --> 00:02:00,820
+Look at our bakery mixer. It can prepare at most five trays each day.
+
+31
+00:02:01,270 --> 00:02:05,430
+A standard tray takes one space. A rich tray also takes one space.
+
+32
+00:02:05,880 --> 00:02:09,240
+So the mixer counts all trays together, standard and rich.
+
+33
+00:02:09,690 --> 00:02:12,150
+Let us find the plans that fill the mixer exactly.
+
+34
+00:02:12,600 --> 00:02:15,260
+First, imagine making only standard trays.
+
+35
+00:02:15,710 --> 00:02:18,910
+Then we can make five standard trays and zero rich trays.
+
+36
+00:02:19,360 --> 00:02:24,420
+On the graph, that is the point five, zero. Five steps right, no steps up.
+
+37
+00:02:24,870 --> 00:02:26,930
+Now imagine making only rich trays.
+
+38
+00:02:27,380 --> 00:02:30,460
+Then we make zero standard trays and five rich trays.
+
+39
+00:02:30,910 --> 00:02:35,160
+That is the point zero, five. No steps right, five steps up.
+
+40
+00:02:35,610 --> 00:02:39,240
+Now connect these two points with a straight line. Look at the purple line.
+
+41
+00:02:39,690 --> 00:02:42,680
+Every point on this line uses exactly five trays.
+
+42
+00:02:43,130 --> 00:02:47,320
+Let us check one point in the middle: three standard trays and two rich trays.
+
+43
+00:02:47,770 --> 00:02:51,620
+Three plus two equals five. So the mixer is exactly full.
+
+44
+00:02:52,070 --> 00:02:55,620
+See the point three, two? It sits right on the purple line.
+
+45
+00:02:56,070 --> 00:02:58,780
+We write this line as x plus y equals five.
+
+46
+00:02:59,230 --> 00:03:03,150
+In words: standard trays plus rich trays make exactly five.
+
+47
+00:03:03,600 --> 00:03:05,410
+This line is called the mixer boundary.
+
+48
+00:03:05,860 --> 00:03:09,790
+A boundary is an edge. Here it is the edge where the mixer is completely full.
+
+49
+00:03:10,240 --> 00:03:13,110
+Ask yourself: is the point one, four on the boundary?
+
+50
+00:03:13,560 --> 00:03:17,460
+Yes. One plus four equals five, so the mixer is full.
+
+51
+00:03:17,910 --> 00:03:22,450
+So, remember: the purple line is every plan that fills the mixer exactly.
+
+52
+00:03:22,900 --> 00:03:27,780
+But we may also make fewer than five trays. Next, we find that part of the graph.
+
+53
+00:03:28,230 --> 00:03:31,790
+Look at the purple line again. It cuts the graph into two sides.
+
+54
+00:03:32,240 --> 00:03:37,010
+One side has plans with fewer than five trays. The other side has more than five.
+
+55
+00:03:37,460 --> 00:03:41,060
+Which side holds the plans our mixer can handle? Let us test a point.
+
+56
+00:03:41,510 --> 00:03:45,900
+The easiest point to test is zero, zero, at the bottom left of the graph.
+
+57
+00:03:46,350 --> 00:03:49,100
+It means no standard trays and no rich trays.
+
+58
+00:03:49,550 --> 00:03:53,910
+How many trays go into the mixer? Zero plus zero. That is zero.
+
+59
+00:03:54,360 --> 00:03:58,810
+Is zero five or less? Yes. So this plan fits in the mixer.
+
+60
+00:03:59,260 --> 00:04:02,600
+See the green dot at zero, zero, with its green check.
+
+61
+00:04:03,050 --> 00:04:07,690
+Now let us test a point on the other side: four standard trays and three rich trays.
+
+62
+00:04:08,140 --> 00:04:09,770
+Four plus three equals seven.
+
+63
+00:04:10,220 --> 00:04:14,170
+Is seven five or less? No. Seven is more than five.
+
+64
+00:04:14,620 --> 00:04:18,810
+So the mixer cannot handle this plan. See the red dot and the red cross.
+
+65
+00:04:19,260 --> 00:04:24,770
+So the allowed side is the side with zero, zero. It is not the side with four, three.
+
+66
+00:04:25,220 --> 00:04:29,820
+Look at the soft purple colour. We shade the side that contains zero, zero.
+
+67
+00:04:30,270 --> 00:04:34,440
+And what about the line itself? Plans on the line use exactly five trays.
+
+68
+00:04:34,890 --> 00:04:37,500
+Five trays fit, so the line is allowed too.
+
+69
+00:04:37,950 --> 00:04:42,050
+We write the full mixer rule as x plus y is less than or equal to five.
+
+70
+00:04:42,500 --> 00:04:45,460
+This symbol means: five, or any smaller amount.
+
+71
+00:04:45,910 --> 00:04:52,390
+Your turn. Plan one, three: one standard tray and three rich trays. Does it fit in the mixer?
+
+72
+00:04:52,840 --> 00:04:59,840
+Your turn: add x and y, then compare the total with five.
+
+73
+00:05:00,290 --> 00:05:03,360
+Let us check together. One plus three equals four.
+
+74
+00:05:03,810 --> 00:05:09,060
+Four is less than five. So yes, the plan fits. It lies in the purple area.
+
+75
+00:05:09,510 --> 00:05:13,050
+A rule like this is called a constraint, because it limits our choices.
+
+76
+00:05:13,500 --> 00:05:17,230
+In other words, a constraint is a rule that every plan must obey.
+
+77
+00:05:17,680 --> 00:05:23,520
+So, remember: to find the allowed side, test one easy point, like zero, zero.
+
+78
+00:05:23,970 --> 00:05:28,290
+The mixer is one constraint. Next, we add the ingredient constraints.
+
+79
+00:05:28,740 --> 00:05:32,640
+Why is the mixer not enough? Because each product also needs its own dough.
+
+80
+00:05:33,090 --> 00:05:36,670
+Look at the blue dough. It is enough for at most four standard trays.
+
+81
+00:05:37,120 --> 00:05:40,830
+Look at the orange dough. It is enough for at most three rich trays.
+
+82
+00:05:41,280 --> 00:05:43,870
+These are two separate limits, one for each product.
+
+83
+00:05:44,320 --> 00:05:45,880
+Let us draw the blue one first.
+
+84
+00:05:46,330 --> 00:05:48,790
+Look at the number four on the bottom line of the graph.
+
+85
+00:05:49,240 --> 00:05:53,280
+Draw a vertical line, straight up, through four. See the blue line.
+
+86
+00:05:53,730 --> 00:05:56,430
+Every point on this blue line has x equal to four.
+
+87
+00:05:56,880 --> 00:05:58,920
+We can make four standard trays or fewer.
+
+88
+00:05:59,370 --> 00:06:03,480
+So we keep the area to the left of the blue line. We write x is at most four.
+
+89
+00:06:03,930 --> 00:06:07,240
+In the same way, look at the number three on the side line of the graph.
+
+90
+00:06:07,690 --> 00:06:12,290
+Draw a horizontal line, straight across, through three. See the orange line.
+
+91
+00:06:12,740 --> 00:06:15,390
+Every point on this orange line has y equal to three.
+
+92
+00:06:15,840 --> 00:06:17,870
+We can make three rich trays or fewer.
+
+93
+00:06:18,320 --> 00:06:22,230
+So we keep the area below the orange line. We write y is at most three.
+
+94
+00:06:22,680 --> 00:06:25,610
+There is one more rule. Can we make minus two trays?
+
+95
+00:06:26,060 --> 00:06:29,080
+No. A negative number of trays makes no sense.
+
+96
+00:06:29,530 --> 00:06:33,280
+So x must be zero or more, and y must be zero or more.
+
+97
+00:06:33,730 --> 00:06:37,060
+That keeps us to the right of the side line, and above the bottom line.
+
+98
+00:06:37,510 --> 00:06:41,450
+Now we have five constraints. Let us keep only the area that obeys all of them.
+
+99
+00:06:41,900 --> 00:06:44,020
+Watch the parts that break a rule fade away.
+
+100
+00:06:44,470 --> 00:06:47,980
+What is left is this green region. It is called the feasible region.
+
+101
+00:06:48,430 --> 00:06:51,470
+Feasible simply means: allowed by all the rules.
+
+102
+00:06:51,920 --> 00:06:56,160
+So every point inside the green region, or on its edge, is an allowed plan.
+
+103
+00:06:56,610 --> 00:06:59,620
+A point outside the green region breaks at least one rule.
+
+104
+00:07:00,070 --> 00:07:03,590
+Look at the shape. It has five straight edges and five corners.
+
+105
+00:07:04,040 --> 00:07:08,880
+Before we go on, ask yourself: is the point two, two inside the green region?
+
+106
+00:07:09,330 --> 00:07:14,980
+Yes. Two plus two is four, below five. Two is below four, and below three.
+
+107
+00:07:15,430 --> 00:07:20,310
+So, remember: the feasible region is the set of plans that obey every rule together.
+
+108
+00:07:20,760 --> 00:07:23,930
+Next, let us look at a plan that does not use the whole mixer.
+
+109
+00:07:24,380 --> 00:07:28,920
+Let us go back to the first plan of this video: two standard trays and one rich tray.
+
+110
+00:07:29,370 --> 00:07:32,360
+See the point two, one, inside the green region.
+
+111
+00:07:32,810 --> 00:07:36,910
+Why look at it again? Because we want to know how much mixer space it leaves empty.
+
+112
+00:07:37,360 --> 00:07:41,560
+How many trays go into the mixer? Two plus one. That is three trays.
+
+113
+00:07:42,010 --> 00:07:45,900
+Look at the mixer. Three spaces are full, and some spaces are empty.
+
+114
+00:07:46,350 --> 00:07:50,010
+The mixer has five spaces. Five minus three equals two.
+
+115
+00:07:50,460 --> 00:07:53,980
+So two spaces are empty. We could still mix two more trays.
+
+116
+00:07:54,430 --> 00:07:57,520
+This unused capacity has a name. We call it slack.
+
+117
+00:07:57,970 --> 00:08:00,910
+Slack means: the part of a limit that we do not use.
+
+118
+00:08:01,360 --> 00:08:04,710
+To find the mixer slack, we take the number of trays away from five.
+
+119
+00:08:05,160 --> 00:08:08,730
+In symbols, mixer slack equals five minus x minus y.
+
+120
+00:08:09,180 --> 00:08:12,440
+Let us use it at our point. Here x is two and y is one.
+
+121
+00:08:12,890 --> 00:08:15,170
+First, five minus two equals three.
+
+122
+00:08:15,620 --> 00:08:17,480
+Then three minus one equals two.
+
+123
+00:08:17,930 --> 00:08:21,830
+So the mixer slack is two trays, the same as the two empty spaces.
+
+124
+00:08:22,280 --> 00:08:25,960
+Now let us move the point towards the purple boundary, to three, two.
+
+125
+00:08:26,410 --> 00:08:30,800
+We add one standard tray and one rich tray. Watch the empty spaces fill.
+
+126
+00:08:31,250 --> 00:08:35,190
+Five minus three minus two equals zero. The slack is zero.
+
+127
+00:08:35,640 --> 00:08:39,480
+So on the boundary, all five spaces are used. Nothing is left.
+
+128
+00:08:39,929 --> 00:08:46,160
+Your turn. Plan three, one: three standard trays and one rich tray. What is the mixer slack?
+
+129
+00:08:46,610 --> 00:08:53,610
+Your turn: work out five minus x minus y on paper.
+
+130
+00:08:54,060 --> 00:08:57,100
+Let us check together. Five minus three equals two.
+
+131
+00:08:57,550 --> 00:09:01,000
+Then two minus one equals one. So the slack is one tray.
+
+132
+00:09:01,450 --> 00:09:03,880
+One mixer space is still empty with this plan.
+
+133
+00:09:04,330 --> 00:09:07,200
+So, remember: slack is unused capacity.
+
+134
+00:09:07,650 --> 00:09:13,190
+On the purple line, the mixer slack is zero. Away from it, the slack is above zero.
+
+135
+00:09:13,640 --> 00:09:17,130
+Next, we look at the corners, where two edges of the region meet.
+
+136
+00:09:17,580 --> 00:09:21,620
+Why do we care about corners? We will see soon that the best plan sits at one.
+
+137
+00:09:22,070 --> 00:09:24,190
+So we must learn to find a corner exactly.
+
+138
+00:09:24,640 --> 00:09:27,280
+Look at the place where the blue line meets the purple line.
+
+139
+00:09:27,730 --> 00:09:31,810
+Two boundary lines meet at this point. We call their meeting point an intersection.
+
+140
+00:09:32,260 --> 00:09:35,260
+This intersection is also a corner of our green region.
+
+141
+00:09:35,710 --> 00:09:39,390
+Let us read the two lines. The blue line says x equals four.
+
+142
+00:09:39,840 --> 00:09:42,600
+The purple line says x plus y equals five.
+
+143
+00:09:43,050 --> 00:09:46,910
+Both facts are true at the corner. So we can use them together to find y.
+
+144
+00:09:47,360 --> 00:09:49,820
+In the purple rule, we replace x with four.
+
+145
+00:09:50,270 --> 00:09:52,260
+We get four plus y equals five.
+
+146
+00:09:52,710 --> 00:09:54,760
+Now we subtract four from both sides.
+
+147
+00:09:55,210 --> 00:09:58,110
+Five minus four equals one. So y equals one.
+
+148
+00:09:58,560 --> 00:10:03,010
+Our corner is the point four, one: four standard trays and one rich tray.
+
+149
+00:10:03,460 --> 00:10:04,940
+Let us check it against every rule.
+
+150
+00:10:05,390 --> 00:10:09,200
+The mixer: four plus one equals five. Five is allowed.
+
+151
+00:10:09,650 --> 00:10:13,700
+The standard dough: four trays use all four portions. Four is allowed.
+
+152
+00:10:14,150 --> 00:10:17,160
+The rich dough: one tray is below the limit of three.
+
+153
+00:10:17,610 --> 00:10:20,630
+So the corner four, one is a plan we can really make.
+
+154
+00:10:21,080 --> 00:10:24,960
+And the mixer slack is five minus four minus one. That is zero.
+
+155
+00:10:25,410 --> 00:10:28,900
+So this plan uses all the standard dough and all the mixer space.
+
+156
+00:10:29,350 --> 00:10:32,810
+There is a second corner on the purple line, at the top of the region.
+
+157
+00:10:33,260 --> 00:10:38,190
+Your turn. At this top corner, the orange line y equals three meets the purple line.
+
+158
+00:10:38,640 --> 00:10:45,640
+Your turn: put y equals three into x plus y equals five, and find x.
+
+159
+00:10:46,090 --> 00:10:51,110
+Let us check together. Three takes the place of y. We get x plus three equals five.
+
+160
+00:10:51,560 --> 00:10:57,020
+Subtract three from both sides. Five minus three equals two. So x equals two.
+
+161
+00:10:57,470 --> 00:11:02,160
+The second corner is two, three: two standard trays and three rich trays.
+
+162
+00:11:02,610 --> 00:11:07,680
+So, remember: to find a corner, take the two lines that meet there, and solve them together.
+
+163
+00:11:08,130 --> 00:11:12,840
+But careful: not every meeting point of two lines is an allowed plan. Let us see one.
+
+164
+00:11:13,290 --> 00:11:15,960
+Look at the point where the blue line meets the orange line.
+
+165
+00:11:16,410 --> 00:11:20,910
+Here x equals four and y equals three. It is the point four, three.
+
+166
+00:11:21,360 --> 00:11:24,700
+This plan makes four standard trays and three rich trays.
+
+167
+00:11:25,150 --> 00:11:27,570
+It uses all the blue dough and all the orange dough.
+
+168
+00:11:28,020 --> 00:11:32,010
+At first, this may look like a very good plan. Nothing is wasted.
+
+169
+00:11:32,460 --> 00:11:36,980
+But careful: many people stop here. They check the dough, and forget the mixer.
+
+170
+00:11:37,430 --> 00:11:38,880
+So let us check the mixer too.
+
+171
+00:11:39,330 --> 00:11:41,410
+Four plus three equals seven trays.
+
+172
+00:11:41,860 --> 00:11:43,730
+Our mixer can prepare only five.
+
+173
+00:11:44,180 --> 00:11:47,740
+Seven minus five equals two. So two trays are too many.
+
+174
+00:11:48,190 --> 00:11:50,480
+So this plan is impossible with our mixer.
+
+175
+00:11:50,930 --> 00:11:54,090
+A plan that breaks even one constraint is called infeasible.
+
+176
+00:11:54,540 --> 00:11:58,400
+Infeasible means: not allowed. It is the opposite of feasible.
+
+177
+00:11:58,850 --> 00:12:03,120
+Look at the graph. The red point four, three is outside the green region.
+
+178
+00:12:03,570 --> 00:12:06,540
+It obeys both dough limits, but it breaks the mixer limit.
+
+179
+00:12:06,990 --> 00:12:09,300
+One broken rule is enough to reject a plan.
+
+180
+00:12:09,750 --> 00:12:14,340
+Before we go on, ask yourself: is the point five, zero feasible?
+
+181
+00:12:14,790 --> 00:12:19,600
+No. It fits in the mixer, but five standard trays need more than four portions.
+
+182
+00:12:20,050 --> 00:12:25,300
+So, remember: a plan must obey every rule at the same time, not just one or two.
+
+183
+00:12:25,750 --> 00:12:30,080
+Now we know which plans are possible. Next, we compare how much money they earn.
+
+184
+00:12:30,530 --> 00:12:32,920
+Our green region shows every plan we can make.
+
+185
+00:12:33,370 --> 00:12:36,630
+But the real question is: which of these plans earns the most coins?
+
+186
+00:12:37,080 --> 00:12:40,870
+There are too many points to test one by one. So we need a better idea.
+
+187
+00:12:41,320 --> 00:12:45,040
+Let us remember the earnings. Each standard tray earns three coins.
+
+188
+00:12:45,490 --> 00:12:47,310
+Each rich tray earns two coins.
+
+189
+00:12:47,760 --> 00:12:50,090
+The coins a plan earns, we call its profit.
+
+190
+00:12:50,540 --> 00:12:54,200
+First, let us look for plans with a profit of exactly six coins.
+
+191
+00:12:54,650 --> 00:12:58,220
+Two standard trays earn two times three. That is six coins.
+
+192
+00:12:58,670 --> 00:13:02,250
+With no rich trays, this plan is the point two, zero.
+
+193
+00:13:02,700 --> 00:13:07,510
+In the same way, three rich trays earn three times two. That is also six coins.
+
+194
+00:13:07,960 --> 00:13:11,790
+With no standard trays, this plan is the point zero, three.
+
+195
+00:13:12,240 --> 00:13:14,100
+Look at the two gold points on the graph.
+
+196
+00:13:14,550 --> 00:13:17,940
+Now we connect them with a straight line. See the gold dashed line.
+
+197
+00:13:18,390 --> 00:13:21,120
+Every point on this line earns exactly six coins.
+
+198
+00:13:21,570 --> 00:13:25,630
+Watch the small point slide along the line. The coin counter stays at six.
+
+199
+00:13:26,080 --> 00:13:29,980
+So we call this line a profit line. All its plans earn the same profit.
+
+200
+00:13:30,430 --> 00:13:33,670
+Our profit formula is three times x plus two times y.
+
+201
+00:13:34,120 --> 00:13:36,060
+We write it as three x plus two y.
+
+202
+00:13:36,510 --> 00:13:39,580
+For this line, three x plus two y equals six.
+
+203
+00:13:40,030 --> 00:13:43,320
+This profit formula has a name. It is our objective function.
+
+204
+00:13:43,770 --> 00:13:48,210
+Objective means goal. Our goal is to make this number as large as possible.
+
+205
+00:13:48,660 --> 00:13:53,970
+Before we go on, ask yourself: does the point zero, zero lie on the six-coin line?
+
+206
+00:13:54,420 --> 00:14:00,300
+No. Three times zero plus two times zero is zero. Zero coins, not six.
+
+207
+00:14:00,750 --> 00:14:05,040
+So, remember: a profit line joins all plans that earn the same profit.
+
+208
+00:14:05,490 --> 00:14:09,890
+Next, we draw a second profit line, and we see which way profit grows.
+
+209
+00:14:10,340 --> 00:14:13,680
+Look at our six-coin line. Six coins is not very much.
+
+210
+00:14:14,130 --> 00:14:17,360
+So let us ask: what would a line worth twelve coins look like?
+
+211
+00:14:17,810 --> 00:14:21,890
+We use the same method as before. First, only standard trays.
+
+212
+00:14:22,340 --> 00:14:25,930
+Four standard trays earn four times three. That is twelve coins.
+
+213
+00:14:26,380 --> 00:14:29,440
+So the point four, zero lies on the twelve-coin line.
+
+214
+00:14:29,890 --> 00:14:35,890
+Next, only rich trays. Six rich trays earn six times two. That is also twelve coins.
+
+215
+00:14:36,340 --> 00:14:39,670
+So the point zero, six lies on the twelve-coin line too.
+
+216
+00:14:40,120 --> 00:14:43,420
+We make the graph a little taller, so that six fits on the side.
+
+217
+00:14:43,870 --> 00:14:49,150
+Now connect four, zero and zero, six. See the second gold dashed line.
+
+218
+00:14:49,600 --> 00:14:52,420
+Look at the two gold lines together. What do you notice?
+
+219
+00:14:52,870 --> 00:14:57,410
+They never meet. They point in the same direction. Lines like this are called parallel.
+
+220
+00:14:57,860 --> 00:15:02,350
+Why? Because the earnings per tray did not change. Only the total changed.
+
+221
+00:15:02,800 --> 00:15:07,070
+Look at the arrow. It points from the six-coin line towards the twelve-coin line.
+
+222
+00:15:07,520 --> 00:15:10,050
+Moving in the direction of the arrow means more coins.
+
+223
+00:15:10,500 --> 00:15:14,690
+Moving the other way, towards zero, zero, means fewer coins.
+
+224
+00:15:15,140 --> 00:15:18,600
+But careful: more coins does not always mean an allowed plan.
+
+225
+00:15:19,050 --> 00:15:22,880
+Look at the point zero, six. It needs six rich trays.
+
+226
+00:15:23,330 --> 00:15:27,080
+Our orange dough is enough for only three. So this point breaks a rule.
+
+227
+00:15:27,530 --> 00:15:31,660
+See the red cross. Zero, six lies outside the green region.
+
+228
+00:15:32,110 --> 00:15:38,370
+Before we go on, ask yourself: is four, zero allowed? It is on the twelve-coin line too.
+
+229
+00:15:38,820 --> 00:15:45,380
+Yes. Four plus zero is four, below five. Four is at most four, and zero is at most three.
+
+230
+00:15:45,830 --> 00:15:48,710
+So some twelve-coin plans are allowed, and some are not.
+
+231
+00:15:49,160 --> 00:15:54,410
+So, remember: profit grows in the direction of the arrow, but we must stay in the green region.
+
+232
+00:15:54,860 --> 00:15:59,400
+Next, we push the profit line as far as it can go, and find the best plan.
+
+233
+00:15:59,850 --> 00:16:02,350
+This is the most important idea of this video.
+
+234
+00:16:02,800 --> 00:16:05,890
+Imagine that the profit line is a ruler lying on the graph.
+
+235
+00:16:06,340 --> 00:16:07,890
+We start with the six-coin line.
+
+236
+00:16:08,340 --> 00:16:12,390
+Now we slide the ruler slowly in the direction of the arrow, towards more coins.
+
+237
+00:16:12,840 --> 00:16:16,460
+We keep it parallel. It never turns. It only moves.
+
+238
+00:16:16,910 --> 00:16:19,850
+Watch the coin counter. It grows as the line moves.
+
+239
+00:16:20,300 --> 00:16:24,170
+As long as the line still touches the green region, that profit is possible.
+
+240
+00:16:24,620 --> 00:16:28,800
+Why? Because each touching point is an allowed plan that earns that many coins.
+
+241
+00:16:29,250 --> 00:16:34,970
+Look: at twelve coins, the line passes through four, zero and two, three.
+
+242
+00:16:35,420 --> 00:16:38,860
+Both are corners we can make. So twelve coins is possible.
+
+243
+00:16:39,310 --> 00:16:43,260
+We keep sliding. The green part on the line becomes shorter and shorter.
+
+244
+00:16:43,710 --> 00:16:47,100
+Finally, the line touches the green region at only one point.
+
+245
+00:16:47,550 --> 00:16:50,330
+Which point is it? It is our corner four, one.
+
+246
+00:16:50,780 --> 00:16:52,350
+Let us calculate the profit there.
+
+247
+00:16:52,800 --> 00:16:56,400
+Four standard trays earn four times three. That is twelve coins.
+
+248
+00:16:56,850 --> 00:17:00,300
+One rich tray earns one times two. That is two coins.
+
+249
+00:17:00,750 --> 00:17:03,020
+Twelve plus two equals fourteen coins.
+
+250
+00:17:03,470 --> 00:17:06,270
+So the last profit line is the fourteen-coin line.
+
+251
+00:17:06,720 --> 00:17:09,859
+What happens if we slide a little further? Look at the line now.
+
+252
+00:17:10,310 --> 00:17:13,930
+It no longer touches the green region. No allowed plan lies on it.
+
+253
+00:17:14,380 --> 00:17:17,140
+So no allowed plan can earn more than fourteen coins.
+
+254
+00:17:17,589 --> 00:17:22,200
+We call this plan the optimal solution. Optimal means: the best allowed choice.
+
+255
+00:17:22,650 --> 00:17:28,040
+So here is the rule. Slide the profit line towards more profit. Stop at the last allowed point.
+
+256
+00:17:28,490 --> 00:17:32,930
+In other words: the best plan is the last green point the profit line touches.
+
+257
+00:17:33,380 --> 00:17:35,110
+Let us read the answer in real life.
+
+258
+00:17:35,560 --> 00:17:39,220
+The bakery should make four standard trays and one rich tray each day.
+
+259
+00:17:39,670 --> 00:17:42,940
+That plan earns fourteen coins a day, the most it can earn.
+
+260
+00:17:43,390 --> 00:17:47,470
+So, remember: slide the line until it is about to leave the green region.
+
+261
+00:17:47,920 --> 00:17:51,520
+But why did the best plan land exactly on a corner? Let us find out.
+
+262
+00:17:51,970 --> 00:17:55,780
+Why does the best plan sit at a corner? Let us look closely at the edges.
+
+263
+00:17:56,230 --> 00:17:59,400
+Look at the green region. Its straight edges join the corners.
+
+264
+00:17:59,850 --> 00:18:03,200
+First, let us compare the two corners on the sloping purple edge.
+
+265
+00:18:03,650 --> 00:18:08,320
+The first corner is four, one. We found its profit: fourteen coins.
+
+266
+00:18:08,770 --> 00:18:14,420
+The second corner is two, three. Three times two is six. Two times three is six.
+
+267
+00:18:14,870 --> 00:18:19,230
+Six plus six equals twelve. So two, three earns twelve coins.
+
+268
+00:18:19,680 --> 00:18:22,900
+Now look at the point halfway between them: three, two.
+
+269
+00:18:23,350 --> 00:18:27,120
+Three standard trays earn three times three. That is nine coins.
+
+270
+00:18:27,570 --> 00:18:30,920
+Two rich trays earn two times two. That is four coins.
+
+271
+00:18:31,370 --> 00:18:33,810
+Nine plus four equals thirteen coins.
+
+272
+00:18:34,260 --> 00:18:38,630
+Notice: thirteen sits exactly halfway between twelve and fourteen.
+
+273
+00:18:39,080 --> 00:18:42,510
+Let us check. Twelve plus fourteen equals twenty-six.
+
+274
+00:18:42,960 --> 00:18:47,370
+Twenty-six divided by two equals thirteen. Yes, exactly halfway.
+
+275
+00:18:47,820 --> 00:18:51,770
+So the halfway point earns the halfway profit. It cannot beat the better end.
+
+276
+00:18:52,220 --> 00:18:56,720
+Let us see this again on the bottom edge, from zero, zero to four, zero.
+
+277
+00:18:57,170 --> 00:18:59,700
+Halfway along it is the point two, zero.
+
+278
+00:19:00,150 --> 00:19:03,270
+Its profit is two times three. That is six coins.
+
+279
+00:19:03,720 --> 00:19:09,650
+The two ends earn zero and twelve. Zero plus twelve, divided by two, equals six.
+
+280
+00:19:10,100 --> 00:19:12,780
+Again, the halfway point earns the halfway profit.
+
+281
+00:19:13,230 --> 00:19:17,290
+So along a straight edge, the profit changes evenly from one corner to the other.
+
+282
+00:19:17,740 --> 00:19:22,590
+This means: between two corners, the profit is never more than the bigger corner profit.
+
+283
+00:19:23,040 --> 00:19:27,350
+Now a special case. Imagine that both tray types earned two coins each.
+
+284
+00:19:27,800 --> 00:19:32,740
+Then every plan on the purple edge, from four, one to two, three, earns the same.
+
+285
+00:19:33,190 --> 00:19:39,250
+Let us check four, one. Four plus one equals five trays. Five times two equals ten coins.
+
+286
+00:19:39,700 --> 00:19:45,990
+Now two, three. Two plus three also equals five. Five times two is again ten coins.
+
+287
+00:19:46,440 --> 00:19:49,630
+So in that case, the whole edge is best, with ten coins.
+
+288
+00:19:50,080 --> 00:19:53,130
+But look: the two corners are still among the best plans.
+
+289
+00:19:53,580 --> 00:19:56,980
+Now we go back to the real earnings: three coins and two coins.
+
+290
+00:19:57,430 --> 00:20:00,820
+So, remember: the best plan is always found at a corner.
+
+291
+00:20:01,270 --> 00:20:05,090
+Sometimes a whole edge is equally good, but a corner is never worse.
+
+292
+00:20:05,540 --> 00:20:09,150
+Next, we use this idea to check every corner, one by one.
+
+293
+00:20:09,600 --> 00:20:13,340
+Here is the good news from the last step. We do not need to test every point.
+
+294
+00:20:13,790 --> 00:20:18,840
+Our green region is closed on all sides. So at least one corner gives the largest profit.
+
+295
+00:20:19,290 --> 00:20:23,110
+In other words: we only need to test the corners, never the points inside.
+
+296
+00:20:23,560 --> 00:20:27,710
+Our green region has five corners. Let us calculate the profit at each one.
+
+297
+00:20:28,160 --> 00:20:31,680
+We use the same formula each time: three x plus two y.
+
+298
+00:20:32,130 --> 00:20:37,940
+Start at zero, zero. Three times zero is zero. Two times zero is zero.
+
+299
+00:20:38,390 --> 00:20:43,570
+Zero plus zero equals zero coins. Of course: no trays, no money.
+
+300
+00:20:44,020 --> 00:20:49,880
+Next is four, zero. Three times four equals twelve. Two times zero equals zero.
+
+301
+00:20:50,330 --> 00:20:52,550
+Twelve plus zero equals twelve coins.
+
+302
+00:20:53,000 --> 00:20:58,140
+Now four, one. Three times four equals twelve. Two times one equals two.
+
+303
+00:20:58,590 --> 00:21:00,870
+Twelve plus two equals fourteen coins.
+
+304
+00:21:01,320 --> 00:21:07,260
+Next is two, three. Three times two equals six. Two times three also equals six.
+
+305
+00:21:07,710 --> 00:21:09,880
+Six plus six equals twelve coins.
+
+306
+00:21:10,330 --> 00:21:16,840
+Finally, zero, three. Three times zero equals zero. Two times three equals six.
+
+307
+00:21:17,290 --> 00:21:19,430
+Zero plus six equals six coins.
+
+308
+00:21:19,880 --> 00:21:25,480
+Look at the five small badges: zero, twelve, fourteen, twelve and six.
+
+309
+00:21:25,930 --> 00:21:27,990
+Which one is the largest? Fourteen.
+
+310
+00:21:28,440 --> 00:21:30,970
+And fourteen belongs to the corner four, one.
+
+311
+00:21:31,420 --> 00:21:34,450
+So the corner method gives the same answer as the sliding line.
+
+312
+00:21:34,900 --> 00:21:38,130
+Two different methods, one answer. That makes us confident.
+
+313
+00:21:38,580 --> 00:21:43,390
+Careful: always check every corner. If we skip one, we might miss the best plan.
+
+314
+00:21:43,840 --> 00:21:49,190
+So, remember: list the corners, compute the profit at each one, and take the largest.
+
+315
+00:21:49,640 --> 00:21:53,610
+Next, we read the final decision, and we try the method on a new shop.
+
+316
+00:21:54,060 --> 00:21:57,500
+We have solved our bakery problem. Let us read the answer twice.
+
+317
+00:21:57,950 --> 00:22:01,490
+The best daily plan is four standard trays and one rich tray.
+
+318
+00:22:01,940 --> 00:22:05,400
+It fills all five mixer spaces and uses all the standard dough.
+
+319
+00:22:05,850 --> 00:22:09,590
+And it earns fourteen coins each day. No allowed plan earns more.
+
+320
+00:22:10,040 --> 00:22:14,210
+So once more: four standard trays, one rich tray, fourteen coins.
+
+321
+00:22:14,660 --> 00:22:17,920
+Now let us use the same method in a new place: a small shop.
+
+322
+00:22:18,370 --> 00:22:21,760
+Before we build any model, let us meet this shop and its story.
+
+323
+00:22:22,210 --> 00:22:25,420
+Look at the shop. It sells fresh food from a farm nearby.
+
+324
+00:22:25,870 --> 00:22:28,890
+Every morning, the shopkeeper packs boxes for customers.
+
+325
+00:22:29,340 --> 00:22:32,050
+The shop sells fruit boxes and vegetable boxes.
+
+326
+00:22:32,500 --> 00:22:38,230
+See the boxes on the shelf. The blue boxes hold fruit. The orange boxes hold vegetables.
+
+327
+00:22:38,680 --> 00:22:42,670
+So the shopkeeper must decide: how many boxes of each kind to pack today?
+
+328
+00:22:43,120 --> 00:22:47,140
+Why does this choice matter? Because the two boxes do not earn the same money.
+
+329
+00:22:47,590 --> 00:22:51,740
+Each fruit box earns three coins. Each vegetable box earns one coin.
+
+330
+00:22:52,190 --> 00:22:55,280
+Which one earns more? The fruit box, by two coins.
+
+331
+00:22:55,730 --> 00:23:00,290
+So why not pack only fruit boxes? Because the shop has limits, like the bakery.
+
+332
+00:23:00,740 --> 00:23:04,640
+Look at the packing table. It has space for only four boxes each day.
+
+333
+00:23:05,090 --> 00:23:08,140
+The shop can prepare at most four boxes a day, in total.
+
+334
+00:23:08,590 --> 00:23:13,150
+Fruit boxes and vegetable boxes share this table. Each box takes one space.
+
+335
+00:23:13,600 --> 00:23:17,780
+Now look at the fruit crate. The farm sends only enough fruit for two boxes.
+
+336
+00:23:18,230 --> 00:23:20,400
+And at most two of them can be fruit boxes.
+
+337
+00:23:20,850 --> 00:23:23,930
+Vegetables are plentiful, so the table is their only limit.
+
+338
+00:23:24,380 --> 00:23:27,880
+So the shop has two limits: the packing table, and the fruit crate.
+
+339
+00:23:28,330 --> 00:23:30,490
+Let us say the whole case once more, in short.
+
+340
+00:23:30,940 --> 00:23:34,890
+Fruit boxes earn three coins. Vegetable boxes earn one coin.
+
+341
+00:23:35,340 --> 00:23:38,720
+At most four boxes in total, and at most two fruit boxes.
+
+342
+00:23:39,170 --> 00:23:43,490
+Now we write this case in maths, step by step, as we did for the bakery.
+
+343
+00:23:43,940 --> 00:23:45,680
+First, the amounts we choose.
+
+344
+00:23:46,130 --> 00:23:49,970
+Let x be the number of fruit boxes, and y the number of vegetable boxes.
+
+345
+00:23:50,420 --> 00:23:52,250
+Both letters count boxes per day.
+
+346
+00:23:52,700 --> 00:23:56,600
+Next, the goal. x fruit boxes earn three times x coins.
+
+347
+00:23:57,050 --> 00:24:00,660
+In the same way, y vegetable boxes earn one times y coins.
+
+348
+00:24:01,110 --> 00:24:05,340
+So the profit is three x plus one y. We want it as large as possible.
+
+349
+00:24:05,790 --> 00:24:11,360
+Next, the limits. First the table: fruit boxes plus vegetable boxes, at most four.
+
+350
+00:24:11,810 --> 00:24:14,700
+Then the fruit crate: fruit boxes, at most two.
+
+351
+00:24:15,150 --> 00:24:18,740
+The rules are: x plus y is at most four, and x is at most two.
+
+352
+00:24:19,190 --> 00:24:21,600
+Both amounts must also be zero or more.
+
+353
+00:24:22,050 --> 00:24:27,520
+Before we go on, ask yourself: can the shop pack three fruit boxes and one vegetable box?
+
+354
+00:24:27,970 --> 00:24:33,250
+No. Three plus one is four, so the table is fine. But three is more than two.
+
+355
+00:24:33,700 --> 00:24:38,040
+So the fruit crate is too small. One broken rule is enough to reject a plan.
+
+356
+00:24:38,490 --> 00:24:40,800
+Now the model is ready. Let us draw it.
+
+357
+00:24:41,250 --> 00:24:46,800
+Look at the new graph. The line x plus y equals four goes from four, zero to zero, four.
+
+358
+00:24:47,250 --> 00:24:49,770
+The line x equals two goes straight up through two.
+
+359
+00:24:50,220 --> 00:24:53,710
+We keep the area below the first line, and to the left of the second.
+
+360
+00:24:54,160 --> 00:25:01,330
+The green region has four corners: zero, zero; two, zero; two, two; and zero, four.
+
+361
+00:25:01,780 --> 00:25:06,610
+Where do the two lines meet? Here x is two, so y is four minus two. That is two.
+
+362
+00:25:07,060 --> 00:25:11,340
+Now we check the corners. At zero, zero, the profit is zero.
+
+363
+00:25:11,790 --> 00:25:16,930
+At two, zero: three times two plus one times zero. That is six coins.
+
+364
+00:25:17,380 --> 00:25:22,250
+At zero, four: three times zero plus one times four. That is four coins.
+
+365
+00:25:22,700 --> 00:25:28,480
+Your turn. Find the profit at the last corner, two, two. The formula is three x plus y.
+
+366
+00:25:28,930 --> 00:25:35,930
+Your turn: work out three times two plus one times two.
+
+367
+00:25:36,380 --> 00:25:41,000
+Let us check together. Three times two is six. One times two is two.
+
+368
+00:25:41,450 --> 00:25:43,300
+Six plus two equals eight coins.
+
+369
+00:25:43,750 --> 00:25:49,500
+The corner profits are zero, six, eight and four. The largest is eight, at two, two.
+
+370
+00:25:49,950 --> 00:25:54,430
+So the shop should make two fruit boxes and two vegetable boxes, and earn eight coins.
+
+371
+00:25:54,880 --> 00:25:59,200
+Let us check every rule. Two plus two is four, so the box limit is met.
+
+372
+00:25:59,650 --> 00:26:04,780
+And two fruit boxes is at most two. Both amounts are above zero. It is allowed.
+
+373
+00:26:05,230 --> 00:26:07,920
+Notice that we used the same method in both examples.
+
+374
+00:26:08,370 --> 00:26:10,120
+So, let us recap the whole method.
+
+375
+00:26:10,570 --> 00:26:13,190
+First, name the two amounts, x and y.
+
+376
+00:26:13,640 --> 00:26:16,200
+Then write every rule, and draw its boundary line.
+
+377
+00:26:16,650 --> 00:26:20,690
+Keep only the area that follows all the rules. This is the feasible region.
+
+378
+00:26:21,140 --> 00:26:25,340
+Write the profit formula. Then check the corners, or slide a profit line.
+
+379
+00:26:25,790 --> 00:26:28,640
+Finally, check that the winning plan obeys every rule.
+
+380
+00:26:29,090 --> 00:26:33,920
+This is the graphical method of linear programming: finding the best allowed plan with a graph.
+
+381
+00:26:34,370 --> 00:26:38,220
+Linear, because every rule and every profit line here is a straight line.
+
+382
+00:26:38,670 --> 00:26:42,880
+Remember the big idea: the best plan sits at a corner of the feasible region.
+
+383
+00:26:43,330 --> 00:26:47,210
+To practise this yourself, open the application with the link in the description.

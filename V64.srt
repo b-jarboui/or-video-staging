@@ -1,0 +1,191 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:10,290
+This is part 2 of Reliability, Maintenance and Replacement. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:10,740 --> 00:00:17,490
+In part one, we asked whether a pump would keep working through a shift. Today we follow a pump across many starts and stops.
+
+4
+00:00:17,940 --> 00:00:24,900
+Look at the pump supplying water to this greenhouse. When it stops, the greenhouse waits for water until the pump is back in service.
+
+5
+00:00:25,350 --> 00:00:35,330
+From a fresh start, the pump lasts either ten hours or twenty-six hours. Over many runs, each lifetime occurs about half the time. The next run can be short or long.
+
+6
+00:00:35,780 --> 00:00:45,640
+Putting the pump back into service takes two hours. We pay sixty coins after a failure. If we replace the pump while it still works, we pay twenty coins and still lose two hours.
+
+7
+00:00:46,090 --> 00:00:53,630
+Each time the pump returns to service, it works like new. That means the clock for the pump's age starts at zero each time. Now we start.
+
+8
+00:00:54,080 --> 00:01:01,820
+Look at the first green dot. It marks a fresh start. The next green dot comes after the pump runs, stops, and returns to service.
+
+9
+00:01:02,270 --> 00:01:09,550
+Why mark both dots? They show where one cycle starts and the next begins. We call the time between these dots a renewal cycle.
+
+10
+00:01:10,000 --> 00:01:17,630
+First, suppose we always wait for failure. Let's find the average time the pump works in one cycle. That working time is called uptime.
+
+11
+00:01:18,080 --> 00:01:29,350
+Look at one short blue stretch and one long blue stretch. Ten plus twenty-six gives thirty-six hours of uptime across two cycles. Thirty-six divided by two gives eighteen hours per cycle.
+
+12
+00:01:29,800 --> 00:01:39,700
+So the pump runs for eighteen hours per cycle on average. Each full cycle also includes time when the pump is stopped. Next we'll use both parts to find how much of the time we have water.
+
+13
+00:01:40,150 --> 00:01:47,450
+Look at the blue stretches again. Those are the hours when the pump sends water. The amber stretches show the hours when the greenhouse has to wait.
+
+14
+00:01:47,900 --> 00:01:55,210
+The greenhouse needs to know the share of all hours when water is available. So we'll count the hours on the whole clock, including both colors.
+
+15
+00:01:55,660 --> 00:02:02,120
+Let's start with the short cycle. Ten working hours plus two stopped hours gives twelve hours from one green dot to the next.
+
+16
+00:02:02,570 --> 00:02:08,880
+Now look at the long cycle. Twenty-six working hours plus two stopped hours gives twenty-eight hours from start to start.
+
+17
+00:02:09,330 --> 00:02:16,960
+Twelve plus twenty-eight gives forty hours on the clock across the two cycles. Forty divided by two gives twenty hours per cycle on average.
+
+18
+00:02:17,410 --> 00:02:23,260
+Your turn. The pump works for eighteen of those twenty average hours. What percentage of the time is it working?
+
+19
+00:02:23,710 --> 00:02:30,710
+Your turn. Divide eighteen by twenty and write the result as a percentage.
+
+20
+00:02:31,160 --> 00:02:40,410
+Let's check together. Eighteen divided by twenty is zero point nine. Multiply by one hundred to get ninety percent. We call this working share availability.
+
+21
+00:02:40,860 --> 00:02:51,580
+What does ninety percent mean for the greenhouse? Over many cycles, about ninety hours out of every hundred are working hours. The other ten are stopped hours, because one hundred minus ninety is ten.
+
+22
+00:02:52,030 --> 00:02:59,870
+A common mistake is to give each cycle's percentage the same weight. Look at the bars. The long cycle covers more clock hours than the short cycle.
+
+23
+00:03:00,320 --> 00:03:07,000
+So divide the average working time by the average total time. You can also add all the blue hours and divide by all the hours.
+
+24
+00:03:07,450 --> 00:03:15,030
+The pump is available ninety percent of the time when we wait for failure. Those same twenty average hours per cycle will help us find the cost per hour.
+
+25
+00:03:15,480 --> 00:03:20,910
+Look at the sixty-coin tag by the end of the short run. The same tag appears by the end of the long run.
+
+26
+00:03:21,360 --> 00:03:29,910
+Why do both tags show sixty? Under this plan, we wait for failure every time. The cost is sixty coins whether the pump fails early or late.
+
+27
+00:03:30,360 --> 00:03:39,040
+The greenhouse wants to compare spending over the same number of hours. A bill tells us what one failure costs. The time between bills tells us how often we pay.
+
+28
+00:03:39,490 --> 00:03:47,760
+Let's find the money paid across one short cycle and one long cycle. Sixty plus sixty equals one hundred twenty coins for the two cycles together.
+
+29
+00:03:48,210 --> 00:03:56,060
+We already counted forty hours across those two cycles. So those two bills cover forty hours on the clock, including both service stops.
+
+30
+00:03:56,510 --> 00:04:02,480
+Your turn. Spread one hundred twenty coins across forty hours. How many coins does that give us for each hour?
+
+31
+00:04:02,930 --> 00:04:09,930
+Your turn. Divide one hundred twenty coins by forty hours.
+
+32
+00:04:10,380 --> 00:04:18,850
+Let's check together. One hundred twenty divided by forty equals three. So waiting for failure costs three coins for each hour that passes, on average.
+
+33
+00:04:19,300 --> 00:04:27,010
+We can also work with the average cycle. One hundred twenty divided by two gives sixty coins, and forty divided by two gives twenty hours.
+
+34
+00:04:27,460 --> 00:04:36,010
+Sixty coins divided by twenty hours also gives three coins per hour. Keep the two stopped hours in each cycle, because the greenhouse clock keeps running.
+
+35
+00:04:36,460 --> 00:04:44,760
+So our rule is to divide the average cost per cycle by the average total hours per cycle. In other words, spread the bills across every hour that passed.
+
+36
+00:04:45,210 --> 00:04:52,460
+Waiting for failure gives us a cost of three coins per elapsed hour. Next we'll see if a smaller bill can make up for changing the pump more often.
+
+37
+00:04:52,910 --> 00:05:02,440
+Look at the gold mark at age twelve hours. We want to see if replacing a working pump can save money. We replace it at failure or at age twelve, whichever comes first.
+
+38
+00:05:02,890 --> 00:05:12,180
+The short run ends at ten hours, before the gold mark. That failure still costs sixty coins. Ten working hours plus two stopped hours gives a twelve-hour cycle.
+
+39
+00:05:12,630 --> 00:05:22,770
+The pump on the long run would last twenty-six hours. This time, we replace it at twelve hours for twenty coins. Twelve working hours plus two stopped hours gives a fourteen-hour cycle.
+
+40
+00:05:23,220 --> 00:05:34,250
+The two outcomes are still equally likely. Sixty plus twenty gives eighty coins, and eighty divided by two gives forty coins per cycle. The average bill has dropped from sixty coins to forty.
+
+41
+00:05:34,700 --> 00:05:48,120
+Now look at the full cycle lengths. Twelve plus fourteen gives twenty-six hours, and twenty-six divided by two gives thirteen hours per cycle. Forty coins divided by thirteen hours is about three point zero eight coins per hour.
+
+42
+00:05:48,570 --> 00:05:58,210
+Which plan is cheaper here? Waiting for failure costs three coins per hour, so waiting is cheaper. The planned replacement lowers the average bill, but we pay bills more often.
+
+43
+00:05:58,660 --> 00:06:11,210
+Now check the working share. Ten plus twelve gives twenty-two working hours, and twenty-two divided by two gives eleven. Eleven divided by thirteen is about zero point eight four six, or eighty-four point six percent.
+
+44
+00:06:11,660 --> 00:06:22,520
+So the age-twelve plan gives the greenhouse about eighty-five working hours per hundred. Waiting gives it ninety. The greenhouse gets more working time and pays less per hour by waiting under these two plans.
+
+45
+00:06:22,970 --> 00:06:34,900
+Now look at a bakery oven. Its heating part always fails after eighteen hours. Changing it takes two hours either way. The baker pays sixty coins after failure or twenty for a planned change at age eight.
+
+46
+00:06:35,350 --> 00:06:46,380
+If the baker waits, eighteen plus two gives twenty hours per cycle. Eighteen divided by twenty gives ninety percent availability. Sixty divided by twenty gives three coins per elapsed hour.
+
+47
+00:06:46,830 --> 00:06:59,650
+At age eight, eight plus two gives ten hours per cycle. Eight divided by ten gives eighty percent availability. Twenty divided by ten gives two coins per hour. The baker spends less per hour and gets fewer working hours.
+
+48
+00:07:00,100 --> 00:07:14,700
+For each plan, divide the average working time and the average cost by the same average total time. Try moving the replacement age or changing the service time to see how both results change. To practise this yourself, open the application with the link in the description.

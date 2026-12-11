@@ -1,0 +1,239 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:10,090
+This is part 2 of sequential decisions under uncertainty. If you have not watched part 1, watch it first. The link is in the description.
+
+3
+00:00:10,540 --> 00:00:17,760
+Look at the two possible orders on the screen. We could reserve kits for two coins each or buy extra kits later for five coins each.
+
+4
+00:00:18,210 --> 00:00:26,910
+We needed either one kit or three, with equal chances. Leftover kits were worth zero. We found that reserving three gave the lowest average bill.
+
+5
+00:00:27,360 --> 00:00:34,530
+Now we start. Look at the delivery van and the two weeks marked on the calendar. This time, we get to make a new choice each week.
+
+6
+00:00:34,980 --> 00:00:41,920
+The top row shows a sound van, which is in good working condition. The bottom row shows a worn van, which can still do some work.
+
+7
+00:00:42,370 --> 00:00:49,070
+At the start of each week, we can keep the van or pay five coins to replace it. That payment happens before the week's work.
+
+8
+00:00:49,520 --> 00:00:56,880
+Look at the coins beside each van. A van that starts the work sound earns six coins that week. A van that starts worn earns two.
+
+9
+00:00:57,330 --> 00:01:04,220
+After week two, we sell the van we have. A sound van sells for three coins. A worn van sells for zero coins.
+
+10
+00:01:04,670 --> 00:01:11,770
+Why draw both rows in both weeks? We see the van's condition before choosing each week, so our choice can depend on what we see.
+
+11
+00:01:12,220 --> 00:01:19,990
+We want the highest average total across both weeks. We count the money from work and the final sale, and subtract any replacement payments.
+
+12
+00:01:20,440 --> 00:01:29,370
+So we have two weeks and two possible conditions at each choice. Both rows offer keep or replace. Next, we follow what each choice can lead to.
+
+13
+00:01:29,820 --> 00:01:36,170
+Look at keep in the top row. We need to see where this choice can lead, because next week's choice depends on the van we have.
+
+14
+00:01:36,620 --> 00:01:43,970
+A sound van earns six coins from that week's work. After the work, it can stay sound or become worn. Look at those two arrows.
+
+15
+00:01:44,420 --> 00:01:51,320
+The chance of becoming worn is one half. One minus one half is one half. So the chance of staying sound is also one half.
+
+16
+00:01:51,770 --> 00:01:57,800
+Think of a fair coin with sound on one side and worn on the other. Each side has an equal chance on a single toss.
+
+17
+00:01:58,250 --> 00:02:05,480
+If the van becomes worn, do we change the six coins it just earned? No. It started the work sound, so it already earned six.
+
+18
+00:02:05,930 --> 00:02:12,450
+Now look at keep in the bottom row. A kept worn van earns two coins. It stays worn, so there is only one arrow.
+
+19
+00:02:12,900 --> 00:02:19,110
+What changes when we replace? The van starts the work sound, whether we began with a sound van or a worn van.
+
+20
+00:02:19,560 --> 00:02:27,070
+Follow replace from the worn row. We pay five before work and earn six from work. Six minus five leaves one coin for that week.
+
+21
+00:02:27,520 --> 00:02:35,600
+Does the replacement stay sound for sure? No. After the work, it has the same two equally likely endings as any van that starts work sound.
+
+22
+00:02:36,050 --> 00:02:43,540
+Compare the two arrows from replace with the two from keeping a sound van. The endings match. The five-coin payment is what changes the money.
+
+23
+00:02:43,990 --> 00:02:50,230
+So a sound start to the work gives two equally likely endings. If we keep a worn van, the ending is worn for sure.
+
+24
+00:02:50,680 --> 00:02:57,810
+In week one, those arrows lead to the rows for week two. After week two, they lead to the sale. Let's put prices at those endings.
+
+25
+00:02:58,260 --> 00:03:04,670
+Look just beyond week two. There is a sale tag at the end of each arrow. We need those prices to finish counting the money.
+
+26
+00:03:05,120 --> 00:03:11,350
+We call that money the resale value. Look at the blue tag for a sound van. It brings three coins when we sell it.
+
+27
+00:03:11,800 --> 00:03:18,680
+Now look at the amber tag. A worn van brings zero coins. If we keep a worn van in week two, this ending is certain.
+
+28
+00:03:19,130 --> 00:03:27,300
+Suppose the van starts the final week's work sound. Will the sale always bring three coins? No. The van can become worn during that week.
+
+29
+00:03:27,750 --> 00:03:35,320
+Look at the one-half labels again. Each ending has the same chance. With equal chances, we add the two sale amounts and divide by two.
+
+30
+00:03:35,770 --> 00:03:41,140
+Your turn. Use the two sale tags to find the average when the van starts the final week's work sound.
+
+31
+00:03:41,590 --> 00:03:48,590
+Your turn. Add three and zero, then divide by two.
+
+32
+00:03:49,040 --> 00:03:57,120
+Let's check together. Three plus zero is three. Three divided by two is one and a half coins. That is the average resale value.
+
+33
+00:03:57,570 --> 00:04:04,480
+Will a buyer pay one and a half coins for this van? No. The actual sale brings three coins if sound or zero if worn.
+
+34
+00:04:04,930 --> 00:04:10,810
+If we could repeat the same final week many times, the average sale amount would get close to one and a half coins.
+
+35
+00:04:11,260 --> 00:04:18,040
+So a sound start to the final week's work gives an average resale of one and a half. Keeping a worn van gives zero resale.
+
+36
+00:04:18,490 --> 00:04:24,430
+We now have a sale amount for each ending and an average for each kind of start. Next, we add the money from work.
+
+37
+00:04:24,880 --> 00:04:29,940
+Look at the week two column. We start here because a week one choice can send us to either of these rows.
+
+38
+00:04:30,390 --> 00:04:37,130
+This is called working backward. We solve the last choice first. Then we use its results when we go back to the choice before it.
+
+39
+00:04:37,580 --> 00:04:44,580
+Start in the sound row and follow keep. We earn six coins from work. The sale adds one and a half coins on average.
+
+40
+00:04:45,030 --> 00:04:52,170
+Six plus one and a half equals seven and a half. So keeping a sound van in week two is worth seven and a half coins.
+
+41
+00:04:52,620 --> 00:05:00,070
+What if we replace? Look at where that arrow joins the sound work path. The new van still earns six and has the same average resale.
+
+42
+00:05:00,520 --> 00:05:07,720
+Six minus five is one coin from work after the payment. One plus one and a half equals two and a half coins in total.
+
+43
+00:05:08,170 --> 00:05:14,450
+Which is greater for a sound van? Seven and a half is greater than two and a half. We mark keep in the sound row.
+
+44
+00:05:14,900 --> 00:05:22,310
+Now follow keep in the worn row. Work earns two and resale adds zero. Two plus zero equals two coins in total.
+
+45
+00:05:22,760 --> 00:05:28,210
+Your turn. Look at both choices in the worn row and decide which leaves more money on average.
+
+46
+00:05:28,660 --> 00:05:35,660
+Your turn. Compare two coins from keeping with two and a half from replacing.
+
+47
+00:05:36,110 --> 00:05:43,550
+Two and a half is greater than two, so we replace. That choice buys the same sound work and the same average resale as before.
+
+48
+00:05:44,000 --> 00:05:50,770
+So the best last-week totals are seven and a half if sound and two and a half if worn. Let's carry those totals into week one.
+
+49
+00:05:51,220 --> 00:06:05,690
+Look at the two arrows into week two. Why do we need both winning totals? A van that starts week one's work sound can reach either row. We will see which row we reach before making the next choice. For today's comparison, we use the average of the two winning totals.
+
+50
+00:06:06,140 --> 00:06:21,180
+The chances are equal, just as they were in the sale calculation. Seven and a half plus two and a half equals ten. Ten divided by two equals five. Look at the five between the arrows. It is the average money still to come, including the sale after week two.
+
+51
+00:06:21,630 --> 00:06:37,720
+Start week one with a sound van. Keep earns six now, and six plus five equals eleven coins on average. Replace earns six minus five, or one, before we count later money. One plus five equals six. Eleven is greater than six, so we keep the sound van.
+
+52
+00:06:38,170 --> 00:06:56,490
+Now start week one with a worn van. Keep earns two and leads straight to the worn row, worth two and a half. Two plus two and a half equals four and a half. Replace gives one from this week's work after the payment. One plus five equals six. Six is greater than four and a half, so we replace.
+
+53
+00:06:56,940 --> 00:07:12,170
+A common mistake is to compare the worn van's two coins from work with the one coin left after replacing. That comparison leaves out week two. Keeping sends us to the worn row for sure. Replacing gives us a chance of reaching the sound row. The later money changes the choice.
+
+54
+00:07:12,620 --> 00:07:25,120
+Look at the highlighted cells. In week one, the best totals are eleven if sound and six if worn. In either week, we keep a sound van and replace a worn one. This rule for what to do in each condition and week is our policy.
+
+55
+00:07:25,570 --> 00:07:39,650
+Can a policy give different advice in different weeks? Let's look at a farm with a water pump needed for two weeks. A sound pump earns eight coins from a week's work. A worn pump earns three. The farm can keep it or pay seven before work to replace it.
+
+56
+00:07:40,100 --> 00:07:54,850
+Look at the pump's arrows. A replacement starts work sound. Any pump that starts work sound has a one-half chance of wearing by week's end. A kept worn pump stays worn. After the final week, a sound pump sells for two coins and a worn pump sells for zero.
+
+57
+00:07:55,300 --> 00:08:13,140
+Start with the last week again. After sound work, two plus zero equals two, and two divided by two equals one coin from resale on average. Keeping a sound pump gives eight plus one, or nine. Replacing from either row gives eight minus seven, or one, plus one from resale. That makes two.
+
+58
+00:08:13,590 --> 00:08:30,810
+Keeping a worn pump gives three plus zero, or three. Nine beats two in the sound row, and three beats two in the worn row. So we keep either pump in the last week. For week one, a sound start can lead to either winning total. Nine plus three equals twelve, and twelve divided by two equals six.
+
+59
+00:08:31,260 --> 00:08:51,260
+In week one, a sound pump gives eight plus six, or fourteen, if kept. Replacement gives one plus six, or seven. Fourteen beats seven, so we keep. A worn pump gives three plus three, or six, if kept. Replacement gives seven. Seven beats six, so we replace a worn pump in week one and keep it in week two.
+
+60
+00:08:51,710 --> 00:09:12,530
+Solve the last week first, then carry the best totals back by following each choice's arrows. The week's best choice can depend on how much work remains. In the application, change the van's wear chance or resale price. Fill the last week first and reveal the preferred action in every row. To practise this yourself, open the application with the link in the description.

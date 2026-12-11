@@ -1,0 +1,335 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:09,910
+This is part 2 of Queueing theory and service capacity. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:10,360 --> 00:00:16,340
+At the desk, three customers arrived at minutes zero, one, and three, as the timeline shows.
+
+4
+00:00:16,790 --> 00:00:20,810
+One clerk served them in arrival order, taking two minutes for each customer.
+
+5
+00:00:21,260 --> 00:00:26,750
+Their waits were zero, one, and one minute, so one plus one gives two minutes of total waiting.
+
+6
+00:00:27,200 --> 00:00:27,900
+Now we start.
+
+7
+00:00:28,350 --> 00:00:33,010
+Look at the desk again, with room for everyone to wait and an average of six arrivals per hour.
+
+8
+00:00:33,460 --> 00:00:37,170
+The clerk can serve eight customers on average in a full hour spent serving.
+
+9
+00:00:37,620 --> 00:00:42,850
+We call this model M M one, and the first M means the gaps between arrivals are exponential.
+
+10
+00:00:43,300 --> 00:00:49,220
+The second M means service times are exponential too, and each service time is independent of the other times.
+
+11
+00:00:49,670 --> 00:00:55,150
+For both gaps and service times, exponential means that shorter times are more common than longer ones.
+
+12
+00:00:55,600 --> 00:01:00,060
+The one means one clerk, so our first question is how often that clerk is busy.
+
+13
+00:01:00,510 --> 00:01:04,680
+Look at the clock above the clerk, which runs in teal only when someone is being served.
+
+14
+00:01:05,129 --> 00:01:08,070
+We want to know how much of a typical hour the clock shows in teal.
+
+15
+00:01:08,520 --> 00:01:15,200
+At this desk, the line settles into a long-run pattern, so six arrivals mean six completions per hour on average.
+
+16
+00:01:15,650 --> 00:01:21,280
+A full busy hour would give eight completions on average, so six completions need six eighths of that hour.
+
+17
+00:01:21,730 --> 00:01:25,430
+Your turn. Divide six by eight and write your answer as a decimal.
+
+18
+00:01:25,880 --> 00:01:32,880
+Your turn. Divide 6 by 8.
+
+19
+00:01:33,330 --> 00:01:39,300
+Let us check together. Six eighths simplifies to three quarters because both numbers can be divided by two.
+
+20
+00:01:39,750 --> 00:01:45,930
+Three divided by four is zero point seven five, so the clerk is busy seventy-five percent of the time.
+
+21
+00:01:46,380 --> 00:01:52,810
+Does the clerk work exactly forty-five minutes every hour? The clock shows a long-run average across many hours.
+
+22
+00:01:53,260 --> 00:01:58,800
+We call this busy share utilization, and we find it by dividing the arrival rate by the service rate.
+
+23
+00:01:59,250 --> 00:02:03,490
+So six arrivals against eight per busy hour give a busy share of three quarters.
+
+24
+00:02:03,940 --> 00:02:06,610
+Now let us see what happens when those two rates become equal.
+
+25
+00:02:07,060 --> 00:02:11,790
+Move the blue arrival control from six to eight per hour and watch the line in front of the desk.
+
+26
+00:02:12,240 --> 00:02:16,970
+The service rate stays at eight per busy hour, so the two rates now have the same value.
+
+27
+00:02:17,420 --> 00:02:22,310
+Why does this matter? We need a lasting pattern before we can give one long-run average wait.
+
+28
+00:02:22,760 --> 00:02:28,100
+Watch several customers arrive close together, giving the clerk more work before the current service ends.
+
+29
+00:02:28,550 --> 00:02:32,690
+A quiet spell can shorten the line, but busy spells can keep adding people to it.
+
+30
+00:02:33,140 --> 00:02:38,750
+At eight arrivals per hour, eight minus eight gives zero spare capacity to handle those random changes.
+
+31
+00:02:39,200 --> 00:02:45,370
+With room for everyone to wait, the line then has no steady state, meaning no lasting pattern of probabilities.
+
+32
+00:02:45,820 --> 00:02:51,100
+So when can we use steady-state averages? The arrival rate must be strictly below the service rate.
+
+33
+00:02:51,550 --> 00:02:56,930
+Say it another way. The clerk needs some spare capacity, even when the two rates are very close.
+
+34
+00:02:57,380 --> 00:03:03,420
+At six arrivals per hour, eight minus six leaves two customers per hour of spare capacity on average.
+
+35
+00:03:03,870 --> 00:03:07,210
+Six is below eight, so our original desk has a steady state.
+
+36
+00:03:07,660 --> 00:03:12,610
+Keep those original rates as we find how likely the desk is to hold different numbers of customers.
+
+37
+00:03:13,060 --> 00:03:18,560
+Look at the row of circles marked zero, one, and two, each showing a possible customer count.
+
+38
+00:03:19,010 --> 00:03:25,120
+We count everyone at the desk, including the person in service, because each arrival or completion changes that total.
+
+39
+00:03:25,570 --> 00:03:29,870
+The zero circle means the desk is empty, which is also when the clerk is idle.
+
+40
+00:03:30,320 --> 00:03:36,480
+One minus zero point seven five is zero point two five, so the empty desk has probability one quarter.
+
+41
+00:03:36,930 --> 00:03:41,600
+Follow the arrow from zero to one for an arrival, then the arrow back for a service completion.
+
+42
+00:03:42,050 --> 00:03:46,600
+Over a long time, how often do we cross each way? The counts match on average.
+
+43
+00:03:47,050 --> 00:03:52,440
+The crossing rates are six times the probability of zero and eight times the probability of one.
+
+44
+00:03:52,890 --> 00:03:57,710
+Set those products equal and divide both sides by eight to find the probability of one.
+
+45
+00:03:58,160 --> 00:04:05,220
+Six divided by eight is zero point seven five, so multiply zero point two five by zero point seven five.
+
+46
+00:04:05,670 --> 00:04:10,870
+One quarter times three quarters is three sixteenths, or zero point one eight seven five.
+
+47
+00:04:11,320 --> 00:04:17,410
+The arrows have those same rates at each neighboring pair, so each probability is three quarters of the previous one.
+
+48
+00:04:17,860 --> 00:04:23,700
+We start at one quarter and multiply by three quarters each time, then use these rates to predict visit length.
+
+49
+00:04:24,150 --> 00:04:28,990
+Look at one customer's visit on the timeline, from the moment they arrive until the moment they leave.
+
+50
+00:04:29,440 --> 00:04:34,160
+We find the whole visit first because it includes both the time in line and the time in service.
+
+51
+00:04:34,610 --> 00:04:39,910
+Keep the original rates on screen, with six arrivals per hour and eight services per busy hour.
+
+52
+00:04:40,360 --> 00:04:44,480
+The gap between the rates is eight minus six, which is two customers per hour.
+
+53
+00:04:44,930 --> 00:04:49,750
+For this stable M M one desk, take one divided by that gap to get the mean visit in hours.
+
+54
+00:04:50,200 --> 00:04:55,190
+One divided by two equals half an hour, so the mean visit lasts half of a sixty-minute hour.
+
+55
+00:04:55,640 --> 00:05:00,880
+Half times sixty is thirty minutes, from arrival to departure, averaged across all customers.
+
+56
+00:05:01,330 --> 00:05:06,580
+Would every customer spend thirty minutes here? Some go straight to the clerk, and others join a long line.
+
+57
+00:05:07,030 --> 00:05:10,690
+A common mistake is to divide one by eight and call that the whole visit.
+
+58
+00:05:11,140 --> 00:05:15,840
+One divided by eight gives the mean service time, which covers only the time with the clerk.
+
+59
+00:05:16,290 --> 00:05:20,890
+For the mean visit, remember to divide one by the service rate minus the arrival rate.
+
+60
+00:05:21,340 --> 00:05:25,620
+Our visit averages thirty minutes, so next we separate the two parts of that time.
+
+61
+00:05:26,070 --> 00:05:30,260
+Look at the amber part of the visit bar, which runs from arrival to the start of service.
+
+62
+00:05:30,710 --> 00:05:34,990
+We need this part because the cost we will calculate applies only to time spent waiting.
+
+63
+00:05:35,440 --> 00:05:40,820
+The clerk serves eight customers per busy hour on average, so mean service takes one eighth of an hour.
+
+64
+00:05:41,270 --> 00:05:46,100
+An hour has sixty minutes, and sixty divided by eight is seven point five minutes.
+
+65
+00:05:46,550 --> 00:05:51,290
+Your turn. Take seven point five minutes of service away from the thirty-minute mean visit.
+
+66
+00:05:51,740 --> 00:05:58,740
+Your turn. Work out 30 minus 7.5 minutes.
+
+67
+00:05:59,190 --> 00:06:05,430
+Let us check together. Thirty minus seven gives twenty-three, and subtracting another half gives twenty-two point five.
+
+68
+00:06:05,880 --> 00:06:10,560
+So the mean wait is twenty-two point five minutes, from arrival until the clerk starts serving.
+
+69
+00:06:11,010 --> 00:06:16,190
+Why subtract here? The full visit is the wait plus service, so removing service leaves the wait.
+
+70
+00:06:16,640 --> 00:06:22,250
+The arrival rate is per hour, so divide twenty-two point five by sixty to express the wait in hours.
+
+71
+00:06:22,700 --> 00:06:28,040
+That division gives zero point three seven five hours, exactly the same wait in a different unit.
+
+72
+00:06:28,490 --> 00:06:32,920
+We now have the mean wait in hours, ready to find how many customers are waiting on average.
+
+73
+00:06:33,370 --> 00:06:39,110
+Look at the waiting lane, where the number of customers rises and falls as people arrive and start service.
+
+74
+00:06:39,560 --> 00:06:44,260
+Little's law gives the average number waiting when we multiply the arrival rate by the mean wait.
+
+75
+00:06:44,710 --> 00:06:49,950
+Six times zero point three seven five gives two point two five customers waiting on average.
+
+76
+00:06:50,400 --> 00:06:55,450
+The line holds whole people at any moment, and the fraction comes from averaging those counts over time.
+
+77
+00:06:55,900 --> 00:07:01,250
+At four coins per customer-hour of waiting, two point two five times four gives nine coins per hour.
+
+78
+00:07:01,700 --> 00:07:07,060
+At a bike repair shop, two riders arrive per hour, and one mechanic serves four per busy hour.
+
+79
+00:07:07,510 --> 00:07:12,820
+With the same timing rules and four coins per rider-hour of waiting, let us calculate the shop's cost.
+
+80
+00:07:13,270 --> 00:07:17,970
+Four minus two leaves two, so one divided by two gives half an hour for the mean visit.
+
+81
+00:07:18,420 --> 00:07:24,130
+Service takes one fourth of an hour, leaving one half minus one fourth, or one fourth, for waiting.
+
+82
+00:07:24,580 --> 00:07:30,060
+Two times one fourth gives half a rider waiting on average, and half times four costs two coins per hour.
+
+83
+00:07:30,510 --> 00:07:36,660
+Raise desk arrivals toward eight and compare utilization, average queue length, and the cost of waiting per hour.
+
+84
+00:07:37,110 --> 00:07:41,000
+To practise this yourself, open the application with the link in the description.

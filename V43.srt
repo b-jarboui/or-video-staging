@@ -1,0 +1,335 @@
+1
+00:00:00,800 --> 00:00:05,110
+Look at the empty fairground, where we need to book a tent before we know the crowd size.
+
+2
+00:00:05,560 --> 00:00:09,700
+We can book the blue small tent or the gold large tent, and we must choose one.
+
+3
+00:00:10,150 --> 00:00:15,220
+The fair can be quiet or busy, and we have no reliable numbers for how likely either is.
+
+4
+00:00:15,670 --> 00:00:20,200
+Those numbers would be probabilities, and today we will compare choices without knowing them.
+
+5
+00:00:20,650 --> 00:00:25,100
+To see how each tent could do, let's draw one row per tent and one column per crowd.
+
+6
+00:00:25,550 --> 00:00:29,910
+Each cell shows profit in coins, which is the money left after paying the costs.
+
+7
+00:00:30,360 --> 00:00:35,120
+Read across the small tent row, where we see four coins when quiet and six when busy.
+
+8
+00:00:35,570 --> 00:00:39,990
+In the large tent row, we see minus two coins when quiet and twelve when busy.
+
+9
+00:00:40,440 --> 00:00:45,360
+Look at minus two in the quiet column, where the large tent costs two coins more than it earns.
+
+10
+00:00:45,810 --> 00:00:50,160
+We choose a row when we book, and the crowd determines which column gives us our profit.
+
+11
+00:00:50,610 --> 00:00:54,650
+The small tent does better when quiet, and the large tent does better when busy.
+
+12
+00:00:55,100 --> 00:00:59,190
+Let's start with a rule for a reader who cares most about the highest possible profit.
+
+13
+00:00:59,640 --> 00:01:03,460
+Suppose we care most about the biggest profit we could make if the fair goes well.
+
+14
+00:01:03,910 --> 00:01:08,210
+Look at the blue row and follow the highlight from four in Quiet to six in Busy.
+
+15
+00:01:08,660 --> 00:01:13,380
+Six is greater than four, so six coins is the best profit the small tent can bring.
+
+16
+00:01:13,830 --> 00:01:18,180
+Now scan the gold row in the same way, from minus two in Quiet to twelve in Busy.
+
+17
+00:01:18,630 --> 00:01:23,680
+Twelve is greater than minus two, so twelve coins is the best profit the large tent can bring.
+
+18
+00:01:24,130 --> 00:01:28,970
+When we compare those two best profits, twelve is greater than six, so we book the large tent.
+
+19
+00:01:29,420 --> 00:01:34,100
+This rule is called maximax, and a maximum is simply the largest number in a group.
+
+20
+00:01:34,550 --> 00:01:38,940
+First find the maximum in each row, then choose the row with the largest of those numbers.
+
+21
+00:01:39,390 --> 00:01:42,500
+When can the large tent actually earn twelve coins in our table?
+
+22
+00:01:42,950 --> 00:01:46,840
+It can earn twelve on a busy day, and the crowd is still unknown when we book.
+
+23
+00:01:47,290 --> 00:01:52,280
+So maximax compares the best each tent can do and picks the large tent for its twelve coins.
+
+24
+00:01:52,730 --> 00:01:56,370
+Next, let's ask which tent we would choose if we cared most about a bad day.
+
+25
+00:01:56,820 --> 00:02:01,040
+To protect our money on a bad day, let's look for the lowest profit each tent could give.
+
+26
+00:02:01,490 --> 00:02:06,810
+Look at the small tent row, where four is less than six, so four coins is its worst profit.
+
+27
+00:02:07,260 --> 00:02:11,590
+Even on its worse day, the small tent still leaves us with four coins after costs.
+
+28
+00:02:12,040 --> 00:02:12,640
+Your turn.
+
+29
+00:02:13,090 --> 00:02:20,090
+Find the lower profit in the large tent row.
+
+30
+00:02:20,540 --> 00:02:25,770
+Let's check the gold row together, where minus two is less than twelve, so minus two is the worst.
+
+31
+00:02:26,220 --> 00:02:30,570
+Four is greater than minus two, so we book the small tent to get the better worst profit.
+
+32
+00:02:31,020 --> 00:02:35,450
+This rule is called maximin, and a minimum is simply the smallest number in a group.
+
+33
+00:02:35,900 --> 00:02:40,360
+The rule finds the minimum in each row, then picks the row with the largest of those numbers.
+
+34
+00:02:40,810 --> 00:02:44,830
+So maximin books the small tent because its lowest profit is still four coins.
+
+35
+00:02:45,280 --> 00:02:49,470
+The large tent can earn more on a busy day, but its quiet day brings a loss.
+
+36
+00:02:49,920 --> 00:02:54,160
+Next, we'll use a rule that gives some attention to both the best and the worst profit.
+
+37
+00:02:54,610 --> 00:02:59,110
+To consider both ends of each row, look at the bar that shows how much attention each end gets.
+
+38
+00:02:59,560 --> 00:03:04,120
+We give the best profit a weight of zero point seven, where a weight sets its share in the score.
+
+39
+00:03:04,570 --> 00:03:09,940
+One minus zero point seven is zero point three, so the worst profit gets the remaining weight.
+
+40
+00:03:10,390 --> 00:03:14,920
+For the small tent's best profit, zero point seven times six gives four point two.
+
+41
+00:03:15,370 --> 00:03:19,460
+For its worst profit, zero point three times four gives one point two.
+
+42
+00:03:19,910 --> 00:03:24,560
+Four point two plus one point two is five point four, the score for the small tent.
+
+43
+00:03:25,010 --> 00:03:29,610
+For the large tent's best profit, zero point seven times twelve gives eight point four.
+
+44
+00:03:30,060 --> 00:03:35,240
+For its worst profit, zero point three times minus two gives minus zero point six.
+
+45
+00:03:35,690 --> 00:03:41,850
+Eight point four minus zero point six gives seven point eight, which beats five point four, so we book large.
+
+46
+00:03:42,300 --> 00:03:47,560
+The Hurwicz rule picks the higher score after combining each row's best and worst profits with weights.
+
+47
+00:03:48,010 --> 00:03:53,070
+Our weights express how much we favor the best outcome, and the crowd probabilities are still unknown.
+
+48
+00:03:53,520 --> 00:03:57,780
+Next, let's measure what we could miss by booking the wrong tent for the crowd that comes.
+
+49
+00:03:58,230 --> 00:04:03,080
+Imagine a busy fair after we booked small, and look at the twelve coins we could have made with large.
+
+50
+00:04:03,530 --> 00:04:08,870
+The difference is called regret, which means the profit we miss compared with the best tent for that crowd.
+
+51
+00:04:09,320 --> 00:04:13,750
+This is the important step, because we need a separate best profit for each crowd column.
+
+52
+00:04:14,200 --> 00:04:19,640
+In Quiet, four beats minus two, so for the small tent we subtract four from four and get zero.
+
+53
+00:04:20,089 --> 00:04:25,830
+For the large tent in Quiet, four minus minus two means four plus two, which gives six coins of regret.
+
+54
+00:04:26,280 --> 00:04:31,630
+In Busy, twelve beats six, so let's use twelve as the best profit for both tents in that column.
+
+55
+00:04:32,080 --> 00:04:32,690
+Your turn.
+
+56
+00:04:33,140 --> 00:04:40,140
+Subtract the small tent's busy profit from twelve.
+
+57
+00:04:40,590 --> 00:04:45,960
+Let's check together, because twelve minus six gives six coins the small tent misses when the fair is busy.
+
+58
+00:04:46,410 --> 00:04:51,200
+For the large tent, twelve minus twelve gives zero, because it earns the best busy profit.
+
+59
+00:04:51,650 --> 00:04:57,040
+So we subtract each profit from its own column's best, and the best tent in each column has zero regret.
+
+60
+00:04:57,490 --> 00:05:01,670
+Now we can compare tents by asking how many coins each could miss in its worst case.
+
+61
+00:05:02,120 --> 00:05:06,630
+We can use the regret table to choose a tent that keeps the largest possible missed profit small.
+
+62
+00:05:07,080 --> 00:05:10,880
+Look at the blue row, where zero is for Quiet and six is for Busy.
+
+63
+00:05:11,330 --> 00:05:16,650
+Six is greater than zero, so booking the small tent can leave us six coins behind the best choice.
+
+64
+00:05:17,100 --> 00:05:17,700
+Your turn.
+
+65
+00:05:18,150 --> 00:05:25,150
+Find the worst regret in the large tent row.
+
+66
+00:05:25,600 --> 00:05:31,100
+In the gold row, six in Quiet is greater than zero in Busy, so the worst regret is six.
+
+67
+00:05:31,550 --> 00:05:36,430
+Look at the two sixes, because they come from different crowds but give the same largest missed profit.
+
+68
+00:05:36,880 --> 00:05:42,120
+Since six equals six, the rule gives a tie, and either tent has the same worst regret.
+
+69
+00:05:42,570 --> 00:05:47,870
+This rule is called minimax regret, and it chooses the smallest among the row maximum regrets.
+
+70
+00:05:48,320 --> 00:05:53,550
+A common mistake is to pick the smallest regret cell, which only tells us what happens for one crowd.
+
+71
+00:05:54,000 --> 00:05:58,240
+So we compare the worst regret for each whole row, and both tents tie at six coins.
+
+72
+00:05:58,690 --> 00:06:03,620
+Next, let's return to the profit table and see what happens when we give the two crowds equal weight.
+
+73
+00:06:04,070 --> 00:06:09,890
+Look at the matching crowd icons above the profit table, because this rule treats each crowd as equally likely.
+
+74
+00:06:10,340 --> 00:06:15,650
+To find the small tent's average, add four and six to get ten, then divide by two to get five.
+
+75
+00:06:16,100 --> 00:06:21,550
+For the large tent, minus two plus twelve gives ten, and ten divided by two also gives five.
+
+76
+00:06:22,000 --> 00:06:27,470
+The equal-weight rule is called Laplace, and it picks the highest average profit, so here the tents tie.
+
+77
+00:06:27,920 --> 00:06:32,320
+Let's try the rule at a school shop that must choose a small or large batch of posters.
+
+78
+00:06:32,770 --> 00:06:38,000
+On a quiet or busy day, the small batch earns three or seven coins, respectively.
+
+79
+00:06:38,450 --> 00:06:42,790
+The large batch earns one coin on a quiet day or eleven coins on a busy day.
+
+80
+00:06:43,240 --> 00:06:48,470
+For the small batch, three plus seven is ten, and ten divided by two is five coins.
+
+81
+00:06:48,920 --> 00:06:53,920
+For the large batch, one plus eleven is twelve, and twelve divided by two is six coins.
+
+82
+00:06:54,370 --> 00:06:59,450
+Six beats five, so equal weights give us the large poster batch, while the tent averages tie.
+
+83
+00:06:59,900 --> 00:07:05,620
+To see how the rules differ, try changing one tent profit or the Hurwicz weight and checking which choices switch.
+
+84
+00:07:06,070 --> 00:07:09,960
+To practise this yourself, open the application with the link in the description.

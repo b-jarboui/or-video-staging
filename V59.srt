@@ -1,0 +1,647 @@
+1
+00:00:00,800 --> 00:00:05,260
+Look at this small lunch stand. Every morning, it buys bread rolls to sell at lunch.
+
+2
+00:00:05,710 --> 00:00:12,780
+This is part 3 of inventory theory and replenishment. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:13,230 --> 00:00:17,230
+Today we have one big question: how many rolls should the owner order each morning?
+
+4
+00:00:17,680 --> 00:00:21,700
+First, let us present the case. Look at the price tags above the tray.
+
+5
+00:00:22,150 --> 00:00:26,180
+The owner buys one roll for two coins. She sells it for five coins.
+
+6
+00:00:26,630 --> 00:00:29,910
+But rolls do not keep. Bread from today is old tomorrow.
+
+7
+00:00:30,360 --> 00:00:35,080
+At closing time, a farmer buys every leftover roll for one coin, as animal food.
+
+8
+00:00:35,530 --> 00:00:38,630
+This price for a leftover roll is called the salvage value.
+
+9
+00:00:39,080 --> 00:00:43,880
+Salvage value just means: the money we still get back for an item we did not sell.
+
+10
+00:00:44,330 --> 00:00:48,520
+Now look at the four cards under the tray. They show how many customers may come.
+
+11
+00:00:48,970 --> 00:00:54,940
+Some days, one customer wants a roll. Other days, two, three, or four customers come.
+
+12
+00:00:55,390 --> 00:01:00,050
+Each of these four kinds of day is equally likely. So each one has a chance of one in four.
+
+13
+00:01:00,500 --> 00:01:03,890
+The number of rolls the customers want on one day is called the demand.
+
+14
+00:01:04,340 --> 00:01:09,300
+Here is the hard part for the owner. She must order in the morning, before she knows the demand.
+
+15
+00:01:09,750 --> 00:01:14,660
+Now let us see the first danger. Say she orders two rolls, and three customers come.
+
+16
+00:01:15,110 --> 00:01:19,020
+Look at the tray. It is empty, and the third customer leaves with nothing.
+
+17
+00:01:19,470 --> 00:01:23,750
+What did this missed sale cost her? She would have paid two coins and received five.
+
+18
+00:01:24,200 --> 00:01:28,720
+Five minus two equals three. So one missed sale loses three coins of profit.
+
+19
+00:01:29,170 --> 00:01:32,940
+We call this the missed-sale cost. Here, it is three coins per roll.
+
+20
+00:01:33,390 --> 00:01:38,150
+Why is it a cost? No coin left her purse. But she lost money she could have earned.
+
+21
+00:01:38,600 --> 00:01:44,080
+Before we go on, ask yourself: if a roll sold for six coins, what would one missed sale cost?
+
+22
+00:01:44,530 --> 00:01:48,020
+The answer is four coins, because six minus two equals four.
+
+23
+00:01:48,470 --> 00:01:52,870
+So, remember: a roll we did not have costs us three coins of lost profit.
+
+24
+00:01:53,320 --> 00:01:58,620
+Too few rolls is one danger. Next, we look at the opposite danger: too many rolls.
+
+25
+00:01:59,070 --> 00:02:02,380
+Look at the tray at closing time. One roll is still lying there.
+
+26
+00:02:02,830 --> 00:02:06,630
+This time, she ordered three rolls, but only two customers came.
+
+27
+00:02:07,080 --> 00:02:11,180
+Why look at this case? Because ordering too many rolls also costs money.
+
+28
+00:02:11,630 --> 00:02:15,820
+Let us follow this one extra roll. In the morning, she paid two coins for it.
+
+29
+00:02:16,270 --> 00:02:19,030
+At closing time, the farmer pays one coin for it.
+
+30
+00:02:19,480 --> 00:02:23,870
+So how much did she lose on this roll? Two minus one. That is one coin.
+
+31
+00:02:24,320 --> 00:02:28,020
+We call this the leftover cost. Here, it is one coin per roll.
+
+32
+00:02:28,470 --> 00:02:32,730
+In other words, the leftover cost is what we paid, minus what we get back.
+
+33
+00:02:33,180 --> 00:02:38,630
+Careful: many students forget the salvage value here. They say the leftover cost is two coins.
+
+34
+00:02:39,080 --> 00:02:43,210
+But the farmer gives one coin back. So the true loss is only one coin.
+
+35
+00:02:43,660 --> 00:02:48,610
+Your turn. Say three rolls are left at closing time. How much does she lose in total?
+
+36
+00:02:49,060 --> 00:02:56,060
+Your turn: multiply the leftover cost by the number of leftover rolls.
+
+37
+00:02:56,510 --> 00:02:59,800
+Let us check together. Each leftover roll loses one coin.
+
+38
+00:03:00,250 --> 00:03:05,290
+Three rolls times one coin equals three coins. So she loses three coins that evening.
+
+39
+00:03:05,740 --> 00:03:10,350
+Now let us put the two costs side by side. Look at the red bar and the grey bar.
+
+40
+00:03:10,800 --> 00:03:16,590
+The red bar is the missed-sale cost: three coins. The grey bar is the leftover cost: one coin.
+
+41
+00:03:17,040 --> 00:03:20,960
+Which mistake hurts more? The missed sale. It is three times bigger.
+
+42
+00:03:21,410 --> 00:03:24,950
+So we already feel it: she should lean towards ordering a little more.
+
+43
+00:03:25,400 --> 00:03:29,260
+But how much more? A feeling is not enough. We need a clear rule.
+
+44
+00:03:29,710 --> 00:03:34,840
+So, remember: a missing roll costs three coins, and a leftover roll costs one coin.
+
+45
+00:03:35,290 --> 00:03:38,410
+Next, we put these two costs on a balance to find the rule.
+
+46
+00:03:38,860 --> 00:03:43,790
+Look at this balance scale. On the left pan, we put the missed-sale cost: three coins.
+
+47
+00:03:44,240 --> 00:03:47,450
+On the right pan, we put the leftover cost: one coin.
+
+48
+00:03:47,900 --> 00:03:51,760
+Why a balance? Because every roll we add can end in only two ways.
+
+49
+00:03:52,210 --> 00:03:55,880
+Either a customer buys it, or it is still on the tray at closing time.
+
+50
+00:03:56,330 --> 00:03:58,650
+Let us think about the last roll we put on the tray.
+
+51
+00:03:59,100 --> 00:04:03,370
+If a customer comes for it, we avoid a missed sale. We gain three coins.
+
+52
+00:04:03,820 --> 00:04:07,800
+If nobody comes for it, it becomes a leftover. We lose one coin.
+
+53
+00:04:08,250 --> 00:04:11,070
+Now imagine this last roll sells on one day out of four.
+
+54
+00:04:11,520 --> 00:04:16,440
+On that one day, it gains three coins. On the other three days, it loses one coin each.
+
+55
+00:04:16,890 --> 00:04:23,220
+Three coins gained, three coins lost. So, on average, this roll earns nothing and loses nothing.
+
+56
+00:04:23,670 --> 00:04:26,880
+So we keep adding rolls while the last one still sells often enough.
+
+57
+00:04:27,330 --> 00:04:31,320
+Now here is the important idea of this video. Let us turn it into one number.
+
+58
+00:04:31,770 --> 00:04:34,480
+We divide the missed-sale cost by the sum of both costs.
+
+59
+00:04:34,930 --> 00:04:38,320
+Look at the screen: three, divided by three plus one.
+
+60
+00:04:38,770 --> 00:04:43,880
+Three plus one equals four. So we get three divided by four: three quarters.
+
+61
+00:04:44,330 --> 00:04:47,340
+This number has a name. We call it the critical fractile.
+
+62
+00:04:47,790 --> 00:04:52,120
+Fractile means a share of all the days. Critical means this share decides our order.
+
+63
+00:04:52,570 --> 00:04:55,810
+What does three quarters mean for the owner? Let us say it plainly.
+
+64
+00:04:56,260 --> 00:05:00,130
+She should order enough rolls to cover the demand on at least three days out of four.
+
+65
+00:05:00,580 --> 00:05:02,390
+Let us say the rule again in other words.
+
+66
+00:05:02,840 --> 00:05:06,820
+Choose the order so that she turns a customer away on at most one day in four.
+
+67
+00:05:07,270 --> 00:05:12,460
+Why three quarters, and not one half? Because a missed sale costs three times more than a leftover.
+
+68
+00:05:12,910 --> 00:05:18,290
+Before we go on, ask yourself: if both costs were equal, what would the critical fractile be?
+
+69
+00:05:18,740 --> 00:05:23,040
+The answer is one half, because one divided by one plus one is one over two.
+
+70
+00:05:23,490 --> 00:05:27,530
+Then she would cover only half of the days, since both mistakes would hurt the same.
+
+71
+00:05:27,980 --> 00:05:32,700
+So, remember: the critical fractile is the missed-sale cost over the sum of both costs.
+
+72
+00:05:33,150 --> 00:05:37,720
+Here, it is three quarters. Next, we find which order reaches three quarters.
+
+73
+00:05:38,170 --> 00:05:43,250
+Look at this staircase. It is built from the four demand cards, stacked one on top of the other.
+
+74
+00:05:43,700 --> 00:05:47,750
+Why a staircase? Because we want to know what share of days each order covers.
+
+75
+00:05:48,200 --> 00:05:52,320
+Let us start with an order of one roll. It covers only the days when demand is one.
+
+76
+00:05:52,770 --> 00:05:56,710
+That is one day out of four. So one roll covers one quarter of the days.
+
+77
+00:05:57,160 --> 00:06:00,960
+Now an order of two rolls. It covers the days with demand one or two.
+
+78
+00:06:01,410 --> 00:06:05,390
+One quarter plus one quarter equals two quarters. That is one half.
+
+79
+00:06:05,840 --> 00:06:09,300
+Your turn. What share of the days does an order of three rolls cover?
+
+80
+00:06:09,750 --> 00:06:16,750
+Your turn: add the chances of demand one, two and three.
+
+81
+00:06:17,200 --> 00:06:21,030
+Let us check together. One quarter plus one quarter plus one quarter.
+
+82
+00:06:21,480 --> 00:06:25,360
+That makes three quarters. So three rolls cover three days out of four.
+
+83
+00:06:25,810 --> 00:06:29,610
+And four rolls cover all four days. Four quarters make one whole.
+
+84
+00:06:30,060 --> 00:06:35,530
+Now look at the gold line across the staircase. It sits at three quarters, our critical fractile.
+
+85
+00:06:35,980 --> 00:06:40,420
+We climb the staircase step by step and ask: where do we first reach the gold line?
+
+86
+00:06:40,870 --> 00:06:44,970
+One quarter? Below the line. One half? Still below the line.
+
+87
+00:06:45,420 --> 00:06:49,040
+Three quarters? Yes. This step touches the gold line.
+
+88
+00:06:49,490 --> 00:06:53,410
+So three rolls is the first order that covers three quarters of the days.
+
+89
+00:06:53,860 --> 00:06:58,700
+Here is the rule: order the smallest amount whose share of covered days reaches the critical fractile.
+
+90
+00:06:59,150 --> 00:07:03,890
+In simple words: climb the staircase until you reach the gold line, and stop there.
+
+91
+00:07:04,340 --> 00:07:09,610
+But look closely. The step for three rolls sits exactly on the line. It does not go above it.
+
+92
+00:07:10,060 --> 00:07:14,710
+This exact touch is a special case. It means that four rolls may be just as good.
+
+93
+00:07:15,160 --> 00:07:20,150
+So, remember: three rolls is the first order that reaches three quarters of the days.
+
+94
+00:07:20,600 --> 00:07:23,750
+Next, we check this answer with real money, day by day.
+
+95
+00:07:24,200 --> 00:07:28,720
+Look at this table. The rows are orders of two, three and four rolls.
+
+96
+00:07:29,170 --> 00:07:33,900
+The columns are the four kinds of day, with demand one, two, three and four.
+
+97
+00:07:34,350 --> 00:07:38,230
+Why do this? Because we trust a rule only after we test it with money.
+
+98
+00:07:38,680 --> 00:07:43,320
+Each cell shows the profit: sales, plus salvage, minus the cost of the order.
+
+99
+00:07:43,770 --> 00:07:49,110
+Let us start with the first row, an order of two rolls. It costs two times two, four coins.
+
+100
+00:07:49,560 --> 00:07:52,790
+On a day with demand one, she sells one roll for five coins.
+
+101
+00:07:53,240 --> 00:07:58,070
+One roll is left. The farmer pays one coin. Five plus one is six.
+
+102
+00:07:58,520 --> 00:08:02,200
+Six minus four equals two. So the profit is two coins.
+
+103
+00:08:02,650 --> 00:08:07,070
+On a day with demand two, she sells both rolls. Two times five is ten.
+
+104
+00:08:07,520 --> 00:08:09,530
+Ten minus four equals six coins.
+
+105
+00:08:09,980 --> 00:08:14,860
+Demand three or four also gives six coins, because she has only two rolls to sell.
+
+106
+00:08:15,310 --> 00:08:19,780
+Now the average profit. Two plus six plus six plus six equals twenty.
+
+107
+00:08:20,230 --> 00:08:25,660
+Twenty divided by four days equals five. So an order of two earns five coins on average.
+
+108
+00:08:26,110 --> 00:08:30,990
+In the same way, the second row. Three rolls cost three times two, six coins.
+
+109
+00:08:31,440 --> 00:08:37,470
+Demand one: one sale gives five coins, two leftovers give two coins. Seven minus six is one.
+
+110
+00:08:37,919 --> 00:08:43,530
+Demand two: two sales give ten, one leftover gives one. Eleven minus six is five.
+
+111
+00:08:43,980 --> 00:08:49,210
+Demand three or four: she sells all three rolls. Fifteen minus six is nine.
+
+112
+00:08:49,660 --> 00:08:55,760
+One plus five plus nine plus nine equals twenty-four. Divided by four, that is six coins.
+
+113
+00:08:56,210 --> 00:09:00,690
+So an order of three earns six coins on average, one coin more than an order of two.
+
+114
+00:09:01,140 --> 00:09:06,730
+Your turn. An order of four rolls costs eight coins. Work out its four profits and their average.
+
+115
+00:09:07,180 --> 00:09:14,180
+Your turn: for each day, add sales and salvage, then subtract eight.
+
+116
+00:09:14,630 --> 00:09:21,350
+Let us check together. Demand one: five, plus three leftovers, makes eight. Eight minus eight is zero.
+
+117
+00:09:21,800 --> 00:09:26,030
+Demand two: ten plus two makes twelve. Twelve minus eight is four.
+
+118
+00:09:26,480 --> 00:09:31,250
+Demand three: fifteen plus one makes sixteen. Sixteen minus eight is eight.
+
+119
+00:09:31,700 --> 00:09:35,690
+Demand four: four sales make twenty. Twenty minus eight is twelve.
+
+120
+00:09:36,140 --> 00:09:42,160
+Zero plus four plus eight plus twelve equals twenty-four. Divided by four, that is six coins.
+
+121
+00:09:42,610 --> 00:09:49,720
+Now compare the averages: five, six and six. Which is the largest? Six, for both three and four.
+
+122
+00:09:50,170 --> 00:09:54,910
+So orders three and four tie. This is the special case we saw on the staircase.
+
+123
+00:09:55,360 --> 00:09:59,750
+Why a tie? The fourth roll sells on one day in four, and gains three coins.
+
+124
+00:10:00,200 --> 00:10:03,970
+On the other three days it is a leftover, and loses one coin each time.
+
+125
+00:10:04,420 --> 00:10:09,400
+Three coins gained, three coins lost. On average, the fourth roll adds nothing.
+
+126
+00:10:09,850 --> 00:10:14,860
+So the owner can order three rolls or four rolls, and earn six coins a day on average.
+
+127
+00:10:15,310 --> 00:10:19,010
+So, remember: the money test agrees with the critical fractile rule.
+
+128
+00:10:19,460 --> 00:10:22,670
+Next, we use the same idea in a completely new place.
+
+129
+00:10:23,120 --> 00:10:25,970
+Now let us go to a newspaper kiosk at a train station.
+
+130
+00:10:26,420 --> 00:10:30,740
+Why a new case? To see that the rule works for any product that loses value.
+
+131
+00:10:31,190 --> 00:10:35,310
+The seller buys one newspaper for one coin. He sells it for three coins.
+
+132
+00:10:35,760 --> 00:10:39,790
+In the evening, the news is old. A leftover newspaper is worth nothing.
+
+133
+00:10:40,240 --> 00:10:42,030
+So its salvage value is zero.
+
+134
+00:10:42,480 --> 00:10:49,370
+Look at the five demand cards. On one day, he may sell one, two, three, four or five papers.
+
+135
+00:10:49,820 --> 00:10:54,530
+Each of the five kinds of day is equally likely. So each has a chance of one in five.
+
+136
+00:10:54,980 --> 00:10:59,030
+First, the missed-sale cost. Three minus one equals two coins.
+
+137
+00:10:59,480 --> 00:11:03,440
+Next, the leftover cost. One minus zero equals one coin.
+
+138
+00:11:03,890 --> 00:11:07,110
+Your turn. Work out the critical fractile for the kiosk.
+
+139
+00:11:07,560 --> 00:11:14,560
+Your turn: divide the missed-sale cost by the sum of both costs.
+
+140
+00:11:15,010 --> 00:11:18,340
+Let us check together. Two, divided by two plus one.
+
+141
+00:11:18,790 --> 00:11:22,530
+Two plus one is three. So the critical fractile is two thirds.
+
+142
+00:11:22,980 --> 00:11:27,730
+Now we build the staircase. Each step adds one fifth, which is zero point two.
+
+143
+00:11:28,180 --> 00:11:32,860
+One paper covers zero point two of the days. Two papers cover zero point four.
+
+144
+00:11:33,310 --> 00:11:37,750
+Three papers cover zero point six. Four papers cover zero point eight.
+
+145
+00:11:38,200 --> 00:11:42,290
+Two thirds is about zero point six seven. Which step first reaches it?
+
+146
+00:11:42,740 --> 00:11:48,900
+Zero point six is below the gold line. Zero point eight is above it. So he orders four papers.
+
+147
+00:11:49,350 --> 00:11:53,330
+This time there is no tie, because no step sits exactly on the gold line.
+
+148
+00:11:53,780 --> 00:11:58,230
+Let us check the fourth paper with money. It sells when demand is four or five.
+
+149
+00:11:58,680 --> 00:12:03,090
+That is two days in five. Two days times two coins gained makes four coins.
+
+150
+00:12:03,540 --> 00:12:08,560
+On the other three days it is a leftover. Three days times one coin lost makes three coins.
+
+151
+00:12:09,010 --> 00:12:12,370
+Four minus three is one. So the fourth paper is worth adding.
+
+152
+00:12:12,820 --> 00:12:17,310
+The fifth paper sells on only one day in five. It gains two coins on that day.
+
+153
+00:12:17,760 --> 00:12:22,470
+On the other four days, it loses one coin each. Two minus four is minus two.
+
+154
+00:12:22,920 --> 00:12:27,290
+So the fifth paper loses money. Four papers is the best order for the kiosk.
+
+155
+00:12:27,740 --> 00:12:29,470
+So, let us recap the whole lesson.
+
+156
+00:12:29,920 --> 00:12:33,620
+First, a missed sale costs the selling price minus the purchase cost.
+
+157
+00:12:34,070 --> 00:12:38,090
+Second, a leftover costs the purchase cost minus the salvage value.
+
+158
+00:12:38,540 --> 00:12:42,660
+Third, the critical fractile is the missed-sale cost over the sum of both costs.
+
+159
+00:12:43,110 --> 00:12:46,310
+Then we order the smallest amount that covers that share of the days.
+
+160
+00:12:46,760 --> 00:12:52,430
+For the lunch stand, that was three rolls, tied with four. For the kiosk, it was four newspapers.
+
+161
+00:12:52,880 --> 00:12:56,970
+Try changing the price or the salvage value, and compare the neighbouring orders.
+
+162
+00:12:57,420 --> 00:13:01,300
+To practise this yourself, open the application with the link in the description.

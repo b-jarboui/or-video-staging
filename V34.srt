@@ -1,0 +1,1295 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:04,600
+This is part 3 of project scheduling.
+
+3
+00:00:05,050 --> 00:00:08,970
+If you have not watched part 1, watch it first: the link is in the description.
+
+4
+00:00:09,420 --> 00:00:10,680
+Look at this small workshop.
+
+5
+00:00:11,130 --> 00:00:13,570
+The owner wants to prepare it before opening day.
+
+6
+00:00:14,020 --> 00:00:16,230
+First, the workers prepare the layout.
+
+7
+00:00:16,680 --> 00:00:18,590
+Preparing the layout takes two days.
+
+8
+00:00:19,040 --> 00:00:21,530
+After that, one team installs the benches.
+
+9
+00:00:21,980 --> 00:00:25,070
+Another team installs the electrical wiring at the same time.
+
+10
+00:00:25,520 --> 00:00:27,450
+Installing the benches takes three days.
+
+11
+00:00:27,900 --> 00:00:30,920
+When both teams finish, an inspection takes one more day.
+
+12
+00:00:31,370 --> 00:00:33,040
+But there is a problem with the wiring.
+
+13
+00:00:33,490 --> 00:00:36,460
+The electrician cannot promise an exact number of days.
+
+14
+00:00:36,910 --> 00:00:39,600
+If everything goes well, the wiring takes two days.
+
+15
+00:00:40,050 --> 00:00:42,340
+Under normal conditions, it takes four days.
+
+16
+00:00:42,790 --> 00:00:45,140
+If problems appear, it may take six days.
+
+17
+00:00:45,590 --> 00:00:47,860
+Look at these three points on the wiring timeline.
+
+18
+00:00:48,310 --> 00:00:50,330
+We call two days the optimistic estimate.
+
+19
+00:00:50,780 --> 00:00:53,600
+Optimistic means that we expect favourable conditions.
+
+20
+00:00:54,050 --> 00:00:56,020
+Four days is the most likely estimate.
+
+21
+00:00:56,470 --> 00:00:58,450
+Six days is the pessimistic estimate.
+
+22
+00:00:58,900 --> 00:01:01,640
+Pessimistic means that we expect difficult conditions.
+
+23
+00:01:02,090 --> 00:01:05,690
+These estimates give us information about the uncertainty of the wiring time.
+
+24
+00:01:06,140 --> 00:01:08,900
+The owner wants the workshop ready by the end of day eight.
+
+25
+00:01:09,350 --> 00:01:10,060
+Now we start.
+
+26
+00:01:10,510 --> 00:01:15,200
+Today we use these three estimates to calculate an approximate chance of meeting that deadline.
+
+27
+00:01:15,650 --> 00:01:19,690
+Our method is called PERT, the Program Evaluation and Review Technique.
+
+28
+00:01:20,140 --> 00:01:24,690
+Remember, the wiring time is uncertain, but the other activity times are fixed.
+
+29
+00:01:25,140 --> 00:01:28,450
+First, we need one useful estimate of the average wiring time.
+
+30
+00:01:28,900 --> 00:01:31,290
+We have three different estimates for the wiring time.
+
+31
+00:01:31,740 --> 00:01:33,980
+Which number should we use when planning the project?
+
+32
+00:01:34,430 --> 00:01:37,280
+Using only two days may make our plan too optimistic.
+
+33
+00:01:37,730 --> 00:01:40,320
+Using only six days may make it too pessimistic.
+
+34
+00:01:40,770 --> 00:01:43,350
+We want an average that considers all three estimates.
+
+35
+00:01:43,800 --> 00:01:45,380
+Look at the three numbers on the screen.
+
+36
+00:01:45,830 --> 00:01:47,550
+Two, four and six days.
+
+37
+00:01:48,000 --> 00:01:50,680
+The PERT method gives more importance to the middle estimate.
+
+38
+00:01:51,130 --> 00:01:51,470
+Why?
+
+39
+00:01:51,920 --> 00:01:54,160
+Because this is the time we consider most likely.
+
+40
+00:01:54,610 --> 00:01:56,250
+Look at the six equal boxes.
+
+41
+00:01:56,700 --> 00:01:59,330
+One box contains the optimistic estimate of two.
+
+42
+00:01:59,780 --> 00:02:02,440
+Four boxes contain the most likely estimate of four.
+
+43
+00:02:02,890 --> 00:02:05,940
+The last box contains the pessimistic estimate of six.
+
+44
+00:02:06,390 --> 00:02:09,060
+Now let us calculate the average of these six boxes.
+
+45
+00:02:09,509 --> 00:02:11,690
+First, four times four equals sixteen.
+
+46
+00:02:12,140 --> 00:02:14,670
+Next, two plus sixteen equals eighteen.
+
+47
+00:02:15,120 --> 00:02:17,580
+Then eighteen plus six equals twenty-four.
+
+48
+00:02:18,030 --> 00:02:19,270
+How many boxes do we have?
+
+49
+00:02:19,720 --> 00:02:22,010
+One plus four plus one equals six.
+
+50
+00:02:22,460 --> 00:02:24,360
+So we divide twenty-four by six.
+
+51
+00:02:24,810 --> 00:02:26,190
+The answer is four days.
+
+52
+00:02:26,640 --> 00:02:28,300
+We call this result the PERT mean.
+
+53
+00:02:28,750 --> 00:02:31,530
+The mean is our estimated average time for the activity.
+
+54
+00:02:31,980 --> 00:02:34,740
+Does this mean that the electrician must finish in four days?
+
+55
+00:02:35,190 --> 00:02:37,820
+No, four days is an average, not a promise.
+
+56
+00:02:38,270 --> 00:02:39,570
+Now look at the general rule.
+
+57
+00:02:40,020 --> 00:02:44,910
+Add the optimistic estimate, four times the most likely estimate, and the pessimistic estimate.
+
+58
+00:02:45,360 --> 00:02:47,110
+Then divide the total by six.
+
+59
+00:02:47,560 --> 00:02:51,930
+Remember, the most likely estimate receives four times the weight of each other estimate.
+
+60
+00:02:52,380 --> 00:02:54,950
+Our estimated average wiring time is four days.
+
+61
+00:02:55,400 --> 00:02:58,590
+But an average alone cannot tell us the chance of finishing on time.
+
+62
+00:02:59,040 --> 00:03:01,450
+Next, we measure how uncertain that time is.
+
+63
+00:03:01,900 --> 00:03:03,560
+Look again at the wiring timeline.
+
+64
+00:03:04,010 --> 00:03:05,610
+The average time is four days.
+
+65
+00:03:06,060 --> 00:03:08,350
+But the wiring may take as little as two days.
+
+66
+00:03:08,800 --> 00:03:12,370
+It may also take as much as six days under our estimated conditions.
+
+67
+00:03:12,820 --> 00:03:15,400
+We need to measure how widely these times can vary.
+
+68
+00:03:15,850 --> 00:03:19,750
+First, look at the distance between the optimistic and pessimistic estimates.
+
+69
+00:03:20,200 --> 00:03:22,260
+The pessimistic estimate is six days.
+
+70
+00:03:22,710 --> 00:03:24,730
+The optimistic estimate is two days.
+
+71
+00:03:25,180 --> 00:03:27,170
+Six minus two equals four days.
+
+72
+00:03:27,620 --> 00:03:30,250
+So the distance between these estimates is four days.
+
+73
+00:03:30,700 --> 00:03:34,400
+PERT divides this distance by six to estimate a measure of uncertainty.
+
+74
+00:03:34,850 --> 00:03:36,110
+Let us do that calculation.
+
+75
+00:03:36,560 --> 00:03:38,850
+Four divided by six equals two thirds.
+
+76
+00:03:39,300 --> 00:03:41,580
+This measure is called the standard deviation.
+
+77
+00:03:42,030 --> 00:03:44,910
+It gives us a scale for the uncertainty around the average time.
+
+78
+00:03:45,360 --> 00:03:48,310
+A larger standard deviation means greater uncertainty.
+
+79
+00:03:48,760 --> 00:03:51,220
+Our standard deviation is two thirds of a day.
+
+80
+00:03:51,670 --> 00:03:55,690
+Now we need another measure for combining the uncertainty of several activities.
+
+81
+00:03:56,140 --> 00:03:57,230
+We call it variance.
+
+82
+00:03:57,680 --> 00:04:00,890
+Variance is the standard deviation multiplied by itself.
+
+83
+00:04:01,340 --> 00:04:01,950
+Your turn.
+
+84
+00:04:02,400 --> 00:04:04,500
+Multiply two thirds by two thirds.
+
+85
+00:04:04,950 --> 00:04:11,950
+Your turn: calculate the variance of the wiring time.
+
+86
+00:04:12,400 --> 00:04:13,350
+Let us check together.
+
+87
+00:04:13,800 --> 00:04:15,320
+Two times two equals four.
+
+88
+00:04:15,770 --> 00:04:17,440
+Three times three equals nine.
+
+89
+00:04:17,890 --> 00:04:20,839
+So two thirds times two thirds equals four ninths.
+
+90
+00:04:21,290 --> 00:04:24,350
+The estimated variance is four ninths of a day squared.
+
+91
+00:04:24,800 --> 00:04:27,750
+The squared unit comes from multiplying a time by itself.
+
+92
+00:04:28,200 --> 00:04:31,490
+Remember, the standard deviation is two thirds of a day.
+
+93
+00:04:31,940 --> 00:04:34,370
+The variance is four ninths of a day squared.
+
+94
+00:04:34,820 --> 00:04:38,560
+Next, we use this variance to study the duration of a complete path.
+
+95
+00:04:39,010 --> 00:04:41,450
+Now let us return to the whole workshop project.
+
+96
+00:04:41,900 --> 00:04:44,150
+The wiring is only one part of the work.
+
+97
+00:04:44,600 --> 00:04:47,520
+The owner needs a completion time for the entire project.
+
+98
+00:04:47,970 --> 00:04:50,300
+Look at the two paths through our project network.
+
+99
+00:04:50,750 --> 00:04:54,110
+The first path contains layout, wiring and inspection.
+
+100
+00:04:54,560 --> 00:04:57,870
+The second path contains layout, benches and inspection.
+
+101
+00:04:58,320 --> 00:05:00,630
+Let us compare their estimated average durations.
+
+102
+00:05:01,080 --> 00:05:03,940
+For the wiring path, we start with two days for layout.
+
+103
+00:05:04,390 --> 00:05:06,870
+We add the estimated mean of four days for wiring.
+
+104
+00:05:07,320 --> 00:05:09,000
+Two plus four equals six.
+
+105
+00:05:09,450 --> 00:05:11,140
+Then we add one day for inspection.
+
+106
+00:05:11,590 --> 00:05:13,620
+Six plus one equals seven days.
+
+107
+00:05:14,070 --> 00:05:17,650
+So the estimated mean duration of the wiring path is seven days.
+
+108
+00:05:18,100 --> 00:05:19,540
+Now look at the benches path.
+
+109
+00:05:19,990 --> 00:05:22,890
+Layout takes two days, and benches take three days.
+
+110
+00:05:23,340 --> 00:05:25,080
+Two plus three equals five.
+
+111
+00:05:25,530 --> 00:05:26,900
+Add one day for inspection.
+
+112
+00:05:27,350 --> 00:05:29,290
+Five plus one equals six days.
+
+113
+00:05:29,740 --> 00:05:32,100
+Which path has the longer estimated mean duration?
+
+114
+00:05:32,550 --> 00:05:35,810
+The wiring path, because seven is greater than six.
+
+115
+00:05:36,260 --> 00:05:39,350
+We select the wiring path for our first PERT calculation.
+
+116
+00:05:39,800 --> 00:05:41,190
+Now we need its uncertainty.
+
+117
+00:05:41,640 --> 00:05:45,530
+When activity times are independent, we can add their variances along a path.
+
+118
+00:05:45,980 --> 00:05:50,950
+Independent means that knowing one activity time gives us no information about another activity time.
+
+119
+00:05:51,400 --> 00:05:54,010
+Here, the layout and inspection times are fixed.
+
+120
+00:05:54,460 --> 00:05:56,260
+Their variances are both zero.
+
+121
+00:05:56,710 --> 00:05:58,870
+The wiring variance is four ninths.
+
+122
+00:05:59,320 --> 00:06:01,920
+Zero plus four ninths equals four ninths.
+
+123
+00:06:02,370 --> 00:06:04,670
+Adding the final zero leaves four ninths.
+
+124
+00:06:05,120 --> 00:06:08,270
+So the variance of this path is four ninths of a day squared.
+
+125
+00:06:08,720 --> 00:06:11,280
+To return to ordinary days, we take the square root.
+
+126
+00:06:11,730 --> 00:06:13,360
+The square root of four is two.
+
+127
+00:06:13,810 --> 00:06:15,550
+The square root of nine is three.
+
+128
+00:06:16,000 --> 00:06:18,930
+So the path standard deviation is two thirds of a day.
+
+129
+00:06:19,380 --> 00:06:22,970
+Careful, the rule adds variances, not standard deviations.
+
+130
+00:06:23,420 --> 00:06:26,420
+Remember these two results for the selected wiring path.
+
+131
+00:06:26,870 --> 00:06:30,850
+Its mean is seven days, and its standard deviation is two thirds of a day.
+
+132
+00:06:31,300 --> 00:06:33,840
+Now we can compare this path with the owner's deadline.
+
+133
+00:06:34,290 --> 00:06:36,360
+Now we reach the main question of this lesson.
+
+134
+00:06:36,810 --> 00:06:39,610
+What is the approximate chance of meeting the eight-day deadline?
+
+135
+00:06:40,060 --> 00:06:41,230
+Look at this smooth curve.
+
+136
+00:06:41,680 --> 00:06:46,610
+It represents an approximate distribution of completion times for our selected wiring path.
+
+137
+00:06:47,060 --> 00:06:49,910
+The horizontal axis shows completion time in days.
+
+138
+00:06:50,360 --> 00:06:54,860
+The area under the whole curve represents all possible outcomes in this approximation.
+
+139
+00:06:55,310 --> 00:06:58,100
+The centre is at seven days, our estimated mean.
+
+140
+00:06:58,550 --> 00:07:00,980
+Now look at the gold vertical line at day eight.
+
+141
+00:07:01,430 --> 00:07:04,200
+The area to its left represents finishing by day eight.
+
+142
+00:07:04,650 --> 00:07:07,460
+The area to its right represents finishing after day eight.
+
+143
+00:07:07,910 --> 00:07:11,300
+To calculate the area, we first measure the distance from the mean.
+
+144
+00:07:11,750 --> 00:07:13,220
+Our deadline is eight days.
+
+145
+00:07:13,670 --> 00:07:15,000
+Our mean is seven days.
+
+146
+00:07:15,450 --> 00:07:17,240
+Eight minus seven equals one day.
+
+147
+00:07:17,690 --> 00:07:19,780
+But is one extra day a large or small amount?
+
+148
+00:07:20,230 --> 00:07:22,700
+That depends on the uncertainty of the path duration.
+
+149
+00:07:23,150 --> 00:07:25,780
+So we divide this distance by the standard deviation.
+
+150
+00:07:26,230 --> 00:07:28,340
+We calculate one divided by two thirds.
+
+151
+00:07:28,790 --> 00:07:31,980
+Dividing by two thirds means multiplying by three halves.
+
+152
+00:07:32,430 --> 00:07:34,590
+One times three halves equals three halves.
+
+153
+00:07:35,040 --> 00:07:37,610
+Three divided by two equals one point five.
+
+154
+00:07:38,060 --> 00:07:41,750
+So the deadline is one point five standard deviations above the mean.
+
+155
+00:07:42,200 --> 00:07:43,830
+This number is called the z-score.
+
+156
+00:07:44,280 --> 00:07:47,220
+It tells us the distance from the mean in standard deviations.
+
+157
+00:07:47,670 --> 00:07:50,160
+Now we use a standard normal probability table.
+
+158
+00:07:50,610 --> 00:07:54,550
+Look at the row for one point five and the column for zero point zero.
+
+159
+00:07:55,000 --> 00:07:57,610
+The table gives zero point nine three three two.
+
+160
+00:07:58,060 --> 00:08:01,390
+Multiply this number by one hundred to express it as a percentage.
+
+161
+00:08:01,840 --> 00:08:04,570
+The result is ninety-three point three two percent.
+
+162
+00:08:05,020 --> 00:08:10,100
+So our approximate chance of finishing the selected path by day eight is about ninety-three percent.
+
+163
+00:08:10,550 --> 00:08:11,150
+Your turn.
+
+164
+00:08:11,600 --> 00:08:15,750
+If we keep the same path, what is the estimated chance of finishing by day seven?
+
+165
+00:08:16,200 --> 00:08:23,200
+Your turn: calculate the z-score for a seven-day deadline.
+
+166
+00:08:23,650 --> 00:08:24,590
+Let us check together.
+
+167
+00:08:25,040 --> 00:08:26,860
+Seven minus seven equals zero.
+
+168
+00:08:27,310 --> 00:08:29,900
+Zero divided by two thirds equals zero.
+
+169
+00:08:30,350 --> 00:08:33,289
+A z-score of zero is at the centre of the normal curve.
+
+170
+00:08:33,740 --> 00:08:36,080
+Exactly half of the area lies to its left.
+
+171
+00:08:36,530 --> 00:08:38,580
+So the normal estimate is fifty percent.
+
+172
+00:08:39,030 --> 00:08:41,799
+Notice how moving the deadline changes the shaded area.
+
+173
+00:08:42,250 --> 00:08:47,360
+Remember, subtract the path mean from the deadline and divide by the path standard deviation.
+
+174
+00:08:47,810 --> 00:08:50,570
+Then find the probability to the left of that z-score.
+
+175
+00:08:51,020 --> 00:08:53,650
+These percentages are estimates, not guarantees.
+
+176
+00:08:54,100 --> 00:08:58,440
+With only one uncertain activity here, the normal approximation may be inaccurate.
+
+177
+00:08:58,890 --> 00:09:02,450
+Next, we check another important assumption behind our calculation.
+
+178
+00:09:02,900 --> 00:09:07,390
+Our calculation used the wiring path because it has the longer estimated mean duration.
+
+179
+00:09:07,840 --> 00:09:10,610
+But remember, the actual wiring time can change.
+
+180
+00:09:11,060 --> 00:09:14,400
+So we must ask whether the wiring path always finishes last.
+
+181
+00:09:14,850 --> 00:09:16,450
+Look at the workshop network again.
+
+182
+00:09:16,900 --> 00:09:19,460
+First, suppose the wiring takes four days.
+
+183
+00:09:19,910 --> 00:09:23,130
+The layout takes two days, so the wiring starts at day two.
+
+184
+00:09:23,580 --> 00:09:25,260
+Two plus four equals six.
+
+185
+00:09:25,710 --> 00:09:27,610
+The wiring finishes at day six.
+
+186
+00:09:28,060 --> 00:09:29,930
+The benches also start at day two.
+
+187
+00:09:30,380 --> 00:09:32,120
+Two plus three equals five.
+
+188
+00:09:32,570 --> 00:09:34,150
+The benches finish at day five.
+
+189
+00:09:34,600 --> 00:09:37,680
+Both activities must finish before inspection can begin.
+
+190
+00:09:38,130 --> 00:09:41,850
+The wiring finishes later, so inspection begins at day six.
+
+191
+00:09:42,300 --> 00:09:43,960
+Six plus one equals seven.
+
+192
+00:09:44,410 --> 00:09:46,240
+The project finishes at day seven.
+
+193
+00:09:46,690 --> 00:09:49,710
+The wiring path controls the completion time in this case.
+
+194
+00:09:50,160 --> 00:09:52,690
+Now imagine that the electrician finishes earlier.
+
+195
+00:09:53,140 --> 00:09:54,900
+The wiring takes only two days.
+
+196
+00:09:55,350 --> 00:09:58,840
+Two days for layout plus two days for wiring equals four days.
+
+197
+00:09:59,290 --> 00:10:01,090
+The wiring finishes at day four.
+
+198
+00:10:01,540 --> 00:10:03,480
+But look at the orange benches activity.
+
+199
+00:10:03,930 --> 00:10:05,850
+The benches still finish at day five.
+
+200
+00:10:06,300 --> 00:10:08,020
+Can the inspection begin at day four?
+
+201
+00:10:08,470 --> 00:10:10,210
+No, the benches are not ready.
+
+202
+00:10:10,660 --> 00:10:12,840
+The inspection must wait until day five.
+
+203
+00:10:13,290 --> 00:10:15,090
+Five plus one equals six.
+
+204
+00:10:15,540 --> 00:10:17,880
+The project therefore finishes at day six.
+
+205
+00:10:18,330 --> 00:10:20,080
+Which path now controls the project?
+
+206
+00:10:20,530 --> 00:10:21,980
+The benches path controls it.
+
+207
+00:10:22,430 --> 00:10:25,930
+The path that controls the completion time is called the critical path.
+
+208
+00:10:26,380 --> 00:10:29,700
+Here, the critical path changes when the wiring becomes faster.
+
+209
+00:10:30,150 --> 00:10:31,440
+This is the important warning.
+
+210
+00:10:31,890 --> 00:10:36,430
+A calculation based on a single fixed path may miss another path that becomes longer.
+
+211
+00:10:36,880 --> 00:10:41,230
+The wiring path alone would suggest two plus two plus one equals five days.
+
+212
+00:10:41,680 --> 00:10:44,080
+But the actual project still needs six days.
+
+213
+00:10:44,530 --> 00:10:48,650
+So the project cannot finish by day five, regardless of the wiring time.
+
+214
+00:10:49,100 --> 00:10:53,970
+For our original eight-day deadline, the fixed six-day benches path is already short enough.
+
+215
+00:10:54,420 --> 00:10:57,970
+So that path does not create an additional deadline problem at day eight.
+
+216
+00:10:58,420 --> 00:11:02,360
+But for an earlier deadline, ignoring the benches can give a misleading answer.
+
+217
+00:11:02,810 --> 00:11:08,580
+The correct project duration is two days for layout, plus the longer parallel activity, plus one day.
+
+218
+00:11:09,030 --> 00:11:14,090
+Remember, the project must wait for both parallel activities, not just the path we selected.
+
+219
+00:11:14,540 --> 00:11:18,380
+A project may have a different critical path under different activity times.
+
+220
+00:11:18,830 --> 00:11:21,400
+Now let us apply the PERT method to another project.
+
+221
+00:11:21,850 --> 00:11:23,350
+Look at this small printing shop.
+
+222
+00:11:23,800 --> 00:11:26,680
+The owner is preparing posters for a school exhibition.
+
+223
+00:11:27,130 --> 00:11:31,340
+The exhibition opens soon, so the posters must be ready within nine days.
+
+224
+00:11:31,790 --> 00:11:34,700
+First, a designer prepares the poster files.
+
+225
+00:11:35,150 --> 00:11:36,890
+Preparing the files takes one day.
+
+226
+00:11:37,340 --> 00:11:39,270
+Then the printing team prints the posters.
+
+227
+00:11:39,720 --> 00:11:42,880
+At the same time, another team prepares the display stands.
+
+228
+00:11:43,330 --> 00:11:45,140
+Preparing the stands takes two days.
+
+229
+00:11:45,590 --> 00:11:47,190
+Printing has an uncertain duration.
+
+230
+00:11:47,640 --> 00:11:50,510
+Under favourable conditions, printing takes three days.
+
+231
+00:11:50,960 --> 00:11:53,250
+The most likely printing time is six days.
+
+232
+00:11:53,700 --> 00:11:56,770
+Under difficult conditions, printing may take nine days.
+
+233
+00:11:57,220 --> 00:12:00,520
+After printing and preparing the stands, the team packs everything.
+
+234
+00:12:00,970 --> 00:12:02,040
+Packing takes one day.
+
+235
+00:12:02,490 --> 00:12:04,390
+Look at the complete project network.
+
+236
+00:12:04,840 --> 00:12:08,100
+There are two parallel paths, and packing must wait for both.
+
+237
+00:12:08,550 --> 00:12:10,730
+Now let us estimate the average printing time.
+
+238
+00:12:11,180 --> 00:12:14,620
+We give the most likely estimate four times the weight of each other estimate.
+
+239
+00:12:15,070 --> 00:12:17,460
+First, four times six equals twenty-four.
+
+240
+00:12:17,910 --> 00:12:20,440
+Then three plus twenty-four equals twenty-seven.
+
+241
+00:12:20,890 --> 00:12:23,310
+Twenty-seven plus nine equals thirty-six.
+
+242
+00:12:23,760 --> 00:12:27,040
+Finally, thirty-six divided by six equals six.
+
+243
+00:12:27,490 --> 00:12:30,300
+So the PERT mean of the printing activity is six days.
+
+244
+00:12:30,750 --> 00:12:32,500
+Let us find the mean of the printing path.
+
+245
+00:12:32,950 --> 00:12:34,680
+One plus six equals seven.
+
+246
+00:12:35,130 --> 00:12:37,070
+Seven plus one equals eight days.
+
+247
+00:12:37,520 --> 00:12:40,890
+In the same way, the stands path takes one plus two plus one.
+
+248
+00:12:41,340 --> 00:12:42,870
+One plus two equals three.
+
+249
+00:12:43,320 --> 00:12:45,310
+Three plus one equals four days.
+
+250
+00:12:45,760 --> 00:12:48,580
+The printing path has the longer estimated mean duration.
+
+251
+00:12:49,030 --> 00:12:50,790
+Its estimated mean is eight days.
+
+252
+00:12:51,240 --> 00:12:55,170
+Next, we measure its uncertainty and compare it with the nine-day deadline.
+
+253
+00:12:55,620 --> 00:12:58,550
+Now we know the estimated mean duration of the printing path.
+
+254
+00:12:59,000 --> 00:12:59,870
+It is eight days.
+
+255
+00:13:00,320 --> 00:13:04,360
+To estimate the deadline probability, we also need its standard deviation.
+
+256
+00:13:04,810 --> 00:13:06,710
+Look at the three printing estimates again.
+
+257
+00:13:07,160 --> 00:13:09,180
+The pessimistic estimate is nine days.
+
+258
+00:13:09,630 --> 00:13:11,750
+The optimistic estimate is three days.
+
+259
+00:13:12,200 --> 00:13:14,200
+Nine minus three equals six days.
+
+260
+00:13:14,650 --> 00:13:16,220
+We divide six by six.
+
+261
+00:13:16,670 --> 00:13:17,800
+The answer is one day.
+
+262
+00:13:18,250 --> 00:13:21,350
+So the estimated standard deviation of printing is one day.
+
+263
+00:13:21,800 --> 00:13:24,270
+To find its variance, multiply one by one.
+
+264
+00:13:24,720 --> 00:13:26,700
+One times one equals one day squared.
+
+265
+00:13:27,150 --> 00:13:30,150
+The design and packing activities have fixed durations.
+
+266
+00:13:30,600 --> 00:13:32,400
+Their variances are both zero.
+
+267
+00:13:32,850 --> 00:13:36,280
+So the printing path variance is zero plus one plus zero.
+
+268
+00:13:36,730 --> 00:13:38,080
+That equals one day squared.
+
+269
+00:13:38,530 --> 00:13:40,010
+The square root of one is one.
+
+270
+00:13:40,460 --> 00:13:42,760
+So the path standard deviation is one day.
+
+271
+00:13:43,210 --> 00:13:44,930
+Now look at the deadline at day nine.
+
+272
+00:13:45,380 --> 00:13:45,980
+Your turn.
+
+273
+00:13:46,430 --> 00:13:49,680
+The mean is eight days, and the standard deviation is one day.
+
+274
+00:13:50,130 --> 00:13:52,570
+Can you calculate the z-score for the nine-day deadline?
+
+275
+00:13:53,020 --> 00:14:00,020
+Your turn: subtract the mean from the deadline, then divide by the standard deviation.
+
+276
+00:14:00,470 --> 00:14:01,410
+Let us check together.
+
+277
+00:14:01,860 --> 00:14:03,400
+Nine minus eight equals one.
+
+278
+00:14:03,850 --> 00:14:05,590
+One divided by one equals one.
+
+279
+00:14:06,040 --> 00:14:07,160
+Our z-score is one.
+
+280
+00:14:07,610 --> 00:14:11,160
+So the deadline is one standard deviation above the estimated mean.
+
+281
+00:14:11,610 --> 00:14:15,320
+The normal probability table gives zero point eight four one three.
+
+282
+00:14:15,770 --> 00:14:19,350
+Multiplying by one hundred gives eighty-four point one three percent.
+
+283
+00:14:19,800 --> 00:14:24,150
+So the approximate chance of finishing the printing path on time is eighty-four percent.
+
+284
+00:14:24,600 --> 00:14:26,720
+Now look at the parallel activity again.
+
+285
+00:14:27,170 --> 00:14:29,290
+Preparing the stands takes only two days.
+
+286
+00:14:29,740 --> 00:14:32,360
+Even the optimistic printing estimate is three days.
+
+287
+00:14:32,810 --> 00:14:37,050
+If printing stays within the estimated range, it always finishes after the stands.
+
+288
+00:14:37,500 --> 00:14:40,450
+Under that assumption, the critical path does not change.
+
+289
+00:14:40,900 --> 00:14:44,560
+So the printing path represents the project duration throughout that range.
+
+290
+00:14:45,010 --> 00:14:47,630
+The normal probability is still an approximation.
+
+291
+00:14:48,080 --> 00:14:51,600
+The owner must consider whether the original time estimates are reliable.
+
+292
+00:14:52,050 --> 00:14:57,050
+Remember, our nine-day deadline gives an estimated probability of about eighty-four percent.
+
+293
+00:14:57,500 --> 00:15:00,430
+We have now used the same method in two different projects.
+
+294
+00:15:00,880 --> 00:15:03,100
+Let us finish by remembering the complete method.
+
+295
+00:15:03,550 --> 00:15:06,250
+PERT helps us plan when activity times are uncertain.
+
+296
+00:15:06,700 --> 00:15:09,470
+We begin with three estimates for each uncertain activity.
+
+297
+00:15:09,920 --> 00:15:13,950
+An optimistic estimate, a most likely estimate and a pessimistic estimate.
+
+298
+00:15:14,400 --> 00:15:17,710
+To estimate the mean, give the middle estimate four times the weight.
+
+299
+00:15:18,160 --> 00:15:20,560
+Add the weighted estimates and divide by six.
+
+300
+00:15:21,010 --> 00:15:26,200
+To estimate the standard deviation, subtract the optimistic estimate from the pessimistic estimate.
+
+301
+00:15:26,650 --> 00:15:27,980
+Then divide by six.
+
+302
+00:15:28,430 --> 00:15:32,780
+Multiply this standard deviation by itself to obtain the estimated variance.
+
+303
+00:15:33,230 --> 00:15:36,620
+Next, select the path with the longest estimated mean duration.
+
+304
+00:15:37,070 --> 00:15:39,620
+Add its activity means to obtain its path mean.
+
+305
+00:15:40,070 --> 00:15:42,980
+For independent activity times, add their variances.
+
+306
+00:15:43,430 --> 00:15:47,210
+Take the square root of that total to obtain the path standard deviation.
+
+307
+00:15:47,660 --> 00:15:50,280
+Now subtract the path mean from the project deadline.
+
+308
+00:15:50,730 --> 00:15:54,330
+Divide the difference by the path standard deviation, if it is positive.
+
+309
+00:15:54,780 --> 00:15:55,980
+This gives the z-score.
+
+310
+00:15:56,430 --> 00:16:00,520
+Use the standard normal table to estimate the probability of meeting the deadline.
+
+311
+00:16:00,970 --> 00:16:02,040
+Remember our workshop.
+
+312
+00:16:02,490 --> 00:16:06,220
+The eight-day deadline gave a normal estimate of about ninety-three percent.
+
+313
+00:16:06,670 --> 00:16:10,330
+Our printing project gave about eighty-four percent for its nine-day deadline.
+
+314
+00:16:10,780 --> 00:16:14,810
+These percentages belong to different projects with different deadlines and uncertainty.
+
+315
+00:16:15,260 --> 00:16:18,370
+We should never treat an estimated probability as a promise.
+
+316
+00:16:18,820 --> 00:16:21,610
+And always check whether another path can become critical.
+
+317
+00:16:22,060 --> 00:16:24,220
+Look at the interactive workshop application.
+
+318
+00:16:24,670 --> 00:16:27,120
+Try moving the deadline from day eight to day seven.
+
+319
+00:16:27,570 --> 00:16:29,950
+Notice how the estimated probability changes.
+
+320
+00:16:30,400 --> 00:16:34,570
+Then reduce the wiring time and watch the benches become the controlling activity.
+
+321
+00:16:35,020 --> 00:16:38,930
+Compare the fixed-path estimate with a calculation that considers both paths.
+
+322
+00:16:39,380 --> 00:16:45,310
+This is the main lesson: project uncertainty involves both activity times and the paths through the project.
+
+323
+00:16:45,760 --> 00:16:49,620
+PERT gives us a useful estimate for planning, not a guaranteed completion date.
+
+324
+00:16:50,070 --> 00:16:53,960
+To practise this yourself, open the application with the link in the description.

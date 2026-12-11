@@ -1,0 +1,1111 @@
+1
+00:00:00,800 --> 00:00:05,760
+Today we solve harder assignment problems: extra workers, forbidden pairs and ties.
+
+2
+00:00:06,210 --> 00:00:12,520
+This is part 2 of assignment problems. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:12,970 --> 00:00:14,250
+Let us remember our case.
+
+4
+00:00:14,700 --> 00:00:19,620
+Look at this small repair shop. It has three technicians, called A, B and C.
+
+5
+00:00:20,070 --> 00:00:24,770
+The shop has three repair jobs today, called job 1, job 2 and job 3.
+
+6
+00:00:25,220 --> 00:00:29,690
+Now look at the table. Each row is a technician. Each column is a job.
+
+7
+00:00:30,140 --> 00:00:34,860
+Each cell is a bid. A bid is the number of hours that technician needs for that job.
+
+8
+00:00:35,310 --> 00:00:41,900
+Look at the first row. Technician A bids four, one and three hours, for jobs 1, 2 and 3.
+
+9
+00:00:42,350 --> 00:00:46,760
+The second row is B. B bids two, zero and five hours.
+
+10
+00:00:47,210 --> 00:00:50,320
+Zero hours means B can finish job 2 almost at once.
+
+11
+00:00:50,770 --> 00:00:54,940
+The third row is C. C bids three, two and two hours.
+
+12
+00:00:55,390 --> 00:01:00,510
+An assignment gives each technician exactly one job, and each job exactly one technician.
+
+13
+00:01:00,960 --> 00:01:03,720
+Our goal is the smallest total time, in hours.
+
+14
+00:01:04,170 --> 00:01:08,800
+In part 1 we used the reduction method. Let us say its idea again in simple words.
+
+15
+00:01:09,250 --> 00:01:12,510
+First, subtract the smallest number of each row from that row.
+
+16
+00:01:12,960 --> 00:01:16,080
+Then subtract the smallest number of each column from that column.
+
+17
+00:01:16,530 --> 00:01:21,630
+Why is this allowed? Taking the same amount from a whole row does not change which plan is best.
+
+18
+00:01:22,080 --> 00:01:26,800
+Last, we look for zeros: one zero in every row and one in every column.
+
+19
+00:01:27,250 --> 00:01:32,180
+If we cannot find them, we cover the zeros with lines and adjust. We will see this later.
+
+20
+00:01:32,630 --> 00:01:38,050
+For this table, the best assignment is A on job 2, B on job 1 and C on job 3.
+
+21
+00:01:38,500 --> 00:01:42,730
+Look at the three gold cells. They hold one, two and two hours.
+
+22
+00:01:43,180 --> 00:01:47,820
+One plus two plus two equals five. So the shop needs five hours in total.
+
+23
+00:01:48,270 --> 00:01:52,540
+So this is where we are: three technicians, three jobs, five hours.
+
+24
+00:01:52,990 --> 00:01:53,700
+Now we start.
+
+25
+00:01:54,150 --> 00:01:57,350
+Why do we need more? Because real shops change every day.
+
+26
+00:01:57,800 --> 00:02:02,170
+Here is the first change. A fourth technician, D, joins the shop.
+
+27
+00:02:02,620 --> 00:02:06,260
+Look at the new row. D bids one, three and three hours.
+
+28
+00:02:06,710 --> 00:02:10,169
+Now count the table. Four rows, but only three columns.
+
+29
+00:02:10,620 --> 00:02:13,950
+That is not a square table. One technician will have no job.
+
+30
+00:02:14,400 --> 00:02:18,190
+The reduction method needs a square table, with one job for every worker.
+
+31
+00:02:18,640 --> 00:02:23,510
+So we add a pretend job, called job 4. A pretend item like this is called a dummy.
+
+32
+00:02:23,960 --> 00:02:27,940
+Dummy just means: not real. Job 4 is not a real repair.
+
+33
+00:02:28,390 --> 00:02:32,450
+What does the dummy job cost? Zero hours, because no work is done.
+
+34
+00:02:32,900 --> 00:02:36,160
+Look at the grey dashed column. Every bid in it is zero.
+
+35
+00:02:36,610 --> 00:02:41,030
+The technician who gets the dummy job simply stays idle. Idle means without work.
+
+36
+00:02:41,480 --> 00:02:44,280
+Now let us run the method. First, the rows.
+
+37
+00:02:44,730 --> 00:02:49,260
+Which is the smallest number in each row? Zero, in the dummy column, for every row.
+
+38
+00:02:49,710 --> 00:02:53,300
+Subtracting zero changes nothing. So the rows stay the same.
+
+39
+00:02:53,750 --> 00:03:00,210
+Next, the columns. Look at column 1: four, two, three and one. The smallest is one.
+
+40
+00:03:00,660 --> 00:03:04,000
+So we subtract one from column 1. D's one becomes zero.
+
+41
+00:03:04,450 --> 00:03:08,330
+Column 2 already has a zero, at B. So it stays the same.
+
+42
+00:03:08,780 --> 00:03:14,900
+Column 3 holds three, five, two and three. The smallest is two, so we subtract two.
+
+43
+00:03:15,350 --> 00:03:16,690
+C's two becomes zero.
+
+44
+00:03:17,140 --> 00:03:22,340
+Now look at the glowing zeros: D1, B2, C3 and A4.
+
+45
+00:03:22,790 --> 00:03:27,150
+There is one zero in every row and one in every column. So we can finish.
+
+46
+00:03:27,600 --> 00:03:32,310
+D does job 1, B does job 2, C does job 3, and A stays idle.
+
+47
+00:03:32,760 --> 00:03:38,160
+Now the total, with the real hours. D needs one, B needs zero, and C needs two.
+
+48
+00:03:38,610 --> 00:03:42,600
+One plus zero plus two equals three. Three hours instead of five.
+
+49
+00:03:43,050 --> 00:03:46,960
+So the new technician saves the shop two hours, and A has no job today.
+
+50
+00:03:47,410 --> 00:03:52,680
+So, remember: with an extra worker, add a dummy job, and every dummy bid is zero.
+
+51
+00:03:53,130 --> 00:03:56,520
+Next, we look at the opposite case: one job too many.
+
+52
+00:03:56,970 --> 00:04:01,960
+Now technician D leaves, and we go back to three technicians: A, B and C.
+
+53
+00:04:02,410 --> 00:04:09,860
+Their bids are the same: A four, one, three; B two, zero, five; C three, two, two.
+
+54
+00:04:10,310 --> 00:04:13,210
+This time a customer brings a fourth job, job 4.
+
+55
+00:04:13,660 --> 00:04:18,740
+Look at the new gold column. A bids two hours, B bids four, and C bids three.
+
+56
+00:04:19,190 --> 00:04:22,380
+Now count again. Three rows, but four columns.
+
+57
+00:04:22,830 --> 00:04:26,180
+So one job must wait. Nobody is free to do it today.
+
+58
+00:04:26,630 --> 00:04:29,630
+Which job should wait? This is our question for this step.
+
+59
+00:04:30,080 --> 00:04:33,540
+To make the table square, we add a dummy worker, as a fourth row.
+
+60
+00:04:33,990 --> 00:04:39,050
+The dummy worker is not a real person. It stands for leaving a job undone until next week.
+
+61
+00:04:39,500 --> 00:04:43,450
+But waiting is not free. The customer waits, and the shop may pay for it.
+
+62
+00:04:43,900 --> 00:04:48,060
+This price is called the deferral cost. It is the cost of doing a job late.
+
+63
+00:04:48,510 --> 00:04:51,180
+Here every job has a deferral cost of six hours.
+
+64
+00:04:51,630 --> 00:04:55,830
+So look at the grey dummy row: six, six, six and six.
+
+65
+00:04:56,280 --> 00:04:59,070
+The job that the dummy worker takes is the job that waits.
+
+66
+00:04:59,520 --> 00:05:02,900
+Let us test each job, one by one, as the job that waits.
+
+67
+00:05:03,350 --> 00:05:09,090
+First, say job 1 waits. Then A, B and C share jobs 2, 3 and 4.
+
+68
+00:05:09,540 --> 00:05:14,390
+The best way is: A on job 4, B on job 2, and C on job 3.
+
+69
+00:05:14,840 --> 00:05:19,420
+Your turn. Add the hours of these three cells, then add the deferral cost of six.
+
+70
+00:05:19,870 --> 00:05:26,870
+Your turn: add A4, B2 and C3, then add six.
+
+71
+00:05:27,320 --> 00:05:30,600
+Let us check together. A on job 4 needs two hours.
+
+72
+00:05:31,050 --> 00:05:35,330
+B on job 2 needs zero hours. C on job 3 needs two hours.
+
+73
+00:05:35,780 --> 00:05:40,340
+Two plus zero plus two equals four. Then four plus six equals ten.
+
+74
+00:05:40,790 --> 00:05:43,900
+So if job 1 waits, the shop pays ten hours in total.
+
+75
+00:05:44,350 --> 00:05:49,480
+In the same way, say job 2 waits. The best plan for the other jobs costs six hours.
+
+76
+00:05:49,930 --> 00:05:55,870
+That plan is A on job 4, B on job 1 and C on job 3: two plus two plus two.
+
+77
+00:05:56,320 --> 00:05:58,420
+Six plus six equals twelve hours.
+
+78
+00:05:58,870 --> 00:06:05,490
+Next, say job 3 waits. The best plan is A on job 4, B on job 2, C on job 1.
+
+79
+00:06:05,940 --> 00:06:10,890
+Two plus zero plus three equals five. Five plus six equals eleven hours.
+
+80
+00:06:11,340 --> 00:06:16,160
+Last, say job 4 waits. Then we get the plan from the start, five hours.
+
+81
+00:06:16,610 --> 00:06:18,910
+Five plus six is also eleven hours.
+
+82
+00:06:19,360 --> 00:06:23,090
+Look at the four bars: ten, twelve, eleven and eleven.
+
+83
+00:06:23,540 --> 00:06:28,590
+Which bar is the smallest? The first one, ten hours. So job 1 should wait.
+
+84
+00:06:29,040 --> 00:06:32,120
+Careful: many students guess that the newest job should wait.
+
+85
+00:06:32,570 --> 00:06:37,230
+Here the newest job is job 4. Letting it wait costs eleven hours, one hour more.
+
+86
+00:06:37,680 --> 00:06:42,500
+Why is job 1 the best one to wait? Without job 1, every technician gets a cheap job.
+
+87
+00:06:42,950 --> 00:06:46,900
+A gets two hours, B gets zero hours, and C gets two hours.
+
+88
+00:06:47,350 --> 00:06:51,080
+The reduction method on the four by four table finds the same ten hours.
+
+89
+00:06:51,530 --> 00:06:54,270
+And it does this without testing every case by hand.
+
+90
+00:06:54,720 --> 00:07:00,110
+So, remember: with an extra job, add a dummy worker, and its bids are the deferral costs.
+
+91
+00:07:00,560 --> 00:07:04,340
+In other words, the dummy row tells the method what waiting really costs.
+
+92
+00:07:04,790 --> 00:07:08,520
+Next, we keep the same nine numbers, but we read them in a new way.
+
+93
+00:07:08,970 --> 00:07:12,010
+Look at the table again: the same nine numbers as at the start.
+
+94
+00:07:12,460 --> 00:07:19,050
+A has four, one, three. B has two, zero, five. C has three, two, two.
+
+95
+00:07:19,500 --> 00:07:23,420
+But now they are not hours. They are service points, from zero to five.
+
+96
+00:07:23,870 --> 00:07:28,810
+A service point measures how well a technician does a job. More points mean better service.
+
+97
+00:07:29,260 --> 00:07:33,270
+So now our goal changes. We want the largest total, not the smallest.
+
+98
+00:07:33,720 --> 00:07:37,100
+Here is the problem. Our method always finds the smallest total.
+
+99
+00:07:37,550 --> 00:07:42,030
+So we turn the points into costs. Then the smallest cost means the best service.
+
+100
+00:07:42,480 --> 00:07:45,130
+How? The highest possible score is five.
+
+101
+00:07:45,580 --> 00:07:48,860
+We replace each score, s, by five minus s.
+
+102
+00:07:49,310 --> 00:07:53,110
+Why five minus s? Because a high score then becomes a small cost.
+
+103
+00:07:53,560 --> 00:07:58,580
+A score of five becomes a cost of zero. A score of zero becomes a cost of five.
+
+104
+00:07:59,030 --> 00:08:03,160
+Let us flip the first row. A's scores are four, one and three.
+
+105
+00:08:03,610 --> 00:08:08,670
+Five minus four is one. Five minus one is four. Five minus three is two.
+
+106
+00:08:09,120 --> 00:08:11,450
+So A's costs are one, four and two.
+
+107
+00:08:11,900 --> 00:08:17,450
+In the same way, B's scores two, zero and five become three, five and zero.
+
+108
+00:08:17,900 --> 00:08:22,650
+Your turn. Flip the last row. C's scores are three, two and two.
+
+109
+00:08:23,100 --> 00:08:30,100
+Your turn: work out five minus s for each of C's three scores.
+
+110
+00:08:30,550 --> 00:08:33,419
+Let us check together. Five minus three is two.
+
+111
+00:08:33,870 --> 00:08:37,530
+Five minus two is three, and again five minus two is three.
+
+112
+00:08:37,980 --> 00:08:40,480
+So C's costs are two, three and three.
+
+113
+00:08:40,929 --> 00:08:44,550
+Look at the teal cost table. A small cost now means a high score.
+
+114
+00:08:45,000 --> 00:08:47,500
+Now we run the method on this cost table, as usual.
+
+115
+00:08:47,950 --> 00:08:52,790
+The cheapest assignment is A on job 1, B on job 3 and C on job 2.
+
+116
+00:08:53,240 --> 00:08:56,500
+Its cost is one plus zero plus three, which is four.
+
+117
+00:08:56,950 --> 00:09:01,070
+Now we go back to points. Read the original scores of the same three cells.
+
+118
+00:09:01,520 --> 00:09:07,140
+A on job 1 scores four. B on job 3 scores five. C on job 2 scores two.
+
+119
+00:09:07,590 --> 00:09:10,210
+Four plus five plus two equals eleven points.
+
+120
+00:09:10,660 --> 00:09:14,940
+Let us check this another way. Three jobs, each worth at most five points.
+
+121
+00:09:15,390 --> 00:09:20,690
+Three times five is fifteen. Fifteen minus the cost four is eleven. The same answer.
+
+122
+00:09:21,140 --> 00:09:24,010
+So the best plan gives eleven service points out of fifteen.
+
+123
+00:09:24,460 --> 00:09:28,060
+Careful: a common mistake is to minimize the points directly.
+
+124
+00:09:28,510 --> 00:09:32,130
+That picks A on job 2, B on job 1 and C on job 3.
+
+125
+00:09:32,580 --> 00:09:37,090
+Look at the red dashed cells. One plus two plus two is only five points.
+
+126
+00:09:37,540 --> 00:09:42,500
+That is the worst plan of all. Notice: it uses the same cells as the five-hour plan.
+
+127
+00:09:42,950 --> 00:09:46,020
+The method gave the smallest number, but we wanted the largest.
+
+128
+00:09:46,470 --> 00:09:51,790
+So, remember: to maximize, replace each score by five minus s, then minimize.
+
+129
+00:09:52,240 --> 00:09:55,650
+Said simply: turn good into cheap, then look for the cheapest.
+
+130
+00:09:56,100 --> 00:09:59,460
+Next, we go back to hours and add a rule about who may do what.
+
+131
+00:09:59,910 --> 00:10:02,380
+Now we go back to hours. Look at the table.
+
+132
+00:10:02,830 --> 00:10:09,640
+A bids four, one, three. B bids two, zero, five. C bids three, two, two.
+
+133
+00:10:10,090 --> 00:10:13,820
+Why a new idea now? Because real shops have rules about who may do what.
+
+134
+00:10:14,270 --> 00:10:18,210
+Here is the rule: B may not do job 1, because B lacks the tool for it.
+
+135
+00:10:18,660 --> 00:10:22,280
+A worker and a job that are not allowed together form a forbidden pair.
+
+136
+00:10:22,730 --> 00:10:24,810
+So B and job 1 are a forbidden pair.
+
+137
+00:10:25,260 --> 00:10:30,060
+We mask the cell B1. Masking means the cell is blocked and can never be chosen.
+
+138
+00:10:30,510 --> 00:10:33,440
+Look at the dark red cell with the lock. That is B1.
+
+139
+00:10:33,890 --> 00:10:37,520
+How do we block a cell in numbers? We write a very large number there.
+
+140
+00:10:37,970 --> 00:10:41,410
+Here we write one hundred hours. No good plan would ever pay that.
+
+141
+00:10:41,860 --> 00:10:44,500
+Now we run the method. First, the rows.
+
+142
+00:10:44,950 --> 00:10:50,380
+Row A: the smallest is one. So we subtract one: three, zero, two.
+
+143
+00:10:50,830 --> 00:10:56,890
+Row B: the smallest is zero. So row B stays: one hundred, zero, five.
+
+144
+00:10:57,340 --> 00:11:03,180
+Row C: the smallest is two. So we subtract two: one, zero, zero.
+
+145
+00:11:03,630 --> 00:11:09,110
+Next, the columns. Column 1 holds three, one hundred and one. The smallest is one.
+
+146
+00:11:09,560 --> 00:11:13,920
+We subtract one. The locked cell drops to ninety-nine. It is still huge.
+
+147
+00:11:14,370 --> 00:11:18,090
+Columns 2 and 3 already have a zero, so they stay the same.
+
+148
+00:11:18,540 --> 00:11:21,540
+Now look for one zero in every row and every column.
+
+149
+00:11:21,990 --> 00:11:26,920
+A has only one zero, in job 2. And B also has its only zero in job 2.
+
+150
+00:11:27,370 --> 00:11:31,050
+Two technicians cannot share one job. So we cannot finish yet.
+
+151
+00:11:31,500 --> 00:11:34,480
+This is the hardest part of this step. Let us go slowly.
+
+152
+00:11:34,930 --> 00:11:37,610
+We cover all the zeros with as few lines as possible.
+
+153
+00:11:38,060 --> 00:11:42,490
+Look at the two blue lines. One covers column 2, and one covers row C.
+
+154
+00:11:42,940 --> 00:11:46,350
+Two lines, but we need three. So we must adjust the table.
+
+155
+00:11:46,800 --> 00:11:51,260
+Which uncovered number is the smallest? Two, at A1 and also at A3.
+
+156
+00:11:51,710 --> 00:11:53,870
+We subtract two from every uncovered cell.
+
+157
+00:11:54,320 --> 00:11:57,540
+And we add two where the two lines cross, at cell C2.
+
+158
+00:11:57,990 --> 00:12:01,340
+Look at the locked cell. Ninety-nine minus two is ninety-seven.
+
+159
+00:12:01,790 --> 00:12:06,050
+It is still huge, so it never becomes a zero. The rule stays safe.
+
+160
+00:12:06,500 --> 00:12:10,660
+Now B has only one zero, at job 2. So B must take job 2.
+
+161
+00:12:11,110 --> 00:12:14,810
+A and C can share jobs 1 and 3. There are two ways.
+
+162
+00:12:15,260 --> 00:12:21,050
+First way: A on job 1 and C on job 3. Four plus zero plus two is six hours.
+
+163
+00:12:21,500 --> 00:12:28,080
+Your turn. Second way: A on job 3, B on job 2, C on job 1. Use the real hours.
+
+164
+00:12:28,530 --> 00:12:35,530
+Your turn: add the real hours of A3, B2 and C1.
+
+165
+00:12:35,980 --> 00:12:41,290
+Let us check together. A on job 3 needs three hours. B on job 2 needs zero.
+
+166
+00:12:41,740 --> 00:12:46,730
+C on job 1 needs three hours. Three plus zero plus three is also six.
+
+167
+00:12:47,180 --> 00:12:50,550
+So both ways give six hours. The shop may pick either one.
+
+168
+00:12:51,000 --> 00:12:54,890
+Last, we recheck the rule. Did any technician get a forbidden job?
+
+169
+00:12:55,340 --> 00:12:59,510
+No. B has job 2, which is allowed. So the plan is good.
+
+170
+00:12:59,960 --> 00:13:04,800
+Careful: a common mistake is to cross out the cell, then forget it after the subtractions.
+
+171
+00:13:05,250 --> 00:13:08,280
+So write the large number, and check the locked cell again at the end.
+
+172
+00:13:08,730 --> 00:13:12,930
+Now compare with the start. Without the rule, the best total was five hours.
+
+173
+00:13:13,380 --> 00:13:17,770
+With the rule, it is six hours. So forbidding B1 cost the shop one hour.
+
+174
+00:13:18,220 --> 00:13:19,620
+Every rule can have a price.
+
+175
+00:13:20,070 --> 00:13:25,190
+So, remember: a forbidden pair gets a very large number, and we recheck it at the end.
+
+176
+00:13:25,640 --> 00:13:28,630
+Next, we try a stricter rule, and something new happens.
+
+177
+00:13:29,080 --> 00:13:32,170
+Now we remove that rule. All the bids are back to normal.
+
+178
+00:13:32,620 --> 00:13:33,870
+Let us try a stricter rule.
+
+179
+00:13:34,320 --> 00:13:37,780
+Jobs 1 and 2 need a special skill, and only B has it.
+
+180
+00:13:38,230 --> 00:13:42,410
+So A cannot do jobs 1 or 2. And C cannot do jobs 1 or 2.
+
+181
+00:13:42,860 --> 00:13:47,200
+We mask four cells: A1, A2, C1 and C2.
+
+182
+00:13:47,650 --> 00:13:49,540
+Look at the four dark red lock cells.
+
+183
+00:13:49,990 --> 00:13:53,340
+Now read the table row by row. A can only do job 3.
+
+184
+00:13:53,790 --> 00:13:55,500
+C can only do job 3 too.
+
+185
+00:13:55,950 --> 00:13:59,600
+And look at columns 1 and 2. Both jobs need technician B.
+
+186
+00:14:00,050 --> 00:14:02,640
+But in an assignment, B can do only one job.
+
+187
+00:14:03,090 --> 00:14:05,640
+So we have two jobs and only one worker for them.
+
+188
+00:14:06,090 --> 00:14:09,950
+One of these jobs will have nobody. No plan can follow every rule.
+
+189
+00:14:10,400 --> 00:14:14,990
+We call this infeasible. Infeasible means: no assignment follows every rule.
+
+190
+00:14:15,440 --> 00:14:18,890
+Why is this important? Because the method does not stop by itself.
+
+191
+00:14:19,340 --> 00:14:24,170
+It still gives an answer: A on job 1, B on job 2, C on job 3.
+
+192
+00:14:24,620 --> 00:14:28,780
+Its total is one hundred plus zero plus two, which is one hundred two hours.
+
+193
+00:14:29,230 --> 00:14:31,880
+Look at the red one hundred. That is a locked cell.
+
+194
+00:14:32,330 --> 00:14:35,550
+So this answer puts A on a job that A is not allowed to do.
+
+195
+00:14:36,000 --> 00:14:41,180
+This is the key rule: if the best total uses a masked cell, no feasible assignment exists.
+
+196
+00:14:41,630 --> 00:14:45,940
+In other words: if a lock is inside the answer, the rules cannot all be met.
+
+197
+00:14:46,390 --> 00:14:50,960
+Before we go on, ask yourself: is one hundred two a real time for the shop?
+
+198
+00:14:51,410 --> 00:14:54,140
+No. It is a warning sign, not a plan.
+
+199
+00:14:54,590 --> 00:14:58,310
+There is also a quick check that saves time, before any calculation.
+
+200
+00:14:58,760 --> 00:15:03,640
+Count the eligible workers for each group of jobs. Eligible means allowed to do the job.
+
+201
+00:15:04,090 --> 00:15:09,690
+If a group of jobs has fewer eligible workers than jobs, stop. The assignment is infeasible.
+
+202
+00:15:10,140 --> 00:15:14,310
+Look at the picture. Jobs 1 and 2 both point to the single worker B.
+
+203
+00:15:14,760 --> 00:15:18,980
+Two jobs, one eligible worker. Two is more than one, so we stop.
+
+204
+00:15:19,430 --> 00:15:21,840
+How can the shop fix it? There are two ways.
+
+205
+00:15:22,290 --> 00:15:26,020
+First, the shop can train another technician to do job 1 or job 2.
+
+206
+00:15:26,470 --> 00:15:31,040
+Second, the shop can let one job wait, with a dummy worker, as we did earlier.
+
+207
+00:15:31,490 --> 00:15:35,520
+So, remember: a locked cell in the answer means no feasible assignment.
+
+208
+00:15:35,970 --> 00:15:40,500
+Next, we remove every rule and look at a different surprise: two best answers.
+
+209
+00:15:40,950 --> 00:15:44,290
+Now we restore every skill. All nine pairs are allowed again.
+
+210
+00:15:44,740 --> 00:15:49,030
+Only one change: A gets faster at job 1, from four hours to three.
+
+211
+00:15:49,480 --> 00:15:52,300
+Look at the gold cell A1. It now shows three.
+
+212
+00:15:52,750 --> 00:16:00,650
+So the table is: A three, one, three. B two, zero, five. C three, two, two.
+
+213
+00:16:01,100 --> 00:16:03,640
+Let us run the method. First, the rows.
+
+214
+00:16:04,090 --> 00:16:09,170
+Row A: the smallest is one. Subtract it: two, zero, two.
+
+215
+00:16:09,620 --> 00:16:14,500
+Row B: the smallest is zero, so it stays two, zero, five.
+
+216
+00:16:14,950 --> 00:16:20,380
+Row C: the smallest is two. Subtract it: one, zero, zero.
+
+217
+00:16:20,830 --> 00:16:25,840
+Next, the columns. Column 1 holds two, two and one. The smallest is one.
+
+218
+00:16:26,290 --> 00:16:29,960
+Subtract one: column 1 becomes one, one, zero.
+
+219
+00:16:30,410 --> 00:16:33,000
+Columns 2 and 3 already have zeros.
+
+220
+00:16:33,450 --> 00:16:38,700
+Again, A and B both have their only zero in job 2. So we cover the zeros.
+
+221
+00:16:39,150 --> 00:16:42,400
+Look at the two blue lines: column 2 and row C.
+
+222
+00:16:42,850 --> 00:16:47,000
+The smallest uncovered number is one. It sits at A1 and at B1.
+
+223
+00:16:47,450 --> 00:16:51,260
+Subtract one from the uncovered cells, and add one where the lines cross.
+
+224
+00:16:51,710 --> 00:16:56,990
+Now look at the glowing square of zeros: A1, A2, B1 and B2.
+
+225
+00:16:57,440 --> 00:17:01,990
+Column 3 has only one zero, at C3. So C must do job 3.
+
+226
+00:17:02,440 --> 00:17:06,130
+The square gives A and B two ways to share jobs 1 and 2.
+
+227
+00:17:06,579 --> 00:17:12,420
+First way: A on job 1 and B on job 2. Three plus zero plus two equals five.
+
+228
+00:17:12,869 --> 00:17:19,589
+Your turn. Second way: A on job 2, B on job 1, C on job 3. Use the real hours.
+
+229
+00:17:20,040 --> 00:17:27,040
+Your turn: add the real hours of A2, B1 and C3.
+
+230
+00:17:27,490 --> 00:17:32,680
+Let us check together. A on job 2 needs one hour. B on job 1 needs two hours.
+
+231
+00:17:33,130 --> 00:17:38,180
+C on job 3 needs two hours. One plus two plus two also equals five.
+
+232
+00:17:38,630 --> 00:17:40,450
+So both plans take five hours.
+
+233
+00:17:40,900 --> 00:17:45,480
+Both assignments are optimal. Optimal means no other assignment has a smaller total.
+
+234
+00:17:45,930 --> 00:17:49,170
+When two optimal assignments share the best total, we call it a tie.
+
+235
+00:17:49,620 --> 00:17:54,220
+In fact, we met a tie already with the forbidden pair: two plans of six hours.
+
+236
+00:17:54,670 --> 00:17:58,700
+The method alone cannot choose between them. Both are equally good in hours.
+
+237
+00:17:59,150 --> 00:18:03,240
+So the shop uses a second rule. For example, sharing the work fairly.
+
+238
+00:18:03,690 --> 00:18:08,860
+Look at the small bars. In the first plan, the hours are three, zero and two.
+
+239
+00:18:09,310 --> 00:18:12,230
+In the second plan, they are one, two and two.
+
+240
+00:18:12,680 --> 00:18:17,350
+Which is more even? The second. No one works three hours while another works zero.
+
+241
+00:18:17,800 --> 00:18:20,590
+So with the fairness rule, the shop picks the second plan.
+
+242
+00:18:21,040 --> 00:18:25,640
+Careful: a common mistake is to stop at the first answer, and never see the second.
+
+243
+00:18:26,090 --> 00:18:30,040
+A square of zeros is the sign. When you see it, look for both plans.
+
+244
+00:18:30,490 --> 00:18:35,540
+So, remember: a tie means two best plans, and a second rule chooses between them.
+
+245
+00:18:35,990 --> 00:18:39,960
+Next, we look back at everything we did, and see it in a new setting.
+
+246
+00:18:40,410 --> 00:18:44,560
+Before the recap, let us see the same ideas in a new place: a hospital.
+
+247
+00:18:45,010 --> 00:18:48,760
+Look at this small ward. It has two nurses, called X and Y.
+
+248
+00:18:49,210 --> 00:18:52,400
+Tonight there are two shifts to fill, shift 1 and shift 2.
+
+249
+00:18:52,850 --> 00:18:57,550
+Each nurse gives each shift a score from zero to five. A high score means a good fit.
+
+250
+00:18:58,000 --> 00:19:02,990
+Look at the green table. Nurse X gives five points to shift 1, and three to shift 2.
+
+251
+00:19:03,440 --> 00:19:07,120
+Nurse Y gives four points to shift 1, and one point to shift 2.
+
+252
+00:19:07,570 --> 00:19:11,360
+We decide which nurse takes which shift. Our goal is the most points.
+
+253
+00:19:11,810 --> 00:19:14,770
+Many people start by giving X her top shift, shift 1.
+
+254
+00:19:15,220 --> 00:19:19,700
+Then Y gets shift 2, with only one point. Five plus one is six points.
+
+255
+00:19:20,150 --> 00:19:24,580
+Is six the best? Let us use our rule: five minus s, then minimize.
+
+256
+00:19:25,030 --> 00:19:28,500
+X's scores five and three become costs zero and two.
+
+257
+00:19:28,950 --> 00:19:31,950
+Y's scores four and one become costs one and four.
+
+258
+00:19:32,400 --> 00:19:38,100
+Now compare the two plans. X on shift 1 and Y on shift 2 cost zero plus four, four.
+
+259
+00:19:38,550 --> 00:19:42,310
+X on shift 2 and Y on shift 1 cost two plus one, three.
+
+260
+00:19:42,760 --> 00:19:46,830
+The cheapest is three. So X takes shift 2, and Y takes shift 1.
+
+261
+00:19:47,280 --> 00:19:50,700
+In points, that is three plus four, which is seven points.
+
+262
+00:19:51,150 --> 00:19:54,540
+Seven is better than six. The quick first guess was wrong.
+
+263
+00:19:54,990 --> 00:19:59,270
+Check: two shifts times five is ten, and ten minus three is seven.
+
+264
+00:19:59,720 --> 00:20:02,540
+One more setting: a school with two evening classes.
+
+265
+00:20:02,990 --> 00:20:05,180
+Both classes need the same single teacher.
+
+266
+00:20:05,630 --> 00:20:10,560
+Two classes, one eligible teacher. Just like jobs 1 and 2 with technician B.
+
+267
+00:20:11,010 --> 00:20:15,490
+So the school plan is infeasible, until the school trains or hires another teacher.
+
+268
+00:20:15,940 --> 00:20:19,610
+Now let us recap the whole lesson, on the one table we used all along.
+
+269
+00:20:20,060 --> 00:20:23,370
+With an extra worker, we added a dummy job with zero cost.
+
+270
+00:20:23,820 --> 00:20:27,250
+With an extra job, we added a dummy worker with the deferral cost.
+
+271
+00:20:27,700 --> 00:20:31,510
+With points to maximize, we used five minus s and then minimized.
+
+272
+00:20:31,960 --> 00:20:36,260
+With a forbidden pair, we masked the cell with a large number and rechecked at the end.
+
+273
+00:20:36,710 --> 00:20:40,620
+If the best total uses a masked cell, no feasible assignment exists.
+
+274
+00:20:41,070 --> 00:20:45,600
+And when two assignments share the best total, we look for both, then use a second rule.
+
+275
+00:20:46,050 --> 00:20:49,460
+Each time we changed only the table. The method stayed the same.
+
+276
+00:20:49,910 --> 00:20:53,550
+So the big idea is simple: change the table, keep the method.
+
+277
+00:20:54,000 --> 00:20:58,260
+Try it with new bids, rules and scores, and watch the best total change.
+
+278
+00:20:58,710 --> 00:21:02,600
+To practise this yourself, open the application with the link in the description.

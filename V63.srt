@@ -1,0 +1,239 @@
+1
+00:00:00,800 --> 00:00:05,320
+Look at the water station, where a pump pushes water through a valve during each working shift.
+
+2
+00:00:05,770 --> 00:00:09,520
+We want to know how likely it is that water keeps flowing from the start to the finish.
+
+3
+00:00:09,970 --> 00:00:14,670
+To answer that, we first need a way to describe the chance that one piece of equipment survives.
+
+4
+00:00:15,120 --> 00:00:19,920
+Look at the wall of one hundred equipment tiles, all green because every piece works at the start.
+
+5
+00:00:20,370 --> 00:00:25,230
+At the end of the shift, ninety tiles stay green and ten turn gray because those pieces failed.
+
+6
+00:00:25,680 --> 00:00:29,530
+Which group belongs on the bottom of our fraction when we work out the chance of surviving?
+
+7
+00:00:29,980 --> 00:00:34,130
+We use all one hundred starting pieces because every one of them had a chance to survive.
+
+8
+00:00:34,580 --> 00:00:39,390
+Ninety divided by one hundred is zero point nine, which is the same as ninety percent.
+
+9
+00:00:39,840 --> 00:00:45,370
+In this example, we give the pump, the valve, and a spare pump that same one-shift survival chance.
+
+10
+00:00:45,820 --> 00:00:50,550
+We call the chance of working through a set time reliability, and here that time is one shift.
+
+11
+00:00:51,000 --> 00:00:56,570
+So one-shift reliability is zero point nine for each piece, or nine chances in ten of surviving.
+
+12
+00:00:57,020 --> 00:01:01,850
+Next we follow the green tiles into a second shift, where we need to count a different starting group.
+
+13
+00:01:02,300 --> 00:01:07,240
+Look at the outlined group of ninety green tiles, all still working when the second shift begins.
+
+14
+00:01:07,690 --> 00:01:11,710
+We want the chance of failing during this second shift for a piece that reached its start.
+
+15
+00:01:12,160 --> 00:01:17,040
+Watch nine of those ninety tiles turn gray as the second shift ends and we mark its failures.
+
+16
+00:01:17,490 --> 00:01:21,990
+Your turn: which starting count belongs under the nine, and what do you get when you divide?
+
+17
+00:01:22,440 --> 00:01:29,440
+Your turn: choose the starting count and divide nine by it.
+
+18
+00:01:29,890 --> 00:01:35,520
+Count the ninety pieces that began the second shift, because the first ten failures never reached that shift.
+
+19
+00:01:35,970 --> 00:01:41,480
+Nine divided by ninety is one tenth, or zero point one, so ten percent of that group fail.
+
+20
+00:01:41,930 --> 00:01:47,590
+We call this a conditional chance because we count only pieces that meet a condition: surviving shift one.
+
+21
+00:01:48,040 --> 00:01:53,320
+How many pieces survive both shifts together, from the original group we started with at the water station?
+
+22
+00:01:53,770 --> 00:01:59,160
+Ninety minus nine leaves eighty-one pieces working after both shifts, out of the original one hundred.
+
+23
+00:01:59,610 --> 00:02:05,320
+The second-shift failure chance is nine out of ninety, because the question starts with the first shift’s survivors.
+
+24
+00:02:05,770 --> 00:02:10,580
+Now we return to one shift and ask what happens when two pieces must work at the same time.
+
+25
+00:02:11,030 --> 00:02:15,260
+Follow the blue pipe from the pump through the valve, and watch where the water leaves the station.
+
+26
+00:02:15,710 --> 00:02:19,750
+We need the whole path to work, so let us check what happens when one piece fails.
+
+27
+00:02:20,200 --> 00:02:25,060
+If the pump fails, the water stops moving, even when the valve is still open and working.
+
+28
+00:02:25,510 --> 00:02:30,260
+If the valve fails and blocks the pipe, the water stops flowing even when the pump still works.
+
+29
+00:02:30,710 --> 00:02:34,890
+We call this setup series because the water needs both pieces to work all the way through.
+
+30
+00:02:35,340 --> 00:02:40,390
+Each piece has a survival chance of zero point nine for the shift, and we assume they are independent.
+
+31
+00:02:40,840 --> 00:02:45,820
+Independent means knowing that the pump survives leaves the valve’s survival chance at zero point nine.
+
+32
+00:02:46,270 --> 00:02:51,900
+Think of a hundred shifts: the pump survives about ninety, and the valve survives about nine tenths of those.
+
+33
+00:02:52,350 --> 00:02:57,740
+We multiply nine tenths by nine tenths, which gives eighty-one hundredths, or zero point eight one.
+
+34
+00:02:58,190 --> 00:03:02,390
+That is an eighty-one percent chance that the station keeps water moving for the whole shift.
+
+35
+00:03:02,840 --> 00:03:08,690
+So when every piece is needed and the pieces are independent, multiply their individual chances of surviving.
+
+36
+00:03:09,140 --> 00:03:13,840
+Now let us give the water a second path and see what changes when one working piece is enough.
+
+37
+00:03:14,290 --> 00:03:18,980
+Look at the two branches of the blue pipe, with the main pump above and the spare pump below.
+
+38
+00:03:19,430 --> 00:03:23,790
+We focus on the two pumps now, and either one can carry enough water for the whole shift.
+
+39
+00:03:24,240 --> 00:03:29,460
+We call this setup parallel, and its two paths let water keep moving even when one pump fails.
+
+40
+00:03:29,910 --> 00:03:36,560
+Each pump survives with chance zero point nine, so one minus zero point nine gives its failure chance, zero point one.
+
+41
+00:03:37,010 --> 00:03:41,800
+Your turn: if the pumps are independent, what is the chance that both fail during the same shift?
+
+42
+00:03:42,250 --> 00:03:49,250
+Your turn: multiply the two failure chances to find the chance that both pumps fail.
+
+43
+00:03:49,700 --> 00:03:54,980
+One tenth times one tenth is one hundredth, so both pumps fail with chance zero point zero one.
+
+44
+00:03:55,430 --> 00:04:00,750
+This is the important part: that product gives the chance of losing both paths and stopping the flow.
+
+45
+00:04:01,200 --> 00:04:05,170
+To find the chance of keeping the flow, we take that one hundredth away from the whole.
+
+46
+00:04:05,620 --> 00:04:12,820
+One minus zero point zero one equals zero point nine nine, so at least one pump survives in ninety-nine percent of shifts.
+
+47
+00:04:13,270 --> 00:04:19,440
+So when either independent pump is enough, multiply the failure chances first, then subtract that result from one.
+
+48
+00:04:19,890 --> 00:04:25,140
+We have two routes for water, but now let us see what happens when both pumps depend on one power feed.
+
+49
+00:04:25,590 --> 00:04:31,280
+Look at the gold power line feeding both pumps: one loss of power stops the water in both branches.
+
+50
+00:04:31,730 --> 00:04:37,980
+The feed fails in five percent of shifts, so one hundred minus five gives ninety-five percent with power throughout.
+
+51
+00:04:38,430 --> 00:04:45,370
+Power loss is independent of pump faults, so with power available, the pump pair still has a ninety-nine percent survival chance.
+
+52
+00:04:45,820 --> 00:04:51,590
+We multiply zero point nine five by zero point nine nine because we need power and a working pump.
+
+53
+00:04:52,040 --> 00:05:01,750
+Ninety-five times ninety-nine is ninety-five times one hundred minus ninety-five, or nine thousand five hundred minus ninety-five, which is nine thousand four hundred five.
+
+54
+00:05:02,200 --> 00:05:10,400
+That is nine thousand four hundred five ten-thousandths, or zero point nine four zero five, which is ninety-four point zero five percent.
+
+55
+00:05:10,850 --> 00:05:17,420
+Now picture two battery lamps for reading: either gives enough light, and each has an independent one-in-five failure chance.
+
+56
+00:05:17,870 --> 00:05:23,000
+Both go dark with chance one fifth times one fifth, which is one twenty-fifth, or four percent.
+
+57
+00:05:23,450 --> 00:05:29,190
+One hundred percent minus four percent gives ninety-six percent, the chance that at least one lamp stays lit.
+
+58
+00:05:29,640 --> 00:05:34,440
+So trace what has to work together, and trace which paths can keep the system working on their own.
+
+59
+00:05:34,890 --> 00:05:40,470
+When you rewire the pumps and add shared power, predict which failures stop the flow before checking your answer.
+
+60
+00:05:40,920 --> 00:05:44,810
+To practise this yourself, open the application with the link in the description.

@@ -1,0 +1,1151 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:05,340
+This is part 2 of inventory theory and replenishment.
+
+3
+00:00:05,790 --> 00:00:08,090
+If you have not watched part 1, watch it first.
+
+4
+00:00:08,540 --> 00:00:09,980
+The link is in the description.
+
+5
+00:00:10,430 --> 00:00:12,500
+Look at this small shop that sells filters.
+
+6
+00:00:12,950 --> 00:00:15,380
+Customers need one hundred filters every week.
+
+7
+00:00:15,830 --> 00:00:18,890
+The shop pays eight coins each time it starts a production run.
+
+8
+00:00:19,340 --> 00:00:22,220
+Keeping one filter in stock costs one coin per week.
+
+9
+00:00:22,670 --> 00:00:25,570
+Our goal is to choose how many filters to produce each time.
+
+10
+00:00:26,020 --> 00:00:27,720
+We call this amount the production lot.
+
+11
+00:00:28,170 --> 00:00:28,880
+Now we start.
+
+12
+00:00:29,330 --> 00:00:32,530
+Imagine that the shop receives sixty filters at the same time.
+
+13
+00:00:32,980 --> 00:00:36,380
+Look at the graph. The stock rises immediately to sixty.
+
+14
+00:00:36,830 --> 00:00:39,210
+But what happens if the shop produces its own filters?
+
+15
+00:00:39,660 --> 00:00:42,710
+The filters arrive gradually instead of arriving together.
+
+16
+00:00:43,160 --> 00:00:45,790
+Our machine can produce two hundred filters per week.
+
+17
+00:00:46,240 --> 00:00:49,470
+At the same time, customers take one hundred filters per week.
+
+18
+00:00:49,920 --> 00:00:51,750
+Look at the two arrows beside the machine.
+
+19
+00:00:52,200 --> 00:00:54,650
+The blue arrow shows production entering the stock.
+
+20
+00:00:55,100 --> 00:00:57,670
+The orange arrow shows filters leaving the stock.
+
+21
+00:00:58,120 --> 00:01:00,560
+So how quickly does our stock grow during production?
+
+22
+00:01:01,010 --> 00:01:04,220
+Two hundred minus one hundred equals one hundred filters per week.
+
+23
+00:01:04,670 --> 00:01:07,470
+Only half of our production stays in stock during this time.
+
+24
+00:01:07,920 --> 00:01:10,170
+Now let us produce a lot of sixty filters.
+
+25
+00:01:10,620 --> 00:01:11,870
+How long does the machine need?
+
+26
+00:01:12,320 --> 00:01:14,080
+We divide sixty by two hundred.
+
+27
+00:01:14,530 --> 00:01:16,700
+The answer is zero point three weeks.
+
+28
+00:01:17,150 --> 00:01:20,420
+Look at the rising blue line during these zero point three weeks.
+
+29
+00:01:20,870 --> 00:01:23,600
+Customers continue taking filters during production.
+
+30
+00:01:24,050 --> 00:01:26,340
+They take one hundred times zero point three.
+
+31
+00:01:26,790 --> 00:01:28,290
+That equals thirty filters.
+
+32
+00:01:28,740 --> 00:01:32,730
+Your turn. We produce sixty filters, and customers take thirty.
+
+33
+00:01:33,180 --> 00:01:35,510
+How many filters remain when production stops?
+
+34
+00:01:35,960 --> 00:01:42,960
+Your turn: calculate the remaining stock.
+
+35
+00:01:43,410 --> 00:01:44,350
+Let us check together.
+
+36
+00:01:44,800 --> 00:01:47,410
+Sixty minus thirty equals thirty filters.
+
+37
+00:01:47,860 --> 00:01:50,730
+So our largest stock is thirty filters, not sixty.
+
+38
+00:01:51,180 --> 00:01:55,570
+After production stops, customers continue taking filters from the remaining stock.
+
+39
+00:01:56,020 --> 00:01:59,190
+Remember: production and demand happen at the same time.
+
+40
+00:01:59,640 --> 00:02:03,210
+Gradual production gives us a smaller stock than an immediate delivery.
+
+41
+00:02:03,660 --> 00:02:07,100
+Next, we calculate how much money this smaller stock can save.
+
+42
+00:02:07,550 --> 00:02:10,060
+Now we want to find the least expensive production lot.
+
+43
+00:02:10,509 --> 00:02:11,830
+Why does the lot size matter?
+
+44
+00:02:12,280 --> 00:02:15,950
+A large lot means fewer production runs, but more filters in stock.
+
+45
+00:02:16,400 --> 00:02:19,320
+A small lot means less stock, but more production runs.
+
+46
+00:02:19,770 --> 00:02:22,340
+We need to find a good balance between these two costs.
+
+47
+00:02:22,780 --> 00:02:24,330
+Look again at our stock triangle.
+
+48
+00:02:24,780 --> 00:02:27,830
+With sixty filters produced, the largest stock is thirty.
+
+49
+00:02:28,280 --> 00:02:31,620
+The stock rises from zero to thirty, then returns to zero.
+
+50
+00:02:32,070 --> 00:02:34,910
+So the average stock is halfway between these two amounts.
+
+51
+00:02:35,360 --> 00:02:37,390
+Zero plus thirty equals thirty.
+
+52
+00:02:37,840 --> 00:02:39,950
+Thirty divided by two equals fifteen.
+
+53
+00:02:40,400 --> 00:02:42,980
+On average, we keep fifteen filters in stock.
+
+54
+00:02:43,430 --> 00:02:45,180
+Now let us call the production lot Q.
+
+55
+00:02:45,630 --> 00:02:47,980
+Q is the number of filters produced each time.
+
+56
+00:02:48,430 --> 00:02:50,660
+Our demand rate is half of our production rate.
+
+57
+00:02:51,110 --> 00:02:53,520
+So the largest stock is Q divided by two.
+
+58
+00:02:53,970 --> 00:02:56,200
+The average stock is half of that largest stock.
+
+59
+00:02:56,650 --> 00:02:58,250
+That gives Q divided by four.
+
+60
+00:02:58,700 --> 00:03:01,150
+Holding one filter costs one coin per week.
+
+61
+00:03:01,600 --> 00:03:04,470
+So our weekly holding cost is Q divided by four.
+
+62
+00:03:04,920 --> 00:03:06,870
+Now look at the cost of starting production.
+
+63
+00:03:07,320 --> 00:03:09,300
+We need one hundred filters every week.
+
+64
+00:03:09,750 --> 00:03:11,460
+We produce Q filters each time.
+
+65
+00:03:11,910 --> 00:03:15,880
+So the average number of production runs per week is one hundred divided by Q.
+
+66
+00:03:16,330 --> 00:03:18,390
+Each run costs eight coins to start.
+
+67
+00:03:18,840 --> 00:03:20,950
+Eight times one hundred equals eight hundred.
+
+68
+00:03:21,400 --> 00:03:24,350
+Our weekly setup cost is eight hundred divided by Q.
+
+69
+00:03:24,800 --> 00:03:26,480
+We now add the two weekly costs.
+
+70
+00:03:26,930 --> 00:03:30,990
+The result is eight hundred divided by Q, plus Q divided by four.
+
+71
+00:03:31,440 --> 00:03:32,870
+Look at the two cost curves.
+
+72
+00:03:33,320 --> 00:03:35,920
+As Q grows, the blue setup cost falls.
+
+73
+00:03:36,370 --> 00:03:38,210
+But the orange holding cost rises.
+
+74
+00:03:38,660 --> 00:03:43,030
+For these two cost formulas, the smallest total occurs when both costs are equal.
+
+75
+00:03:43,480 --> 00:03:47,210
+So we set eight hundred divided by Q equal to Q divided by four.
+
+76
+00:03:47,660 --> 00:03:49,700
+Multiply both sides by four Q.
+
+77
+00:03:50,150 --> 00:03:52,870
+Eight hundred times four equals three thousand two hundred.
+
+78
+00:03:53,320 --> 00:03:55,460
+On the other side, we get Q times Q.
+
+79
+00:03:55,910 --> 00:03:58,360
+So Q squared equals three thousand two hundred.
+
+80
+00:03:58,810 --> 00:04:01,250
+We take the square root of three thousand two hundred.
+
+81
+00:04:01,700 --> 00:04:04,170
+This gives about fifty-six point six filters.
+
+82
+00:04:04,620 --> 00:04:08,880
+At this lot size, each weekly cost is about fourteen point fourteen coins.
+
+83
+00:04:09,330 --> 00:04:13,310
+Together, the two costs are about twenty-eight point twenty-eight coins per week.
+
+84
+00:04:13,760 --> 00:04:16,060
+We can call this the economic production quantity.
+
+85
+00:04:16,510 --> 00:04:20,550
+It is the production lot that gives the lowest combined setup and holding costs.
+
+86
+00:04:21,000 --> 00:04:24,060
+Remember: gradual production reduces average stock.
+
+87
+00:04:24,510 --> 00:04:27,780
+We must use that smaller average when calculating holding costs.
+
+88
+00:04:28,230 --> 00:04:32,980
+Next, we consider another way to reduce costs: buying filters at a lower price.
+
+89
+00:04:33,430 --> 00:04:36,860
+Now imagine that our filter shop buys its filters from a supplier.
+
+90
+00:04:37,310 --> 00:04:39,930
+The shop still sells one hundred filters every week.
+
+91
+00:04:40,380 --> 00:04:42,720
+The cost of placing an order is eight coins.
+
+92
+00:04:43,170 --> 00:04:45,870
+Holding one filter still costs one coin per week.
+
+93
+00:04:46,320 --> 00:04:48,370
+But now the whole order arrives together.
+
+94
+00:04:48,820 --> 00:04:50,480
+Look at the supplier's price tag.
+
+95
+00:04:50,930 --> 00:04:53,370
+The normal price is five coins per filter.
+
+96
+00:04:53,820 --> 00:04:57,000
+The supplier also offers a lower price for large orders.
+
+97
+00:04:57,450 --> 00:05:01,870
+If the shop buys at least sixty filters, each filter costs four point nine coins.
+
+98
+00:05:02,320 --> 00:05:05,620
+A lower price for a larger order is called a quantity discount.
+
+99
+00:05:06,070 --> 00:05:08,980
+Why might a quantity discount change our best order size?
+
+100
+00:05:09,430 --> 00:05:13,470
+Because a larger order can increase holding costs but reduce purchase costs.
+
+101
+00:05:13,920 --> 00:05:15,470
+We must compare both effects.
+
+102
+00:05:15,920 --> 00:05:17,850
+Look at an order of fifty-nine filters.
+
+103
+00:05:18,300 --> 00:05:20,060
+Every filter costs five coins.
+
+104
+00:05:20,510 --> 00:05:22,510
+Now increase the order by one filter.
+
+105
+00:05:22,960 --> 00:05:24,770
+The order reaches sixty filters.
+
+106
+00:05:25,220 --> 00:05:27,680
+Every filter now costs four point nine coins.
+
+107
+00:05:28,130 --> 00:05:31,320
+Careful: the lower price applies to all sixty filters.
+
+108
+00:05:31,770 --> 00:05:33,770
+It does not apply only to the last filter.
+
+109
+00:05:34,220 --> 00:05:35,940
+We call this an all-units discount.
+
+110
+00:05:36,390 --> 00:05:39,570
+Let us calculate the weekly purchase cost at the normal price.
+
+111
+00:05:40,020 --> 00:05:42,170
+The shop needs one hundred filters per week.
+
+112
+00:05:42,620 --> 00:05:45,820
+One hundred times five equals five hundred coins per week.
+
+113
+00:05:46,270 --> 00:05:49,690
+Now let us calculate the weekly purchase cost at the lower price.
+
+114
+00:05:50,140 --> 00:05:53,570
+One hundred times four point nine equals four hundred ninety coins.
+
+115
+00:05:54,020 --> 00:05:56,990
+Five hundred minus four hundred ninety equals ten coins.
+
+116
+00:05:57,440 --> 00:06:00,810
+So the discount saves ten coins in purchase costs every week.
+
+117
+00:06:01,260 --> 00:06:04,140
+Notice that we multiply the price by weekly demand.
+
+118
+00:06:04,590 --> 00:06:08,930
+We do not multiply it by the order size when calculating weekly purchase costs.
+
+119
+00:06:09,380 --> 00:06:13,290
+Why? Because the shop buys an average of one hundred filters every week.
+
+120
+00:06:13,740 --> 00:06:16,740
+The order size only changes how often we place an order.
+
+121
+00:06:17,190 --> 00:06:18,970
+Now we have three costs to consider.
+
+122
+00:06:19,420 --> 00:06:21,160
+The first is the purchase cost.
+
+123
+00:06:21,610 --> 00:06:23,200
+The second is the ordering cost.
+
+124
+00:06:23,650 --> 00:06:25,160
+The third is the holding cost.
+
+125
+00:06:25,610 --> 00:06:29,440
+Remember: we cannot ignore purchase costs when the unit price changes.
+
+126
+00:06:29,890 --> 00:06:34,120
+A larger order may cost less overall, even when it increases average stock.
+
+127
+00:06:34,570 --> 00:06:38,240
+Next, we will compare the full weekly costs of two order sizes.
+
+128
+00:06:38,690 --> 00:06:41,720
+Now let us decide whether the quantity discount is worth taking.
+
+129
+00:06:42,170 --> 00:06:45,370
+First, we find the best order size at the normal price.
+
+130
+00:06:45,820 --> 00:06:48,430
+Remember that the entire order arrives at once.
+
+131
+00:06:48,880 --> 00:06:51,630
+If we order Q filters, the largest stock is Q.
+
+132
+00:06:52,080 --> 00:06:54,610
+The average stock is therefore Q divided by two.
+
+133
+00:06:55,060 --> 00:06:58,060
+Our weekly holding cost is also Q divided by two.
+
+134
+00:06:58,510 --> 00:07:01,570
+The weekly ordering cost is eight hundred divided by Q.
+
+135
+00:07:02,020 --> 00:07:05,150
+We find the best order size by making these two costs equal.
+
+136
+00:07:05,600 --> 00:07:08,640
+Eight hundred divided by Q equals Q divided by two.
+
+137
+00:07:09,090 --> 00:07:11,090
+Multiply both sides by two Q.
+
+138
+00:07:11,540 --> 00:07:13,870
+Eight hundred times two equals sixteen hundred.
+
+139
+00:07:14,320 --> 00:07:16,470
+So Q squared equals sixteen hundred.
+
+140
+00:07:16,920 --> 00:07:19,350
+The square root of sixteen hundred is forty.
+
+141
+00:07:19,800 --> 00:07:23,020
+Our best order size without the discount is forty filters.
+
+142
+00:07:23,470 --> 00:07:25,370
+Look at the stock triangle for this order.
+
+143
+00:07:25,820 --> 00:07:29,360
+The average stock is forty divided by two, or twenty filters.
+
+144
+00:07:29,810 --> 00:07:32,460
+Twenty filters cost twenty coins per week to hold.
+
+145
+00:07:32,910 --> 00:07:36,210
+The weekly ordering cost is eight hundred divided by forty.
+
+146
+00:07:36,660 --> 00:07:38,310
+That also equals twenty coins.
+
+147
+00:07:38,760 --> 00:07:41,320
+The weekly purchase cost is five hundred coins.
+
+148
+00:07:41,770 --> 00:07:44,440
+Five hundred plus twenty equals five hundred twenty.
+
+149
+00:07:44,890 --> 00:07:48,290
+Add the other twenty, and we get five hundred forty coins per week.
+
+150
+00:07:48,740 --> 00:07:50,390
+Now let us check the lower price.
+
+151
+00:07:50,840 --> 00:07:53,850
+Our best order size from the cost formula is still forty.
+
+152
+00:07:54,300 --> 00:07:56,870
+The ordering and holding costs have not changed.
+
+153
+00:07:57,320 --> 00:08:00,020
+But forty filters do not qualify for the discount.
+
+154
+00:08:00,470 --> 00:08:02,660
+We need at least sixty filters in each order.
+
+155
+00:08:03,110 --> 00:08:05,200
+Look at the total cost curve beyond forty.
+
+156
+00:08:05,650 --> 00:08:10,420
+The ordering and holding costs combined increase as the order size grows beyond forty.
+
+157
+00:08:10,870 --> 00:08:14,180
+So the best order size within the lower price level is sixty.
+
+158
+00:08:14,630 --> 00:08:18,570
+Your turn. Calculate the average stock when we order sixty filters.
+
+159
+00:08:19,020 --> 00:08:26,020
+Your turn: divide sixty by two.
+
+160
+00:08:26,470 --> 00:08:29,440
+Let us check together. The answer is thirty filters.
+
+161
+00:08:29,890 --> 00:08:32,490
+The weekly holding cost is therefore thirty coins.
+
+162
+00:08:32,940 --> 00:08:36,210
+The weekly ordering cost is eight hundred divided by sixty.
+
+163
+00:08:36,659 --> 00:08:39,090
+That is about thirteen point three three coins.
+
+164
+00:08:39,539 --> 00:08:43,370
+The weekly purchase cost at the lower price is four hundred ninety coins.
+
+165
+00:08:43,820 --> 00:08:47,010
+Four hundred ninety plus thirty equals five hundred twenty.
+
+166
+00:08:47,460 --> 00:08:49,160
+Add thirteen point three three.
+
+167
+00:08:49,610 --> 00:08:53,800
+The total is about five hundred thirty-three point three three coins per week.
+
+168
+00:08:54,250 --> 00:08:55,330
+Which order is cheaper?
+
+169
+00:08:55,780 --> 00:08:59,010
+The order of sixty filters is cheaper than the order of forty.
+
+170
+00:08:59,460 --> 00:09:02,330
+It saves about six point six seven coins each week.
+
+171
+00:09:02,780 --> 00:09:04,810
+So we choose sixty filters per order.
+
+172
+00:09:05,260 --> 00:09:08,960
+Remember the rule: find the best allowed order size at each price level.
+
+173
+00:09:09,410 --> 00:09:12,160
+Then compare the full costs, including purchases.
+
+174
+00:09:12,610 --> 00:09:15,880
+Next, we ask what happens when the shop allows customers to wait.
+
+175
+00:09:16,330 --> 00:09:19,540
+Until now, we have tried to keep enough filters for every customer.
+
+176
+00:09:19,990 --> 00:09:22,590
+But some customers may agree to wait for their filters.
+
+177
+00:09:23,040 --> 00:09:26,300
+Imagine that a customer orders a filter when our stock is empty.
+
+178
+00:09:26,750 --> 00:09:29,860
+The shop records the order and promises to deliver it later.
+
+179
+00:09:30,310 --> 00:09:32,790
+An order waiting to be filled is called a backorder.
+
+180
+00:09:33,240 --> 00:09:35,230
+A backorder is not a lost sale.
+
+181
+00:09:35,680 --> 00:09:38,080
+The customer still expects to receive the filter.
+
+182
+00:09:38,530 --> 00:09:40,400
+But making customers wait has a cost.
+
+183
+00:09:40,850 --> 00:09:43,560
+Our shop pays two coins per waiting filter per week.
+
+184
+00:09:44,010 --> 00:09:47,800
+Let us return to orders of forty filters at the normal purchase price.
+
+185
+00:09:48,250 --> 00:09:50,740
+We still have demand of one hundred filters per week.
+
+186
+00:09:51,190 --> 00:09:55,190
+Suppose we allow ten filters to be on backorder before the next delivery.
+
+187
+00:09:55,640 --> 00:09:56,680
+Look at the stock graph.
+
+188
+00:09:57,130 --> 00:10:00,870
+This time, the line continues below zero when the stock becomes empty.
+
+189
+00:10:01,320 --> 00:10:04,120
+The negative part does not represent physical filters.
+
+190
+00:10:04,570 --> 00:10:07,040
+It represents orders from customers who are waiting.
+
+191
+00:10:07,490 --> 00:10:11,280
+When the forty new filters arrive, we first serve those ten waiting orders.
+
+192
+00:10:11,730 --> 00:10:13,480
+Forty minus ten equals thirty.
+
+193
+00:10:13,930 --> 00:10:16,760
+So thirty filters remain in stock after the delivery.
+
+194
+00:10:17,210 --> 00:10:20,640
+Customers take those thirty filters at a rate of one hundred per week.
+
+195
+00:10:21,090 --> 00:10:24,410
+Thirty divided by one hundred equals zero point three weeks.
+
+196
+00:10:24,860 --> 00:10:28,000
+For zero point three weeks, the shop has filters available.
+
+197
+00:10:28,450 --> 00:10:31,420
+Then ten more filters are requested while the stock is empty.
+
+198
+00:10:31,870 --> 00:10:34,980
+Ten divided by one hundred equals zero point one weeks.
+
+199
+00:10:35,430 --> 00:10:38,600
+The customers accumulate ten backorders during that time.
+
+200
+00:10:39,050 --> 00:10:40,440
+Now add the two periods.
+
+201
+00:10:40,890 --> 00:10:44,970
+Zero point three plus zero point one equals zero point four weeks.
+
+202
+00:10:45,420 --> 00:10:47,630
+That is the length of one complete order cycle.
+
+203
+00:10:48,080 --> 00:10:51,450
+We need the average number of backorders over this entire cycle.
+
+204
+00:10:51,900 --> 00:10:54,270
+Look at the orange triangle below the zero line.
+
+205
+00:10:54,720 --> 00:10:56,860
+Its largest backlog is ten filters.
+
+206
+00:10:57,310 --> 00:11:01,210
+During the waiting period, the average backlog is ten divided by two.
+
+207
+00:11:01,660 --> 00:11:03,500
+That equals five waiting filters.
+
+208
+00:11:03,950 --> 00:11:07,450
+But customers are waiting during only one quarter of the complete cycle.
+
+209
+00:11:07,900 --> 00:11:12,240
+Zero point one divided by zero point four equals zero point two five.
+
+210
+00:11:12,690 --> 00:11:15,470
+So we multiply five by zero point two five.
+
+211
+00:11:15,920 --> 00:11:19,330
+The result is one point two five waiting filters on average.
+
+212
+00:11:19,780 --> 00:11:22,200
+Each waiting filter costs two coins per week.
+
+213
+00:11:22,650 --> 00:11:26,510
+One point two five times two equals two point five coins per week.
+
+214
+00:11:26,960 --> 00:11:30,810
+Careful: five is the average backlog during the waiting period only.
+
+215
+00:11:31,260 --> 00:11:34,430
+One point two five is the average over the complete cycle.
+
+216
+00:11:34,880 --> 00:11:38,180
+That is the amount we use to calculate weekly backorder costs.
+
+217
+00:11:38,630 --> 00:11:40,970
+We also need the average stock above zero.
+
+218
+00:11:41,420 --> 00:11:45,950
+The average during the positive-stock period is thirty divided by two, or fifteen.
+
+219
+00:11:46,400 --> 00:11:49,220
+That period covers three quarters of the complete cycle.
+
+220
+00:11:49,670 --> 00:11:53,680
+Fifteen times zero point seven five equals eleven point two five.
+
+221
+00:11:54,130 --> 00:11:57,360
+So the weekly holding cost is eleven point two five coins.
+
+222
+00:11:57,810 --> 00:12:00,340
+The weekly ordering cost remains twenty coins.
+
+223
+00:12:00,790 --> 00:12:05,260
+Eleven point two five plus two point five equals thirteen point seven five.
+
+224
+00:12:05,710 --> 00:12:10,210
+Add twenty, and the combined weekly cost is thirty-three point seven five coins.
+
+225
+00:12:10,660 --> 00:12:13,530
+The purchase cost remains five hundred coins per week.
+
+226
+00:12:13,980 --> 00:12:18,300
+So the full weekly cost is five hundred thirty-three point seven five coins.
+
+227
+00:12:18,750 --> 00:12:23,510
+This example shows how backorders can reduce holding costs but introduce waiting costs.
+
+228
+00:12:23,960 --> 00:12:26,980
+It does not prove that ten backorders is the best choice.
+
+229
+00:12:27,430 --> 00:12:31,280
+Remember: always calculate both averages over the complete cycle.
+
+230
+00:12:31,730 --> 00:12:34,160
+Now let us apply the same idea in another shop.
+
+231
+00:12:34,610 --> 00:12:37,130
+Look at this stationery shop that sells notebooks.
+
+232
+00:12:37,580 --> 00:12:39,970
+Its customers need eighty notebooks every week.
+
+233
+00:12:40,420 --> 00:12:42,540
+The shop orders forty notebooks each time.
+
+234
+00:12:42,990 --> 00:12:45,350
+Each notebook costs three coins to purchase.
+
+235
+00:12:45,800 --> 00:12:47,590
+Placing an order costs four coins.
+
+236
+00:12:48,040 --> 00:12:50,440
+Holding one notebook costs one coin per week.
+
+237
+00:12:50,890 --> 00:12:54,210
+Keeping one notebook on backorder costs three coins per week.
+
+238
+00:12:54,660 --> 00:12:57,260
+The supplier delivers the entire order together.
+
+239
+00:12:57,710 --> 00:13:00,270
+We want to compare costs with and without backorders.
+
+240
+00:13:00,720 --> 00:13:03,740
+First, imagine that the shop never makes customers wait.
+
+241
+00:13:04,190 --> 00:13:06,150
+The largest stock is forty notebooks.
+
+242
+00:13:06,600 --> 00:13:09,960
+Forty divided by two gives an average stock of twenty notebooks.
+
+243
+00:13:10,410 --> 00:13:12,700
+So the weekly holding cost is twenty coins.
+
+244
+00:13:13,150 --> 00:13:15,720
+We need eighty divided by forty orders per week.
+
+245
+00:13:16,170 --> 00:13:17,860
+That equals two orders per week.
+
+246
+00:13:18,310 --> 00:13:21,530
+Two times four equals eight coins in weekly ordering costs.
+
+247
+00:13:21,980 --> 00:13:25,910
+Eighty times three equals two hundred forty coins in weekly purchase costs.
+
+248
+00:13:26,360 --> 00:13:29,510
+Two hundred forty plus eight equals two hundred forty-eight.
+
+249
+00:13:29,960 --> 00:13:33,820
+Add twenty, and the full weekly cost is two hundred sixty-eight coins.
+
+250
+00:13:34,270 --> 00:13:37,350
+Now suppose the shop allows eight notebooks to be on backorder.
+
+251
+00:13:37,800 --> 00:13:40,750
+When forty notebooks arrive, eight go to waiting customers.
+
+252
+00:13:41,200 --> 00:13:43,960
+Forty minus eight leaves thirty-two notebooks in stock.
+
+253
+00:13:44,410 --> 00:13:48,270
+Thirty-two divided by eighty equals zero point four weeks with stock.
+
+254
+00:13:48,720 --> 00:13:52,340
+Eight divided by eighty equals zero point one weeks with backorders.
+
+255
+00:13:52,790 --> 00:13:55,620
+The complete cycle lasts zero point five weeks.
+
+256
+00:13:56,070 --> 00:13:59,460
+Your turn. What fraction of the cycle contains backorders?
+
+257
+00:13:59,910 --> 00:14:06,910
+Your turn: divide zero point one by zero point five.
+
+258
+00:14:07,360 --> 00:14:10,290
+The answer is zero point two, or twenty percent.
+
+259
+00:14:10,740 --> 00:14:13,780
+Now divide the largest backlog, eight, by two.
+
+260
+00:14:14,230 --> 00:14:17,500
+That gives four waiting notebooks during the waiting period, on average.
+
+261
+00:14:17,950 --> 00:14:20,640
+Four times zero point two equals zero point eight.
+
+262
+00:14:21,090 --> 00:14:25,100
+Our average backlog over the complete cycle is zero point eight notebooks.
+
+263
+00:14:25,550 --> 00:14:28,670
+Multiply zero point eight by the waiting cost of three coins.
+
+264
+00:14:29,120 --> 00:14:32,020
+The weekly backorder cost is two point four coins.
+
+265
+00:14:32,470 --> 00:14:34,480
+Now look at the positive stock triangle.
+
+266
+00:14:34,930 --> 00:14:37,280
+Thirty-two divided by two equals sixteen.
+
+267
+00:14:37,730 --> 00:14:42,990
+The positive-stock period covers zero point four divided by zero point five of the cycle.
+
+268
+00:14:43,440 --> 00:14:45,050
+That equals zero point eight.
+
+269
+00:14:45,500 --> 00:14:49,100
+Sixteen times zero point eight equals twelve point eight notebooks.
+
+270
+00:14:49,550 --> 00:14:52,360
+So the weekly holding cost is twelve point eight coins.
+
+271
+00:14:52,810 --> 00:14:55,930
+Our purchase cost and ordering cost remain unchanged.
+
+272
+00:14:56,380 --> 00:14:59,530
+Two hundred forty plus eight equals two hundred forty-eight.
+
+273
+00:14:59,980 --> 00:15:03,270
+Add twelve point eight, and we get two hundred sixty point eight.
+
+274
+00:15:03,720 --> 00:15:05,620
+Add two point four for backorders.
+
+275
+00:15:06,070 --> 00:15:09,900
+The full weekly cost becomes two hundred sixty-three point two coins.
+
+276
+00:15:10,350 --> 00:15:13,870
+This is four point eight coins less than the cost without backorders.
+
+277
+00:15:14,320 --> 00:15:17,840
+But the shop must also consider whether customers really accept the wait.
+
+278
+00:15:18,290 --> 00:15:21,590
+A cheaper plan is useful only if its assumptions are realistic.
+
+279
+00:15:22,040 --> 00:15:24,740
+Now let us remember the three main ideas from this lesson.
+
+280
+00:15:25,190 --> 00:15:28,780
+With gradual production, demand removes some products during production.
+
+281
+00:15:29,230 --> 00:15:31,900
+This reduces the largest stock and the average stock.
+
+282
+00:15:32,350 --> 00:15:36,900
+With quantity discounts, we compare the best allowed orders using their full weekly costs.
+
+283
+00:15:37,350 --> 00:15:42,460
+With backorders, we calculate both physical stock and waiting orders over the complete cycle.
+
+284
+00:15:42,910 --> 00:15:46,730
+In every case, the stock picture helps us build the correct cost formula.
+
+285
+00:15:47,180 --> 00:15:49,330
+Try changing how quickly products arrive.
+
+286
+00:15:49,780 --> 00:15:53,390
+Then try changing the discount and the cost of making customers wait.
+
+287
+00:15:53,840 --> 00:15:56,360
+Watch how the stock areas and weekly costs change.
+
+288
+00:15:56,810 --> 00:16:00,700
+To practise this yourself, open the application with the link in the description.

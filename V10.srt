@@ -1,0 +1,1191 @@
+1
+00:00:00,800 --> 00:00:04,130
+Today we meet a key word of the simplex method: the basis.
+
+2
+00:00:04,580 --> 00:00:10,910
+This is part 2 of the simplex method. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:11,360 --> 00:00:12,640
+Let us remember our case.
+
+4
+00:00:13,090 --> 00:00:15,900
+Look at this bakery. It makes two kinds of trays.
+
+5
+00:00:16,350 --> 00:00:20,300
+The blue trays are standard trays. The gold trays are rich trays.
+
+6
+00:00:20,750 --> 00:00:24,320
+Each day, the baker decides how many trays of each kind to make.
+
+7
+00:00:24,770 --> 00:00:30,720
+Now look at the coin tags. A standard tray earns three coins. A rich tray earns two coins.
+
+8
+00:00:31,170 --> 00:00:34,860
+Now look at the blue bin. It has enough dough for four standard trays.
+
+9
+00:00:35,310 --> 00:00:38,760
+In the same way, the gold bin has enough dough for three rich trays.
+
+10
+00:00:39,210 --> 00:00:43,200
+And look at the mixer. It holds five trays in total, of both kinds.
+
+11
+00:00:43,650 --> 00:00:47,940
+So we have three limits. Every plan must respect all three at the same time.
+
+12
+00:00:48,390 --> 00:00:52,100
+Let x count the standard trays we make. Let y count the rich trays.
+
+13
+00:00:52,550 --> 00:00:56,730
+Both amounts must be zero or more. A negative tray makes no sense.
+
+14
+00:00:57,180 --> 00:00:59,800
+The goal is to earn as many coins as possible.
+
+15
+00:01:00,250 --> 00:01:05,300
+Three coins for each x, two coins for each y. So we maximize three x plus two y.
+
+16
+00:01:05,750 --> 00:01:07,760
+Now we write the three limits as rules.
+
+17
+00:01:08,210 --> 00:01:11,820
+The first rule says x is at most four. That is the blue bin.
+
+18
+00:01:12,270 --> 00:01:15,710
+The second rule says y is at most three. That is the gold bin.
+
+19
+00:01:16,160 --> 00:01:20,120
+The third rule says x plus y is at most five. That is the mixer.
+
+20
+00:01:20,570 --> 00:01:22,440
+These are our three capacity rules.
+
+21
+00:01:22,890 --> 00:01:25,360
+Together with the goal, they make our bakery model.
+
+22
+00:01:25,810 --> 00:01:26,520
+Now we start.
+
+23
+00:01:26,970 --> 00:01:32,870
+First, a question. A rule with at most allows many values. How do we calculate exactly?
+
+24
+00:01:33,320 --> 00:01:37,800
+We turn each rule into an exact equation. For that, we need one new idea.
+
+25
+00:01:38,250 --> 00:01:42,340
+Look at these three capacity meters. Each meter shows what is still unused.
+
+26
+00:01:42,790 --> 00:01:46,160
+The blue meter shows unused standard dough. We call it s one.
+
+27
+00:01:46,610 --> 00:01:49,900
+The gold meter shows unused rich dough. We call it s two.
+
+28
+00:01:50,350 --> 00:01:54,080
+The violet meter shows empty mixer space. We call it s three.
+
+29
+00:01:54,530 --> 00:01:59,460
+These unused amounts are called slack variables. Slack simply means unused capacity.
+
+30
+00:01:59,910 --> 00:02:03,930
+Now we add the slack to each rule. Then each rule becomes an exact equation.
+
+31
+00:02:04,380 --> 00:02:08,910
+Look at the blue equation. Standard trays plus unused standard dough equals four.
+
+32
+00:02:09,360 --> 00:02:11,510
+We write: x plus s one equals four.
+
+33
+00:02:11,960 --> 00:02:17,210
+For example, two standard trays leave two units of dough unused. Two plus two is four.
+
+34
+00:02:17,660 --> 00:02:21,250
+In the same way, rich trays plus unused rich dough equals three.
+
+35
+00:02:21,700 --> 00:02:24,210
+We write: y plus s two equals three.
+
+36
+00:02:24,660 --> 00:02:29,350
+Finally, standard trays plus rich trays plus empty mixer space equals five.
+
+37
+00:02:29,800 --> 00:02:32,640
+We write: x plus y plus s three equals five.
+
+38
+00:02:33,090 --> 00:02:39,280
+So three limits became three equations. The story did not change. We only added the unused amounts.
+
+39
+00:02:39,730 --> 00:02:42,130
+Now let us put the three equations into a table.
+
+40
+00:02:42,580 --> 00:02:46,120
+Each equation becomes one row. Each variable gets one column.
+
+41
+00:02:46,570 --> 00:02:52,190
+So we have three rows and five columns: x, y, s one, s two, and s three.
+
+42
+00:02:52,640 --> 00:02:56,140
+A column records the numbers of one variable in the three equations.
+
+43
+00:02:56,590 --> 00:03:00,380
+Look at the x column. It contains one, zero, and one.
+
+44
+00:03:00,830 --> 00:03:05,320
+Why? Because x appears in the first and third equations, but not in the second.
+
+45
+00:03:05,770 --> 00:03:09,690
+Now look at the y column. It contains zero, one, and one.
+
+46
+00:03:10,140 --> 00:03:13,800
+So y appears in the second and third equations, but not in the first.
+
+47
+00:03:14,250 --> 00:03:18,130
+Before we go on, ask yourself: what does the s one column contain?
+
+48
+00:03:18,580 --> 00:03:23,940
+The answer is one, zero, zero. So s one appears only in the first equation.
+
+49
+00:03:24,390 --> 00:03:30,670
+In the same way, s two is zero, one, zero. And s three is zero, zero, one.
+
+50
+00:03:31,120 --> 00:03:35,980
+See the bright ones? Each slack column has one number equal to one, and two zeros.
+
+51
+00:03:36,430 --> 00:03:41,620
+Now a new question. We have five variables, but only three equations. What can we do?
+
+52
+00:03:42,070 --> 00:03:46,940
+Three equations can fix only three unknowns. So we choose three columns to calculate.
+
+53
+00:03:47,390 --> 00:03:49,600
+This is the important idea of this video.
+
+54
+00:03:50,050 --> 00:03:52,770
+A group of three chosen columns is called a basis.
+
+55
+00:03:53,220 --> 00:03:57,650
+The three columns must be independent. None of them can be made by mixing the other two.
+
+56
+00:03:58,100 --> 00:04:02,940
+Why does that matter? Independent columns give one definite value for each chosen variable.
+
+57
+00:04:03,390 --> 00:04:05,070
+Then we follow a simple recipe.
+
+58
+00:04:05,520 --> 00:04:11,470
+Keep the three chosen variables in the equations. Set the other two variables to zero. Then solve.
+
+59
+00:04:11,920 --> 00:04:14,930
+The three chosen variables are called basic variables.
+
+60
+00:04:15,380 --> 00:04:19,110
+The two variables we set to zero are called nonbasic variables.
+
+61
+00:04:19,560 --> 00:04:25,070
+Careful: a basic variable can also turn out to be zero. Basic does not mean positive.
+
+62
+00:04:25,520 --> 00:04:27,980
+Let me say the key idea again, in other words.
+
+63
+00:04:28,430 --> 00:04:33,720
+A basis is a choice of three variables to calculate. All the other variables are zero.
+
+64
+00:04:34,170 --> 00:04:36,510
+Each basis gives us one candidate solution.
+
+65
+00:04:36,960 --> 00:04:42,620
+So, remember: three equations, five variables, three basic and two nonbasic.
+
+66
+00:04:43,070 --> 00:04:46,510
+Next, we choose our first basis and calculate its solution.
+
+67
+00:04:46,960 --> 00:04:50,700
+Look at the empty mixer. No standard trays, no rich trays.
+
+68
+00:04:51,150 --> 00:04:55,130
+Why start here? Because making nothing is the simplest plan we can imagine.
+
+69
+00:04:55,580 --> 00:05:00,910
+For this first basis, we set x and y to zero. They are the two nonbasic variables.
+
+70
+00:05:01,360 --> 00:05:06,200
+The basic variables are the three slacks: s one, s two, and s three.
+
+71
+00:05:06,650 --> 00:05:09,810
+Now let us calculate their values, one equation at a time.
+
+72
+00:05:10,260 --> 00:05:15,010
+Start with the standard dough. The first equation says x plus s one equals four.
+
+73
+00:05:15,460 --> 00:05:18,990
+Here x is zero. So zero plus s one equals four.
+
+74
+00:05:19,440 --> 00:05:23,810
+What number plus zero gives four? Four. So s one equals four.
+
+75
+00:05:24,260 --> 00:05:28,470
+Look at the blue meter. It is full: four units of standard dough are unused.
+
+76
+00:05:28,920 --> 00:05:33,330
+That makes sense. We made no standard trays, so we used no standard dough.
+
+77
+00:05:33,780 --> 00:05:38,070
+Now the rich dough. The second equation says y plus s two equals three.
+
+78
+00:05:38,520 --> 00:05:43,860
+Here y is zero. So zero plus s two equals three. So s two equals three.
+
+79
+00:05:44,310 --> 00:05:48,670
+See the gold meter? It shows three unused units. We used no rich dough.
+
+80
+00:05:49,120 --> 00:05:54,880
+Now the mixer. Your turn. The third equation is x plus y plus s three equals five.
+
+81
+00:05:55,330 --> 00:05:59,900
+Both x and y are zero. What is s three? Take a pen and work it out.
+
+82
+00:06:00,350 --> 00:06:07,350
+Your turn: put x equals zero and y equals zero, then find s three.
+
+83
+00:06:07,800 --> 00:06:11,050
+Let us check together. Zero plus zero is zero.
+
+84
+00:06:11,500 --> 00:06:15,950
+So zero plus s three equals five. So s three equals five.
+
+85
+00:06:16,400 --> 00:06:19,880
+Look at the violet meter. All five mixer spaces are empty.
+
+86
+00:06:20,330 --> 00:06:26,730
+So our basic solution is: s one equals four, s two equals three, s three equals five.
+
+87
+00:06:27,180 --> 00:06:30,430
+And x and y are zero. Let us read it in real words.
+
+88
+00:06:30,880 --> 00:06:35,000
+The bakery bakes nothing. All the dough and all the mixer space stay unused.
+
+89
+00:06:35,450 --> 00:06:37,560
+Now a check. Is any value negative?
+
+90
+00:06:38,010 --> 00:06:44,370
+Look: zero, zero, four, three, five. None of them is below zero.
+
+91
+00:06:44,820 --> 00:06:49,570
+So the solution is feasible. Feasible means it satisfies every capacity rule.
+
+92
+00:06:50,020 --> 00:06:51,760
+Now let us see this plan on a graph.
+
+93
+00:06:52,210 --> 00:06:57,180
+Look at the graph. x counts standard trays across. y counts rich trays upward.
+
+94
+00:06:57,630 --> 00:07:03,210
+See the three boundary lines: x equals four, y equals three, and x plus y equals five.
+
+95
+00:07:03,660 --> 00:07:09,440
+The shaded area is the feasible region. Its points obey all three limits, boundary lines included.
+
+96
+00:07:09,890 --> 00:07:14,130
+Our plan is the point zero, zero. This point is called the origin.
+
+97
+00:07:14,580 --> 00:07:18,600
+Look at the glowing dot at the origin. It sits on the edge of the shaded area.
+
+98
+00:07:19,050 --> 00:07:24,170
+In fact, it is a corner. Two edges meet there: x equals zero and y equals zero.
+
+99
+00:07:24,620 --> 00:07:28,860
+Why did we land on a corner? Because the basis fixed two variables at zero.
+
+100
+00:07:29,310 --> 00:07:32,760
+Fixing x and y at zero puts us on two boundary lines at once.
+
+101
+00:07:33,210 --> 00:07:38,980
+So, remember: the first basis is the three slacks. It gives the corner zero, zero.
+
+102
+00:07:39,430 --> 00:07:42,200
+And it is feasible, because no value is negative.
+
+103
+00:07:42,650 --> 00:07:46,410
+But does every basis give an allowed corner? Let us test a different choice.
+
+104
+00:07:46,860 --> 00:07:51,140
+Look at the graph again. Now we choose a different group of three basic variables.
+
+105
+00:07:51,590 --> 00:07:55,130
+Why try another one? Because we want to know if every basis is safe.
+
+106
+00:07:55,580 --> 00:07:59,990
+Let us use all the dough in both bins. Then both unused-dough amounts become zero.
+
+107
+00:08:00,440 --> 00:08:05,090
+So we set s one and s two to zero. These are now the nonbasic variables.
+
+108
+00:08:05,540 --> 00:08:08,660
+The basic variables are x, y, and s three.
+
+109
+00:08:09,110 --> 00:08:13,120
+Their columns are independent. So the equations will give one definite answer.
+
+110
+00:08:13,570 --> 00:08:16,860
+Start with the first equation: x plus s one equals four.
+
+111
+00:08:17,310 --> 00:08:22,400
+Here s one is zero. So x plus zero equals four. So x equals four.
+
+112
+00:08:22,850 --> 00:08:26,660
+Four standard trays use all the standard dough. The blue meter is empty.
+
+113
+00:08:27,110 --> 00:08:30,370
+Now the second equation: y plus s two equals three.
+
+114
+00:08:30,820 --> 00:08:35,710
+Here s two is zero. So y plus zero equals three. So y equals three.
+
+115
+00:08:36,159 --> 00:08:39,950
+Three rich trays use all the rich dough. The gold meter is empty too.
+
+116
+00:08:40,400 --> 00:08:44,100
+Look at the graph. The marker moves to the point four, three.
+
+117
+00:08:44,550 --> 00:08:47,670
+Both dough bins are completely used. Is this a good plan?
+
+118
+00:08:48,120 --> 00:08:52,490
+Careful: many students stop here. They forget the third equation, the mixer.
+
+119
+00:08:52,940 --> 00:08:54,830
+So now the mixer. Your turn.
+
+120
+00:08:55,280 --> 00:09:01,540
+The mixer equation is x plus y plus s three equals five. Put x equals four, y equals three.
+
+121
+00:09:01,990 --> 00:09:08,990
+Your turn: find s three on paper.
+
+122
+00:09:09,440 --> 00:09:12,440
+Let us check together. Four plus three equals seven.
+
+123
+00:09:12,890 --> 00:09:15,240
+So seven plus s three equals five.
+
+124
+00:09:15,690 --> 00:09:19,750
+To find s three, we compute five minus seven. That is negative two.
+
+125
+00:09:20,200 --> 00:09:22,120
+So s three equals negative two.
+
+126
+00:09:22,570 --> 00:09:25,880
+What does this mean? The empty mixer space is negative two.
+
+127
+00:09:26,330 --> 00:09:30,530
+But empty space cannot be negative. A mixer cannot hold less than nothing.
+
+128
+00:09:30,980 --> 00:09:35,100
+Look at the mixer. Seven trays arrive, but there are only five spaces.
+
+129
+00:09:35,550 --> 00:09:39,640
+Two trays do not fit. The plan is over capacity by two trays.
+
+130
+00:09:40,090 --> 00:09:43,520
+So this basis is valid, because we could solve every equation.
+
+131
+00:09:43,970 --> 00:09:47,010
+But the solution breaks a rule. We call it infeasible.
+
+132
+00:09:47,460 --> 00:09:52,300
+Infeasible means it breaks at least one original rule. Here, the mixer is overloaded.
+
+133
+00:09:52,750 --> 00:09:55,840
+Notice the difference. This is the second key idea.
+
+134
+00:09:56,290 --> 00:10:00,980
+A valid basis lets us calculate a solution. It does not promise an allowed solution.
+
+135
+00:10:01,430 --> 00:10:06,680
+Let me say it again more simply. Every basis gives an answer. Not every answer is allowed.
+
+136
+00:10:07,130 --> 00:10:11,490
+Look at the graph. The point four, three is where two boundary lines meet.
+
+137
+00:10:11,940 --> 00:10:15,560
+The line x equals four and the line y equals three cross there.
+
+138
+00:10:16,010 --> 00:10:20,390
+But the red dot lies outside the shaded area. It is above the mixer line.
+
+139
+00:10:20,840 --> 00:10:24,870
+So it is not a feasible corner. The negative slack is our warning sign.
+
+140
+00:10:25,320 --> 00:10:29,900
+Before we go on, ask yourself: how do we spot an infeasible basis quickly?
+
+141
+00:10:30,350 --> 00:10:34,550
+The answer: look for a negative value. One negative value is enough.
+
+142
+00:10:35,000 --> 00:10:40,950
+So, remember: solve the basis, then check every value. A negative value means infeasible.
+
+143
+00:10:41,400 --> 00:10:44,110
+Next, we return to the safe corner at the origin.
+
+144
+00:10:44,560 --> 00:10:47,990
+Let us go back to the origin. We know this basis is feasible.
+
+145
+00:10:48,440 --> 00:10:50,010
+So it is a safe place to start.
+
+146
+00:10:50,460 --> 00:10:55,500
+Remember its values. The basic variables were s one, s two, and s three.
+
+147
+00:10:55,950 --> 00:10:58,050
+The tray amounts x and y were zero.
+
+148
+00:10:58,500 --> 00:11:03,890
+The unused amounts were four units of standard dough, three of rich dough, and five mixer spaces.
+
+149
+00:11:04,340 --> 00:11:07,580
+Look at the graph. The origin is where the two axes meet.
+
+150
+00:11:08,030 --> 00:11:12,430
+Why call it a corner? A corner is a point where the edge of the region changes direction.
+
+151
+00:11:12,880 --> 00:11:16,850
+At the origin, the left edge meets the bottom edge. The border turns there.
+
+152
+00:11:17,300 --> 00:11:19,490
+Now look at the three slack columns in the table.
+
+153
+00:11:19,940 --> 00:11:23,620
+Each one has one entry equal to one. Its other two entries are zero.
+
+154
+00:11:24,070 --> 00:11:25,670
+See the bright diagonal of ones?
+
+155
+00:11:26,120 --> 00:11:28,890
+So each row contains exactly one slack variable.
+
+156
+00:11:29,340 --> 00:11:32,990
+That is very useful. We can read each value straight from its row.
+
+157
+00:11:33,440 --> 00:11:37,830
+Row one gives s one equals four. Row two gives s two equals three.
+
+158
+00:11:38,280 --> 00:11:40,610
+Row three gives s three equals five.
+
+159
+00:11:41,060 --> 00:11:44,970
+No calculation is needed. The numbers on the right side are the answer.
+
+160
+00:11:45,420 --> 00:11:49,600
+When all three slack variables are basic, we call this the all-slack basis.
+
+161
+00:11:50,050 --> 00:11:55,530
+Remember: slack means unused capacity. So the all-slack basis means everything is unused.
+
+162
+00:11:55,980 --> 00:12:00,030
+Why does it work here? Because every rule is an upper limit, an at most rule.
+
+163
+00:12:00,480 --> 00:12:04,790
+And every capacity, four, three and five, is zero or more.
+
+164
+00:12:05,240 --> 00:12:07,600
+So making nothing always obeys these rules.
+
+165
+00:12:08,050 --> 00:12:12,320
+But careful. The all-slack basis does not always give a feasible solution.
+
+166
+00:12:12,770 --> 00:12:14,320
+Let us see a case where it fails.
+
+167
+00:12:14,770 --> 00:12:18,560
+Suppose the bakery must make at least two trays a day, for a big customer.
+
+168
+00:12:19,010 --> 00:12:22,830
+Here is the story. This big customer is a hotel near the bakery.
+
+169
+00:12:23,280 --> 00:12:26,030
+Every morning, the hotel buys trays for its breakfast.
+
+170
+00:12:26,480 --> 00:12:30,920
+It needs at least two trays each day. Standard or rich, any mix is fine.
+
+171
+00:12:31,370 --> 00:12:35,040
+Everything else stays the same: three coins and two coins per tray.
+
+172
+00:12:35,490 --> 00:12:39,710
+The blue bin still holds four, the gold bin three, and the mixer five.
+
+173
+00:12:40,160 --> 00:12:44,290
+So the bakery now has four limits: the three old ones, and the hotel order.
+
+174
+00:12:44,740 --> 00:12:48,750
+Look at the new order card. The total number of trays is x plus y.
+
+175
+00:12:49,200 --> 00:12:51,730
+So the new rule says: x plus y is at least two.
+
+176
+00:12:52,180 --> 00:12:56,080
+Notice the words at least. This is a lower limit, not an upper limit.
+
+177
+00:12:56,530 --> 00:13:02,010
+At the origin, x is zero and y is zero. Zero plus zero equals zero.
+
+178
+00:13:02,460 --> 00:13:06,070
+Is zero at least two? No. Zero is less than two.
+
+179
+00:13:06,520 --> 00:13:10,730
+So the origin breaks this new rule. Making nothing is no longer allowed.
+
+180
+00:13:11,180 --> 00:13:15,790
+That is why we always check feasibility after solving a basis, even the easy one.
+
+181
+00:13:16,240 --> 00:13:20,680
+Now remove that extra rule. We return to our bakery with its three upper limits.
+
+182
+00:13:21,130 --> 00:13:26,640
+So, remember: the all-slack basis is easy to read. Here it gives a feasible starting corner.
+
+183
+00:13:27,090 --> 00:13:29,210
+From this corner, how do we reach another one?
+
+184
+00:13:29,660 --> 00:13:33,560
+Next, we exchange one basic variable for one nonbasic variable.
+
+185
+00:13:34,010 --> 00:13:38,520
+Look at the bright edge leaving the origin. It runs along the bottom of the feasible region.
+
+186
+00:13:38,970 --> 00:13:43,480
+Why move at all? Because the origin earns nothing. Other corners may be better.
+
+187
+00:13:43,930 --> 00:13:48,060
+Along this bottom edge, we make no rich trays. So y stays zero.
+
+188
+00:13:48,510 --> 00:13:51,840
+But we make more and more standard trays. So x grows.
+
+189
+00:13:52,290 --> 00:13:56,330
+Now x must become a basic variable. We say: x enters the basis.
+
+190
+00:13:56,780 --> 00:14:01,170
+But a basis holds only three variables. So one variable must leave.
+
+191
+00:14:01,620 --> 00:14:04,650
+Which one leaves? Let us watch the meters while x grows.
+
+192
+00:14:05,100 --> 00:14:09,090
+At the origin, the basis is s one, s two, and s three.
+
+193
+00:14:09,540 --> 00:14:13,670
+Look at the blue meter. Each standard tray uses one unit of standard dough.
+
+194
+00:14:14,120 --> 00:14:18,660
+One tray leaves three units. Two trays leave two. Three trays leave one.
+
+195
+00:14:19,110 --> 00:14:23,910
+After four trays, unused standard dough reaches zero. The blue meter is empty.
+
+196
+00:14:24,360 --> 00:14:28,200
+We cannot go further. A fifth tray would need dough we do not have.
+
+197
+00:14:28,650 --> 00:14:31,800
+So s one drops to zero, and s one leaves the basis.
+
+198
+00:14:32,250 --> 00:14:37,780
+The new basis is x, s two, and s three. We still have three basic variables.
+
+199
+00:14:38,230 --> 00:14:43,110
+The nonbasic variables are now y and s one. We set both to zero, then solve.
+
+200
+00:14:43,560 --> 00:14:49,300
+First equation: x plus s one equals four. Here s one is zero. So x equals four.
+
+201
+00:14:49,750 --> 00:14:55,840
+Second equation: y plus s two equals three. Here y is zero. So s two equals three.
+
+202
+00:14:56,290 --> 00:14:59,730
+The gold meter did not move. We still make no rich trays.
+
+203
+00:15:00,180 --> 00:15:02,920
+Now the third equation, the mixer. Your turn.
+
+204
+00:15:03,370 --> 00:15:08,740
+Use x plus y plus s three equals five, with x equals four and y equals zero.
+
+205
+00:15:09,190 --> 00:15:16,190
+Your turn: put four and zero into the mixer equation and find s three.
+
+206
+00:15:16,640 --> 00:15:19,690
+Let us check together. Four plus zero equals four.
+
+207
+00:15:20,140 --> 00:15:24,420
+So four plus s three equals five. Five minus four equals one.
+
+208
+00:15:24,870 --> 00:15:28,260
+So s three equals one. One mixer space stays empty.
+
+209
+00:15:28,710 --> 00:15:32,480
+Let us read the new solution. x equals four and y equals zero.
+
+210
+00:15:32,930 --> 00:15:38,090
+The unused amounts are s one equals zero, s two equals three, s three equals one.
+
+211
+00:15:38,540 --> 00:15:42,910
+In real words: the bakery makes four standard trays and no rich trays.
+
+212
+00:15:43,360 --> 00:15:47,880
+All the standard dough is used. Three rich units and one mixer space stay unused.
+
+213
+00:15:48,330 --> 00:15:55,710
+Now the check. Is any value negative? Four, zero, zero, three, one. None is negative.
+
+214
+00:15:56,160 --> 00:15:57,800
+So the new solution is feasible.
+
+215
+00:15:58,250 --> 00:16:01,470
+Look at the graph. The point moved right along the bottom edge.
+
+216
+00:16:01,920 --> 00:16:05,790
+It stopped at four, zero, exactly when the standard dough ran out.
+
+217
+00:16:06,240 --> 00:16:10,840
+At four, zero, the lines y equals zero and x equals four meet.
+
+218
+00:16:11,290 --> 00:16:16,080
+So this point is a feasible corner. Our exchange moved us from one corner to the next.
+
+219
+00:16:16,530 --> 00:16:19,150
+This exchange has a name. It is called a pivot.
+
+220
+00:16:19,600 --> 00:16:23,430
+In this pivot, x enters the basis, and s one leaves the basis.
+
+221
+00:16:23,880 --> 00:16:29,040
+Let me say it again simply. A pivot swaps one basic variable for one nonbasic variable.
+
+222
+00:16:29,490 --> 00:16:31,610
+Here, the pivot moved us to a new corner.
+
+223
+00:16:32,060 --> 00:16:36,750
+In some problems, a pivot changes the basis, but the point stays in the same place.
+
+224
+00:16:37,200 --> 00:16:40,490
+Careful: a common mistake is to swap the columns and stop.
+
+225
+00:16:40,940 --> 00:16:44,000
+Always solve the equations again, and check the new values.
+
+226
+00:16:44,450 --> 00:16:47,260
+A negative slack means a capacity limit is broken.
+
+227
+00:16:47,710 --> 00:16:52,630
+So, remember: one variable enters, one leaves, then we solve and check.
+
+228
+00:16:53,080 --> 00:16:56,630
+Next, we try the same method in a new place: a print shop.
+
+229
+00:16:57,080 --> 00:17:00,860
+Let us use the same idea in a new setting, to see that it works everywhere.
+
+230
+00:17:01,310 --> 00:17:05,670
+Look at this small print shop. It makes two kinds of posters: plain and colour.
+
+231
+00:17:06,119 --> 00:17:09,790
+Each day, the owner decides how many posters of each kind to print.
+
+232
+00:17:10,240 --> 00:17:14,079
+So the owner chooses two numbers: plain posters and colour posters.
+
+233
+00:17:14,530 --> 00:17:20,470
+Look at the price tags. A plain poster earns two coins. A colour poster earns three coins.
+
+234
+00:17:20,920 --> 00:17:24,069
+Which one earns more? The colour poster, by one coin.
+
+235
+00:17:24,520 --> 00:17:28,600
+Now a question. Can the shop print as many posters as it likes? No.
+
+236
+00:17:29,050 --> 00:17:32,030
+Look at the paper shelf. There are two stacks of paper.
+
+237
+00:17:32,480 --> 00:17:34,890
+The shop has paper for three plain posters.
+
+238
+00:17:35,340 --> 00:17:41,420
+Each plain poster uses its own plain paper. After three plain posters, the plain paper is gone.
+
+239
+00:17:41,870 --> 00:17:44,240
+It also has paper for two colour posters.
+
+240
+00:17:44,690 --> 00:17:49,560
+Colour posters use a special colour paper. After two colour posters, it is gone too.
+
+241
+00:17:50,010 --> 00:17:52,880
+And its printer can make at most four posters altogether.
+
+242
+00:17:53,330 --> 00:17:56,780
+Every poster, plain or colour, goes through this one printer.
+
+243
+00:17:57,230 --> 00:18:00,060
+So the print shop has three limits, just like the bakery.
+
+244
+00:18:00,510 --> 00:18:06,200
+Colour posters earn more, but only two fit the colour paper. So the best plan is not obvious.
+
+245
+00:18:06,650 --> 00:18:11,680
+Let p count plain posters, and q count colour posters. Both are zero or more.
+
+246
+00:18:12,130 --> 00:18:14,750
+The goal is to earn as many coins as possible.
+
+247
+00:18:15,200 --> 00:18:20,600
+Two coins for each p, three coins for each q. So we maximize two p plus three q.
+
+248
+00:18:21,050 --> 00:18:23,060
+Now we write the three limits as rules.
+
+249
+00:18:23,510 --> 00:18:27,150
+The first rule says p is at most three. That is the plain paper.
+
+250
+00:18:27,600 --> 00:18:31,210
+The second rule says q is at most two. That is the colour paper.
+
+251
+00:18:31,660 --> 00:18:35,500
+The third rule says p plus q is at most four. That is the printer.
+
+252
+00:18:35,950 --> 00:18:39,720
+This is the print shop model. Now we turn its rules into equations.
+
+253
+00:18:40,170 --> 00:18:43,380
+Now we add three slack variables, just like in the bakery.
+
+254
+00:18:43,830 --> 00:18:47,560
+We call unused plain paper u one, and unused colour paper u two.
+
+255
+00:18:48,010 --> 00:18:50,160
+We call unused printer capacity u three.
+
+256
+00:18:50,610 --> 00:18:57,040
+First equation: plain posters plus unused plain paper equals three. We write p plus u one equals three.
+
+257
+00:18:57,490 --> 00:19:03,880
+Second equation: colour posters plus unused colour paper equals two. We write q plus u two equals two.
+
+258
+00:19:04,330 --> 00:19:08,570
+Third equation: plain plus colour plus unused printer capacity equals four.
+
+259
+00:19:09,020 --> 00:19:11,700
+We write p plus q plus u three equals four.
+
+260
+00:19:12,150 --> 00:19:16,240
+Let us start with no posters. The basic variables are the three slacks.
+
+261
+00:19:16,690 --> 00:19:21,230
+With p and q at zero, the unused amounts are three, two, and four.
+
+262
+00:19:21,680 --> 00:19:25,970
+This is the all-slack basis again. Nothing is negative, so it is feasible.
+
+263
+00:19:26,420 --> 00:19:29,370
+Now we pivot. Plain posters enter the basis.
+
+264
+00:19:29,820 --> 00:19:33,890
+Which slack leaves? Plain paper runs out after three plain posters.
+
+265
+00:19:34,340 --> 00:19:38,520
+So unused plain paper leaves the basis. Its value becomes zero.
+
+266
+00:19:38,970 --> 00:19:42,640
+We keep colour posters at zero, and we make three plain posters.
+
+267
+00:19:43,090 --> 00:19:47,090
+Colour posters are zero, so both units of colour paper stay unused.
+
+268
+00:19:47,540 --> 00:19:54,670
+Now the printer. Your turn. Three plain posters, zero colour posters. How much printer capacity is unused?
+
+269
+00:19:55,120 --> 00:20:02,120
+Your turn: use p plus q plus u three equals four.
+
+270
+00:20:02,570 --> 00:20:06,340
+Let us check together. Three plus zero equals three posters.
+
+271
+00:20:06,790 --> 00:20:10,520
+Four minus three equals one. So one printer space stays unused.
+
+272
+00:20:10,970 --> 00:20:14,720
+The solution is three plain posters and zero colour posters.
+
+273
+00:20:15,170 --> 00:20:17,910
+The unused amounts are zero, two, and one.
+
+274
+00:20:18,360 --> 00:20:22,030
+Every value is zero or more, so this new corner is feasible.
+
+275
+00:20:22,480 --> 00:20:27,750
+Now let us try one more basis. The basic variables are p, q, and u three.
+
+276
+00:20:28,200 --> 00:20:30,740
+So both unused-paper amounts are set to zero.
+
+277
+00:20:31,190 --> 00:20:35,190
+Then p equals three, and q equals two. All the paper is used.
+
+278
+00:20:35,640 --> 00:20:39,310
+Now check the printer. Three plus two equals five posters.
+
+279
+00:20:39,760 --> 00:20:43,730
+But the printer holds only four. Four minus five equals negative one.
+
+280
+00:20:44,180 --> 00:20:47,760
+So u three equals negative one. This solution is infeasible.
+
+281
+00:20:48,210 --> 00:20:50,820
+Look: the fifth poster does not fit in the printer.
+
+282
+00:20:51,270 --> 00:20:55,750
+This is just like the bakery point four, three, where two trays did not fit.
+
+283
+00:20:56,200 --> 00:20:59,100
+Now let us go back to the bakery and recap the whole lesson.
+
+284
+00:20:59,550 --> 00:21:02,530
+Look at the bakery graph. We tested three points.
+
+285
+00:21:02,980 --> 00:21:06,540
+First, zero, zero: a green feasible corner.
+
+286
+00:21:06,990 --> 00:21:11,910
+Then four, three: a red point outside the region. It broke the mixer limit.
+
+287
+00:21:12,360 --> 00:21:16,850
+Then four, zero: a green feasible corner, reached by one pivot.
+
+288
+00:21:17,300 --> 00:21:20,320
+So two points were feasible corners, and one was not.
+
+289
+00:21:20,770 --> 00:21:22,000
+Here is the method once more.
+
+290
+00:21:22,450 --> 00:21:26,200
+Choose three independent columns. These are the basic variables.
+
+291
+00:21:26,650 --> 00:21:30,060
+Set the other variables to zero. Then solve every equation.
+
+292
+00:21:30,510 --> 00:21:33,580
+Finally, check that every value is zero or more.
+
+293
+00:21:34,030 --> 00:21:37,910
+If all values are zero or more, the basic solution is feasible.
+
+294
+00:21:38,360 --> 00:21:40,400
+Then it is a corner of the feasible region.
+
+295
+00:21:40,850 --> 00:21:46,160
+But careful: not every feasible point is a corner. Points inside the region are feasible too.
+
+296
+00:21:46,610 --> 00:21:50,400
+Corners matter, because the best plan can always be found at a corner.
+
+297
+00:21:50,850 --> 00:21:54,420
+So the simplex method moves from corner to corner, using pivots.
+
+298
+00:21:54,870 --> 00:21:58,750
+To practise this yourself, open the application with the link in the description.

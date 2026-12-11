@@ -1,0 +1,191 @@
+1
+00:00:00,800 --> 00:00:02,970
+Look at the roll stall and its three fresh rolls.
+
+2
+00:00:03,420 --> 00:00:06,850
+Each morning, the seller orders three rolls at two coins each.
+
+3
+00:00:07,300 --> 00:00:11,160
+Each buyer wants one roll and pays five coins if a roll is available.
+
+4
+00:00:11,610 --> 00:00:14,920
+At closing, the seller gets one coin for each leftover roll.
+
+5
+00:00:15,370 --> 00:00:20,490
+Demand means how many rolls buyers want, and here it can be one, three, or five.
+
+6
+00:00:20,940 --> 00:00:25,860
+Those demands have chances of one quarter, one half, and one quarter, in that order.
+
+7
+00:00:26,310 --> 00:00:32,189
+To turn those chances into a draw, mark the first quarter of the strip from zero to zero point two five.
+
+8
+00:00:32,640 --> 00:00:36,070
+Your turn. Where does the middle band end if it is half the full strip?
+
+9
+00:00:36,520 --> 00:00:43,520
+Your turn. Add one half to the first cut, 0.25.
+
+10
+00:00:43,970 --> 00:00:49,920
+Zero point two five plus zero point five zero gives zero point seven five, our second cut.
+
+11
+00:00:50,370 --> 00:00:54,990
+One minus zero point seven five leaves the last quarter for a demand of five rolls.
+
+12
+00:00:55,440 --> 00:00:59,710
+Band width shows chance, and a random draw on the strip picks the demand for one day.
+
+13
+00:01:00,160 --> 00:01:02,900
+Look at the dot for zero point eight two in the last band.
+
+14
+00:01:03,350 --> 00:01:07,770
+That band means five buyers arrive, so how many rolls can the seller actually sell?
+
+15
+00:01:08,220 --> 00:01:12,420
+The stall has three rolls, so three buyers buy a roll and two leave without one.
+
+16
+00:01:12,870 --> 00:01:17,320
+The seller pays for all three ordered rolls, so three times two is six coins.
+
+17
+00:01:17,770 --> 00:01:19,940
+Look at the empty counter after the third sale.
+
+18
+00:01:20,390 --> 00:01:24,350
+With zero rolls left, zero times one adds zero coins at closing.
+
+19
+00:01:24,800 --> 00:01:30,100
+Your turn. Work out the money from three sales, then subtract the six coins paid for the order.
+
+20
+00:01:30,550 --> 00:01:37,550
+Your turn. Find the profit for this day.
+
+21
+00:01:38,000 --> 00:01:42,270
+Three times five is fifteen coins from sales, and the empty counter adds zero.
+
+22
+00:01:42,720 --> 00:01:47,710
+Profit is money received minus money paid, so fifteen minus six gives nine coins.
+
+23
+00:01:48,160 --> 00:01:52,390
+Count the rolls sold up to the stock available, then add any money from leftover rolls.
+
+24
+00:01:52,840 --> 00:01:57,530
+This draw gives nine coins of profit, and more draws will show us other possible days.
+
+25
+00:01:57,980 --> 00:02:04,260
+Look at three draws in order, zero point one zero, zero point four zero, and zero point eight two.
+
+26
+00:02:04,710 --> 00:02:08,860
+The first draw brings one buyer, so three minus one leaves two rolls.
+
+27
+00:02:09,310 --> 00:02:14,180
+The sale earns five coins, and two times one gives two more coins from the leftovers.
+
+28
+00:02:14,630 --> 00:02:19,570
+Five plus two gives seven coins received, and seven minus six leaves one coin of profit.
+
+29
+00:02:20,020 --> 00:02:25,320
+On day two, demand is three, so all three sell and fifteen minus six gives nine coins.
+
+30
+00:02:25,770 --> 00:02:31,660
+On day three, demand is five, and selling those same three rolls again gives fifteen minus six, or nine.
+
+31
+00:02:32,110 --> 00:02:37,040
+Across the three days, one plus nine is ten, and ten plus nine is nineteen.
+
+32
+00:02:37,490 --> 00:02:41,350
+Nineteen divided by three is about six point three three coins per day.
+
+33
+00:02:41,800 --> 00:02:46,530
+Using random draws to make days and averaging their profits is called Monte Carlo sampling.
+
+34
+00:02:46,980 --> 00:02:52,770
+For the exact average, split the strip into four equal quarters, with the middle demand taking two quarters.
+
+35
+00:02:53,220 --> 00:03:00,170
+The four quarter profits are one, nine, nine, and nine, which add to ten, then nineteen, then twenty-eight.
+
+36
+00:03:00,620 --> 00:03:06,450
+Twenty-eight divided by four is seven coins, while our three draws gave an estimate of six point three three.
+
+37
+00:03:06,900 --> 00:03:11,330
+If an average surprises us, we can replay the draws to see what happened on each day.
+
+38
+00:03:11,780 --> 00:03:15,330
+A seed is the starting number that tells the draw generator where to begin.
+
+39
+00:03:15,780 --> 00:03:20,510
+Reset the same generator to the same seed, and the three draws return in the same order.
+
+40
+00:03:20,960 --> 00:03:25,320
+Watch the first draw, zero point one zero, as one roll goes to the buyer.
+
+41
+00:03:25,770 --> 00:03:30,430
+Follow the other two rolls to the closing tray, where each adds one coin to the day's receipts.
+
+42
+00:03:30,880 --> 00:03:36,790
+Now picture a café blender that runs smoothly or needs a four-coin repair, with equal chances each day.
+
+43
+00:03:37,240 --> 00:03:41,600
+Give the first half of the strip to zero repair cost and the second half to four coins.
+
+44
+00:03:42,050 --> 00:03:47,800
+Replay our three draws on this strip, and the repair costs are zero, zero, and four coins.
+
+45
+00:03:48,250 --> 00:03:54,340
+Zero plus zero plus four is four, and four divided by three is about one point three three coins.
+
+46
+00:03:54,790 --> 00:04:00,490
+With equal chances, the exact average is zero plus four, divided by two, or two coins.
+
+47
+00:04:00,940 --> 00:04:07,480
+Back at the stall, change the order or the seed, reveal the draws, and compare running and exact averages.
+
+48
+00:04:07,930 --> 00:04:11,820
+To practise this yourself, open the application with the link in the description.

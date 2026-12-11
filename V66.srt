@@ -1,0 +1,143 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:10,620
+This is part 4 of reliability, maintenance and replacement. If you have not watched part 1, watch it first. The link is in the description.
+
+3
+00:00:11,070 --> 00:00:19,810
+Look up at the ten lamps above this workshop floor. The workshop needs all ten lamps ready at the start of every shift. We want to keep them ready at the lowest average cost.
+
+4
+00:00:20,260 --> 00:00:32,270
+Look at the two life bars under the lamps. A new lamp lasts either one shift or two shifts. Both lives are equally likely. Every fresh lamp has the same chances, even if it replaces a lamp that just failed.
+
+5
+00:00:32,720 --> 00:00:44,510
+In this example, lamps fail at the end of a shift. The worker can change them before the next shift begins. Changing one failed lamp costs three coins. A planned change of all ten costs ten coins in total.
+
+6
+00:00:44,960 --> 00:00:53,470
+Now we start. First, let's price the plan where we change each lamp when it fails. We need that price to judge whether a planned group change saves money.
+
+7
+00:00:53,920 --> 00:01:06,900
+Look at the short blue bar and the long blue bar. Add their lengths. One plus two equals three shifts. Divide three by two because the two lives are equally likely. Three divided by two is one point five shifts.
+
+8
+00:01:07,350 --> 00:01:16,800
+That is the average life of a new lamp. Can a single lamp last one and a half shifts here? It lasts one or two. One and a half describes the average over many lamps.
+
+9
+00:01:17,250 --> 00:01:27,000
+Look at one lamp position over many shifts. Each lamp used there ends in one three-coin change. So the cost for one position averages three coins per one and a half shifts.
+
+10
+00:01:27,450 --> 00:01:37,830
+We have ten lamp positions. Ten times three equals thirty coins. Thirty divided by one point five equals twenty coins per shift. That is the long-run cost for the whole row.
+
+11
+00:01:38,280 --> 00:01:46,390
+So the two possible lives give an average life of one and a half shifts. Changing lamps only on failure costs twenty coins per shift on average.
+
+12
+00:01:46,840 --> 00:01:51,310
+Next, let's see how many separate changes we still pay for before a planned group change.
+
+13
+00:01:51,760 --> 00:02:03,620
+Look at the gold line at the end of shift three. That is when we change all ten lamps together. We start with ten fresh lamps. At the ends of shifts one and two, we change each failed lamp so it is ready for the next shift.
+
+14
+00:02:04,070 --> 00:02:16,420
+Why mark the group change before we count? The date tells us which failures need a separate paid change. At the end of shift three, the ten-coin group change covers every position. It covers the lamps that fail at that time as well.
+
+15
+00:02:16,870 --> 00:02:30,490
+First, look at the line at the end of shift one. Each of the ten original lamps has a one-in-two chance of failing there. Half of ten is ten divided by two, which equals five. So we expect five failed lamps and five separate changes at that time.
+
+16
+00:02:30,940 --> 00:02:43,700
+Do we always get five failures? The actual count can change each time we start with ten fresh lamps. Five is the average count. The blue bars that continue past the first line show the original lamps that last two shifts.
+
+17
+00:02:44,150 --> 00:02:59,810
+Now look at those continuing blue bars. The average number left is ten minus five, which equals five. Each of those lamps has already lasted one shift. Since its life is two shifts, it fails at the end of shift two. That gives five original lamp failures there, on average.
+
+18
+00:03:00,260 --> 00:03:14,690
+This is the important part. Look at the orange bars that start after shift one. Each bar is a fresh lamp installed in a position where the original lamp failed. Some of those orange bars last just one shift. They end at the very same line as the remaining blue bars.
+
+19
+00:03:15,140 --> 00:03:24,230
+Your turn. We install five fresh lamps on average after shift one. Half last one shift. How many of those replacements fail at the end of shift two, on average?
+
+20
+00:03:24,680 --> 00:03:31,680
+Your turn. Find half of five.
+
+21
+00:03:32,130 --> 00:03:45,720
+Let's check together. Five divided by two equals two point five. That is the average number of failures from the new lamps at the end of shift two. Every failed lamp is whole. A count of two in some runs and three in others can give a fractional average.
+
+22
+00:03:46,170 --> 00:03:58,660
+Now add the two groups at the second line. Five original lamp failures plus two point five replacement lamp failures equals seven point five. So we pay for seven point five separate changes on average at the end of shift two.
+
+23
+00:03:59,110 --> 00:04:09,980
+The common mistake is to stop counting a position after its original lamp fails. Follow the orange bar too. When a fresh lamp fails before the gold line, its position needs another paid change.
+
+24
+00:04:10,430 --> 00:04:21,470
+So we expect five separate changes after shift one and seven point five after shift two. We have counted both original lamps and their replacements. Next, let's turn those changes into coins.
+
+25
+00:04:21,920 --> 00:04:36,470
+Look at the first two lines on the timeline. Those are the times when we pay for separate changes. We want the total cost from one fresh start to the next. We can then spread that cost across the shifts it covers. That gives us the same unit as before, coins per shift.
+
+26
+00:04:36,920 --> 00:04:57,140
+At the first line, we expect five separate changes. At the second line, we expect seven point five. Five plus seven point five equals twelve point five. Each separate change costs three coins. Three times twelve point five equals thirty-seven point five coins. That is the average bill for the separate changes during these three shifts.
+
+27
+00:04:57,590 --> 00:05:15,040
+Now look at the gold line. We pay ten coins to change all ten lamps there. Does a lamp that fails at that line add three more coins? The group change already covers that position. So we add the ten-coin bill once. Thirty-seven point five plus ten equals forty-seven point five coins for the three shifts.
+
+28
+00:05:15,490 --> 00:05:36,800
+Now spread forty-seven point five coins over three shifts. Forty-five divided by three gives fifteen. The remaining two point five divided by three gives about zero point eight three. Add fifteen and zero point eight three. That gives about fifteen point eight three coins per shift. The bill varies, and this is the average rate we expect over many rounds.
+
+29
+00:05:37,250 --> 00:05:55,090
+Look at the two bars on the screen. The group plan at the end of shift three averages about fifteen point eight three coins per shift. Changing lamps only on failure averages twenty coins per shift. The shorter bar belongs to the group plan. It is cheaper in this comparison, even though we pay to change some lamps that still work.
+
+30
+00:05:55,540 --> 00:06:10,420
+Can an earlier group date cost even less? Move the gold line to the end of shift two. Trace one blue lamp that fails after shift one, then follow its orange replacement. Your turn. If the orange lamp lasts one shift, when does it fail? Which bill covers it?
+
+31
+00:06:10,870 --> 00:06:17,870
+Your turn. Trace the orange lamp to its failure and choose the bill.
+
+32
+00:06:18,320 --> 00:06:48,840
+The blue lamp fails after shift one, so we pay three coins to change it. The orange lamp then fails at the end of shift two. That is the new gold line. The group bill covers this second failure. Now only the five separate changes at the first line enter our average bill. Five times three equals fifteen coins. Add ten for the group change. Fifteen plus ten equals twenty-five coins. Twenty-five divided by two equals twelve point five coins per shift. So the earlier group date is cheaper than the three-shift date we tested.
+
+33
+00:06:49,290 --> 00:07:16,140
+Let's try the same comparison at a hall that lends out six handheld radios. Look at their six batteries. The hall needs every radio ready before each work period. A fresh battery lasts one or two work periods, with equal chances each time. Changes happen between work periods. A separate change costs two coins. Changing all six batteries together costs twelve coins. We will compare changing on failure with a group change every two work periods.
+
+34
+00:07:16,590 --> 00:07:40,530
+First, look at the short and long battery bars. One plus two equals three. Three divided by two is one point five work periods per battery on average. Each of the six radios needs a two-coin change per average battery life. Six times two equals twelve coins. Twelve divided by one point five equals eight coins per work period. That gives us the rate for changing batteries only on failure.
+
+35
+00:07:40,980 --> 00:08:07,420
+Now place the gold line at the end of work period two. Before that line, we pay for failures at the end of the first period. Half of six is three. Three times two equals six coins for those separate changes. At the gold line, the group change costs twelve coins. Six plus twelve equals eighteen. Eighteen divided by two equals nine coins per work period. Eight is below nine, so changing on failure is cheaper than this group plan for the radios.
+
+36
+00:08:07,870 --> 00:08:26,600
+For any group date, count every separate change before that date, including failures of fresh replacements. Add the group bill once, then divide by the number of shifts or work periods covered. Compare plans using the cost for one shift or one work period. To practise this yourself, open the application with the link in the description.

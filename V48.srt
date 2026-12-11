@@ -1,0 +1,239 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:10,690
+This is part 2 of forecasting demand for operational decisions. If you have not watched part 1, watch it first. The link is in the description.
+
+3
+00:00:11,140 --> 00:00:15,540
+Look at the bike shop. The owner needs to decide how many bikes to have ready for June.
+
+4
+00:00:15,990 --> 00:00:22,470
+The shop has recorded 24 monthly rental counts through May. May's level, our starting estimate, is 20 rentals.
+
+5
+00:00:22,920 --> 00:00:28,700
+Last June had 23 rentals. The shop already has two events booked for this June. Now we start.
+
+6
+00:00:29,150 --> 00:00:33,560
+Look at the blue dots. Time goes across the graph, and the number of rentals goes up.
+
+7
+00:00:34,010 --> 00:00:39,500
+The gold dot will show our forecast. A forecast is an estimate we make before seeing the actual count.
+
+8
+00:00:39,950 --> 00:00:44,370
+Why look at the recent rise? If it continues, June could be busier than May.
+
+9
+00:00:44,820 --> 00:00:50,840
+For this example, suppose the recent rise suggests two more rentals per month. That steady change is the trend.
+
+10
+00:00:51,290 --> 00:00:57,050
+Start at 20 in May, move one month to the right, and go up two. Twenty plus two equals 22.
+
+11
+00:00:57,500 --> 00:01:03,110
+So the trend gives us 22 rentals for June. We add the two-rental change once because June is one month ahead.
+
+12
+00:01:03,560 --> 00:01:08,800
+This forecast follows the recent rise. Next, let's see what last year's June can tell us.
+
+13
+00:01:09,250 --> 00:01:13,830
+Look at the two June labels on the timeline. One is in our records, and the other is ahead.
+
+14
+00:01:14,280 --> 00:01:18,360
+Why look back a whole year? A shop can have a busy month that comes back each year.
+
+15
+00:01:18,810 --> 00:01:24,270
+A pattern that repeats at the same time each year is called seasonality. June might have its own pattern.
+
+16
+00:01:24,720 --> 00:01:29,000
+Find the blue dot for last June. The shop recorded 23 rentals in that month.
+
+17
+00:01:29,450 --> 00:01:34,900
+Slide across to this June and keep the dot at the same height. The new forecast is 23 rentals.
+
+18
+00:01:35,350 --> 00:01:40,770
+We call this the seasonal naïve forecast. That name means we copy the last count for the matching season.
+
+19
+00:01:41,220 --> 00:01:47,120
+For monthly counts with a yearly pattern, the rule is simple. Use the actual count from the same month last year.
+
+20
+00:01:47,570 --> 00:01:53,860
+Which number should we copy here, 20 or 23? Use 23 because the blue dot belongs to last June.
+
+21
+00:01:54,310 --> 00:01:59,970
+A common mistake is to use the latest month. May is closer, but the rule asks for a matching month.
+
+22
+00:02:00,420 --> 00:02:05,990
+Look at the two gold marks for June. The trend gave 22, and copying last June gives 23.
+
+23
+00:02:06,440 --> 00:02:12,700
+The gap is 23 minus 22, which is one rental. That gap alone cannot tell us which estimate is better.
+
+24
+00:02:13,150 --> 00:02:19,500
+We copied a past June exactly. Next, we'll keep June's usual effect and let the shop's current level matter too.
+
+25
+00:02:19,950 --> 00:02:25,130
+Look at the blue bar for May's level of 20. The gold piece beside it shows June's usual lift.
+
+26
+00:02:25,580 --> 00:02:30,180
+Why start with today's level? The shop may now be busier or quieter than it was last year.
+
+27
+00:02:30,630 --> 00:02:38,110
+Suppose past records suggest June usually runs at 120 percent of the current level. The seasonal factor is 1.2.
+
+28
+00:02:38,560 --> 00:02:44,710
+Think of 1.2 as one full copy plus one fifth of a copy. One fifth is the extra 20 percent.
+
+29
+00:02:45,160 --> 00:02:51,230
+Your turn. Start with 20 rentals and use June's factor of 1.2. How many rentals does that give?
+
+30
+00:02:51,680 --> 00:02:58,680
+Your turn. Work out 20 times 1.2.
+
+31
+00:02:59,130 --> 00:03:04,270
+Let's check together. One fifth of 20 is 20 divided by five, which is four rentals.
+
+32
+00:03:04,720 --> 00:03:12,140
+Add those four rentals to the full 20. Twenty plus four equals 24, so 20 times 1.2 equals 24.
+
+33
+00:03:12,590 --> 00:03:16,970
+Look at the end of the gold piece. It marks a forecast of 24 rentals for June.
+
+34
+00:03:17,420 --> 00:03:22,370
+To use a seasonal factor, multiply the starting level by the factor for the month you want to predict.
+
+35
+00:03:22,820 --> 00:03:29,080
+Here we start with 20 and get 24. The earlier 22 already answers a different question about the trend.
+
+36
+00:03:29,530 --> 00:03:35,890
+This forecast uses June's usual lift. Next, we'll look at something specific to this June, the events already booked.
+
+37
+00:03:36,340 --> 00:03:41,590
+Look at the two bookings on this June's calendar. The shop expects some people at these events to rent bikes.
+
+38
+00:03:42,040 --> 00:03:46,630
+To estimate how much that might matter, let's look at past months with different numbers of events.
+
+39
+00:03:47,080 --> 00:03:52,720
+Each blue dot shows one past month. Its position across shows events, and its height shows rentals.
+
+40
+00:03:53,170 --> 00:03:58,230
+See how the dots vary, even when the event count is the same? Other things can affect rentals too.
+
+41
+00:03:58,680 --> 00:04:04,270
+The gold line sums up the pattern in those dots. We call it a fitted line because it follows past data.
+
+42
+00:04:04,720 --> 00:04:09,700
+Look where the line meets zero events. At that point it predicts 18 rentals for the month.
+
+43
+00:04:10,150 --> 00:04:16,029
+For each extra event, the line goes up three rentals. The rise is part of the estimate from past months.
+
+44
+00:04:16,480 --> 00:04:22,089
+Now find two events on the bottom axis. June has two bookings, so we use two in the calculation.
+
+45
+00:04:22,540 --> 00:04:28,290
+Three times two equals six. Add those six rentals to the starting 18, and we get 24.
+
+46
+00:04:28,740 --> 00:04:35,240
+The rule is 18 plus three times the number of events. With two booked events, it predicts 24 rentals.
+
+47
+00:04:35,690 --> 00:04:42,050
+The seasonal factor also gave 24. We got one estimate from June's usual lift and one from its booked events.
+
+48
+00:04:42,500 --> 00:04:47,860
+Keep the estimates separate when you compare them. Next, let's check exactly which events belong in the count.
+
+49
+00:04:48,310 --> 00:04:53,260
+Look at the line on the booking timeline. It marks the cutoff, the moment the shop makes its plan.
+
+50
+00:04:53,710 --> 00:04:59,080
+Freeze the calendar at that line. All three cards are for June events, but only two were booked in time.
+
+51
+00:04:59,530 --> 00:05:05,240
+Your turn. A third June event is booked the next day. How many events belong in the original forecast?
+
+52
+00:05:05,690 --> 00:05:12,690
+Your turn. Count the bookings the shop could see when it made the plan.
+
+53
+00:05:13,140 --> 00:05:19,030
+The answer is two. Three times two is six, and 18 plus six is still 24 rentals.
+
+54
+00:05:19,480 --> 00:05:24,920
+A common mistake is to copy the final calendar. That gives the shop information it only learned later.
+
+55
+00:05:25,370 --> 00:05:31,680
+Let's try a cinema. It plans June snack orders before school visits begin, using the bookings visible that day.
+
+56
+00:05:32,130 --> 00:05:38,590
+The cinema expects 30 orders with zero visits, plus five per booked visit. One school books before the cutoff.
+
+57
+00:05:39,040 --> 00:05:46,330
+A second school books later. For the original plan, five times one is five, and 30 plus five is 35.
+
+58
+00:05:46,780 --> 00:05:53,250
+So the cinema plans for 35 snack orders. In both shops, we count only bookings known when the plan was made.
+
+59
+00:05:53,700 --> 00:06:00,340
+Try changing the trend, June's seasonal factor, or the known event count. Compare what each change does to June's forecast.
+
+60
+00:06:00,790 --> 00:06:04,670
+To practise this yourself, open the application with the link in the description.

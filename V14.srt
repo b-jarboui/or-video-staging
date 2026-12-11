@@ -1,0 +1,1339 @@
+1
+00:00:00,800 --> 00:00:05,680
+Look at this flour mill. We have blue flour, gold flour and an empty mixing bowl.
+
+2
+00:00:06,130 --> 00:00:12,620
+This is part 6 of the simplex method. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:13,070 --> 00:00:17,240
+Today a customer gives us an order. We must mix the two flours to fill it.
+
+4
+00:00:17,690 --> 00:00:20,190
+And we want to pay as little as possible for the flour.
+
+5
+00:00:20,640 --> 00:00:24,530
+Look at the price tags. Blue flour costs three coins per kilogram.
+
+6
+00:00:24,980 --> 00:00:29,160
+Gold flour costs two coins per kilogram. We will use these prices later.
+
+7
+00:00:29,610 --> 00:00:33,570
+Now the order. It has two rules, and each rule has its own gauge.
+
+8
+00:00:34,020 --> 00:00:38,130
+Let x be the kilograms of blue flour, and y the kilograms of gold flour.
+
+9
+00:00:38,580 --> 00:00:41,440
+See the letter x on the blue bin, and y on the gold bin.
+
+10
+00:00:41,890 --> 00:00:45,150
+Look at the first gauge. It shows the total weight in the bowl.
+
+11
+00:00:45,600 --> 00:00:48,560
+The two flours together must weigh at least three kilograms.
+
+12
+00:00:49,010 --> 00:00:53,660
+So x plus y must be three or more. We write: x plus y is at least three.
+
+13
+00:00:54,110 --> 00:00:58,080
+Now the second gauge. The order also uses a special mixing score.
+
+14
+00:00:58,530 --> 00:01:03,190
+Each blue kilogram counts as one score unit. Each gold kilogram counts as two.
+
+15
+00:01:03,640 --> 00:01:09,270
+Careful: score units are not kilograms. Two gold kilograms weigh two, but score four.
+
+16
+00:01:09,720 --> 00:01:13,580
+The score must equal five exactly. Not more, not less.
+
+17
+00:01:14,030 --> 00:01:16,130
+So x plus two y equals five.
+
+18
+00:01:16,580 --> 00:01:19,220
+And of course, neither flour amount can be negative.
+
+19
+00:01:19,670 --> 00:01:24,070
+So the case is: two rules, two prices, and we want the cheapest mix.
+
+20
+00:01:24,520 --> 00:01:27,230
+Now a question. Where should the simplex method start?
+
+21
+00:01:27,680 --> 00:01:30,920
+The simplex method needs a starting point that obeys every rule.
+
+22
+00:01:31,370 --> 00:01:35,280
+The easiest start is an empty bowl. Both flour amounts are zero.
+
+23
+00:01:35,730 --> 00:01:39,770
+Look at the weight gauge. The bowl weighs zero, but we need at least three.
+
+24
+00:01:40,220 --> 00:01:44,770
+Three minus zero is three. So the weight gauge shows a gap of three kilograms.
+
+25
+00:01:45,220 --> 00:01:49,500
+Now the score gauge. The score is also zero, but the order needs five.
+
+26
+00:01:49,950 --> 00:01:54,350
+Five minus zero is five. So the score gauge shows a gap of five units.
+
+27
+00:01:54,800 --> 00:01:58,810
+So the empty bowl breaks both rules. It is not an allowed starting point.
+
+28
+00:01:59,260 --> 00:02:03,550
+This is the important problem of this video: we have no allowed point to start from.
+
+29
+00:02:04,000 --> 00:02:07,520
+So we use a trick. We add temporary numbers that hold the gaps.
+
+30
+00:02:07,970 --> 00:02:13,960
+We call them artificial variables. Artificial means: not real, added only to help the calculation.
+
+31
+00:02:14,410 --> 00:02:17,940
+They are not flour. They only measure how far we are from each rule.
+
+32
+00:02:18,390 --> 00:02:21,810
+We also need one more letter, s, for the weight above the minimum.
+
+33
+00:02:22,260 --> 00:02:25,670
+For example, a bowl of four kilograms has s equal to one.
+
+34
+00:02:26,120 --> 00:02:31,070
+The simplex method works with equations in a table. So we turn each rule into an equation.
+
+35
+00:02:31,520 --> 00:02:35,430
+Our first rule becomes: x plus y minus s plus a equals three.
+
+36
+00:02:35,880 --> 00:02:39,420
+Our second rule becomes: x plus two y plus b equals five.
+
+37
+00:02:39,870 --> 00:02:44,980
+Here a and b are the two artificial variables. a holds the weight gap, b the score gap.
+
+38
+00:02:45,430 --> 00:02:48,840
+At the empty bowl, a equals three and b equals five.
+
+39
+00:02:49,290 --> 00:02:53,970
+Your turn. A bowl with one blue and one gold kilogram: what are the two gaps?
+
+40
+00:02:54,420 --> 00:03:01,420
+Your turn: work out the weight gap and the score gap on paper.
+
+41
+00:03:01,870 --> 00:03:05,610
+Let us check together. The weight is one plus one, two kilograms.
+
+42
+00:03:06,060 --> 00:03:09,440
+Three minus two leaves a weight gap of one. So a equals one.
+
+43
+00:03:09,890 --> 00:03:13,320
+The score is one plus two times one. That is three units.
+
+44
+00:03:13,770 --> 00:03:17,610
+Five minus three leaves a score gap of two. So b equals two.
+
+45
+00:03:18,060 --> 00:03:21,270
+So this bowl is closer, but it still breaks both rules.
+
+46
+00:03:21,720 --> 00:03:25,080
+Now the plan. First we add the artificial amounts together.
+
+47
+00:03:25,530 --> 00:03:28,220
+At the empty bowl, three plus five equals eight.
+
+48
+00:03:28,670 --> 00:03:32,140
+Then we try to bring this total down to zero. This is Phase One.
+
+49
+00:03:32,590 --> 00:03:36,180
+Phase One means: the first part of the two-phase simplex method.
+
+50
+00:03:36,630 --> 00:03:40,240
+Why zero? Because a total of zero means no gap is left.
+
+51
+00:03:40,690 --> 00:03:44,890
+A mix with no gap meets every original rule. We call it a feasible mix.
+
+52
+00:03:45,340 --> 00:03:49,170
+In other words, a feasible mix is a mix the mill is allowed to deliver.
+
+53
+00:03:49,620 --> 00:03:55,240
+So, remember: Phase One pushes the artificial total down to zero, to find a feasible mix.
+
+54
+00:03:55,690 --> 00:03:59,320
+Only after that, in Phase Two, do we look for the cheapest mix.
+
+55
+00:03:59,770 --> 00:04:03,920
+But first, a warning case. What if the total can never reach zero?
+
+56
+00:04:04,370 --> 00:04:08,340
+Why look at a bad case first? Because Phase One does not always succeed.
+
+57
+00:04:08,790 --> 00:04:11,880
+Let us change the order for a moment, and see what can go wrong.
+
+58
+00:04:12,330 --> 00:04:14,830
+Raise the minimum weight from three to six kilograms.
+
+59
+00:04:15,280 --> 00:04:17,250
+Keep the exact score at five units.
+
+60
+00:04:17,700 --> 00:04:22,290
+So the new rules are: x plus y at least six, and x plus two y equal to five.
+
+61
+00:04:22,740 --> 00:04:25,350
+Can both rules be met? Let us look at the graph.
+
+62
+00:04:25,800 --> 00:04:29,120
+Blue flour x goes across. Gold flour y goes up.
+
+63
+00:04:29,570 --> 00:04:33,760
+Look at the green line. It shows every mix with exactly five score units.
+
+64
+00:04:34,210 --> 00:04:39,760
+It starts at five blue and zero gold, and ends at zero blue and two and a half gold.
+
+65
+00:04:40,210 --> 00:04:44,690
+Now look at the red line. It is the new weight boundary, x plus y equals six.
+
+66
+00:04:45,140 --> 00:04:47,560
+The allowed side is above and to the right of it.
+
+67
+00:04:48,010 --> 00:04:51,960
+See the space between the two lines? In this picture, they never meet.
+
+68
+00:04:52,410 --> 00:04:56,330
+Let us check one mix to feel it. Take five blue kilograms and no gold.
+
+69
+00:04:56,780 --> 00:05:02,370
+The score is five plus two times zero. That is five units. The score rule is met.
+
+70
+00:05:02,820 --> 00:05:04,910
+But the weight is only five kilograms.
+
+71
+00:05:05,360 --> 00:05:09,020
+Six minus five equals one. So one kilogram is missing.
+
+72
+00:05:09,470 --> 00:05:13,570
+Could gold flour help? Could it make the bowl heavier, and keep the score at five?
+
+73
+00:05:14,020 --> 00:05:17,500
+No. Look: each blue kilogram adds one score unit.
+
+74
+00:05:17,950 --> 00:05:20,440
+And each gold kilogram adds two score units.
+
+75
+00:05:20,890 --> 00:05:23,850
+So every kilogram in the bowl adds at least one score unit.
+
+76
+00:05:24,300 --> 00:05:28,420
+The score must be five. So the bowl can weigh five kilograms at most.
+
+77
+00:05:28,870 --> 00:05:32,460
+But the new order needs at least six. Five is less than six.
+
+78
+00:05:32,910 --> 00:05:36,080
+So every mix on the green line misses at least one kilogram.
+
+79
+00:05:36,530 --> 00:05:40,900
+Now think about Phase One. Artificial variables must stay zero or greater.
+
+80
+00:05:41,350 --> 00:05:44,420
+So we cannot use a negative amount to hide the missing kilogram.
+
+81
+00:05:44,870 --> 00:05:49,370
+At five blue kilograms, the weight gap is one, and the score gap is zero.
+
+82
+00:05:49,820 --> 00:05:53,540
+One plus zero equals one. So the artificial total is one.
+
+83
+00:05:53,990 --> 00:05:58,090
+Every mix misses at least one kilogram, and this mix misses exactly one.
+
+84
+00:05:58,540 --> 00:06:01,580
+So the smallest Phase One total is one, not zero.
+
+85
+00:06:02,030 --> 00:06:06,530
+Before we go on, ask yourself: can Phase One ever push this total to zero?
+
+86
+00:06:06,980 --> 00:06:10,560
+The answer is no, because the bowl can never weigh six kilograms.
+
+87
+00:06:11,010 --> 00:06:12,800
+This problem is called infeasible.
+
+88
+00:06:13,250 --> 00:06:16,490
+Infeasible means: no mix follows both original rules.
+
+89
+00:06:16,940 --> 00:06:20,190
+Said simply, the customer asks for something the mill cannot make.
+
+90
+00:06:20,640 --> 00:06:23,820
+And with no allowed mix, there is no cheapest mix to look for.
+
+91
+00:06:24,270 --> 00:06:29,290
+So, remember: if Phase One ends with a total above zero, the problem is infeasible.
+
+92
+00:06:29,740 --> 00:06:35,550
+Said another way, a positive artificial total tells us: stop, no feasible mix exists.
+
+93
+00:06:36,000 --> 00:06:39,750
+In real life, the mill would call the customer and ask to change the order.
+
+94
+00:06:40,200 --> 00:06:42,670
+Now let us restore the minimum to three kilograms.
+
+95
+00:06:43,120 --> 00:06:46,870
+Look at the red line moving back down. Now it crosses the green line.
+
+96
+00:06:47,320 --> 00:06:50,800
+Next, let us see whether both artificial amounts can reach zero.
+
+97
+00:06:51,250 --> 00:06:56,270
+We are back to our first order: at least three kilograms, and a score of exactly five.
+
+98
+00:06:56,720 --> 00:07:00,320
+Phase One starts at the empty bowl. The artificial total is eight.
+
+99
+00:07:00,770 --> 00:07:03,030
+Now we need a move that makes this total smaller.
+
+100
+00:07:03,480 --> 00:07:05,380
+Let us try adding gold flour first.
+
+101
+00:07:05,830 --> 00:07:12,070
+Why gold? Each gold kilogram lowers the artificial total by three. Blue lowers it by only two.
+
+102
+00:07:12,520 --> 00:07:16,810
+Look at the weight gauge. Each gold kilogram reduces the weight gap by one.
+
+103
+00:07:17,260 --> 00:07:21,930
+Now look at the score gauge. Each gold kilogram reduces the score gap by two.
+
+104
+00:07:22,380 --> 00:07:26,170
+How much gold can we add? We stop when the first gap reaches zero.
+
+105
+00:07:26,620 --> 00:07:32,420
+Why stop there? Because a gap below zero means a negative artificial amount, and that is not allowed.
+
+106
+00:07:32,870 --> 00:07:36,620
+This is the ratio test: divide each gap by how fast it closes.
+
+107
+00:07:37,070 --> 00:07:43,450
+Your turn. The weight gap is three, closing by one. The score gap is five, closing by two.
+
+108
+00:07:43,900 --> 00:07:50,900
+Your turn: divide each gap, then choose the smaller result.
+
+109
+00:07:51,350 --> 00:07:55,170
+Let us check together. Three divided by one is three kilograms.
+
+110
+00:07:55,620 --> 00:07:58,720
+Five divided by two is two and a half kilograms.
+
+111
+00:07:59,170 --> 00:08:03,370
+Which is smaller? Two and a half. So the score gap closes first.
+
+112
+00:08:03,820 --> 00:08:07,460
+So we stop at zero blue and two and a half gold kilograms.
+
+113
+00:08:07,910 --> 00:08:12,000
+See the marker move up the gold axis to the point zero, two and a half.
+
+114
+00:08:12,450 --> 00:08:17,510
+In the table, gold now replaces the score artificial b. This swap is called a pivot.
+
+115
+00:08:17,960 --> 00:08:21,540
+A pivot changes which variable a row uses as its starting value.
+
+116
+00:08:21,990 --> 00:08:26,520
+Look at the gauges now. The score reads five. The score gap is closed.
+
+117
+00:08:26,970 --> 00:08:29,660
+But the bowl weighs only two and a half kilograms.
+
+118
+00:08:30,110 --> 00:08:32,970
+Three minus two and a half leaves half a kilogram missing.
+
+119
+00:08:33,419 --> 00:08:37,789
+So the artificial total is now one half. It was eight. Good progress.
+
+120
+00:08:38,240 --> 00:08:41,280
+Now we need more weight, but the score must stay at five.
+
+121
+00:08:41,730 --> 00:08:45,790
+Here is the idea. Add one blue kilogram. That adds one score unit.
+
+122
+00:08:46,240 --> 00:08:50,920
+Remove half a gold kilogram. That removes two times one half, one score unit.
+
+123
+00:08:51,370 --> 00:08:54,790
+One minus one is zero. So the score stays at five.
+
+124
+00:08:55,240 --> 00:08:59,010
+And the weight? We added one kilogram and removed half a kilogram.
+
+125
+00:08:59,460 --> 00:09:04,150
+One minus one half equals one half. So the bowl gains exactly half a kilogram.
+
+126
+00:09:04,600 --> 00:09:07,050
+That is exactly the half kilogram we were missing.
+
+127
+00:09:07,500 --> 00:09:11,340
+Gold goes from two and a half down to two. Blue goes from zero to one.
+
+128
+00:09:11,790 --> 00:09:17,410
+Let us check both rules. Weight: one plus two equals three kilograms. It passes.
+
+129
+00:09:17,860 --> 00:09:23,230
+Score: two times two is four. One plus four equals five. It passes.
+
+130
+00:09:23,680 --> 00:09:28,130
+So both original rules are met. The mix one blue, two gold is feasible.
+
+131
+00:09:28,580 --> 00:09:33,010
+In the table, this was a second pivot. Blue replaced the weight artificial a.
+
+132
+00:09:33,460 --> 00:09:37,020
+So: first gold replaced b, then blue replaced a.
+
+133
+00:09:37,470 --> 00:09:41,680
+Now both artificial amounts are zero. The artificial total is zero.
+
+134
+00:09:42,130 --> 00:09:46,190
+Before we go on, ask yourself: what does a total of zero tell us?
+
+135
+00:09:46,640 --> 00:09:50,490
+The answer: no gap is left, so we have found a feasible mix.
+
+136
+00:09:50,940 --> 00:09:56,920
+So, remember: in Phase One, each pivot lowers the gaps, and we stop when the total is zero.
+
+137
+00:09:57,370 --> 00:10:01,350
+But careful: a zero total does not always mean Phase One is finished.
+
+138
+00:10:01,800 --> 00:10:06,530
+An artificial variable can still sit in the table with value zero. Let us see how.
+
+139
+00:10:06,980 --> 00:10:11,300
+Now a special case. Why look at it? It hides a trap at the end of Phase One.
+
+140
+00:10:11,750 --> 00:10:16,550
+Let us raise the minimum weight to five kilograms. The score stays at exactly five.
+
+141
+00:10:17,000 --> 00:10:21,440
+Look at the graph. The red weight line now meets the green score line at one point.
+
+142
+00:10:21,890 --> 00:10:24,340
+That point is five blue and zero gold.
+
+143
+00:10:24,790 --> 00:10:30,050
+Five plus zero is five kilograms. Five plus two times zero is five units.
+
+144
+00:10:30,500 --> 00:10:34,030
+So at this point, both rules are met, with nothing to spare.
+
+145
+00:10:34,480 --> 00:10:39,550
+Restart Phase One with an empty bowl. The weight gap is five, and the score gap is five.
+
+146
+00:10:40,000 --> 00:10:45,380
+Any flour that lowers the artificial total may enter. This time, let us add blue flour first.
+
+147
+00:10:45,830 --> 00:10:48,580
+Each blue kilogram reduces both gaps by one.
+
+148
+00:10:49,030 --> 00:10:54,710
+Now the ratio test. The weight gap closes after five divided by one, five kilograms.
+
+149
+00:10:55,160 --> 00:10:59,820
+The score gap also closes after five divided by one, five kilograms.
+
+150
+00:11:00,270 --> 00:11:04,630
+Five and five. This is a tie. Both rows reach zero together.
+
+151
+00:11:05,080 --> 00:11:06,890
+With a tie, we may choose either row.
+
+152
+00:11:07,340 --> 00:11:09,890
+Let us say blue replaces the score artificial b.
+
+153
+00:11:10,340 --> 00:11:14,920
+Now look at the weight artificial a. Its gap is zero, but it is still in the table.
+
+154
+00:11:15,370 --> 00:11:18,090
+We say a is still basic, with the value zero.
+
+155
+00:11:18,540 --> 00:11:23,040
+What does basic mean? A basic variable gets its value from its own table row.
+
+156
+00:11:23,490 --> 00:11:27,250
+And a basic variable can have the value zero. That is allowed.
+
+157
+00:11:27,700 --> 00:11:32,800
+So here is the trap. The total is zero, but an artificial variable is still basic.
+
+158
+00:11:33,250 --> 00:11:37,530
+Phase Two must not keep an artificial variable in the table. It is not real.
+
+159
+00:11:37,980 --> 00:11:42,770
+So we must remove a from the basis. The basis is the set of basic variables.
+
+160
+00:11:43,220 --> 00:11:47,760
+Here x, y and s are the real variables. Only a and b are artificial.
+
+161
+00:11:48,210 --> 00:11:50,580
+To remove a, we look closely at its row.
+
+162
+00:11:51,030 --> 00:11:53,710
+Let us subtract the weight equation from the score equation.
+
+163
+00:11:54,160 --> 00:11:58,150
+Look at the blue terms. x minus x is zero. They cancel.
+
+164
+00:11:58,600 --> 00:12:02,040
+Now the gold terms. Two y minus one y leaves one y.
+
+165
+00:12:02,490 --> 00:12:05,710
+And the right side: five minus five equals zero.
+
+166
+00:12:06,160 --> 00:12:10,300
+The full row reads: y plus s plus b minus a equals zero.
+
+167
+00:12:10,750 --> 00:12:16,780
+At our mix, both artificial variables are zero. So the row says: y plus s equals zero.
+
+168
+00:12:17,230 --> 00:12:21,760
+In words: gold plus extra weight equals zero. Both are zero here.
+
+169
+00:12:22,210 --> 00:12:27,040
+Look at the gold coefficient, the number in front of y. It is one, not zero.
+
+170
+00:12:27,490 --> 00:12:30,610
+And the row total is zero. So we can pivot on that one.
+
+171
+00:12:31,060 --> 00:12:33,630
+Gold replaces the zero artificial a in the table.
+
+172
+00:12:34,080 --> 00:12:39,250
+Does the mix change? No. Gold enters with the value zero, and a left with zero.
+
+173
+00:12:39,700 --> 00:12:44,720
+So the bowl stays at five blue and zero gold. See, the marker does not move.
+
+174
+00:12:45,170 --> 00:12:48,130
+Only the table changes. The flour stays the same.
+
+175
+00:12:48,580 --> 00:12:52,580
+So, remember: a zero artificial variable may still be basic.
+
+176
+00:12:53,030 --> 00:12:57,230
+Said another way: a zero total does not always mean the cleanup is done.
+
+177
+00:12:57,680 --> 00:13:00,380
+Do not delete its column until its row has been handled.
+
+178
+00:13:00,830 --> 00:13:06,170
+If the row has a nonzero real-variable coefficient, pivot on it. Then the artificial leaves.
+
+179
+00:13:06,620 --> 00:13:09,830
+But what if every real-variable coefficient in that row is zero?
+
+180
+00:13:10,280 --> 00:13:12,750
+Let us answer that question with another special case.
+
+181
+00:13:13,200 --> 00:13:16,750
+Imagine the mill receives two identical order slips, by mistake.
+
+182
+00:13:17,200 --> 00:13:21,120
+Look at the two slips. Each asks for exactly five score units.
+
+183
+00:13:21,570 --> 00:13:24,510
+We restore the original minimum weight of three kilograms.
+
+184
+00:13:24,960 --> 00:13:29,390
+So now the table has three rows: the weight rule, the score rule, and its copy.
+
+185
+00:13:29,840 --> 00:13:34,690
+Each rule gets its own artificial variable. So the copy gets a new one, called c.
+
+186
+00:13:35,140 --> 00:13:39,050
+The original score row is x plus two y plus b equals five.
+
+187
+00:13:39,500 --> 00:13:42,910
+The copied row is x plus two y plus c equals five.
+
+188
+00:13:43,360 --> 00:13:47,060
+What is the artificial total at the empty bowl now? Let us add it together.
+
+189
+00:13:47,510 --> 00:13:49,240
+a is three, the weight gap.
+
+190
+00:13:49,690 --> 00:13:54,300
+b is five, the score gap. And c is also five, the copied score gap.
+
+191
+00:13:54,750 --> 00:14:00,360
+Three plus five plus five equals thirteen. So Phase One starts at thirteen, not eight.
+
+192
+00:14:00,810 --> 00:14:05,330
+Phase One can again bring this total down to zero, at one blue and two gold.
+
+193
+00:14:05,780 --> 00:14:09,410
+Both score rules are met: one plus two times two is five.
+
+194
+00:14:09,860 --> 00:14:14,620
+But look at the copied row. It may still use the artificial c as its basic variable.
+
+195
+00:14:15,070 --> 00:14:19,360
+Its value is zero, but it is still basic. Just like in the last case.
+
+196
+00:14:19,810 --> 00:14:22,050
+So we must clean this row before Phase Two.
+
+197
+00:14:22,500 --> 00:14:26,230
+Let us try the same move as before: subtract one row from the other.
+
+198
+00:14:26,680 --> 00:14:29,460
+Subtract the original score row from the copied row.
+
+199
+00:14:29,910 --> 00:14:33,470
+Watch the flour terms. One x minus one x equals zero.
+
+200
+00:14:33,920 --> 00:14:36,510
+Two y minus two y also equals zero.
+
+201
+00:14:36,960 --> 00:14:39,100
+And five minus five equals zero.
+
+202
+00:14:39,550 --> 00:14:42,540
+What is left? Only c minus b equals zero.
+
+203
+00:14:42,990 --> 00:14:48,940
+Look at the row. Every real-variable coefficient is zero. No x, no y, no s.
+
+204
+00:14:49,390 --> 00:14:53,200
+So there is no real variable to pivot on. Nothing can replace c.
+
+205
+00:14:53,650 --> 00:14:56,710
+Why did this happen? Because the copied row says nothing new.
+
+206
+00:14:57,160 --> 00:14:58,650
+This row is called redundant.
+
+207
+00:14:59,100 --> 00:15:02,220
+Redundant means: it repeats a rule we already have.
+
+208
+00:15:02,670 --> 00:15:05,670
+Removing it does not change which flour mixes are allowed.
+
+209
+00:15:06,120 --> 00:15:09,480
+Careful: remove the copy, not the original score row.
+
+210
+00:15:09,930 --> 00:15:13,810
+The original score row still holds the rule. The weight row stays too.
+
+211
+00:15:14,260 --> 00:15:15,860
+So the cleanup has two cases.
+
+212
+00:15:16,310 --> 00:15:21,580
+If the row has a nonzero real coefficient, pivot on it. The artificial leaves the basis.
+
+213
+00:15:22,030 --> 00:15:26,360
+If every real coefficient is zero, the row is redundant. Delete the row.
+
+214
+00:15:26,810 --> 00:15:31,460
+Before we go on, ask yourself: in the last case, which of the two did we do?
+
+215
+00:15:31,910 --> 00:15:35,720
+We pivoted, because the gold coefficient was one, not zero.
+
+216
+00:15:36,170 --> 00:15:42,280
+So, remember: a basic artificial at zero is either pivoted out, or its redundant row is removed.
+
+217
+00:15:42,730 --> 00:15:47,310
+Now no artificial variable is basic. We are ready to bring back the real prices.
+
+218
+00:15:47,760 --> 00:15:51,450
+Phase One has done its job. It found a mix that follows every rule.
+
+219
+00:15:51,900 --> 00:15:54,680
+All artificial variables have now left the basis.
+
+220
+00:15:55,130 --> 00:15:59,470
+So we remove their columns. They helped us start, and now we do not need them.
+
+221
+00:15:59,920 --> 00:16:03,060
+We keep the cleaned rows, which talk only about real amounts.
+
+222
+00:16:03,510 --> 00:16:07,510
+Let us read our mix. One blue kilogram and two gold kilograms.
+
+223
+00:16:07,960 --> 00:16:13,660
+The total weight is one plus two, exactly three. So the weight above the minimum, s, is zero.
+
+224
+00:16:14,110 --> 00:16:15,440
+Now Phase Two begins.
+
+225
+00:16:15,890 --> 00:16:20,270
+Phase One found an allowed mix. Phase Two finds the cheapest allowed mix.
+
+226
+00:16:20,720 --> 00:16:24,680
+Let us bring back the price tags. Blue costs three coins per kilogram.
+
+227
+00:16:25,130 --> 00:16:27,080
+Gold costs two coins per kilogram.
+
+228
+00:16:27,530 --> 00:16:32,450
+What does our mix cost? One blue kilogram costs one times three, three coins.
+
+229
+00:16:32,900 --> 00:16:35,820
+Two gold kilograms cost two times two, four coins.
+
+230
+00:16:36,270 --> 00:16:40,130
+Three plus four equals seven. So this mix costs seven coins.
+
+231
+00:16:40,580 --> 00:16:44,410
+But is seven the cheapest? To know, we must see what happens when we move.
+
+232
+00:16:44,860 --> 00:16:49,750
+Careful: we cannot just look at the two prices. Blue and gold do not move alone.
+
+233
+00:16:50,200 --> 00:16:55,350
+The score must always stay at five. So when one flour changes, the other must change too.
+
+234
+00:16:55,800 --> 00:16:59,690
+So first, we must write the cost using the variables of our current table.
+
+235
+00:17:00,140 --> 00:17:03,980
+Let s be the total weight above three kilograms. s will be our move.
+
+236
+00:17:04,430 --> 00:17:09,470
+For each extra kilogram of weight, add two blue kilograms and remove one gold kilogram.
+
+237
+00:17:09,920 --> 00:17:13,589
+Let us check the weight. Two minus one equals one kilogram more.
+
+238
+00:17:14,040 --> 00:17:18,140
+Now the score. Two blue kilograms add two times one, two units.
+
+239
+00:17:18,589 --> 00:17:22,390
+Removing one gold kilogram removes one times two, two units.
+
+240
+00:17:22,839 --> 00:17:26,190
+Two minus two is zero. So the score stays at five.
+
+241
+00:17:26,640 --> 00:17:29,590
+So the table gives blue: x equals one plus two s.
+
+242
+00:17:30,040 --> 00:17:32,380
+And gold: y equals two minus s.
+
+243
+00:17:32,830 --> 00:17:34,940
+Now let us calculate the cost of this move.
+
+244
+00:17:35,390 --> 00:17:39,020
+Two extra blue kilograms cost two times three, six coins.
+
+245
+00:17:39,470 --> 00:17:42,980
+Removing one gold kilogram saves one times two, two coins.
+
+246
+00:17:43,430 --> 00:17:47,830
+Six minus two equals four. So each kilogram of s adds four coins.
+
+247
+00:17:48,280 --> 00:17:51,070
+So the total cost is seven plus four times s.
+
+248
+00:17:51,520 --> 00:17:53,850
+This step is called repricing the basis.
+
+249
+00:17:54,300 --> 00:17:59,190
+Repricing means: same flour prices, but we find the true cost of each allowed move.
+
+250
+00:17:59,640 --> 00:18:02,870
+In other words, we price the move, not one flour alone.
+
+251
+00:18:03,320 --> 00:18:09,140
+How far can s go? Gold cannot become negative. So two minus s must be zero or more.
+
+252
+00:18:09,590 --> 00:18:12,980
+And s cannot be negative. So s goes from zero to two.
+
+253
+00:18:13,430 --> 00:18:17,420
+Your turn. Take s equal to one. What are x, y and the cost?
+
+254
+00:18:17,870 --> 00:18:24,870
+Your turn: put s equal to one into the three formulas.
+
+255
+00:18:25,320 --> 00:18:29,670
+Let us check together. x is one plus two times one, three kilograms.
+
+256
+00:18:30,120 --> 00:18:32,380
+y is two minus one, one kilogram.
+
+257
+00:18:32,830 --> 00:18:36,000
+The cost is seven plus four times one, eleven coins.
+
+258
+00:18:36,450 --> 00:18:42,520
+Check with the prices: three times three is nine, plus one times two. Nine plus two is eleven.
+
+259
+00:18:42,970 --> 00:18:45,680
+Both ways give eleven. So the formula is right.
+
+260
+00:18:46,130 --> 00:18:52,000
+At s equal to two, we get five blue, zero gold, and seven plus eight, fifteen coins.
+
+261
+00:18:52,450 --> 00:18:57,890
+So, remember: Phase Two first rewrites the cost with the current table, then reads the best move.
+
+262
+00:18:58,340 --> 00:19:00,680
+Now let us find the cheapest point on this range.
+
+263
+00:19:01,130 --> 00:19:03,070
+Look at the green score line on our graph.
+
+264
+00:19:03,520 --> 00:19:06,570
+It holds many mixes, but not all of them are allowed.
+
+265
+00:19:07,020 --> 00:19:12,830
+See the bright part? It starts at one blue and two gold, and ends at five blue and zero gold.
+
+266
+00:19:13,280 --> 00:19:18,480
+At one blue and two gold, the weight is exactly three kilograms. The minimum is met.
+
+267
+00:19:18,930 --> 00:19:21,980
+What happens if we move left along the line? Let us watch.
+
+268
+00:19:22,430 --> 00:19:26,870
+The bowl becomes lighter than three kilograms. So those mixes are not allowed.
+
+269
+00:19:27,320 --> 00:19:30,540
+Moving right adds weight, and the score stays exactly five.
+
+270
+00:19:30,990 --> 00:19:34,520
+Now the cost. Our formula is seven plus four times s.
+
+271
+00:19:34,970 --> 00:19:38,480
+The extra weight s cannot be negative. It starts at zero.
+
+272
+00:19:38,930 --> 00:19:41,190
+Look at the cost counter as the marker moves right.
+
+273
+00:19:41,640 --> 00:19:48,030
+At s equal to zero, seven coins. At s equal to one, eleven. At s equal to two, fifteen.
+
+274
+00:19:48,480 --> 00:19:50,880
+Each step of one kilogram adds four coins.
+
+275
+00:19:51,330 --> 00:19:55,400
+So which s is cheapest? The smallest one: s equal to zero.
+
+276
+00:19:55,850 --> 00:19:58,870
+That gives one blue kilogram and two gold kilograms.
+
+277
+00:19:59,320 --> 00:20:00,750
+The cost is seven coins.
+
+278
+00:20:01,200 --> 00:20:05,350
+No allowed move makes the cost smaller. So the simplex method stops here.
+
+279
+00:20:05,800 --> 00:20:07,620
+Let us read the answer in real words.
+
+280
+00:20:08,070 --> 00:20:12,380
+The mill mixes one kilogram of blue flour and two kilograms of gold flour.
+
+281
+00:20:12,830 --> 00:20:17,700
+The bowl weighs three kilograms, the score is five, and the flour costs seven coins.
+
+282
+00:20:18,150 --> 00:20:22,820
+Once more: one kilogram of blue, two kilograms of gold, seven coins.
+
+283
+00:20:23,270 --> 00:20:27,420
+So, remember: in Phase Two we move only if a move lowers the cost.
+
+284
+00:20:27,870 --> 00:20:32,040
+Next, let us use the same method in a completely new place: a shop.
+
+285
+00:20:32,490 --> 00:20:36,330
+Why a second case? To see that the same two phases work anywhere.
+
+286
+00:20:36,780 --> 00:20:40,630
+Look at this shop counter. A customer orders exactly eight items.
+
+287
+00:20:41,080 --> 00:20:44,760
+The items go into bags. There are small bags and large bags.
+
+288
+00:20:45,210 --> 00:20:49,040
+A small bag holds one item. A large bag holds two items.
+
+289
+00:20:49,490 --> 00:20:55,100
+Look at the price tags. A small bag costs four coins. A large bag costs three coins.
+
+290
+00:20:55,550 --> 00:20:59,550
+And the customer wants at least five bags, to share the items with friends.
+
+291
+00:21:00,000 --> 00:21:04,340
+So the shop has two rules: exactly eight items, and at least five bags.
+
+292
+00:21:04,790 --> 00:21:06,660
+We want the cheapest way to pack the order.
+
+293
+00:21:07,110 --> 00:21:10,680
+Now let us build the model. Let p be the number of small bags.
+
+294
+00:21:11,130 --> 00:21:13,110
+And let q be the number of large bags.
+
+295
+00:21:13,560 --> 00:21:17,590
+The goal: minimize four p plus three q, the cost in coins.
+
+296
+00:21:18,040 --> 00:21:20,780
+The bag rule: p plus q is at least five.
+
+297
+00:21:21,230 --> 00:21:23,880
+The item rule: p plus two q equals eight.
+
+298
+00:21:24,330 --> 00:21:26,790
+And both p and q are zero or more.
+
+299
+00:21:27,240 --> 00:21:31,880
+Look: it has the same shape as the flour order. A minimum rule and an exact rule.
+
+300
+00:21:32,330 --> 00:21:35,740
+So let us start Phase One with an empty counter. No bags at all.
+
+301
+00:21:36,190 --> 00:21:42,010
+The bag gap is five minus zero, five. The item gap is eight minus zero, eight.
+
+302
+00:21:42,460 --> 00:21:46,350
+Five plus eight is thirteen. That is the starting artificial total.
+
+303
+00:21:46,800 --> 00:21:53,050
+Let us add large bags first. Each large bag closes the bag gap by one, and the item gap by two.
+
+304
+00:21:53,500 --> 00:21:58,500
+Your turn. Do the ratio test: the bag gap is five, the item gap is eight.
+
+305
+00:21:58,950 --> 00:22:05,950
+Your turn: divide five by one and eight by two, then choose the smaller.
+
+306
+00:22:06,400 --> 00:22:09,530
+Let us check together. Five divided by one is five.
+
+307
+00:22:09,980 --> 00:22:12,890
+Eight divided by two is four. Four is smaller.
+
+308
+00:22:13,340 --> 00:22:18,520
+So we stop at four large bags. They hold eight items. The item gap is closed.
+
+309
+00:22:18,970 --> 00:22:22,340
+But four bags are fewer than five. One bag is missing.
+
+310
+00:22:22,790 --> 00:22:26,500
+Now we add small bags and remove large ones, and keep eight items.
+
+311
+00:22:26,950 --> 00:22:33,130
+Add two small bags. That adds two items. Remove one large bag. That removes two items.
+
+312
+00:22:33,580 --> 00:22:38,410
+The items stay at eight. And the bags? Two minus one, one bag more.
+
+313
+00:22:38,860 --> 00:22:43,910
+Now we have two small bags and three large bags. Two plus three is five bags.
+
+314
+00:22:44,360 --> 00:22:50,170
+Items: two plus three times two, eight. Both rules are met. Phase One is done.
+
+315
+00:22:50,620 --> 00:22:52,740
+Now Phase Two. What does this cost?
+
+316
+00:22:53,190 --> 00:22:59,570
+Two small bags cost two times four, eight coins. Three large bags cost three times three, nine.
+
+317
+00:23:00,020 --> 00:23:02,480
+Eight plus nine equals seventeen coins.
+
+318
+00:23:02,930 --> 00:23:08,360
+Now we price the move. To use one more bag, replace one large bag with two small bags.
+
+319
+00:23:08,810 --> 00:23:13,110
+Two small bags cost eight coins. One large bag less saves three coins.
+
+320
+00:23:13,560 --> 00:23:17,750
+Eight minus three is five. So each extra bag costs five more coins.
+
+321
+00:23:18,200 --> 00:23:21,540
+Six bags cost seventeen plus five, twenty-two coins.
+
+322
+00:23:21,990 --> 00:23:25,260
+Seven bags cost twenty-two plus five, twenty-seven coins.
+
+323
+00:23:25,710 --> 00:23:29,000
+Eight bags cost twenty-seven plus five, thirty-two coins.
+
+324
+00:23:29,450 --> 00:23:31,930
+And the shop cannot use fewer than five bags.
+
+325
+00:23:32,380 --> 00:23:36,990
+So the cheapest way is two small bags and three large bags, for seventeen coins.
+
+326
+00:23:37,440 --> 00:23:41,110
+Once more: two small, three large, seventeen coins.
+
+327
+00:23:41,560 --> 00:23:43,200
+Now let us recap the whole lesson.
+
+328
+00:23:43,650 --> 00:23:47,430
+Phase One adds artificial variables and pushes their total down to zero.
+
+329
+00:23:47,880 --> 00:23:49,620
+Phase One can end in three ways.
+
+330
+00:23:50,070 --> 00:23:56,300
+First, a positive artificial total. Then no feasible mix exists. The problem is infeasible.
+
+331
+00:23:56,750 --> 00:24:04,050
+Second, a zero total, but an artificial is still basic. Then we clean up: pivot it out, or remove a redundant row.
+
+332
+00:24:04,500 --> 00:24:09,380
+Third, a zero total with no basic artificial. Then Phase Two can begin.
+
+333
+00:24:09,830 --> 00:24:15,440
+Phase Two brings back the real prices, reprices the basis, and finds the cheapest allowed mix.
+
+334
+00:24:15,890 --> 00:24:20,910
+So, in one sentence: Phase One finds an allowed mix, and Phase Two makes it cheapest.
+
+335
+00:24:21,360 --> 00:24:25,250
+To practise this yourself, open the application with the link in the description.

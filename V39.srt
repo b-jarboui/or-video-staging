@@ -1,0 +1,239 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:09,240
+This is part 4 of integer programming. If you have not watched part 1, watch it first. The link is in the description.
+
+3
+00:00:09,690 --> 00:00:15,190
+Look at the four delivery sites on the map. A and B are close together, and so are C and D.
+
+4
+00:00:15,640 --> 00:00:21,830
+One courier starts at A. The courier must visit B, C, and D once each, then return to A.
+
+5
+00:00:22,280 --> 00:00:27,280
+Look at the two arrows between A and B. A trip costs one coin in either direction.
+
+6
+00:00:27,730 --> 00:00:34,310
+The same price applies between C and D. Every trip between the two pairs costs four coins, in either direction.
+
+7
+00:00:34,760 --> 00:00:40,800
+We want one complete circuit with the lowest total cost. A circuit is a route that returns to its starting site.
+
+8
+00:00:41,250 --> 00:00:47,510
+To describe a plan, we give each arrow a number. One means we choose the trip. Zero means we leave it out.
+
+9
+00:00:47,960 --> 00:00:53,790
+We forbid trips from a site to itself. Staying at A would leave the courier with three deliveries still to make.
+
+10
+00:00:54,240 --> 00:01:01,410
+Look at A. Exactly one chosen arrow must leave it, and exactly one must enter it. We use both rules at every site.
+
+11
+00:01:01,860 --> 00:01:08,150
+These rules give each site one arrival and one departure. To price a plan, we add the costs of its chosen arrows.
+
+12
+00:01:08,600 --> 00:01:14,080
+Now we start. Let us see whether the arrival and departure rules are enough to give us one complete circuit.
+
+13
+00:01:14,530 --> 00:01:19,060
+Let us first try the cheapest arrows. Watch the courier go from A to B for one coin.
+
+14
+00:01:19,510 --> 00:01:24,650
+From B, the courier follows another one-coin arrow back to A. Now watch the other pair light up.
+
+15
+00:01:25,100 --> 00:01:30,250
+The arrow from C to D costs one coin. The arrow from D back to C costs one coin too.
+
+16
+00:01:30,700 --> 00:01:35,620
+Your turn. Add the four costs, then check whether a courier starting at A can reach C.
+
+17
+00:01:36,070 --> 00:01:43,070
+Your turn. Find the total cost and see whether you can reach C.
+
+18
+00:01:43,520 --> 00:01:50,180
+Let us add the costs in pairs. One plus one is two for A and B. One plus one is two for C and D.
+
+19
+00:01:50,630 --> 00:01:57,520
+Two plus two is four coins. Every site needs a departure, so any plan that passes these checks uses four arrows.
+
+20
+00:01:57,970 --> 00:02:05,280
+Each arrow costs at least one coin. Four times one is four, so the departure and arrival rules allow a cheapest plan at four coins.
+
+21
+00:02:05,730 --> 00:02:13,180
+Look at the four sites in turn. At A, B, C, and D, exactly one chosen arrow enters and one leaves.
+
+22
+00:02:13,630 --> 00:02:19,590
+Can the courier reach C by following the arrows from A? No. The arrows take the courier back to A from B.
+
+23
+00:02:20,040 --> 00:02:29,260
+Each short loop is a subtour, a loop that closes before visiting every site. The common mistake is to accept the plan because every site passes its own checks.
+
+24
+00:02:29,710 --> 00:02:36,490
+Four coins buys two separate loops. We need one circuit, so let us find a rule that makes the courier leave the first loop.
+
+25
+00:02:36,940 --> 00:02:41,730
+Look at the blue circle around A and B. It marks the group where the courier gets stuck.
+
+26
+00:02:42,180 --> 00:02:47,950
+This is the important part. If the courier must reach C and D, the route needs a way out of that circle.
+
+27
+00:02:48,400 --> 00:02:54,230
+First look at A to B. It starts inside and ends inside. Following it leaves the courier in the same group.
+
+28
+00:02:54,680 --> 00:03:01,090
+Now look at the possible ways out. From A we can go to C or D. From B we can also go to C or D.
+
+29
+00:03:01,540 --> 00:03:05,780
+Your turn. Count how many of those four ways out we chose in the four-coin plan.
+
+30
+00:03:06,230 --> 00:03:13,230
+Your turn. Count the chosen arrows that leave the blue circle.
+
+31
+00:03:13,680 --> 00:03:19,010
+Let us check the arrow choices. From A to C and A to D, we chose zero and zero.
+
+32
+00:03:19,460 --> 00:03:26,930
+From B to C and B to D, we also chose zero and zero. Zero plus zero plus zero plus zero is zero.
+
+33
+00:03:27,380 --> 00:03:32,490
+We need at least one. Zero is less than one, so the four-coin plan fails this new rule.
+
+34
+00:03:32,940 --> 00:03:39,760
+We call this rule a cut. Add the numbers on arrows that start inside the group and end outside. The sum must be at least one.
+
+35
+00:03:40,210 --> 00:03:45,580
+Say it another way. Every group containing some of the sites must have a chosen exit in a complete circuit.
+
+36
+00:03:46,030 --> 00:03:53,450
+This cut removes the two cheap loops we found. Other groups can need their own cuts. Next, let us see what one exit does to the cost.
+
+37
+00:03:53,900 --> 00:03:59,560
+To see what the cut costs us, watch the gold arrow from B to C. It carries the courier out of the circle.
+
+38
+00:04:00,010 --> 00:04:05,320
+Could the courier finish outside the circle? The circuit starts at A, so it must end back inside at A.
+
+39
+00:04:05,770 --> 00:04:12,320
+The same balance holds for any arrow plan that passes the arrival and departure checks. Look only at A and B.
+
+40
+00:04:12,770 --> 00:04:18,649
+Together they have one plus one departures, which is two. They also have one plus one arrivals, which is two.
+
+41
+00:04:19,100 --> 00:04:24,650
+An arrow that stays inside uses one departure and one arrival there. So it takes one from each count.
+
+42
+00:04:25,100 --> 00:04:33,430
+The remaining departures go outside, and the remaining arrivals come from outside. Since the counts stay equal, every exit requires a return crossing.
+
+43
+00:04:33,880 --> 00:04:41,050
+Your turn. Two of the four arrows must cross. Use four coins per crossing and at least one coin for each remaining arrow.
+
+44
+00:04:41,500 --> 00:04:48,500
+Your turn. Find the least those four arrows could cost.
+
+45
+00:04:48,950 --> 00:04:57,530
+Let us check. Four plus four is eight coins for the two required crossings. One plus one is two for the two remaining arrows at their lowest price.
+
+46
+00:04:57,980 --> 00:05:04,730
+Eight plus two is ten coins. If another arrow crosses, it costs four instead of one, so the total cannot fall.
+
+47
+00:05:05,180 --> 00:05:12,130
+Ten coins is a lower bound, a price no complete circuit can go below. We can use this bound even before we find a circuit.
+
+48
+00:05:12,580 --> 00:05:18,650
+The exit and return crossings raise the lower bound to ten coins. Now we need a complete circuit at that price.
+
+49
+00:05:19,100 --> 00:05:25,730
+Watch the courier leave A for B. That costs one coin. Then B to C costs four, so one plus four is five.
+
+50
+00:05:26,180 --> 00:05:32,720
+C to D adds one coin. Five plus one is six. D to A adds four, and six plus four is ten.
+
+51
+00:05:33,170 --> 00:05:38,090
+Trace it once more with your eyes. A to B to C to D to A visits every site in one circuit.
+
+52
+00:05:38,540 --> 00:05:45,640
+The circuit costs ten coins, and every complete circuit costs at least ten. That match proves ten is the cheapest possible cost.
+
+53
+00:05:46,090 --> 00:05:52,640
+Now look at a library cart that delivers books to four rooms. P and Q share one floor. R and S share another.
+
+54
+00:05:53,090 --> 00:06:01,130
+Either direction costs two minutes on the same floor and five minutes between floors. We want the fastest circuit from P through every room and back.
+
+55
+00:06:01,580 --> 00:06:09,860
+Choose each arrow with a one or a zero, then add the chosen travel times. Keep one arrow in and one out per room, and forbid trips from a room to itself.
+
+56
+00:06:10,310 --> 00:06:18,160
+P to Q to P and R to S to R pass those checks. Two plus two is four minutes per loop. Four plus four is eight minutes for the two loops.
+
+57
+00:06:18,610 --> 00:06:27,290
+Circle P and Q. The two-loop plan has zero exits, so add a cut requiring at least one. To return to P, the cart must also cross back.
+
+58
+00:06:27,740 --> 00:06:37,300
+Five plus five is ten minutes for two crossings. The other two trips cost at least two plus two, or four. Ten plus four gives a lower bound of fourteen minutes.
+
+59
+00:06:37,750 --> 00:06:48,760
+Follow P to Q to R to S to P. Two plus five is seven, seven plus two is nine, and nine plus five is fourteen. The circuit matches the bound, so fourteen minutes is fastest.
+
+60
+00:06:49,210 --> 00:06:59,430
+Choose arrows, circle a separate loop, and add its cut. Compare the new lower bound with a complete circuit. To practise this yourself, open the application with the link in the description.

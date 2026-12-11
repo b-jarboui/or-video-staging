@@ -1,0 +1,931 @@
+1
+00:00:00,800 --> 00:00:03,090
+Look at the empty bowl and the two jars beside it.
+
+2
+00:00:03,540 --> 00:00:10,740
+This is part 2 of From a Decision to a Linear Program. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:11,190 --> 00:00:14,310
+Today we build a new problem from zero, step by step.
+
+4
+00:00:14,760 --> 00:00:17,850
+One jar holds lentils. The other jar holds oats.
+
+5
+00:00:18,300 --> 00:00:21,360
+Both foods give us two nutrients: protein and fibre.
+
+6
+00:00:21,810 --> 00:00:24,290
+A nutrient is something in food that our body needs.
+
+7
+00:00:24,740 --> 00:00:27,310
+But the two foods give different amounts of each nutrient.
+
+8
+00:00:27,760 --> 00:00:29,470
+They also have different prices.
+
+9
+00:00:29,920 --> 00:00:32,549
+Let us meet the whole case first, with all its numbers.
+
+10
+00:00:33,000 --> 00:00:37,260
+Imagine a cook in a school kitchen. She prepares one bowl from these two foods.
+
+11
+00:00:37,710 --> 00:00:41,430
+Look at the price tags. One scoop of lentils costs three coins.
+
+12
+00:00:41,880 --> 00:00:43,750
+One scoop of oats costs two coins.
+
+13
+00:00:44,200 --> 00:00:49,940
+Now look at the food labels. They count nutrients in units. A unit is a small, fixed amount.
+
+14
+00:00:50,390 --> 00:00:53,680
+One lentil scoop gives two protein units and one fibre unit.
+
+15
+00:00:54,130 --> 00:00:57,350
+One oat scoop gives one protein unit and two fibre units.
+
+16
+00:00:57,800 --> 00:01:01,640
+Now look at the target card. The bowl needs at least six protein units.
+
+17
+00:01:02,090 --> 00:01:04,269
+It also needs at least six fibre units.
+
+18
+00:01:04,720 --> 00:01:09,160
+What does the cook decide? How many scoops of lentils, and how many scoops of oats.
+
+19
+00:01:09,610 --> 00:01:12,480
+What does she pay? The price of all the scoops in the bowl.
+
+20
+00:01:12,930 --> 00:01:17,660
+So we have one goal, the lowest cost, and two targets: protein and fibre.
+
+21
+00:01:18,110 --> 00:01:19,650
+So here is our question for today.
+
+22
+00:01:20,100 --> 00:01:23,380
+Can we make the cheapest bowl that still gives us enough of both nutrients?
+
+23
+00:01:23,830 --> 00:01:29,260
+Cheap, but healthy. Hospitals, schools and animal farms plan meals like this every day.
+
+24
+00:01:29,710 --> 00:01:32,550
+Before we can answer, we need a way to describe any bowl.
+
+25
+00:01:33,000 --> 00:01:35,450
+So first, let us make one bowl we can test.
+
+26
+00:01:35,900 --> 00:01:38,510
+Add two scoops of lentils and two scoops of oats.
+
+27
+00:01:38,960 --> 00:01:43,290
+How many numbers do we need to describe this bowl? Two numbers, one for each food.
+
+28
+00:01:43,740 --> 00:01:47,670
+The first number tells us how many scoops of lentils we used. Here it is two.
+
+29
+00:01:48,120 --> 00:01:52,330
+The second number tells us how many scoops of oats we used. Here it is also two.
+
+30
+00:01:52,780 --> 00:01:56,050
+Let us give these numbers letters. We use x for lentil scoops.
+
+31
+00:01:56,500 --> 00:01:58,810
+In the same way, we use y for oat scoops.
+
+32
+00:01:59,260 --> 00:02:03,330
+Why letters? Because these amounts are not fixed yet. We get to choose them.
+
+33
+00:02:03,780 --> 00:02:07,820
+We call x and y decision variables, because we decide their values.
+
+34
+00:02:08,270 --> 00:02:11,980
+In other words, a decision variable is an amount we are free to choose.
+
+35
+00:02:12,430 --> 00:02:14,190
+Now look at the graph beside the bowl.
+
+36
+00:02:14,640 --> 00:02:19,280
+Lentil scoops go across, along the bottom. Oat scoops go up, along the side.
+
+37
+00:02:19,730 --> 00:02:22,100
+Look at the dot on the graph. It is our bowl.
+
+38
+00:02:22,550 --> 00:02:26,840
+To find it, move right two spaces for lentils, then up two spaces for oats.
+
+39
+00:02:27,290 --> 00:02:30,860
+We read that point as two, two. Lentils first, oats second.
+
+40
+00:02:31,310 --> 00:02:35,120
+So every bowl is one point on this graph, and every point is one bowl.
+
+41
+00:02:35,570 --> 00:02:37,580
+Now a question: which amounts are allowed?
+
+42
+00:02:38,030 --> 00:02:42,400
+Half scoops are fine. One and a half scoops of lentils is a choice we can make.
+
+43
+00:02:42,850 --> 00:02:46,390
+Zero scoops is also fine. It means we leave that food out.
+
+44
+00:02:46,840 --> 00:02:52,130
+But can we put minus one scoop into a bowl? No. A negative amount of food makes no sense.
+
+45
+00:02:52,580 --> 00:02:57,060
+So x must be at least zero. In the same way, y must be at least zero.
+
+46
+00:02:57,510 --> 00:03:02,030
+Look at the tinted area. It holds every point where both amounts are zero or more.
+
+47
+00:03:02,480 --> 00:03:06,840
+Before we go on, ask yourself: is the bowl zero, three allowed?
+
+48
+00:03:07,290 --> 00:03:12,760
+The answer is yes. It means no lentils and three scoops of oats. Zero is allowed.
+
+49
+00:03:13,210 --> 00:03:18,170
+So, remember: x counts lentil scoops, y counts oat scoops, and neither can be negative.
+
+50
+00:03:18,620 --> 00:03:20,600
+Next, let us see what our bowl costs.
+
+51
+00:03:21,050 --> 00:03:23,350
+Look at the price tags beside the two jars.
+
+52
+00:03:23,800 --> 00:03:28,730
+Why look at prices? Because our goal is the cheapest bowl. So we must count the cost.
+
+53
+00:03:29,180 --> 00:03:31,300
+One scoop of lentils costs three coins.
+
+54
+00:03:31,750 --> 00:03:33,610
+One scoop of oats costs two coins.
+
+55
+00:03:34,060 --> 00:03:36,690
+These are made-up prices, to keep the numbers small.
+
+56
+00:03:37,140 --> 00:03:41,400
+Now let us count the cost of our bowl: two scoops of lentils and two scoops of oats.
+
+57
+00:03:41,850 --> 00:03:43,780
+Watch the coins drop onto the receipt.
+
+58
+00:03:44,230 --> 00:03:49,730
+First the lentils. Two scoops, three coins each. Two times three equals six coins.
+
+59
+00:03:50,180 --> 00:03:55,360
+Next the oats. Two scoops, two coins each. Two times two equals four coins.
+
+60
+00:03:55,810 --> 00:03:59,620
+Now we add the two rows. Six plus four equals ten coins.
+
+61
+00:04:00,070 --> 00:04:02,420
+So the bowl two, two costs ten coins.
+
+62
+00:04:02,870 --> 00:04:06,510
+Now let us change the bowl. Swap one lentil scoop for one oat scoop.
+
+63
+00:04:06,960 --> 00:04:11,440
+We still have four scoops. But now it is one scoop of lentils and three scoops of oats.
+
+64
+00:04:11,890 --> 00:04:16,899
+Your turn. Bowl one, three: how many coins does it cost? Take a pen.
+
+65
+00:04:17,350 --> 00:04:24,350
+Your turn: lentils times three, oats times two, then add.
+
+66
+00:04:24,800 --> 00:04:28,810
+Let us check together. One times three equals three coins for the lentils.
+
+67
+00:04:29,260 --> 00:04:31,780
+Three times two equals six coins for the oats.
+
+68
+00:04:32,230 --> 00:04:34,310
+Three plus six equals nine coins.
+
+69
+00:04:34,760 --> 00:04:38,620
+Look at the two receipts side by side: ten coins and nine coins.
+
+70
+00:04:39,070 --> 00:04:43,150
+Ten minus nine equals one. So the new bowl costs one coin less.
+
+71
+00:04:43,600 --> 00:04:45,880
+Does that make it a better choice? Not yet.
+
+72
+00:04:46,330 --> 00:04:50,160
+Careful: a cheap bowl is no good if it does not give us enough nutrients.
+
+73
+00:04:50,610 --> 00:04:54,300
+We still need to check what the bowl gives us. We do that in the next step.
+
+74
+00:04:54,750 --> 00:04:59,560
+But first, we do not want to count coins by hand for every bowl. We need one rule.
+
+75
+00:05:00,010 --> 00:05:04,480
+For any bowl, x lentil scoops cost three times x. We write three x.
+
+76
+00:05:04,930 --> 00:05:09,210
+In the same way, y oat scoops cost two times y. We write two y.
+
+77
+00:05:09,660 --> 00:05:13,450
+Add those two costs, and we get three x plus two y, in coins.
+
+78
+00:05:13,900 --> 00:05:19,880
+Let us test the rule on our first bowl. Three times two, plus two times two, is ten. It works.
+
+79
+00:05:20,330 --> 00:05:23,680
+This cost rule has a name. We call it the objective function.
+
+80
+00:05:24,130 --> 00:05:28,770
+Objective means goal. The objective function measures how well a bowl meets our goal.
+
+81
+00:05:29,220 --> 00:05:33,960
+Here our goal is a low cost. So we want three x plus two y as small as possible.
+
+82
+00:05:34,410 --> 00:05:39,670
+We write: minimise three x plus two y. Minimise means make as small as possible.
+
+83
+00:05:40,120 --> 00:05:43,870
+But we minimise only among bowls that still meet both nutrient targets.
+
+84
+00:05:44,320 --> 00:05:49,390
+So, remember: the cost is three x plus two y, and we want it as small as possible.
+
+85
+00:05:49,840 --> 00:05:52,870
+Next, let us check the first nutrient: protein.
+
+86
+00:05:53,320 --> 00:05:55,360
+Look at the purple blocks on the food labels.
+
+87
+00:05:55,810 --> 00:05:59,570
+Why do we need them? Because a cheap bowl must also give us enough protein.
+
+88
+00:06:00,020 --> 00:06:03,140
+Each purple block stands for one protein unit in our example.
+
+89
+00:06:03,590 --> 00:06:08,410
+One lentil scoop gives two protein units. See the two purple blocks on the lentil label.
+
+90
+00:06:08,860 --> 00:06:13,360
+One oat scoop gives one protein unit. See the single purple block on the oat label.
+
+91
+00:06:13,810 --> 00:06:16,120
+Our target is at least six protein units.
+
+92
+00:06:16,570 --> 00:06:20,380
+At least six means six is enough, and more than six is also fine.
+
+93
+00:06:20,830 --> 00:06:24,590
+Let us check our first bowl, with two lentil scoops and two oat scoops.
+
+94
+00:06:25,040 --> 00:06:30,410
+From lentils: two scoops, two units each. Two times two equals four protein units.
+
+95
+00:06:30,860 --> 00:06:36,130
+From oats: two scoops, one unit each. Two times one equals two protein units.
+
+96
+00:06:36,580 --> 00:06:40,890
+Four plus two equals six. Look at the meter: all six slots are full.
+
+97
+00:06:41,340 --> 00:06:43,760
+So the ten-coin bowl meets the protein target.
+
+98
+00:06:44,210 --> 00:06:47,580
+Now the cheaper bowl, with one lentil scoop and three oat scoops.
+
+99
+00:06:48,030 --> 00:06:52,330
+Your turn. Bowl one, three: how many protein units does it give?
+
+100
+00:06:52,780 --> 00:06:59,780
+Your turn: lentils times two, oats times one, then add.
+
+101
+00:07:00,230 --> 00:07:04,520
+Let us check together. One times two equals two protein units from lentils.
+
+102
+00:07:04,970 --> 00:07:07,680
+Three times one equals three protein units from oats.
+
+103
+00:07:08,130 --> 00:07:12,440
+Two plus three equals five. Look at the meter: one slot stays empty.
+
+104
+00:07:12,890 --> 00:07:16,720
+Is five at least six? No. Five is less than six.
+
+105
+00:07:17,170 --> 00:07:22,250
+So the nine-coin bowl does not meet the protein target. It is cheaper, but it fails.
+
+106
+00:07:22,700 --> 00:07:25,080
+That is why we could not call it better in the last step.
+
+107
+00:07:25,530 --> 00:07:28,370
+Now we want one rule for any bowl, not only these two.
+
+108
+00:07:28,820 --> 00:07:32,850
+x lentil scoops give two x units. y oat scoops give y units.
+
+109
+00:07:33,300 --> 00:07:35,780
+So the protein total is two x plus y.
+
+110
+00:07:36,230 --> 00:07:41,860
+Our target says this total must be at least six. We write: two x plus y is at least six.
+
+111
+00:07:42,310 --> 00:07:45,170
+A rule like this has a name. We call it a constraint.
+
+112
+00:07:45,620 --> 00:07:49,240
+In other words, a constraint is a rule that every bowl must obey.
+
+113
+00:07:49,690 --> 00:07:53,570
+Now a careful point. Why at least six, and not exactly six?
+
+114
+00:07:54,020 --> 00:07:59,250
+An equals sign alone would leave out bowls with more than six units. Those bowls are fine too.
+
+115
+00:07:59,700 --> 00:08:04,140
+Now look at the graph. The purple line shows the bowls with exactly six units.
+
+116
+00:08:04,590 --> 00:08:09,500
+For example, the point two, two sits on the line, because it gives exactly six.
+
+117
+00:08:09,950 --> 00:08:13,360
+The purple shading above the line shows bowls with more than six.
+
+118
+00:08:13,810 --> 00:08:18,360
+And see the point one, three? It lies below the line, outside the shading.
+
+119
+00:08:18,810 --> 00:08:22,030
+So both the line and the shaded side meet the protein rule.
+
+120
+00:08:22,480 --> 00:08:28,540
+So, remember: the protein constraint is two x plus y at least six: the line and the side above it.
+
+121
+00:08:28,990 --> 00:08:34,360
+Next, we check the second nutrient, fibre. Then we find a surprising limit on the cost.
+
+122
+00:08:34,809 --> 00:08:38,049
+Now look at the green blocks, in the next column of the food labels.
+
+123
+00:08:38,500 --> 00:08:42,659
+Why another check? Because a bowl needs enough fibre too, not only protein.
+
+124
+00:08:43,110 --> 00:08:45,010
+Each green block is one fibre unit.
+
+125
+00:08:45,460 --> 00:08:47,500
+One lentil scoop gives one fibre unit.
+
+126
+00:08:47,950 --> 00:08:52,940
+One oat scoop gives two fibre units. Notice: it is the other way round from protein.
+
+127
+00:08:53,390 --> 00:08:55,440
+We need at least six fibre units as well.
+
+128
+00:08:55,890 --> 00:08:59,280
+Let us try a new bowl, with three lentil scoops and one oat scoop.
+
+129
+00:08:59,730 --> 00:09:04,040
+Your turn. Bowl three, one: how many fibre units does it give?
+
+130
+00:09:04,490 --> 00:09:11,490
+Your turn: lentils times one, oats times two, then add.
+
+131
+00:09:11,940 --> 00:09:15,750
+Let us check together. Three times one equals three units from lentils.
+
+132
+00:09:16,200 --> 00:09:18,440
+One times two equals two units from oats.
+
+133
+00:09:18,890 --> 00:09:24,370
+Three plus two equals five. Five is less than six, so this bowl falls short on fibre.
+
+134
+00:09:24,820 --> 00:09:26,280
+But look at its protein meter.
+
+135
+00:09:26,730 --> 00:09:29,930
+Three times two equals six, and one times one equals one.
+
+136
+00:09:30,380 --> 00:09:35,910
+Six plus one equals seven. Seven is more than six, so this bowl meets the protein target.
+
+137
+00:09:36,360 --> 00:09:41,470
+So this bowl passes protein, but fails fibre. Passing one test is not enough.
+
+138
+00:09:41,920 --> 00:09:46,470
+For any bowl, the fibre total is x plus two y. It must be at least six.
+
+139
+00:09:46,920 --> 00:09:50,300
+This is our second constraint: x plus two y is at least six.
+
+140
+00:09:50,750 --> 00:09:55,420
+Look at the green line on the graph. It shows the bowls with exactly six fibre units.
+
+141
+00:09:55,870 --> 00:09:58,870
+The green shading above it shows bowls with more than six.
+
+142
+00:09:59,320 --> 00:10:05,020
+See the point three, one? It sits in the purple area only. Protein yes, fibre no.
+
+143
+00:10:05,470 --> 00:10:09,190
+A bowl must be on the allowed side of both lines, or on one of the lines.
+
+144
+00:10:09,640 --> 00:10:14,560
+Look at the overlap, where both colours meet. It shows all bowls that meet both targets.
+
+145
+00:10:15,010 --> 00:10:18,620
+So now a new question. Could any of those bowls cost less than ten coins?
+
+146
+00:10:19,070 --> 00:10:22,710
+There are too many bowls to test one by one. So we need a clever count.
+
+147
+00:10:23,160 --> 00:10:26,240
+This is the important part of the lesson. Let us go slowly.
+
+148
+00:10:26,690 --> 00:10:28,170
+Look at the two rows of blocks.
+
+149
+00:10:28,620 --> 00:10:32,090
+We need at least six protein blocks and at least six fibre blocks.
+
+150
+00:10:32,540 --> 00:10:35,020
+Six plus six equals twelve blocks in all.
+
+151
+00:10:35,470 --> 00:10:40,790
+How many blocks does one scoop give? A lentil scoop gives two plus one, which is three blocks.
+
+152
+00:10:41,240 --> 00:10:44,620
+An oat scoop gives one plus two, which is also three blocks.
+
+153
+00:10:45,070 --> 00:10:47,660
+So every scoop gives three blocks, whatever the food.
+
+154
+00:10:48,110 --> 00:10:52,490
+Twelve blocks, three blocks per scoop. Twelve divided by three equals four.
+
+155
+00:10:52,940 --> 00:10:56,100
+So any bowl that meets both targets needs at least four scoops.
+
+156
+00:10:56,550 --> 00:11:00,370
+Careful: four scoops alone do not guarantee that both targets are met.
+
+157
+00:11:00,820 --> 00:11:06,520
+For example, four scoops of oats give only four protein units. So four is only the smallest count.
+
+158
+00:11:06,970 --> 00:11:09,190
+Now look at how we can split each scoop's price.
+
+159
+00:11:09,640 --> 00:11:12,920
+For lentils, three coins is two coins plus one coin.
+
+160
+00:11:13,370 --> 00:11:16,130
+For oats, two coins is one coin plus one coin.
+
+161
+00:11:16,580 --> 00:11:20,470
+In each split, the first part is one coin for each protein block.
+
+162
+00:11:20,920 --> 00:11:26,690
+A lentil scoop has two protein blocks, so two coins. An oat scoop has one, so one coin.
+
+163
+00:11:27,140 --> 00:11:29,960
+The second part is one extra coin for the scoop itself.
+
+164
+00:11:30,410 --> 00:11:34,480
+This is just a new way to count the same price. The price does not change.
+
+165
+00:11:34,930 --> 00:11:36,630
+Now we put the two counts together.
+
+166
+00:11:37,080 --> 00:11:43,170
+Any bowl that meets both targets has at least six protein units. That is at least six coins in the first part.
+
+167
+00:11:43,620 --> 00:11:48,000
+It also has at least four scoops. That is at least four coins in the second part.
+
+168
+00:11:48,450 --> 00:11:53,840
+Six plus four equals ten. So no bowl that meets both targets can cost less than ten coins.
+
+169
+00:11:54,290 --> 00:11:59,640
+Let us say it again in simple words. Ten coins is the floor. No such bowl goes below it.
+
+170
+00:12:00,090 --> 00:12:06,580
+So, remember: enough protein costs at least six coins, enough scoops cost at least four, so at least ten.
+
+171
+00:12:07,030 --> 00:12:10,270
+Next, we look for a bowl that costs exactly ten coins.
+
+172
+00:12:10,720 --> 00:12:14,660
+Look again at our first bowl: two scoops of lentils and two scoops of oats.
+
+173
+00:12:15,110 --> 00:12:18,080
+We know that ten coins is the lowest cost we could hope for.
+
+174
+00:12:18,530 --> 00:12:22,380
+So now one question remains. Does any bowl actually reach ten coins?
+
+175
+00:12:22,830 --> 00:12:27,700
+Let us check our bowl two, two on all three rows: cost, protein and fibre.
+
+176
+00:12:28,150 --> 00:12:31,810
+First the cost. Two times three equals six coins for lentils.
+
+177
+00:12:32,260 --> 00:12:36,970
+Two times two equals four coins for oats. Six plus four equals ten coins.
+
+178
+00:12:37,420 --> 00:12:42,280
+Next, protein. Two times two equals four, and two times one equals two.
+
+179
+00:12:42,730 --> 00:12:46,380
+Four plus two equals six protein units. The target is met.
+
+180
+00:12:46,830 --> 00:12:51,280
+Then fibre. Two times one equals two, and two times two equals four.
+
+181
+00:12:51,730 --> 00:12:55,750
+Two plus four equals six fibre units. This target is met too.
+
+182
+00:12:56,200 --> 00:12:59,240
+Both scoop amounts are above zero, so they are allowed.
+
+183
+00:12:59,690 --> 00:13:04,770
+Look at the graph. The point two, two is exactly where the purple and green lines meet.
+
+184
+00:13:05,220 --> 00:13:08,760
+So this bowl obeys every constraint, and it costs ten coins.
+
+185
+00:13:09,210 --> 00:13:11,840
+And no bowl that meets the rules costs less than ten.
+
+186
+00:13:12,290 --> 00:13:16,140
+So it is a best possible choice. We call it an optimal solution.
+
+187
+00:13:16,590 --> 00:13:19,940
+Optimal just means: the best possible, under the rules.
+
+188
+00:13:20,390 --> 00:13:25,550
+Let us read the answer in real words. Put two scoops of lentils and two scoops of oats in the bowl.
+
+189
+00:13:26,000 --> 00:13:29,950
+It costs ten coins, and it gives exactly enough protein and fibre.
+
+190
+00:13:30,400 --> 00:13:35,430
+Once more: the cheapest bowl that meets both targets is two scoops of each, for ten coins.
+
+191
+00:13:35,880 --> 00:13:38,250
+What we did has a name: linear programming.
+
+192
+00:13:38,700 --> 00:13:43,140
+Linear programming means: we choose amounts to reach a goal, while we follow rules.
+
+193
+00:13:43,590 --> 00:13:47,970
+Why linear? Because each scoop adds a fixed cost and fixed nutrient amounts.
+
+194
+00:13:48,420 --> 00:13:53,390
+One more scoop always adds the same amount. That is why the rules are straight lines on our graph.
+
+195
+00:13:53,840 --> 00:13:57,210
+Now let us use the same idea in a new place: a school shop.
+
+196
+00:13:57,660 --> 00:14:00,100
+Let us meet this new case first, from the start.
+
+197
+00:14:00,550 --> 00:14:05,180
+Sara runs a small art club at a school. She needs supplies for a class project.
+
+198
+00:14:05,630 --> 00:14:11,030
+The school shop sells no single pencils or erasers. It sells only two kinds of packs.
+
+199
+00:14:11,480 --> 00:14:13,040
+Look at these two school packs.
+
+200
+00:14:13,490 --> 00:14:17,210
+We want at least three pencils and three erasers, for the lowest price.
+
+201
+00:14:17,660 --> 00:14:21,520
+Pack A costs three coins. It holds two pencils and one eraser.
+
+202
+00:14:21,970 --> 00:14:26,000
+Pack B costs two coins. It holds one pencil and two erasers.
+
+203
+00:14:26,450 --> 00:14:30,670
+So what does Sara decide? How many packs A, and how many packs B, to buy.
+
+204
+00:14:31,120 --> 00:14:35,650
+What does she pay? Three coins for each pack A, and two coins for each pack B.
+
+205
+00:14:36,100 --> 00:14:39,970
+And her two limits: at least three pencils, and at least three erasers.
+
+206
+00:14:40,420 --> 00:14:43,910
+Now let us build the model of this case, in the same way as for the bowl.
+
+207
+00:14:44,360 --> 00:14:47,790
+Let a be the number of packs A. Let b be the number of packs B.
+
+208
+00:14:48,240 --> 00:14:52,950
+So a and b are the decision variables of this case. Sara is free to choose them.
+
+209
+00:14:53,400 --> 00:14:58,350
+The cost is three times a, plus two times b. So we minimise three a plus two b.
+
+210
+00:14:58,800 --> 00:15:04,080
+Pencils: pack A gives two, pack B gives one. So two a plus b is at least three.
+
+211
+00:15:04,530 --> 00:15:09,830
+Erasers: pack A gives one, pack B gives two. So a plus two b is at least three.
+
+212
+00:15:10,280 --> 00:15:15,240
+And a and b stay at least zero. Sara cannot buy a negative number of packs.
+
+213
+00:15:15,690 --> 00:15:20,400
+Look at the model card. It has the same shape as the bowl model, with smaller targets.
+
+214
+00:15:20,850 --> 00:15:26,910
+Your turn. Buy one pack A and one pack B. Count the pencils, the erasers and the coins.
+
+215
+00:15:27,360 --> 00:15:34,360
+Your turn: add the pencils, the erasers and the prices.
+
+216
+00:15:34,810 --> 00:15:38,560
+Let us check together. Pencils: two plus one equals three.
+
+217
+00:15:39,010 --> 00:15:42,910
+Erasers: one plus two equals three. Both targets are met.
+
+218
+00:15:43,360 --> 00:15:46,140
+Coins: three plus two equals five coins.
+
+219
+00:15:46,590 --> 00:15:50,310
+Can we pay less? Let us use the same counting idea as with the bowl.
+
+220
+00:15:50,760 --> 00:15:54,360
+Three pencils plus three erasers means we need at least six items.
+
+221
+00:15:54,810 --> 00:15:58,970
+Each pack has three items: two plus one in A, and one plus two in B.
+
+222
+00:15:59,420 --> 00:16:03,330
+Six divided by three equals two. So we need at least two packs.
+
+223
+00:16:03,780 --> 00:16:07,640
+Now split each price into one coin per pencil, plus one coin per pack.
+
+224
+00:16:08,090 --> 00:16:13,560
+For A, two pencils plus one pack gives two plus one, three coins. That is its price.
+
+225
+00:16:14,010 --> 00:16:19,440
+For B, one pencil plus one pack gives one plus one, two coins. That is its price too.
+
+226
+00:16:19,890 --> 00:16:25,500
+We need at least three pencils and two packs. So the cost is at least three plus two, five coins.
+
+227
+00:16:25,950 --> 00:16:30,900
+One of each meets both targets at exactly five coins. So it is the optimal choice.
+
+228
+00:16:31,350 --> 00:16:33,070
+So, let us recap the whole lesson.
+
+229
+00:16:33,520 --> 00:16:37,870
+First, we chose decision variables: x scoops of lentils and y scoops of oats.
+
+230
+00:16:38,320 --> 00:16:42,100
+Then we wrote the objective function: minimise three x plus two y.
+
+231
+00:16:42,550 --> 00:16:47,670
+Then we added two constraints, for protein and fibre. Both amounts stay at least zero.
+
+232
+00:16:48,120 --> 00:16:52,910
+Finally, we showed that ten coins is the floor, and the bowl two, two reaches it.
+
+233
+00:16:53,360 --> 00:16:57,250
+To practise this yourself, open the application with the link in the description.

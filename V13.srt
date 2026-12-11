@@ -1,0 +1,1291 @@
+1
+00:00:00,800 --> 00:00:04,710
+Look at this mill. It has two flour bins and one empty bowl between them.
+
+2
+00:00:05,160 --> 00:00:11,680
+This is part 5 of the simplex method. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:12,130 --> 00:00:14,760
+Today we fill the bowl with the cheapest mix of flour.
+
+4
+00:00:15,210 --> 00:00:19,510
+Here is the story. A customer has ordered a bowl of mixed flour from this mill.
+
+5
+00:00:19,960 --> 00:00:22,650
+We buy the two flours, and we mix them in the bowl.
+
+6
+00:00:23,100 --> 00:00:26,750
+And we learn a new tool for the simplex method, called the Big M method.
+
+7
+00:00:27,200 --> 00:00:28,930
+Let us first meet the two flours.
+
+8
+00:00:29,380 --> 00:00:33,270
+The blue bin holds blue flour. It costs three coins per kilogram.
+
+9
+00:00:33,720 --> 00:00:36,200
+Let x count the kilograms of blue flour we buy.
+
+10
+00:00:36,650 --> 00:00:40,700
+The green bin holds green flour. It costs two coins per kilogram.
+
+11
+00:00:41,150 --> 00:00:44,590
+In the same way, let y count the kilograms of green flour we buy.
+
+12
+00:00:45,040 --> 00:00:50,110
+So we decide two amounts: x kilograms of blue flour, and y kilograms of green flour.
+
+13
+00:00:50,560 --> 00:00:55,170
+Each kilogram costs money. So the bill is three x plus two y coins.
+
+14
+00:00:55,620 --> 00:00:57,750
+We want this bill to be as small as possible.
+
+15
+00:00:58,200 --> 00:01:02,160
+Which flour is cheaper? Green flour, by one coin per kilogram.
+
+16
+00:01:02,610 --> 00:01:05,019
+Now the rules of the order. There are two of them.
+
+17
+00:01:05,470 --> 00:01:08,710
+First rule: the mill needs at least three kilograms in the bowl.
+
+18
+00:01:09,160 --> 00:01:14,240
+Why? Less than three kilograms is too little for the customer's baking. More is fine.
+
+19
+00:01:14,690 --> 00:01:18,410
+So x plus y must be at least three. Three or more is fine.
+
+20
+00:01:18,860 --> 00:01:22,180
+Second rule: the order counts each green kilogram twice.
+
+21
+00:01:22,630 --> 00:01:25,970
+Why twice? Green flour is stronger than blue flour.
+
+22
+00:01:26,420 --> 00:01:31,380
+Each green kilogram gives two units of strength. Each blue kilogram gives one unit.
+
+23
+00:01:31,830 --> 00:01:35,710
+The customer's recipe needs exactly five units of strength in the bowl.
+
+24
+00:01:36,160 --> 00:01:40,760
+So x plus two y must be exactly five. Not more, and not less.
+
+25
+00:01:41,210 --> 00:01:45,910
+For example, three blue kilograms and one green kilogram give three plus two.
+
+26
+00:01:46,360 --> 00:01:50,120
+That is five units of strength. So this mix meets the exact order.
+
+27
+00:01:50,570 --> 00:01:54,610
+And three plus one is four kilograms, so it also meets the first rule.
+
+28
+00:01:55,060 --> 00:01:57,750
+Now we build the model of this case, step by step.
+
+29
+00:01:58,200 --> 00:02:04,450
+First, the decision variables. x is kilograms of blue flour, and y is kilograms of green flour.
+
+30
+00:02:04,900 --> 00:02:09,070
+Next, the goal. We minimize the bill: three x plus two y.
+
+31
+00:02:09,520 --> 00:02:12,720
+Then the two order rules. x plus y is at least three.
+
+32
+00:02:13,170 --> 00:02:15,410
+And x plus two y is exactly five.
+
+33
+00:02:15,860 --> 00:02:20,770
+Last, no negative amounts. x is at least zero, and y is at least zero.
+
+34
+00:02:21,220 --> 00:02:26,210
+So our model has one goal, two order rules, and two rules against negative amounts.
+
+35
+00:02:26,660 --> 00:02:30,810
+Look at the graph. Blue flour goes across, and green flour goes up.
+
+36
+00:02:31,260 --> 00:02:35,380
+See the shaded side? Every point there has at least three kilograms in total.
+
+37
+00:02:35,830 --> 00:02:39,590
+And see the blue line? Every point on it meets the exact order of five.
+
+38
+00:02:40,040 --> 00:02:43,430
+So the good plans sit on the blue line, inside the shaded side.
+
+39
+00:02:43,880 --> 00:02:48,280
+Our goal: the cheapest mix that meets both rules, with no negative amounts.
+
+40
+00:02:48,730 --> 00:02:52,250
+Now a question. Why can we not start the simplex method right away?
+
+41
+00:02:52,700 --> 00:02:56,370
+You may know the method from the earlier parts. Let us say how it works.
+
+42
+00:02:56,820 --> 00:02:59,900
+It starts from a corner, often the plan where we buy nothing.
+
+43
+00:03:00,350 --> 00:03:03,970
+Then it changes the plan one step at a time, and the plan gets better.
+
+44
+00:03:04,420 --> 00:03:08,460
+To do this, it needs every rule written as an equation, with an equals sign.
+
+45
+00:03:08,910 --> 00:03:12,260
+Let us start with the first rule. It says: at least three.
+
+46
+00:03:12,710 --> 00:03:17,420
+Let s count the kilograms above three. If we buy four kilograms, s is one.
+
+47
+00:03:17,870 --> 00:03:22,050
+We call this extra amount the surplus. Surplus means: more than the minimum.
+
+48
+00:03:22,500 --> 00:03:26,000
+So the first rule becomes: x plus y minus s equals three.
+
+49
+00:03:26,450 --> 00:03:31,430
+Now try the usual start: no flour at all. x is zero, and y is zero.
+
+50
+00:03:31,880 --> 00:03:35,690
+Then zero minus s equals three. So s would be minus three.
+
+51
+00:03:36,140 --> 00:03:40,880
+But s counts extra kilograms. Minus three extra kilograms makes no sense.
+
+52
+00:03:41,330 --> 00:03:45,610
+So the empty bowl does not give a starting plan. This is the problem of this video.
+
+53
+00:03:46,060 --> 00:03:49,040
+Here is the solution. We add a temporary number to the row.
+
+54
+00:03:49,490 --> 00:03:54,380
+We call it an artificial variable. Artificial means: not real, made by us.
+
+55
+00:03:54,830 --> 00:03:59,320
+Call it a. The row becomes x plus y minus s plus a equals three.
+
+56
+00:03:59,770 --> 00:04:04,040
+With no flour and no surplus, a equals three. Now the start works.
+
+57
+00:04:04,490 --> 00:04:07,220
+Now the second rule: x plus two y equals five.
+
+58
+00:04:07,670 --> 00:04:11,900
+It has no surplus to use. And no flour gives zero, not five.
+
+59
+00:04:12,350 --> 00:04:15,060
+So we add a second artificial variable, called b.
+
+60
+00:04:15,510 --> 00:04:18,690
+The row becomes x plus two y plus b equals five.
+
+61
+00:04:19,140 --> 00:04:21,250
+With no flour, b equals five.
+
+62
+00:04:21,700 --> 00:04:25,950
+Before we go on, ask yourself: is a real flour that the mill can buy?
+
+63
+00:04:26,400 --> 00:04:30,320
+The answer is no. It only fills the gap, so the method can start.
+
+64
+00:04:30,770 --> 00:04:35,980
+So, remember: a starts at three, and b starts at five. Both are artificial.
+
+65
+00:04:36,430 --> 00:04:38,740
+Next, we must make the method get rid of them.
+
+66
+00:04:39,190 --> 00:04:41,740
+Look at the two orange counters beside the empty bowl.
+
+67
+00:04:42,190 --> 00:04:46,060
+The first shows three artificial units. The second shows five.
+
+68
+00:04:46,510 --> 00:04:49,150
+Why do we worry about them? Because they are not flour.
+
+69
+00:04:49,600 --> 00:04:52,950
+The mill cannot buy them. They only help the simplex method start.
+
+70
+00:04:53,400 --> 00:04:58,110
+So, at the end, both must be zero. Otherwise our plan is not real.
+
+71
+00:04:58,560 --> 00:05:01,600
+How can we make the method remove them? We give them a price.
+
+72
+00:05:02,050 --> 00:05:04,720
+We charge a very large cost for each artificial unit.
+
+73
+00:05:05,170 --> 00:05:08,450
+We call that cost M. That is why this is the Big M method.
+
+74
+00:05:08,900 --> 00:05:12,370
+Think of M as a huge fine, much bigger than any flour price.
+
+75
+00:05:12,820 --> 00:05:15,730
+We do not choose a number for M. We keep it as a letter.
+
+76
+00:05:16,180 --> 00:05:19,750
+We only remember one thing: M is bigger than any ordinary number.
+
+77
+00:05:20,200 --> 00:05:21,980
+So the method thinks in two levels.
+
+78
+00:05:22,430 --> 00:05:25,970
+First, it makes the total artificial amount as small as possible.
+
+79
+00:05:26,420 --> 00:05:30,950
+Then, among plans with the same artificial amount, it looks for the lowest real bill.
+
+80
+00:05:31,400 --> 00:05:35,080
+This is the key rule of the Big M method. Let us say it again simply.
+
+81
+00:05:35,530 --> 00:05:39,620
+First remove the artificial units. Only then save coins on flour.
+
+82
+00:05:40,070 --> 00:05:41,570
+Now let us write the full cost.
+
+83
+00:05:42,020 --> 00:05:46,020
+Blue flour gives three x coins. Green flour gives two y coins.
+
+84
+00:05:46,470 --> 00:05:50,870
+Each artificial unit costs M. So we add M times a, and M times b.
+
+85
+00:05:51,320 --> 00:05:55,350
+The full cost is three x plus two y plus M a plus M b.
+
+86
+00:05:55,800 --> 00:06:00,250
+Let us compute it for the start: no flour, a is three, b is five.
+
+87
+00:06:00,700 --> 00:06:05,940
+First the real bill. Zero times three is zero. Zero times two is zero.
+
+88
+00:06:06,390 --> 00:06:09,700
+So the real bill is zero coins. We have bought nothing yet.
+
+89
+00:06:10,150 --> 00:06:12,680
+Now the fine. Three times M gives three M.
+
+90
+00:06:13,130 --> 00:06:14,600
+Five times M gives five M.
+
+91
+00:06:15,050 --> 00:06:17,320
+Three M plus five M equals eight M.
+
+92
+00:06:17,770 --> 00:06:21,020
+So our starting cost is eight M. That is a huge cost.
+
+93
+00:06:21,470 --> 00:06:25,090
+It tells us: this start is very bad, and we must leave it.
+
+94
+00:06:25,540 --> 00:06:30,600
+So, remember: each artificial unit costs M, and M is bigger than any price.
+
+95
+00:06:31,050 --> 00:06:34,610
+Next, we rewrite the cost, so we can see which flour lowers it.
+
+96
+00:06:35,060 --> 00:06:39,370
+Look at our two rows. a and b are highlighted, each beside its value.
+
+97
+00:06:39,820 --> 00:06:43,550
+a carries three in the first row. b carries five in the second row.
+
+98
+00:06:44,000 --> 00:06:48,550
+These are our basic variables. Each row tells us its value in the current plan.
+
+99
+00:06:49,000 --> 00:06:52,720
+Why rewrite anything? Look at the cost: it contains a and b.
+
+100
+00:06:53,170 --> 00:06:55,460
+But a and b change when we buy flour.
+
+101
+00:06:55,910 --> 00:06:58,480
+So this cost hides the true effect of x and y.
+
+102
+00:06:58,930 --> 00:07:04,040
+Our plan: write a and b using x, y and s. Then put them into the cost.
+
+103
+00:07:04,490 --> 00:07:08,490
+Let us start with the first row: x plus y minus s plus a equals three.
+
+104
+00:07:08,940 --> 00:07:12,570
+We want a alone. So we take away x and y from both sides.
+
+105
+00:07:13,020 --> 00:07:14,610
+Then we add s to both sides.
+
+106
+00:07:15,060 --> 00:07:18,060
+That leaves a equals three minus x minus y plus s.
+
+107
+00:07:18,510 --> 00:07:22,720
+Now the second row, in the same way: x plus two y plus b equals five.
+
+108
+00:07:23,170 --> 00:07:25,600
+We take away x and two y from both sides.
+
+109
+00:07:26,050 --> 00:07:28,830
+That leaves b equals five minus x minus two y.
+
+110
+00:07:29,280 --> 00:07:31,630
+Now we put these two results into the full cost.
+
+111
+00:07:32,080 --> 00:07:37,350
+M times the first result gives three M, minus M x, minus M y, plus M s.
+
+112
+00:07:37,800 --> 00:07:42,390
+M times the second result gives five M, minus M x, minus two M y.
+
+113
+00:07:42,840 --> 00:07:46,780
+The plain parts still add up: three M plus five M is eight M.
+
+114
+00:07:47,230 --> 00:07:50,650
+Good. That is our starting cost again, so nothing was lost.
+
+115
+00:07:51,100 --> 00:07:53,720
+Now we collect the terms that belong to each variable.
+
+116
+00:07:54,170 --> 00:07:57,380
+The number that multiplies a variable is called its coefficient.
+
+117
+00:07:57,830 --> 00:08:01,450
+Here it tells us how much the cost changes when that variable grows by one.
+
+118
+00:08:01,900 --> 00:08:04,810
+Let us do x first. Look for every term with x.
+
+119
+00:08:05,260 --> 00:08:11,990
+From the flour, three x. From the first fine, minus M x. From the second fine, minus M x.
+
+120
+00:08:12,440 --> 00:08:15,150
+Three minus M minus M gives three minus two M.
+
+121
+00:08:15,600 --> 00:08:18,190
+So the coefficient of x is three minus two M.
+
+122
+00:08:18,640 --> 00:08:22,670
+Your turn. Find the coefficient of y in the same way. Take a pen.
+
+123
+00:08:23,120 --> 00:08:30,120
+Your turn: collect every term with y, then add them.
+
+124
+00:08:30,570 --> 00:08:33,679
+Let us check together. From the flour, we get two y.
+
+125
+00:08:34,130 --> 00:08:38,900
+From the first fine, minus M y. From the second fine, minus two M y.
+
+126
+00:08:39,350 --> 00:08:42,289
+Two minus M minus two M gives two minus three M.
+
+127
+00:08:42,740 --> 00:08:45,320
+So the coefficient of y is two minus three M.
+
+128
+00:08:45,770 --> 00:08:51,440
+And s? Only one term contains s: plus M s. So its coefficient is M.
+
+129
+00:08:51,890 --> 00:08:55,140
+So the new cost is eight M, plus these three coefficients.
+
+130
+00:08:55,590 --> 00:08:59,630
+Three minus two M for x, two minus three M for y, and M for s.
+
+131
+00:09:00,080 --> 00:09:05,000
+So, remember: we put the artificial rows into the cost, then collect each coefficient.
+
+132
+00:09:05,450 --> 00:09:09,060
+Next, we use these coefficients to choose which flour to buy first.
+
+133
+00:09:09,510 --> 00:09:13,580
+Why do we need these coefficients? They tell us which flour lowers the cost more.
+
+134
+00:09:14,030 --> 00:09:16,140
+Let us see what they mean with real kilograms.
+
+135
+00:09:16,590 --> 00:09:19,460
+Look at one kilogram of blue flour going into the bowl.
+
+136
+00:09:19,910 --> 00:09:24,110
+x appears once in each row. So it replaces one orange unit in each row.
+
+137
+00:09:24,560 --> 00:09:27,340
+One plus one equals two artificial units removed.
+
+138
+00:09:27,790 --> 00:09:30,810
+Each removed unit saves M. So we save two M.
+
+139
+00:09:31,260 --> 00:09:33,410
+But the real bill rises by three coins.
+
+140
+00:09:33,860 --> 00:09:38,090
+So the cost changes by three minus two M. That is the coefficient of x.
+
+141
+00:09:38,540 --> 00:09:40,580
+Now watch one kilogram of green flour.
+
+142
+00:09:41,030 --> 00:09:45,710
+In the first row, y appears once. In the second row, y appears twice.
+
+143
+00:09:46,160 --> 00:09:50,110
+So it replaces one orange unit in the first row and two in the second.
+
+144
+00:09:50,560 --> 00:09:54,650
+One plus two equals three artificial units removed. We save three M.
+
+145
+00:09:55,100 --> 00:09:57,110
+The real bill rises by two coins.
+
+146
+00:09:57,560 --> 00:10:01,750
+So the cost changes by two minus three M. That is the coefficient of y.
+
+147
+00:10:02,200 --> 00:10:05,440
+Now, which change is better? We want the cost to fall the most.
+
+148
+00:10:05,890 --> 00:10:09,850
+Compare the M parts first, because M is bigger than any ordinary number.
+
+149
+00:10:10,300 --> 00:10:14,550
+Minus three M against minus two M. Which is smaller? Minus three M.
+
+150
+00:10:15,000 --> 00:10:17,030
+So green flour lowers the cost more.
+
+151
+00:10:17,480 --> 00:10:20,720
+Only when the M parts are equal do we compare the ordinary numbers.
+
+152
+00:10:21,170 --> 00:10:25,050
+Careful: a common mistake is to pick the largest positive coefficient.
+
+153
+00:10:25,500 --> 00:10:28,970
+That habit comes from growing a profit. Here we want the cost to fall.
+
+154
+00:10:29,420 --> 00:10:32,410
+So we choose the most negative coefficient in the cost row.
+
+155
+00:10:32,860 --> 00:10:36,740
+In other words: choose the variable that makes the cost drop fastest.
+
+156
+00:10:37,190 --> 00:10:42,030
+What about s? Its coefficient is plus M. More surplus would raise the cost.
+
+157
+00:10:42,480 --> 00:10:44,140
+So s is not a good choice now.
+
+158
+00:10:44,590 --> 00:10:47,320
+We choose y. We call y the entering variable.
+
+159
+00:10:47,770 --> 00:10:50,970
+The entering variable is the next variable we try to increase.
+
+160
+00:10:51,420 --> 00:10:56,810
+Before we go on, ask yourself: why not x? It removes artificial units too.
+
+161
+00:10:57,260 --> 00:11:01,630
+The answer: x removes only two units per kilogram, and y removes three.
+
+162
+00:11:02,080 --> 00:11:06,850
+So, remember: compare the M parts first, and pick the most negative coefficient.
+
+163
+00:11:07,300 --> 00:11:10,030
+Next, we find how much green flour we can add.
+
+164
+00:11:10,480 --> 00:11:12,790
+Now a new question: how far can y grow?
+
+165
+00:11:13,240 --> 00:11:16,300
+Watch the dot move up the y axis as we add green flour.
+
+166
+00:11:16,750 --> 00:11:19,620
+x and s stay at zero. Only y grows.
+
+167
+00:11:20,070 --> 00:11:24,450
+But a and b fall as y grows. And no variable may go below zero.
+
+168
+00:11:24,900 --> 00:11:28,220
+So we stop when the first artificial variable reaches zero.
+
+169
+00:11:28,670 --> 00:11:33,180
+Look at the first row. With x and s at zero, a equals three minus y.
+
+170
+00:11:33,630 --> 00:11:37,650
+So a reaches zero when y is three. Three divided by one is three.
+
+171
+00:11:38,100 --> 00:11:41,280
+Now the second row. Here b equals five minus two y.
+
+172
+00:11:41,730 --> 00:11:45,560
+Your turn. Find when b reaches zero, then compare it with three.
+
+173
+00:11:46,010 --> 00:11:53,010
+Your turn: divide five by two, then compare the result with three.
+
+174
+00:11:53,460 --> 00:11:57,210
+Let us check together. Five divided by two is two point five.
+
+175
+00:11:57,660 --> 00:12:00,310
+Is two point five smaller than three? Yes.
+
+176
+00:12:00,760 --> 00:12:04,880
+So the second row stops us first. y can only reach two point five.
+
+177
+00:12:05,330 --> 00:12:08,390
+What would go wrong if we took y equals three? Let us see.
+
+178
+00:12:08,840 --> 00:12:12,970
+Then b would be five minus six, which is minus one. That is not allowed.
+
+179
+00:12:13,420 --> 00:12:17,850
+So the smallest ratio wins. It keeps every variable at zero or above.
+
+180
+00:12:18,300 --> 00:12:22,420
+Now the second row tracks y instead of b. b leaves, and y enters.
+
+181
+00:12:22,870 --> 00:12:24,180
+We call that swap a pivot.
+
+182
+00:12:24,630 --> 00:12:27,650
+Let us read the new plan. y equals two point five.
+
+183
+00:12:28,100 --> 00:12:33,270
+The first artificial amount is three minus two point five. That is zero point five.
+
+184
+00:12:33,720 --> 00:12:38,990
+For the second, two times two point five is five. Five minus five is zero.
+
+185
+00:12:39,440 --> 00:12:42,400
+So b is gone. Only half a unit of a is left.
+
+186
+00:12:42,850 --> 00:12:46,840
+The flour costs two times two point five. That is five coins.
+
+187
+00:12:47,290 --> 00:12:50,330
+The fine is M times zero point five, or half M.
+
+188
+00:12:50,780 --> 00:12:54,090
+So the full cost is five plus half M, down from eight M.
+
+189
+00:12:54,540 --> 00:12:58,560
+That is a big drop. We removed seven and a half artificial units.
+
+190
+00:12:59,010 --> 00:13:01,940
+Look at the graph. The dot sits on the blue order line.
+
+191
+00:13:02,390 --> 00:13:07,250
+But it is outside the shaded side. Zero plus two point five is less than three.
+
+192
+00:13:07,700 --> 00:13:11,730
+The half unit of a tells us the same thing: the mix is half a kilogram short.
+
+193
+00:13:12,180 --> 00:13:15,430
+So, remember: the smallest ratio picks the pivot row.
+
+194
+00:13:15,880 --> 00:13:18,520
+The cost fell from eight M to five plus half M.
+
+195
+00:13:18,970 --> 00:13:21,320
+Next, we remove this last half unit.
+
+196
+00:13:21,770 --> 00:13:25,640
+Look at the dot at zero, two point five, just outside the shaded side.
+
+197
+00:13:26,090 --> 00:13:29,010
+One half unit of a is still there. We must remove it.
+
+198
+00:13:29,460 --> 00:13:32,670
+We must stay on the blue line, because the order must be exact.
+
+199
+00:13:33,120 --> 00:13:36,640
+So we move along the blue line, keeping b and s at zero.
+
+200
+00:13:37,090 --> 00:13:40,430
+On that line, y equals two point five minus half of x.
+
+201
+00:13:40,880 --> 00:13:45,650
+Why? x plus two y equals five, so two y equals five minus x.
+
+202
+00:13:46,100 --> 00:13:49,730
+Halve both sides: y equals two point five minus half of x.
+
+203
+00:13:50,180 --> 00:13:54,160
+Now put that y into the first row: a equals three minus x minus y.
+
+204
+00:13:54,610 --> 00:13:56,570
+Three minus two point five is half.
+
+205
+00:13:57,020 --> 00:13:59,750
+And minus x plus half x is minus half x.
+
+206
+00:14:00,200 --> 00:14:02,160
+So a equals half minus half of x.
+
+207
+00:14:02,610 --> 00:14:06,400
+Now, does adding x lower the cost? Let us count the coins first.
+
+208
+00:14:06,850 --> 00:14:09,010
+One blue kilogram costs three coins.
+
+209
+00:14:09,460 --> 00:14:14,080
+But it removes half a green kilogram. That saves two times half, or one coin.
+
+210
+00:14:14,530 --> 00:14:18,680
+Three minus one equals two. So the real bill rises by two coins.
+
+211
+00:14:19,130 --> 00:14:23,480
+And the fine? a falls by half for each blue kilogram. We save half M.
+
+212
+00:14:23,930 --> 00:14:26,240
+So the cost changes by two minus half M.
+
+213
+00:14:26,690 --> 00:14:29,500
+M is huge, so two minus half M is negative.
+
+214
+00:14:29,950 --> 00:14:33,950
+So increasing x lowers the full cost. x is our entering variable.
+
+215
+00:14:34,400 --> 00:14:37,170
+How far can x grow? We use the ratios again.
+
+216
+00:14:37,620 --> 00:14:41,040
+a reaches zero at half divided by half, which equals one.
+
+217
+00:14:41,490 --> 00:14:46,420
+Green flour reaches zero at two point five divided by half, which equals five.
+
+218
+00:14:46,870 --> 00:14:50,630
+Which is smaller? One. So the first row stops us first.
+
+219
+00:14:51,080 --> 00:14:53,870
+x replaces a at one. This is our second pivot.
+
+220
+00:14:54,320 --> 00:14:57,890
+Then y is two point five minus half times one. That is two.
+
+221
+00:14:58,340 --> 00:15:02,200
+So the new plan is one kilogram of blue and two kilograms of green.
+
+222
+00:15:02,650 --> 00:15:07,230
+Both artificial variables are now zero. The plan uses real flour only.
+
+223
+00:15:07,680 --> 00:15:12,610
+Your turn. What is the bill for this plan? Blue costs three, green costs two.
+
+224
+00:15:13,060 --> 00:15:20,060
+Your turn: compute three times x plus two times y.
+
+225
+00:15:20,510 --> 00:15:23,350
+Let us check together. One times three is three.
+
+226
+00:15:23,800 --> 00:15:25,110
+Two times two is four.
+
+227
+00:15:25,560 --> 00:15:29,430
+Three plus four equals seven. So this mix costs seven coins.
+
+228
+00:15:29,880 --> 00:15:34,210
+Let us check both rules. One plus two is three. That meets at least three.
+
+229
+00:15:34,660 --> 00:15:38,360
+One plus two times two is five. That meets the exact order.
+
+230
+00:15:38,810 --> 00:15:41,990
+But is seven really the cheapest? Let us look along the blue line.
+
+231
+00:15:42,440 --> 00:15:46,250
+Less x breaks the minimum weight rule. The dot leaves the shaded side.
+
+232
+00:15:46,700 --> 00:15:49,400
+More x raises the bill by two coins per kilogram.
+
+233
+00:15:49,850 --> 00:15:53,190
+So the point one, two is the best. We cannot do better.
+
+234
+00:15:53,640 --> 00:15:56,340
+Let us check it another way, without the simplex method.
+
+235
+00:15:56,790 --> 00:15:59,740
+On the order line, x equals five minus two y.
+
+236
+00:16:00,190 --> 00:16:03,900
+So the cost is three times five minus two y, plus two y.
+
+237
+00:16:04,350 --> 00:16:08,430
+That is fifteen minus six y plus two y, or fifteen minus four y.
+
+238
+00:16:08,880 --> 00:16:11,030
+So more green flour means a lower cost.
+
+239
+00:16:11,480 --> 00:16:15,320
+But at most two green kilograms are allowed. More would break the weight rule.
+
+240
+00:16:15,770 --> 00:16:20,700
+So the lowest cost is fifteen minus four times two. Fifteen minus eight is seven.
+
+241
+00:16:21,150 --> 00:16:25,830
+Both ways give seven. So the mill buys one kilogram of blue flour and two of green.
+
+242
+00:16:26,280 --> 00:16:30,890
+The cheapest bill is seven coins. Seven coins, at the point one, two.
+
+243
+00:16:31,340 --> 00:16:36,850
+So, remember: we pivot until every artificial variable is zero, then read the real plan.
+
+244
+00:16:37,300 --> 00:16:41,070
+Next, we see what happens when the artificial units cannot be removed.
+
+245
+00:16:41,520 --> 00:16:44,510
+Now a new question: what if no plan meets both rules?
+
+246
+00:16:44,960 --> 00:16:47,910
+The Big M method can tell us this too. Let us see how.
+
+247
+00:16:48,360 --> 00:16:52,210
+Here is a new case for the same mill. A new customer sends a bigger order.
+
+248
+00:16:52,660 --> 00:16:57,930
+The two flours are the same. Blue costs three coins per kilogram, and green costs two.
+
+249
+00:16:58,380 --> 00:17:02,150
+x and y still count the kilograms of blue and green flour we buy.
+
+250
+00:17:02,600 --> 00:17:06,349
+But this customer needs at least six kilograms in the bowl, not three.
+
+251
+00:17:06,800 --> 00:17:11,060
+This customer bakes more bread. So less than six kilograms is not enough.
+
+252
+00:17:11,510 --> 00:17:14,280
+Watch the minimum weight rise from three to six kilograms.
+
+253
+00:17:14,730 --> 00:17:18,230
+The exact order stays the same: x plus two y equals five.
+
+254
+00:17:18,680 --> 00:17:23,980
+The recipe is the same: exactly five units of strength, and green gives two per kilogram.
+
+255
+00:17:24,430 --> 00:17:28,980
+So the new model keeps the same bill, three x plus two y, as small as possible.
+
+256
+00:17:29,430 --> 00:17:35,120
+The rules are: x plus y at least six, x plus two y exactly five, no negative amounts.
+
+257
+00:17:35,570 --> 00:17:39,630
+Look at the graph. The shaded side moved up, away from the blue line.
+
+258
+00:17:40,080 --> 00:17:43,980
+Is there any point on the blue line inside the new shaded side? Let us check.
+
+259
+00:17:44,430 --> 00:17:47,450
+The exact order gives x equals five minus two y.
+
+260
+00:17:47,900 --> 00:17:52,740
+Add y to get the total weight. Five minus two y plus y equals five minus y.
+
+261
+00:17:53,190 --> 00:17:55,150
+So the total weight is five minus y.
+
+262
+00:17:55,600 --> 00:17:58,740
+The most we can get is five kilograms, when y is zero.
+
+263
+00:17:59,190 --> 00:18:02,340
+That is the point five, zero. Only blue flour.
+
+264
+00:18:02,790 --> 00:18:06,660
+Six minus five leaves one missing kilogram, even at that best point.
+
+265
+00:18:07,110 --> 00:18:12,440
+So the first artificial variable can never reach zero. At best, one unit stays.
+
+266
+00:18:12,890 --> 00:18:15,700
+The method ends with a equal to one, and a fine of one M.
+
+267
+00:18:16,150 --> 00:18:18,580
+This is the second key rule of the Big M method.
+
+268
+00:18:19,030 --> 00:18:24,280
+If an artificial amount is still positive when the method finishes, the original order is impossible.
+
+269
+00:18:24,730 --> 00:18:28,870
+In plain words: if a fine is left at the end, no real plan exists.
+
+270
+00:18:29,320 --> 00:18:34,050
+This is useful in real life. The mill learns to change the order, not to search forever.
+
+271
+00:18:34,500 --> 00:18:40,470
+So, remember: zero artificial units means a real plan. A leftover unit means impossible.
+
+272
+00:18:40,920 --> 00:18:44,070
+Next, we run the whole method once more, on a smaller problem.
+
+273
+00:18:44,520 --> 00:18:47,270
+Let us try the method in a new place: a paint shop.
+
+274
+00:18:47,720 --> 00:18:49,680
+Let us first tell the story of this case.
+
+275
+00:18:50,130 --> 00:18:52,380
+A painter needs at least four litres of paint.
+
+276
+00:18:52,830 --> 00:18:56,540
+She is painting the walls of one room. Four litres cover all the walls.
+
+277
+00:18:56,990 --> 00:19:00,190
+More paint is fine. Less paint is not enough for the walls.
+
+278
+00:19:00,640 --> 00:19:03,870
+Two shops sell it. Either shop can supply the full amount.
+
+279
+00:19:04,320 --> 00:19:07,420
+So the painter must decide how many litres to buy from each shop.
+
+280
+00:19:07,870 --> 00:19:12,070
+The first shop charges five coins per litre. The second charges three.
+
+281
+00:19:12,520 --> 00:19:16,310
+Which shop is cheaper? The second one, by two coins per litre.
+
+282
+00:19:16,760 --> 00:19:20,970
+Look at the screen: the two price tags, and the bucket that needs four litres.
+
+283
+00:19:21,420 --> 00:19:26,190
+So this case has one goal, the lowest bill, and one limit, at least four litres.
+
+284
+00:19:26,640 --> 00:19:31,220
+Now we build its model, step by step. First, the decision variables.
+
+285
+00:19:31,670 --> 00:19:35,340
+Let x be the litres from the first shop, and y the litres from the second.
+
+286
+00:19:35,790 --> 00:19:38,550
+Both count litres of paint, and neither can be negative.
+
+287
+00:19:39,000 --> 00:19:44,740
+Next, the goal. Five coins per litre gives five x. Three coins per litre gives three y.
+
+288
+00:19:45,190 --> 00:19:48,040
+We want the lowest bill: five x plus three y.
+
+289
+00:19:48,490 --> 00:19:52,850
+Last, the limit. The litres from both shops must add up to four or more.
+
+290
+00:19:53,300 --> 00:19:55,230
+The rule: x plus y is at least four.
+
+291
+00:19:55,680 --> 00:20:00,500
+And both amounts are zero or more: x is at least zero, and y is at least zero.
+
+292
+00:20:00,950 --> 00:20:04,030
+In the same way as the mill, let s count the litres above four.
+
+293
+00:20:04,480 --> 00:20:08,510
+The empty start fails here too. So we add an artificial variable, a.
+
+294
+00:20:08,960 --> 00:20:12,240
+The row is x plus y minus s plus a equals four.
+
+295
+00:20:12,690 --> 00:20:15,440
+With no paint and no surplus, a equals four.
+
+296
+00:20:15,890 --> 00:20:19,660
+Each artificial unit costs M. So the starting cost is four M.
+
+297
+00:20:20,110 --> 00:20:24,350
+Now we rewrite the cost. a equals four minus x minus y plus s.
+
+298
+00:20:24,800 --> 00:20:28,850
+We put it into the cost: five x plus three y plus M times a.
+
+299
+00:20:29,300 --> 00:20:32,990
+For x, we get five minus M. That is the coefficient of x.
+
+300
+00:20:33,440 --> 00:20:36,470
+Your turn. Find the coefficient of y in the same way.
+
+301
+00:20:36,920 --> 00:20:43,920
+Your turn: take the price of y, then subtract M.
+
+302
+00:20:44,370 --> 00:20:48,320
+Let us check together. y costs three, and the fine gives minus M.
+
+303
+00:20:48,770 --> 00:20:51,110
+So the coefficient of y is three minus M.
+
+304
+00:20:51,560 --> 00:20:54,760
+And s gets plus M, so more surplus would raise the cost.
+
+305
+00:20:55,210 --> 00:20:59,360
+Now compare x and y. Both M parts are minus M. They are equal.
+
+306
+00:20:59,810 --> 00:21:03,580
+So we compare the ordinary numbers. Three is smaller than five.
+
+307
+00:21:04,030 --> 00:21:07,800
+So three minus M is more negative. y is the entering variable.
+
+308
+00:21:08,250 --> 00:21:11,630
+How far can y grow? Four divided by one equals four.
+
+309
+00:21:12,080 --> 00:21:15,310
+So we buy four litres from the second shop, and pivot a out.
+
+310
+00:21:15,760 --> 00:21:18,360
+Four minus four leaves zero artificial units.
+
+311
+00:21:18,810 --> 00:21:21,900
+The bill is four times three. That is twelve coins.
+
+312
+00:21:22,350 --> 00:21:25,810
+Is twelve the cheapest? No litre costs less than three coins.
+
+313
+00:21:26,260 --> 00:21:30,380
+And we need at least four litres. So twelve is the lowest possible bill.
+
+314
+00:21:30,830 --> 00:21:34,450
+So the painter buys four litres from the second shop, for twelve coins.
+
+315
+00:21:34,900 --> 00:21:36,800
+Let us recap the whole Big M method.
+
+316
+00:21:37,250 --> 00:21:40,890
+First, write every rule as an equation, with a surplus where needed.
+
+317
+00:21:41,340 --> 00:21:44,810
+Then add an artificial variable to each row that has no easy start.
+
+318
+00:21:45,260 --> 00:21:49,010
+Give each artificial unit the huge cost M, and rewrite the cost row.
+
+319
+00:21:49,460 --> 00:21:53,820
+Pivot, comparing the M parts first, until the artificial variables are gone.
+
+320
+00:21:54,270 --> 00:21:57,370
+If one stays positive at the end, the order is impossible.
+
+321
+00:21:57,820 --> 00:22:00,430
+If all are zero, we read the cheapest real plan.
+
+322
+00:22:00,880 --> 00:22:05,630
+Try changing the order amounts in the application, and watch the artificial units disappear.
+
+323
+00:22:06,080 --> 00:22:09,970
+To practise this yourself, open the application with the link in the description.

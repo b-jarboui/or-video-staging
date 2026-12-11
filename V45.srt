@@ -1,0 +1,335 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:09,120
+This is part 3 of decision analysis. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:09,570 --> 00:00:14,080
+Look at the market stall, where we must book a small or large tent before the crowd arrives.
+
+4
+00:00:14,530 --> 00:00:18,460
+The small tent earns four coins on a quiet day and six on a busy day.
+
+5
+00:00:18,910 --> 00:00:23,250
+The large tent loses two coins on a quiet day and earns twelve on a busy day.
+
+6
+00:00:23,700 --> 00:00:27,730
+Out of a hundred past market days, forty were busy and sixty were quiet.
+
+7
+00:00:28,180 --> 00:00:32,390
+With those chances alone, booking the small tent gave us the higher average profit.
+
+8
+00:00:32,840 --> 00:00:33,540
+Now we start.
+
+9
+00:00:33,990 --> 00:00:39,850
+A bulletin arrives before booking and flags thirty of the forty busy days and ten of the sixty quiet days.
+
+10
+00:00:40,300 --> 00:00:44,820
+Let's draw a decision tree to show what we learn, what we choose, and what happens next.
+
+11
+00:00:45,270 --> 00:00:50,810
+Read from left to right, starting with flag or no flag, then tent size, then crowd size.
+
+12
+00:00:51,260 --> 00:00:56,530
+The tips show the four profits for each bulletin result, and next we'll check what seeing a flag tells us.
+
+13
+00:00:56,980 --> 00:01:01,380
+Look at the hundred day cards, with blue for busy days and gold for quiet days.
+
+14
+00:01:01,830 --> 00:01:05,590
+Let's pull out the cards with flags, because the bulletin has just shown us one.
+
+15
+00:01:06,040 --> 00:01:11,320
+We count thirty busy cards and ten quiet cards, so thirty plus ten gives forty flagged days.
+
+16
+00:01:11,770 --> 00:01:15,520
+Thirty of those forty days were busy, so we divide thirty by forty.
+
+17
+00:01:15,970 --> 00:01:20,130
+Divide both numbers by ten to get three quarters, or seventy-five percent.
+
+18
+00:01:20,580 --> 00:01:24,790
+So after seeing a flag, we expect a busy crowd about three times out of four.
+
+19
+00:01:25,240 --> 00:01:29,080
+Your turn. Among those forty flagged days, what fraction were quiet?
+
+20
+00:01:29,530 --> 00:01:36,530
+Your turn: divide the number of quiet flagged days by the total number of flagged days.
+
+21
+00:01:36,980 --> 00:01:41,840
+Let's check together. Ten divided by forty is one quarter, or twenty-five percent.
+
+22
+00:01:42,290 --> 00:01:46,370
+Those ten quiet days show why we can see a flag and still have a quiet crowd.
+
+23
+00:01:46,820 --> 00:01:51,040
+Remember to count busy days within the flagged group and divide by the size of that group.
+
+24
+00:01:51,490 --> 00:01:56,230
+We found the updated chance by counting cards, and next we'll find it using the flag rates.
+
+25
+00:01:56,680 --> 00:02:00,660
+Look at the two rows of days, because a flag can come from either kind of crowd.
+
+26
+00:02:01,110 --> 00:02:05,850
+If we start with chances instead of cards, let's work out how much each row adds to the flagged group.
+
+27
+00:02:06,300 --> 00:02:10,030
+The busy chance is forty out of a hundred, or zero point four.
+
+28
+00:02:10,479 --> 00:02:15,200
+The flag rate on busy days is thirty out of forty, or zero point seven five.
+
+29
+00:02:15,650 --> 00:02:21,830
+Multiply zero point four by zero point seven five to get zero point three for busy days with flags.
+
+30
+00:02:22,280 --> 00:02:27,970
+For quiet days, sixty out of a hundred is zero point six, and ten out of sixty is one sixth.
+
+31
+00:02:28,420 --> 00:02:33,740
+Multiply zero point six by one sixth to get zero point one for quiet days with flags.
+
+32
+00:02:34,190 --> 00:02:39,520
+Add zero point three and zero point one to get zero point four, the chance of any flag.
+
+33
+00:02:39,970 --> 00:02:46,890
+Divide the busy share, zero point three, by the whole flagged share, zero point four, to get three quarters.
+
+34
+00:02:47,340 --> 00:02:51,680
+This is Bayes’ rule, a way to update the chance of a busy day after seeing a flag.
+
+35
+00:02:52,130 --> 00:02:58,580
+Careful, the flag rate asks which busy days get flags, and the updated chance asks which flagged days are busy.
+
+36
+00:02:59,030 --> 00:03:04,000
+Both answers happen to be three quarters here, and it's the updated chance we use to compare tents.
+
+37
+00:03:04,450 --> 00:03:08,750
+Look at the flag branch of the tree, where we need to choose a tent before we see the crowd.
+
+38
+00:03:09,200 --> 00:03:14,380
+To find each tent's average profit, let's multiply each profit by its chance and add the results.
+
+39
+00:03:14,830 --> 00:03:19,860
+For the large tent, zero point seven five times twelve gives nine coins from busy days.
+
+40
+00:03:20,310 --> 00:03:25,110
+The quiet part is zero point two five times minus two, which gives minus half a coin.
+
+41
+00:03:25,560 --> 00:03:30,070
+Nine minus half gives eight and a half coins on average when we book large after a flag.
+
+42
+00:03:30,520 --> 00:03:36,620
+Your turn. Use the same chances to find the small tent's average, with six coins busy and four quiet.
+
+43
+00:03:37,070 --> 00:03:44,070
+Your turn: find the two weighted profits for the small tent, then add them.
+
+44
+00:03:44,520 --> 00:03:49,350
+Let's check together. Zero point seven five times six gives four and a half coins.
+
+45
+00:03:49,800 --> 00:03:52,490
+Zero point two five times four gives one coin.
+
+46
+00:03:52,940 --> 00:03:57,230
+Four and a half plus one gives five and a half coins on average for the small tent.
+
+47
+00:03:57,680 --> 00:04:02,510
+Eight and a half beats five and a half, so we book the large tent when we see a flag.
+
+48
+00:04:02,960 --> 00:04:07,510
+We choose the larger average at the booking square, and next we'll do the same when there's no flag.
+
+49
+00:04:07,960 --> 00:04:12,800
+Look at the no-flag branch, because we need a booking for days when the bulletin shows no flag.
+
+50
+00:04:13,250 --> 00:04:19,279
+Of forty busy days, thirty had flags, so forty minus thirty leaves ten busy days without flags.
+
+51
+00:04:19,730 --> 00:04:25,900
+Of sixty quiet days, ten had flags, so sixty minus ten leaves fifty quiet days without flags.
+
+52
+00:04:26,350 --> 00:04:32,560
+Ten plus fifty gives sixty days, so their busy and quiet chances are ten sixtieths and fifty sixtieths.
+
+53
+00:04:33,010 --> 00:04:38,640
+For small, ten busy days at six coins give sixty, and fifty quiet days at four give two hundred.
+
+54
+00:04:39,090 --> 00:04:44,900
+Sixty plus two hundred is two hundred sixty, and dividing by sixty gives thirteen thirds per day.
+
+55
+00:04:45,350 --> 00:04:51,000
+For large, ten times twelve gives one hundred twenty, and fifty times minus two gives minus one hundred.
+
+56
+00:04:51,450 --> 00:04:57,650
+That leaves twenty coins, and twenty divided by sixty is one third, so the small tent wins without a flag.
+
+57
+00:04:58,100 --> 00:05:02,650
+Now we fold the tree back, keeping large after a flag and small after no flag.
+
+58
+00:05:03,100 --> 00:05:09,150
+Flags occur on forty of a hundred days, so zero point four times eight point five gives three point four.
+
+59
+00:05:09,600 --> 00:05:16,150
+No flag occurs on sixty of a hundred days, so zero point six times thirteen thirds gives two point six.
+
+60
+00:05:16,600 --> 00:05:22,490
+Three point four plus two point six gives six coins per day before fees, which we'll use to price the bulletin.
+
+61
+00:05:22,940 --> 00:05:27,690
+Look at the folded tree, then watch the bulletin disappear so we can compare bookings without it.
+
+62
+00:05:28,140 --> 00:05:32,720
+With no bulletin, we must choose one tent using the original chances for all market days.
+
+63
+00:05:33,170 --> 00:05:38,090
+For small, zero point six times four gives two point four coins from quiet days.
+
+64
+00:05:38,540 --> 00:05:43,960
+Zero point four times six gives another two point four, so small averages four point eight coins.
+
+65
+00:05:44,410 --> 00:05:48,780
+For large, zero point six times minus two gives minus one point two coins.
+
+66
+00:05:49,230 --> 00:05:55,790
+Zero point four times twelve gives four point eight, and four point eight minus one point two gives three point six.
+
+67
+00:05:56,240 --> 00:06:01,860
+Four point eight beats three point six, so booking small every day is our best choice without the bulletin.
+
+68
+00:06:02,310 --> 00:06:07,850
+With the bulletin we get six coins before fees, so six minus four point eight gives one point two.
+
+69
+00:06:08,300 --> 00:06:13,420
+We call that gain the value of sample information, meaning the value of a signal that can be wrong.
+
+70
+00:06:13,870 --> 00:06:18,710
+At a fee of one point two coins per day, six minus one point two leaves four point eight.
+
+71
+00:06:19,160 --> 00:06:23,710
+So at that fee we break even, and a lower fee leaves us with a higher average profit.
+
+72
+00:06:24,160 --> 00:06:29,220
+One point two coins per day is our highest fee for this bulletin, and next we'll price a perfect one.
+
+73
+00:06:29,670 --> 00:06:35,010
+Look at the crowd branches moving ahead of the booking choice, so we can see what perfect information buys.
+
+74
+00:06:35,460 --> 00:06:41,460
+If we knew the crowd before booking, we'd take four coins with small on quiet days and twelve with large on busy days.
+
+75
+00:06:41,910 --> 00:06:47,850
+Zero point six times four gives two point four, and zero point four times twelve gives four point eight.
+
+76
+00:06:48,300 --> 00:06:53,830
+Adding gives seven point two, and seven point two minus four point eight gives a gain of two point four.
+
+77
+00:06:54,280 --> 00:07:00,660
+Even a perfect bulletin adds only two point four coins per day, so any bulletin is worth at most that much here.
+
+78
+00:07:01,110 --> 00:07:06,620
+Now look at a flower shop choosing a small or large delivery, with rain and dry weather equally likely.
+
+79
+00:07:07,070 --> 00:07:11,990
+Small earns two coins either way, and large earns zero in rain and six in dry weather.
+
+80
+00:07:12,440 --> 00:07:18,930
+Without a forecast, small averages two, and large averages zero plus six divided by two, which is three.
+
+81
+00:07:19,380 --> 00:07:26,680
+A perfect forecast lets us choose small in rain and large in dry weather, averaging two plus six divided by two, or four.
+
+82
+00:07:27,130 --> 00:07:32,980
+Four minus the best no-forecast average of three gives one coin per day for the flower shop's perfect forecast.
+
+83
+00:07:33,430 --> 00:07:40,890
+Remember to compare the best average with and without the signal. Try changing the bulletin's accuracy or fee and folding the tree back.
+
+84
+00:07:41,340 --> 00:07:45,230
+To practise this yourself, open the application with the link in the description.

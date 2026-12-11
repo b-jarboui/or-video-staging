@@ -1,0 +1,1203 @@
+1
+00:00:00,800 --> 00:00:04,280
+Today we learn when a price can change, and when to add a new product.
+
+2
+00:00:04,730 --> 00:00:12,330
+This is part 4 of duality and sensitivity analysis. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:12,780 --> 00:00:14,050
+Let us remember our case.
+
+4
+00:00:14,500 --> 00:00:17,700
+Look at this small bakery. It makes two types of trays.
+
+5
+00:00:18,150 --> 00:00:22,220
+The blue trays are standard trays. The orange trays are rich trays.
+
+6
+00:00:22,670 --> 00:00:27,850
+Each standard tray earns three coins, after costs. Each rich tray earns two coins.
+
+7
+00:00:28,300 --> 00:00:30,660
+The money one tray earns is called its margin.
+
+8
+00:00:31,110 --> 00:00:35,480
+Remember this word: margin. We will change margins many times today.
+
+9
+00:00:35,930 --> 00:00:39,830
+Now the limits. The bakery cannot make as many trays as it likes.
+
+10
+00:00:40,280 --> 00:00:43,390
+Standard dough is enough for at most four standard trays each day.
+
+11
+00:00:43,840 --> 00:00:46,660
+Rich dough is enough for at most three rich trays each day.
+
+12
+00:00:47,110 --> 00:00:51,090
+And the mixer can hold at most five trays in total, of both types.
+
+13
+00:00:51,540 --> 00:00:56,580
+So what does the baker decide? How many standard trays and how many rich trays to make each day.
+
+14
+00:00:57,030 --> 00:01:00,660
+Now look at the graph. Standard trays are counted across the bottom.
+
+15
+00:01:01,110 --> 00:01:02,890
+Rich trays are counted up the side.
+
+16
+00:01:03,340 --> 00:01:07,050
+We call the number of standard trays x, and the number of rich trays y.
+
+17
+00:01:07,500 --> 00:01:10,510
+See the three lines. There is one line for each limit.
+
+18
+00:01:10,960 --> 00:01:15,500
+The first line says x is at most four. The second says y is at most three.
+
+19
+00:01:15,940 --> 00:01:20,020
+The third one, the slanted line, says x plus y is at most five.
+
+20
+00:01:20,470 --> 00:01:25,490
+We also cannot make a negative number of trays. So x and y are at least zero.
+
+21
+00:01:25,940 --> 00:01:29,850
+Look at the blue area. It shows every plan that obeys all three limits.
+
+22
+00:01:30,300 --> 00:01:33,440
+The profit of a plan is three x plus two y coins.
+
+23
+00:01:33,890 --> 00:01:39,890
+Our goal is to make this profit as large as possible. We write: maximize three x plus two y.
+
+24
+00:01:40,340 --> 00:01:44,950
+Look at the gold point at four, one. Four standard trays and one rich tray.
+
+25
+00:01:45,400 --> 00:01:49,670
+Its profit: four times three equals twelve. One times two equals two.
+
+26
+00:01:50,120 --> 00:01:52,400
+Twelve plus two equals fourteen coins.
+
+27
+00:01:52,850 --> 00:01:57,010
+This is our best plan. No plan in the blue area earns more than fourteen.
+
+28
+00:01:57,460 --> 00:02:03,090
+Now look at the second point, at two, three. Two standard trays and three rich trays.
+
+29
+00:02:03,540 --> 00:02:07,400
+Two times three equals six. Three times two equals six.
+
+30
+00:02:07,850 --> 00:02:12,470
+Six plus six equals twelve coins. That is two coins less than the best plan.
+
+31
+00:02:12,920 --> 00:02:17,810
+So, remember: the best plan is four and one, and it earns fourteen coins.
+
+32
+00:02:18,260 --> 00:02:18,970
+Now we start.
+
+33
+00:02:19,420 --> 00:02:23,120
+Our first question: what happens to this best plan if a margin changes?
+
+34
+00:02:23,570 --> 00:02:27,330
+Why would a margin change? In real life, prices move all the time.
+
+35
+00:02:27,780 --> 00:02:30,920
+Flour gets more expensive, or a shop asks for a discount.
+
+36
+00:02:31,370 --> 00:02:34,950
+So let us imagine that the standard margin falls from three coins to two.
+
+37
+00:02:35,400 --> 00:02:38,730
+The rich margin stays at two coins. Nothing else changes.
+
+38
+00:02:39,180 --> 00:02:42,050
+Now look at the golden line through the point four, one.
+
+39
+00:02:42,500 --> 00:02:46,730
+It is called the profit line. It joins plans that earn the same total profit.
+
+40
+00:02:47,180 --> 00:02:50,760
+Before the change, every plan on this line earns fourteen coins.
+
+41
+00:02:51,210 --> 00:02:53,670
+Watch the line turn as the standard margin falls.
+
+42
+00:02:54,120 --> 00:02:58,460
+Now it lies along the slanted edge, where the mixer holds exactly five trays.
+
+43
+00:02:58,910 --> 00:03:03,750
+Why does it turn? A standard tray is now worth less, so the line becomes less steep.
+
+44
+00:03:04,200 --> 00:03:06,310
+Let us check our best plan with the new margins.
+
+45
+00:03:06,760 --> 00:03:09,930
+Four standard trays earn four times two, which is eight coins.
+
+46
+00:03:10,380 --> 00:03:13,450
+One rich tray earns one times two, which is two coins.
+
+47
+00:03:13,900 --> 00:03:15,810
+Eight plus two equals ten coins.
+
+48
+00:03:16,260 --> 00:03:17,910
+Now the other corner, two, three.
+
+49
+00:03:18,360 --> 00:03:21,540
+Two standard trays earn two times two, which is four coins.
+
+50
+00:03:21,990 --> 00:03:25,260
+Three rich trays earn three times two, which is six coins.
+
+51
+00:03:25,710 --> 00:03:28,060
+Four plus six also equals ten coins.
+
+52
+00:03:28,510 --> 00:03:31,900
+Ten and ten. The two corners now earn exactly the same.
+
+53
+00:03:32,350 --> 00:03:36,080
+What about a plan in the middle of the edge? Look at the point three, two.
+
+54
+00:03:36,530 --> 00:03:43,460
+Your turn. Plan three standard trays and two rich trays. Each tray earns two coins now. What is the profit?
+
+55
+00:03:43,910 --> 00:03:50,910
+Your turn: work out three times two, plus two times two.
+
+56
+00:03:51,360 --> 00:03:54,440
+Let us check together. Three times two equals six.
+
+57
+00:03:54,890 --> 00:03:58,430
+Two times two equals four. Six plus four equals ten.
+
+58
+00:03:58,880 --> 00:04:01,600
+Ten again. So the middle plan is just as good.
+
+59
+00:04:02,050 --> 00:04:04,440
+Every plan on this edge now earns ten coins.
+
+60
+00:04:04,890 --> 00:04:10,440
+Why? Each tray earns two coins, and every plan on the edge uses all five mixer spaces.
+
+61
+00:04:10,890 --> 00:04:13,780
+Five trays times two coins is always ten coins.
+
+62
+00:04:14,230 --> 00:04:17,079
+So several different production plans are equally good.
+
+63
+00:04:17,529 --> 00:04:21,240
+This is important. The best plan is not always one single point.
+
+64
+00:04:21,690 --> 00:04:25,540
+So, remember: when a margin changes, the profit line turns.
+
+65
+00:04:25,990 --> 00:04:29,880
+If it turns enough, it can lie on a whole edge, with many best plans.
+
+66
+00:04:30,330 --> 00:04:34,350
+Next, we ask how far the margin can move before the best plan changes.
+
+67
+00:04:34,800 --> 00:04:39,570
+Here is our question. How far can the standard margin change before our best plan changes?
+
+68
+00:04:40,020 --> 00:04:43,990
+The range of margins where the best plan stays the same is called the safe range.
+
+69
+00:04:44,440 --> 00:04:47,960
+In other words, inside the safe range, we keep the same plan.
+
+70
+00:04:48,410 --> 00:04:52,040
+Let us test it with numbers. Keep the rich margin fixed at two coins.
+
+71
+00:04:52,490 --> 00:04:56,280
+Look at the slider. It shows the standard margin, in coins per tray.
+
+72
+00:04:56,730 --> 00:04:59,810
+First we raise the standard margin from two coins to five.
+
+73
+00:05:00,260 --> 00:05:03,220
+Watch the profit line. It turns and becomes steeper.
+
+74
+00:05:03,670 --> 00:05:07,180
+Our original plan makes four standard trays and one rich tray.
+
+75
+00:05:07,630 --> 00:05:11,240
+Four times five equals twenty. One times two equals two.
+
+76
+00:05:11,690 --> 00:05:13,820
+Twenty plus two equals twenty-two coins.
+
+77
+00:05:14,270 --> 00:05:18,370
+Now let us check the other corner, with two standard trays and three rich trays.
+
+78
+00:05:18,820 --> 00:05:22,570
+Two times five equals ten. Three times two equals six.
+
+79
+00:05:23,020 --> 00:05:25,320
+Ten plus six equals sixteen coins.
+
+80
+00:05:25,770 --> 00:05:28,640
+Which is larger? Twenty-two is greater than sixteen.
+
+81
+00:05:29,090 --> 00:05:32,340
+So the gold point, four, one, is still the best plan.
+
+82
+00:05:32,790 --> 00:05:37,570
+This makes sense. Standard trays now earn more, so we want as many as possible.
+
+83
+00:05:38,020 --> 00:05:42,410
+Now let us go the other way. We lower the standard margin from two coins to one coin.
+
+84
+00:05:42,860 --> 00:05:46,860
+Nothing else changes. Watch the line turn the other way and become flatter.
+
+85
+00:05:47,310 --> 00:05:51,220
+Your turn. With a standard margin of one coin, what does each corner earn?
+
+86
+00:05:51,670 --> 00:05:58,670
+Your turn: compute the profit of four, one and of two, three.
+
+87
+00:05:59,120 --> 00:06:03,920
+Let us check together. Our original plan earns four times one plus one times two.
+
+88
+00:06:04,370 --> 00:06:06,120
+Four plus two equals six coins.
+
+89
+00:06:06,570 --> 00:06:09,850
+The other corner earns two times one plus three times two.
+
+90
+00:06:10,300 --> 00:06:12,230
+Two plus six equals eight coins.
+
+91
+00:06:12,680 --> 00:06:17,010
+Which is larger? Eight is greater than six. So the best plan changes.
+
+92
+00:06:17,460 --> 00:06:21,950
+Now we should make fewer standard trays and more rich trays: two and three.
+
+93
+00:06:22,400 --> 00:06:27,220
+So the turning point lies somewhere between one coin and five coins. Where exactly?
+
+94
+00:06:27,670 --> 00:06:31,520
+This is the important part of this step. Let us find the turning point together.
+
+95
+00:06:31,970 --> 00:06:36,270
+When the standard margin is two or more, every tray earns at least two coins.
+
+96
+00:06:36,720 --> 00:06:38,940
+So we want to fill all five mixer spaces.
+
+97
+00:06:39,390 --> 00:06:44,710
+When standard trays earn more than rich trays, we also want as many standard trays as possible.
+
+98
+00:06:45,160 --> 00:06:49,420
+The standard dough allows four. That leaves one mixer space for a rich tray.
+
+99
+00:06:49,870 --> 00:06:54,040
+So four and one stays best whenever the standard margin is two coins or more.
+
+100
+00:06:54,490 --> 00:06:57,990
+At exactly two coins, we saw that the whole edge is equally good.
+
+101
+00:06:58,440 --> 00:07:03,400
+Below two coins, rich trays earn more, and the best plan moves to two and three.
+
+102
+00:07:03,850 --> 00:07:08,340
+Look at the number line. The green part, from two upwards, is the safe range.
+
+103
+00:07:08,790 --> 00:07:13,490
+Let us say the rule again in other words. From two coins up, we keep four and one.
+
+104
+00:07:13,940 --> 00:07:16,340
+Below two coins, we must change the plan.
+
+105
+00:07:16,790 --> 00:07:21,140
+Before we go on, ask yourself: is a standard margin of four coins safe?
+
+106
+00:07:21,590 --> 00:07:26,400
+Yes. Four is more than two, so we keep four standard trays and one rich tray.
+
+107
+00:07:26,850 --> 00:07:31,150
+So, remember: the safe range for the standard margin is two coins or more.
+
+108
+00:07:31,600 --> 00:07:35,190
+Now we leave prices and ask a second question, about a new product.
+
+109
+00:07:35,640 --> 00:07:38,960
+We have answered our first question: when can a margin change safely?
+
+110
+00:07:39,410 --> 00:07:42,360
+Now we ask a second question: should we add a new product?
+
+111
+00:07:42,810 --> 00:07:45,810
+Imagine a new kind of dough that could become a third tray type.
+
+112
+00:07:46,260 --> 00:07:48,820
+It is the same bakery, with the same three limits.
+
+113
+00:07:49,270 --> 00:07:54,650
+Standard dough allows four units, rich dough allows three units, and the mixer holds five trays.
+
+114
+00:07:55,100 --> 00:08:00,510
+Each standard tray uses one unit of standard dough. Each rich tray uses one unit of rich dough.
+
+115
+00:08:00,960 --> 00:08:05,300
+So what does the baker decide now? How many new trays to make each day, maybe none.
+
+116
+00:08:05,750 --> 00:08:09,500
+Look at the green tray. Each new tray uses one unit of standard dough.
+
+117
+00:08:09,950 --> 00:08:13,320
+It also uses one unit of rich dough, and one mixer space.
+
+118
+00:08:13,770 --> 00:08:16,800
+So the new tray takes resources away from our other trays.
+
+119
+00:08:17,250 --> 00:08:19,900
+Let us add the new tray to our model, step by step.
+
+120
+00:08:20,350 --> 00:08:22,430
+We call the number of new trays per day z.
+
+121
+00:08:22,880 --> 00:08:26,880
+The standard dough is now shared. So x plus z is at most four.
+
+122
+00:08:27,330 --> 00:08:31,060
+The rich dough is shared too. So y plus z is at most three.
+
+123
+00:08:31,510 --> 00:08:36,270
+The mixer holds all three types. So x plus y plus z is at most five.
+
+124
+00:08:36,720 --> 00:08:41,140
+And we cannot make a negative number of new trays. So z is at least zero.
+
+125
+00:08:41,590 --> 00:08:46,450
+What will one new tray earn? We do not fix that yet. We will look at its margin in the next step.
+
+126
+00:08:46,900 --> 00:08:50,860
+Before we add it, we must know how much each resource is worth to our bakery.
+
+127
+00:08:51,310 --> 00:08:55,080
+The value of one extra unit of a resource is called its shadow price.
+
+128
+00:08:55,530 --> 00:09:00,070
+In other words, a shadow price tells us how much the best profit grows with one more unit.
+
+129
+00:09:00,520 --> 00:09:03,720
+Let us find the three shadow prices, one resource at a time.
+
+130
+00:09:04,170 --> 00:09:09,360
+We start again from our original margins: three coins for standard trays, two for rich trays.
+
+131
+00:09:09,810 --> 00:09:14,290
+Our best plan makes four standard trays and one rich tray, earning fourteen coins.
+
+132
+00:09:14,740 --> 00:09:19,210
+First, look at the blue container of standard dough. Today we use all four units.
+
+133
+00:09:19,660 --> 00:09:23,610
+Imagine receiving one extra unit of standard dough. Now we have five.
+
+134
+00:09:24,060 --> 00:09:27,180
+Now we can replace our rich tray with a fifth standard tray.
+
+135
+00:09:27,630 --> 00:09:31,610
+The mixer still holds five trays: five standard and zero rich.
+
+136
+00:09:32,060 --> 00:09:34,210
+Five times three equals fifteen coins.
+
+137
+00:09:34,660 --> 00:09:36,550
+Fifteen minus fourteen equals one.
+
+138
+00:09:37,000 --> 00:09:41,450
+So one extra unit of standard dough is worth one coin. Its shadow price is one.
+
+139
+00:09:41,900 --> 00:09:44,080
+Now look at the orange container of rich dough.
+
+140
+00:09:44,530 --> 00:09:47,290
+Our plan uses only one of the three available units.
+
+141
+00:09:47,740 --> 00:09:49,950
+Three minus one equals two unused units.
+
+142
+00:09:50,400 --> 00:09:52,650
+We already have rich dough that nobody uses.
+
+143
+00:09:53,100 --> 00:09:56,360
+So one more unit of rich dough cannot improve our best profit.
+
+144
+00:09:56,810 --> 00:09:58,280
+Its shadow price is zero.
+
+145
+00:09:58,730 --> 00:10:03,880
+This is a good rule to remember. A resource with leftover units has a shadow price of zero.
+
+146
+00:10:04,330 --> 00:10:08,610
+Now look at the purple mixer. It is completely full, with five trays.
+
+147
+00:10:09,060 --> 00:10:13,440
+Imagine receiving one extra mixer space. Now the mixer holds six trays.
+
+148
+00:10:13,890 --> 00:10:17,440
+We cannot add a standard tray, because all the standard dough is used.
+
+149
+00:10:17,890 --> 00:10:22,160
+But we can add a rich tray. We make four standard trays and two rich trays.
+
+150
+00:10:22,610 --> 00:10:29,230
+Your turn. Plan four standard trays and two rich trays, with margins three and two. What is the profit?
+
+151
+00:10:29,680 --> 00:10:36,680
+Your turn: compute four times three plus two times two.
+
+152
+00:10:37,130 --> 00:10:41,890
+Let us check together. Four times three equals twelve. Two times two equals four.
+
+153
+00:10:42,340 --> 00:10:44,640
+Twelve plus four equals sixteen coins.
+
+154
+00:10:45,090 --> 00:10:47,250
+Sixteen minus fourteen equals two.
+
+155
+00:10:47,700 --> 00:10:52,020
+So one extra mixer space is worth two coins. Its shadow price is two.
+
+156
+00:10:52,470 --> 00:10:56,450
+Look at the three price tags: one, zero and two coins.
+
+157
+00:10:56,900 --> 00:11:00,420
+Now back to the new tray. It uses one unit of each resource.
+
+158
+00:11:00,870 --> 00:11:03,990
+So it costs us the value of those units. Let us add them.
+
+159
+00:11:04,440 --> 00:11:07,030
+One plus zero plus two equals three coins.
+
+160
+00:11:07,480 --> 00:11:09,780
+We call this the resource charge of the new tray.
+
+161
+00:11:10,230 --> 00:11:14,520
+In other words, the resource charge is what its resources are worth in our bakery.
+
+162
+00:11:14,970 --> 00:11:21,410
+So, remember: the shadow prices are one, zero and two. The resource charge is three coins.
+
+163
+00:11:21,860 --> 00:11:25,200
+Next, we compare this charge with the money the new tray would earn.
+
+164
+00:11:25,650 --> 00:11:28,030
+Suppose the new dough earns four coins per tray.
+
+165
+00:11:28,480 --> 00:11:32,640
+So the goal becomes: maximize three x plus two y plus four z.
+
+166
+00:11:33,090 --> 00:11:35,360
+The three limits stay exactly as we wrote them.
+
+167
+00:11:35,810 --> 00:11:40,160
+Four coins! That sounds better than our other products, which earn three and two.
+
+168
+00:11:40,610 --> 00:11:44,730
+So should we make it? Careful: this is where many people make a mistake.
+
+169
+00:11:45,180 --> 00:11:48,130
+The new tray uses resources that our other trays could use.
+
+170
+00:11:48,580 --> 00:11:51,770
+So we must compare its margin with the value of those resources.
+
+171
+00:11:52,220 --> 00:11:56,160
+Look at the balance. On one side, the margin: four coins.
+
+172
+00:11:56,610 --> 00:11:59,760
+On the other side, the resource charge: three coins.
+
+173
+00:12:00,210 --> 00:12:01,710
+Four minus three equals one.
+
+174
+00:12:02,160 --> 00:12:06,640
+So the new tray offers one extra coin of profit, after paying for its resources.
+
+175
+00:12:07,090 --> 00:12:09,170
+This difference is called the reduced cost.
+
+176
+00:12:09,620 --> 00:12:12,720
+Reduced cost equals the margin minus the resource charge.
+
+177
+00:12:13,170 --> 00:12:18,420
+In this video, a positive reduced cost means an unused product can improve our current profit.
+
+178
+00:12:18,870 --> 00:12:21,350
+Is this true? Let us check it with real trays.
+
+179
+00:12:21,800 --> 00:12:27,200
+Look at the five mixer spaces. Four blue trays and one orange tray earn fourteen coins.
+
+180
+00:12:27,650 --> 00:12:30,270
+Now swap one standard tray for one new green tray.
+
+181
+00:12:30,720 --> 00:12:34,550
+Now we make three standard trays, one rich tray and one new tray.
+
+182
+00:12:35,000 --> 00:12:38,540
+First, do the limits still hold? Let us check each resource.
+
+183
+00:12:38,990 --> 00:12:44,490
+Standard dough: three standard trays plus one new tray. Three plus one equals four units.
+
+184
+00:12:44,940 --> 00:12:47,330
+Four is the limit, so standard dough is fine.
+
+185
+00:12:47,780 --> 00:12:52,700
+Rich dough: one rich tray plus one new tray. One plus one equals two units.
+
+186
+00:12:53,150 --> 00:12:55,990
+Two is below three, so rich dough is fine too.
+
+187
+00:12:56,440 --> 00:13:01,970
+Mixer: three plus one plus one equals five trays. That is exactly the mixer limit.
+
+188
+00:13:02,420 --> 00:13:04,460
+So the new plan obeys all three limits.
+
+189
+00:13:04,910 --> 00:13:06,680
+Now let us calculate the new profit.
+
+190
+00:13:07,130 --> 00:13:11,040
+Three standard trays earn three times three, which equals nine coins.
+
+191
+00:13:11,490 --> 00:13:13,250
+One rich tray earns two coins.
+
+192
+00:13:13,700 --> 00:13:15,560
+One new tray earns four coins.
+
+193
+00:13:16,010 --> 00:13:18,850
+Nine plus two plus four equals fifteen coins.
+
+194
+00:13:19,300 --> 00:13:24,000
+Our original profit was fourteen. Fifteen minus fourteen equals one extra coin.
+
+195
+00:13:24,450 --> 00:13:28,100
+That matches the reduced cost of plus one. The prediction was right.
+
+196
+00:13:28,550 --> 00:13:32,300
+Careful: fifteen is better, but it is not yet the new best plan.
+
+197
+00:13:32,750 --> 00:13:36,630
+To find the new best plan, we would solve the problem again with three products.
+
+198
+00:13:37,080 --> 00:13:40,280
+The reduced cost only tells us that adding the product helps.
+
+199
+00:13:40,730 --> 00:13:44,700
+Now a different case. Suppose the new tray earns only three coins.
+
+200
+00:13:45,150 --> 00:13:48,850
+Three minus three equals zero. The reduced cost is zero.
+
+201
+00:13:49,300 --> 00:13:53,400
+The same swap gives nine plus two plus three, which is fourteen coins.
+
+202
+00:13:53,850 --> 00:13:58,080
+Fourteen, the same as before. So this change gives no extra profit.
+
+203
+00:13:58,530 --> 00:14:03,290
+And at a margin of two coins? The reduced cost is two minus three, or minus one.
+
+204
+00:14:03,740 --> 00:14:07,710
+The same swap gives nine plus two plus two, which is thirteen coins.
+
+205
+00:14:08,160 --> 00:14:09,920
+That is one coin less than fourteen.
+
+206
+00:14:10,370 --> 00:14:15,240
+A negative reduced cost means this product cannot improve the current best profit at that margin.
+
+207
+00:14:15,690 --> 00:14:20,680
+Let us say the rule twice. A positive reduced cost means: consider adding the product.
+
+208
+00:14:21,130 --> 00:14:24,920
+In other words, the product must earn more than its resources are worth.
+
+209
+00:14:25,370 --> 00:14:29,430
+So, remember: reduced cost equals margin minus resource charge.
+
+210
+00:14:29,880 --> 00:14:34,620
+Plus one gives one more coin. Zero gives nothing. Minus one loses a coin.
+
+211
+00:14:35,070 --> 00:14:39,650
+Next, we see where a computer shows these numbers for us: the sensitivity report.
+
+212
+00:14:40,100 --> 00:14:44,760
+Real problems have hundreds of products. Nobody turns profit lines by hand.
+
+213
+00:14:45,210 --> 00:14:48,450
+So the computer gives us a table, called a sensitivity report.
+
+214
+00:14:48,900 --> 00:14:53,000
+It shows how far numbers can change before the current best plan needs to change.
+
+215
+00:14:53,450 --> 00:14:55,350
+Let us read one row of it, for our bakery.
+
+216
+00:14:55,800 --> 00:15:00,300
+Look at the first value: the standard-tray margin. It is three coins per tray.
+
+217
+00:15:00,750 --> 00:15:05,890
+The next column is the allowable decrease. It tells how far this margin can fall safely.
+
+218
+00:15:06,340 --> 00:15:08,450
+We found that the turning point is two coins.
+
+219
+00:15:08,900 --> 00:15:13,060
+So the margin can fall from three down to two. Three minus two equals one.
+
+220
+00:15:13,510 --> 00:15:15,570
+So the allowable decrease is one coin.
+
+221
+00:15:16,020 --> 00:15:21,080
+The next column is the allowable increase. It tells how far the margin can rise safely.
+
+222
+00:15:21,530 --> 00:15:23,040
+Here, there is no upper limit.
+
+223
+00:15:23,490 --> 00:15:27,300
+Why? Because when standard trays earn more, we want even more of them.
+
+224
+00:15:27,750 --> 00:15:32,180
+But standard dough stops us at four. So four and one remains the best plan.
+
+225
+00:15:32,630 --> 00:15:35,550
+Now see how the report and the safe range say the same thing.
+
+226
+00:15:36,000 --> 00:15:40,240
+Three minus the decrease of one gives two at the bottom. There is no limit at the top.
+
+227
+00:15:40,690 --> 00:15:44,870
+So the safe range is two coins or more, exactly what the slider showed.
+
+228
+00:15:45,320 --> 00:15:50,770
+Before we go on, ask yourself: if the margin falls by half a coin, is the plan safe?
+
+229
+00:15:51,220 --> 00:15:54,870
+Yes. Half a coin is less than the allowable decrease of one coin.
+
+230
+00:15:55,320 --> 00:15:58,530
+The margin becomes two and a half, which is still above two.
+
+231
+00:15:58,980 --> 00:16:03,980
+So, remember: the allowable decrease and the allowable increase give the safe range.
+
+232
+00:16:04,430 --> 00:16:08,480
+Now let us use all these ideas in a second, new place: a print shop.
+
+233
+00:16:08,930 --> 00:16:12,370
+Imagine a small print shop. It makes posters and cards.
+
+234
+00:16:12,820 --> 00:16:17,050
+Each day, the owner must decide how many posters and how many cards to print.
+
+235
+00:16:17,500 --> 00:16:21,330
+Each poster earns five coins. Each card earns three coins.
+
+236
+00:16:21,780 --> 00:16:25,100
+Now the limits. There are three of them, just like in the bakery.
+
+237
+00:16:25,550 --> 00:16:28,940
+Poster resources are the special paper and ink for posters.
+
+238
+00:16:29,390 --> 00:16:31,910
+Poster resources allow at most two posters.
+
+239
+00:16:32,360 --> 00:16:35,960
+In the same way, card resources are the paper and ink for cards.
+
+240
+00:16:36,410 --> 00:16:38,610
+Card resources allow at most two cards.
+
+241
+00:16:39,060 --> 00:16:42,050
+The printing machine handles at most three orders in total.
+
+242
+00:16:42,500 --> 00:16:45,850
+Each order uses one matching resource and one machine space.
+
+243
+00:16:46,300 --> 00:16:48,690
+Now let us build its model, step by step.
+
+244
+00:16:49,140 --> 00:16:52,990
+Let x be the number of posters per day, and y the number of cards per day.
+
+245
+00:16:53,440 --> 00:16:56,660
+The goal: maximize five x plus three y coins.
+
+246
+00:16:57,110 --> 00:17:01,630
+The poster limit says x is at most two. The card limit says y is at most two.
+
+247
+00:17:02,080 --> 00:17:04,890
+The machine limit says x plus y is at most three.
+
+248
+00:17:05,339 --> 00:17:09,550
+And we cannot print a negative amount. So x and y are at least zero.
+
+249
+00:17:10,000 --> 00:17:14,490
+Look at the small graph. The blue area holds every plan that obeys these limits.
+
+250
+00:17:14,940 --> 00:17:18,440
+Let us find the best plan. We check the corners of the blue area.
+
+251
+00:17:18,890 --> 00:17:23,210
+One poster and two cards earn five plus six, which is eleven coins.
+
+252
+00:17:23,660 --> 00:17:27,700
+Two posters and no cards earn two times five, which is ten coins.
+
+253
+00:17:28,150 --> 00:17:30,680
+Its best plan is two posters and one card.
+
+254
+00:17:31,130 --> 00:17:34,580
+The current profit is two times five plus one times three.
+
+255
+00:17:35,030 --> 00:17:37,390
+Ten plus three equals thirteen coins.
+
+256
+00:17:37,840 --> 00:17:42,170
+Thirteen is the largest. So two posters and one card is the best plan.
+
+257
+00:17:42,620 --> 00:17:46,100
+Now let us find the shadow prices, in the same way as in the bakery.
+
+258
+00:17:46,550 --> 00:17:49,290
+First, imagine one extra poster-resource unit.
+
+259
+00:17:49,740 --> 00:17:54,120
+We can replace the card with a third poster. The machine still has three orders.
+
+260
+00:17:54,570 --> 00:17:56,740
+Three times five equals fifteen coins.
+
+261
+00:17:57,190 --> 00:18:01,750
+Fifteen minus thirteen equals two. So this resource is worth two coins.
+
+262
+00:18:02,200 --> 00:18:06,430
+Next, one extra machine space lets us make two posters and two cards.
+
+263
+00:18:06,880 --> 00:18:10,260
+Two times five is ten. Two times three is six.
+
+264
+00:18:10,710 --> 00:18:14,210
+Ten plus six equals sixteen coins, an increase of three.
+
+265
+00:18:14,660 --> 00:18:17,090
+So one machine space is worth three coins.
+
+266
+00:18:17,540 --> 00:18:21,440
+And card resources? One card-resource unit is already unused.
+
+267
+00:18:21,890 --> 00:18:25,770
+So an extra card resource adds nothing. Its shadow price is zero.
+
+268
+00:18:26,220 --> 00:18:29,450
+The three shadow prices are two, zero and three.
+
+269
+00:18:29,900 --> 00:18:31,780
+Now a new case in the same print shop.
+
+270
+00:18:32,230 --> 00:18:34,820
+A customer asks for a new product: calendars.
+
+271
+00:18:35,270 --> 00:18:39,970
+One calendar uses one unit of poster resources and one unit of card resources.
+
+272
+00:18:40,420 --> 00:18:44,880
+Each calendar is one new order. It takes one machine space, like any other order.
+
+273
+00:18:45,330 --> 00:18:48,900
+The owner must decide: should we print calendars, and how many?
+
+274
+00:18:49,350 --> 00:18:54,130
+The limits stay the same: two poster units, two card units and three machine orders.
+
+275
+00:18:54,580 --> 00:18:58,220
+Let us add it to the model. We call the number of calendars per day z.
+
+276
+00:18:58,670 --> 00:19:01,300
+Poster resources: x plus z is at most two.
+
+277
+00:19:01,750 --> 00:19:04,590
+Card resources: y plus z is at most two.
+
+278
+00:19:05,040 --> 00:19:09,620
+The machine: x plus y plus z is at most three. And z is at least zero.
+
+279
+00:19:10,070 --> 00:19:14,790
+The margin of a calendar is still open. We first ask what its resources are worth.
+
+280
+00:19:15,240 --> 00:19:18,990
+Now a new order arrives. It uses one unit of each resource.
+
+281
+00:19:19,440 --> 00:19:23,920
+Its resource charge is two plus zero plus three, which equals five coins.
+
+282
+00:19:24,370 --> 00:19:26,490
+Suppose the new order earns six coins.
+
+283
+00:19:26,940 --> 00:19:31,340
+So the goal becomes: maximize five x plus three y plus six z.
+
+284
+00:19:31,790 --> 00:19:35,630
+Six minus five equals one. So its reduced cost is plus one.
+
+285
+00:19:36,080 --> 00:19:39,850
+Positive, so the new order should improve the profit. Let us test it.
+
+286
+00:19:40,300 --> 00:19:46,430
+Swap one poster for one new order. The new plan: one poster, one card, one new order.
+
+287
+00:19:46,880 --> 00:19:53,320
+Poster resources: one plus one is two. Card resources: one plus one is two. Both fit.
+
+288
+00:19:53,770 --> 00:19:57,870
+The machine: one plus one plus one equals three. It fits too.
+
+289
+00:19:58,320 --> 00:20:04,940
+Your turn. One poster at five coins, one card at three, one new order at six. What is the profit?
+
+290
+00:20:05,390 --> 00:20:12,390
+Your turn: add the three margins, then compare with thirteen.
+
+291
+00:20:12,840 --> 00:20:17,290
+Let us check together. Five plus three plus six equals fourteen coins.
+
+292
+00:20:17,740 --> 00:20:22,390
+Fourteen minus thirteen equals one extra coin, just as the reduced cost predicted.
+
+293
+00:20:22,840 --> 00:20:25,180
+So the same method works in the print shop, too.
+
+294
+00:20:25,630 --> 00:20:31,320
+Careful: a common mistake is changing several numbers together while trusting the old sensitivity report.
+
+295
+00:20:31,770 --> 00:20:34,610
+The usual safe ranges describe one change at a time.
+
+296
+00:20:35,060 --> 00:20:38,050
+If several things change together, solve the problem again.
+
+297
+00:20:38,500 --> 00:20:40,880
+Let us remember the two questions we have answered today.
+
+298
+00:20:41,330 --> 00:20:45,630
+First: a margin can change safely while it stays inside its safe range.
+
+299
+00:20:46,080 --> 00:20:50,300
+Second: for an unused product, compare its margin with its resource charge.
+
+300
+00:20:50,750 --> 00:20:54,610
+A positive reduced cost shows that adding the product can improve profit.
+
+301
+00:20:55,060 --> 00:20:58,950
+To practise this yourself, open the application with the link in the description.

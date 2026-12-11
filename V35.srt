@@ -1,0 +1,655 @@
+1
+00:00:00,800 --> 00:00:04,340
+Look at this new science lab. Today we will help it open earlier.
+
+2
+00:00:04,790 --> 00:00:11,170
+This is part 4 of project scheduling. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:11,620 --> 00:00:12,900
+Let us remember our case.
+
+4
+00:00:13,350 --> 00:00:17,490
+A team is building a new science lab. The work is split into four jobs.
+
+5
+00:00:17,940 --> 00:00:23,500
+Look at the first box, layout. The team marks where everything goes. Layout takes two days.
+
+6
+00:00:23,950 --> 00:00:27,850
+After layout, two crews work at the same time, side by side.
+
+7
+00:00:28,300 --> 00:00:33,750
+Look at the blue box. The wiring crew puts in the electric cables. Wiring takes four days.
+
+8
+00:00:34,200 --> 00:00:39,620
+Now look at the green box. The bench crew builds the work tables. Benches take three days.
+
+9
+00:00:40,070 --> 00:00:45,260
+When both crews finish, one last job starts. It is inspection, and it takes one day.
+
+10
+00:00:45,710 --> 00:00:50,510
+So the picture shows two roads from the start to the opening. Each road is called a path.
+
+11
+00:00:50,960 --> 00:00:54,970
+Let us add the days on the blue wiring path. Two plus four is six.
+
+12
+00:00:55,420 --> 00:00:59,260
+Six plus one is seven. So the wiring path ends on day seven.
+
+13
+00:00:59,710 --> 00:01:03,810
+In the same way, the green bench path. Two plus three is five.
+
+14
+00:01:04,260 --> 00:01:08,170
+Five plus one is six. So the bench path ends on day six.
+
+15
+00:01:08,620 --> 00:01:11,100
+Now a question. On which day can the lab open?
+
+16
+00:01:11,550 --> 00:01:15,550
+Inspection must wait for both crews. So we must wait for the longer path.
+
+17
+00:01:16,000 --> 00:01:19,270
+The lab opens on day seven, at the end of the wiring path.
+
+18
+00:01:19,720 --> 00:01:23,050
+The longest path has a name. We call it the critical path.
+
+19
+00:01:23,500 --> 00:01:27,580
+Critical means: if any job on this path is late, the opening is late.
+
+20
+00:01:28,030 --> 00:01:31,950
+Here, the critical path is layout, then wiring, then inspection.
+
+21
+00:01:32,400 --> 00:01:35,200
+The bench path is shorter. It has one free day.
+
+22
+00:01:35,650 --> 00:01:39,620
+The bench crew can be one day late, and the lab still opens on day seven.
+
+23
+00:01:40,070 --> 00:01:45,370
+So, this is where we stopped: the lab opens on day seven, and the wiring path is critical.
+
+24
+00:01:45,820 --> 00:01:46,530
+Now we start.
+
+25
+00:01:46,980 --> 00:01:51,230
+The owner calls. She wants the lab to open earlier, and she will pay for it.
+
+26
+00:01:51,680 --> 00:01:55,360
+Each day the lab stays closed, the school loses money from classes.
+
+27
+00:01:55,810 --> 00:01:59,470
+So how do we buy earlier days in a smart way? That is our question today.
+
+28
+00:01:59,920 --> 00:02:03,610
+Why would a job ever take fewer days? Because we can pay for extra help.
+
+29
+00:02:04,060 --> 00:02:06,870
+A crew can work longer hours, or bring more workers.
+
+30
+00:02:07,320 --> 00:02:10,830
+Then the job ends sooner. But the extra help costs extra money.
+
+31
+00:02:11,280 --> 00:02:14,690
+Each crew sends us an offer like this. We call it a rush quote.
+
+32
+00:02:15,140 --> 00:02:19,030
+Look at the small tag on the blue wiring box. That is its rush quote.
+
+33
+00:02:19,480 --> 00:02:23,940
+The wiring crew says: pay us twelve coins more, and we finish two days sooner.
+
+34
+00:02:24,390 --> 00:02:27,040
+So wiring can go from four days down to two days.
+
+35
+00:02:27,490 --> 00:02:31,020
+Shortening a job by paying more has a name. We call it crashing.
+
+36
+00:02:31,470 --> 00:02:35,490
+Crashing a job means: we pay extra money so that job takes fewer days.
+
+37
+00:02:35,940 --> 00:02:39,800
+Remember this word: crashing. We will use it for the rest of the lesson.
+
+38
+00:02:40,250 --> 00:02:45,480
+Builders, film crews and software teams do this every week, when a deadline comes close.
+
+39
+00:02:45,930 --> 00:02:48,240
+Now look at the tag on the gold layout box.
+
+40
+00:02:48,690 --> 00:02:53,460
+Layout can be crashed by one day, from two days down to one. It costs nine coins.
+
+41
+00:02:53,910 --> 00:02:56,490
+Next, look at the tag on the green bench box.
+
+42
+00:02:56,940 --> 00:03:02,240
+Benches can also be crashed by one day, from three days down to two. It costs four coins.
+
+43
+00:03:02,690 --> 00:03:05,990
+And look at the purple inspection box. It has no tag.
+
+44
+00:03:06,440 --> 00:03:10,590
+Inspection cannot be crashed. The inspector always needs one full day.
+
+45
+00:03:11,040 --> 00:03:14,480
+So we have three offers: wiring, layout and benches.
+
+46
+00:03:14,930 --> 00:03:18,610
+Before we go on, ask yourself: which offer looks cheapest?
+
+47
+00:03:19,060 --> 00:03:23,770
+The benches, at only four coins. But careful: cheap is not always useful.
+
+48
+00:03:24,220 --> 00:03:28,130
+So, remember: crashing means paying extra to make one job shorter.
+
+49
+00:03:28,580 --> 00:03:32,740
+Next, we put all the offers on the same scale, so we can compare them fairly.
+
+50
+00:03:33,190 --> 00:03:36,990
+Look at the wiring offer again. Twelve coins, for two days saved.
+
+51
+00:03:37,440 --> 00:03:41,530
+Why is this hard to compare? Because the layout offer saves only one day.
+
+52
+00:03:41,980 --> 00:03:46,990
+Twelve coins and nine coins buy different amounts of time. So we cannot compare them directly.
+
+53
+00:03:47,440 --> 00:03:51,160
+So we ask one simple question for every offer: what does one day cost?
+
+54
+00:03:51,610 --> 00:03:55,830
+This is the cost per day saved. We divide the extra cost by the days saved.
+
+55
+00:03:56,280 --> 00:04:00,010
+Let us start with wiring. Twelve coins, divided by two days.
+
+56
+00:04:00,460 --> 00:04:04,830
+Twelve divided by two is six. So one wiring day costs six coins.
+
+57
+00:04:05,280 --> 00:04:10,260
+Your turn. Layout costs nine coins for one day saved. What is its cost per day?
+
+58
+00:04:10,710 --> 00:04:17,709
+Your turn: divide the extra cost by the number of days saved.
+
+59
+00:04:18,160 --> 00:04:24,240
+Let us check together. Nine coins divided by one day is nine. So one layout day costs nine coins.
+
+60
+00:04:24,690 --> 00:04:29,630
+In the same way, benches. Four coins divided by one day is four coins per day.
+
+61
+00:04:30,080 --> 00:04:35,140
+Now look at the three price tags: six for wiring, nine for layout, four for benches.
+
+62
+00:04:35,590 --> 00:04:40,930
+Which job should we crash first? Many students say benches, because four is the smallest number.
+
+63
+00:04:41,380 --> 00:04:44,630
+Careful: this is the common mistake. Let us see why.
+
+64
+00:04:45,080 --> 00:04:48,150
+Look at the green bench path. It ends on day six.
+
+65
+00:04:48,600 --> 00:04:54,290
+If we crash benches, the bench path ends on day five. But the wiring path still ends on day seven.
+
+66
+00:04:54,740 --> 00:04:59,020
+So the lab still opens on day seven. We paid four coins and gained nothing.
+
+67
+00:04:59,470 --> 00:05:01,360
+This is the important rule of this lesson.
+
+68
+00:05:01,810 --> 00:05:05,700
+We crash only jobs on the critical path, and we choose the cheapest day there.
+
+69
+00:05:06,150 --> 00:05:10,290
+In other words: shorten only the longest road, and buy its cheapest day.
+
+70
+00:05:10,740 --> 00:05:16,320
+On the critical path we have layout at nine and wiring at six. Inspection cannot be crashed.
+
+71
+00:05:16,770 --> 00:05:21,340
+Which is cheaper? Six is less than nine. So wiring is our first choice.
+
+72
+00:05:21,790 --> 00:05:26,790
+So, remember: compare offers by the price of one day, and look only at the critical path.
+
+73
+00:05:27,240 --> 00:05:29,030
+Next, we buy our first day.
+
+74
+00:05:29,480 --> 00:05:31,750
+Let us buy one wiring day, for six coins.
+
+75
+00:05:32,200 --> 00:05:37,280
+Why only one day, if wiring offers two? Because each purchase can change the critical path.
+
+76
+00:05:37,730 --> 00:05:41,900
+So we buy one day. Then we stop, and we recalculate both paths.
+
+77
+00:05:42,350 --> 00:05:46,090
+Look at the blue box. Wiring now takes three days, not four.
+
+78
+00:05:46,540 --> 00:05:52,090
+Your turn. What is the new length of the wiring path? Layout, wiring, then inspection.
+
+79
+00:05:52,540 --> 00:05:59,540
+Your turn: add the days of the three jobs on the wiring path.
+
+80
+00:05:59,990 --> 00:06:05,540
+Let us check together. Layout is two, wiring is now three. Two plus three is five.
+
+81
+00:06:05,990 --> 00:06:11,210
+Then inspection: five plus one is six. So the wiring path now ends on day six.
+
+82
+00:06:11,660 --> 00:06:16,580
+And the bench path? We did not touch it. Two plus three plus one is still six.
+
+83
+00:06:17,030 --> 00:06:20,370
+Look at both paths now. Six days, and six days.
+
+84
+00:06:20,820 --> 00:06:25,300
+So the lab can now open on day six. That is one day earlier, for six coins.
+
+85
+00:06:25,750 --> 00:06:29,130
+But something new happened. Both paths are now the longest path.
+
+86
+00:06:29,580 --> 00:06:33,370
+So both paths are critical. Neither road has a free day any more.
+
+87
+00:06:33,820 --> 00:06:36,900
+What if we buy the second wiring day now? Let us think it through.
+
+88
+00:06:37,350 --> 00:06:41,960
+The wiring path would drop to five days. But the bench path would stay at six.
+
+89
+00:06:42,410 --> 00:06:46,050
+The lab would still open on day six. We would waste six coins.
+
+90
+00:06:46,500 --> 00:06:49,620
+This is why we buy one day at a time, and then check again.
+
+91
+00:06:50,070 --> 00:06:54,560
+So, remember: after each day we buy, we recalculate every path.
+
+92
+00:06:55,010 --> 00:06:58,390
+Now the lab opens on day six. Can we reach day five?
+
+93
+00:06:58,840 --> 00:07:02,770
+The owner asks for one more day. She wants the lab to open on day five.
+
+94
+00:07:03,220 --> 00:07:07,240
+Now both paths are critical. So we must shorten both of them by one day.
+
+95
+00:07:07,690 --> 00:07:10,560
+Let us look at our choices. There are two ways to do it.
+
+96
+00:07:11,010 --> 00:07:16,840
+Way one: crash one job on each path. Wiring on the blue path, and benches on the green path.
+
+97
+00:07:17,290 --> 00:07:22,350
+Wiring costs six. Benches cost four. Six plus four is ten coins.
+
+98
+00:07:22,800 --> 00:07:26,590
+Way two: crash one job that sits on both paths at the same time.
+
+99
+00:07:27,040 --> 00:07:32,850
+Look at the gold layout box. Both paths start with layout. So layout belongs to both paths.
+
+100
+00:07:33,300 --> 00:07:36,460
+If layout loses one day, both paths lose one day together.
+
+101
+00:07:36,910 --> 00:07:38,990
+And one layout day costs nine coins.
+
+102
+00:07:39,440 --> 00:07:44,620
+Your turn. Which way is cheaper: ten coins, or nine coins? And by how much?
+
+103
+00:07:45,070 --> 00:07:52,070
+Your turn: compare way one and way two.
+
+104
+00:07:52,520 --> 00:07:57,650
+Let us check together. Nine is less than ten. So layout is cheaper, by one coin.
+
+105
+00:07:58,100 --> 00:08:02,570
+Notice: layout looked expensive at first. Nine was the highest price tag.
+
+106
+00:08:03,020 --> 00:08:07,030
+But one layout day helps two paths at once. So here it is the best deal.
+
+107
+00:08:07,480 --> 00:08:10,930
+So we crash layout by one day. Layout now takes one day.
+
+108
+00:08:11,380 --> 00:08:17,290
+Let us recalculate both paths. Wiring path: one plus three plus one. That is five.
+
+109
+00:08:17,740 --> 00:08:21,600
+Bench path: one plus three plus one. That is also five.
+
+110
+00:08:22,050 --> 00:08:23,770
+So the lab opens on day five.
+
+111
+00:08:24,220 --> 00:08:30,300
+Now let us add the total extra cost. Six for wiring, plus nine for layout. That is fifteen coins.
+
+112
+00:08:30,750 --> 00:08:32,559
+Let us read the answer in real words.
+
+113
+00:08:33,010 --> 00:08:38,510
+The lab opens on day five instead of day seven. Two days earlier, for fifteen extra coins.
+
+114
+00:08:38,960 --> 00:08:43,730
+Look at the price of each day. The first day cost six, the second day cost nine.
+
+115
+00:08:44,179 --> 00:08:48,130
+Each new day costs more than the one before. This is normal in crashing.
+
+116
+00:08:48,580 --> 00:08:53,990
+Could we reach day four? Layout cannot be crashed again. So we would need wiring and benches.
+
+117
+00:08:54,440 --> 00:08:59,600
+That is six plus four, ten more coins. The owner must decide if day four is worth it.
+
+118
+00:09:00,050 --> 00:09:04,800
+So, remember: when several paths are critical, we cut all of them, in the cheapest way.
+
+119
+00:09:05,250 --> 00:09:10,590
+Is this method only for building labs? No. Let us try a new place: a restaurant kitchen.
+
+120
+00:09:11,040 --> 00:09:14,310
+The kitchen must prepare a big party meal. Here is the story.
+
+121
+00:09:14,760 --> 00:09:18,630
+First, the cook goes shopping for food. Shopping takes two hours.
+
+122
+00:09:19,080 --> 00:09:23,840
+Then two cooks work at the same time. One makes the soup. Soup takes three hours.
+
+123
+00:09:24,290 --> 00:09:27,340
+The other cook bakes the cake. The cake takes two hours.
+
+124
+00:09:27,790 --> 00:09:31,940
+At the end, the team sets the tables and serves. Serving takes one hour.
+
+125
+00:09:32,390 --> 00:09:36,810
+Let us add the soup path. Two plus three plus one. That is six hours.
+
+126
+00:09:37,260 --> 00:09:41,260
+Now the cake path. Two plus two plus one. That is five hours.
+
+127
+00:09:41,710 --> 00:09:46,170
+So the meal is ready after six hours. The soup path is the critical path.
+
+128
+00:09:46,620 --> 00:09:50,870
+Now the rush quotes. A taxi can save one hour of shopping, for eight coins.
+
+129
+00:09:51,320 --> 00:09:55,090
+A helper can save up to two hours of soup, for five coins per hour.
+
+130
+00:09:55,540 --> 00:09:58,570
+A second oven can save one hour of cake, for two coins.
+
+131
+00:09:59,020 --> 00:10:00,340
+Serving cannot be crashed.
+
+132
+00:10:00,790 --> 00:10:03,980
+The guests want the meal one hour earlier. What do we crash?
+
+133
+00:10:04,430 --> 00:10:08,770
+The cake is cheapest, at two coins. But the cake is not on the critical path.
+
+134
+00:10:09,220 --> 00:10:13,760
+So we look only at the soup path: the taxi at eight, or the soup helper at five.
+
+135
+00:10:14,210 --> 00:10:18,670
+Five is less than eight. So we crash the soup by one hour, for five coins.
+
+136
+00:10:19,120 --> 00:10:25,470
+Let us recalculate. Soup path: two plus two plus one is five. Cake path: still five.
+
+137
+00:10:25,920 --> 00:10:28,740
+So both paths are now critical, just like in the lab.
+
+138
+00:10:29,190 --> 00:10:32,780
+Now the guests want one more hour. Again, we have two ways.
+
+139
+00:10:33,230 --> 00:10:39,080
+Way one: crash soup and cake together. Way two: the taxi, which helps both paths at once.
+
+140
+00:10:39,530 --> 00:10:43,990
+Your turn. Add the soup and cake prices, then compare the total with the taxi.
+
+141
+00:10:44,440 --> 00:10:51,440
+Your turn: soup plus cake, against the taxi.
+
+142
+00:10:51,890 --> 00:10:57,370
+Let us check together. Soup costs five, and cake costs two. Five plus two is seven.
+
+143
+00:10:57,820 --> 00:11:00,620
+The taxi costs eight. Seven is less than eight.
+
+144
+00:11:01,070 --> 00:11:04,760
+So this time we crash one job on each path, not the shared job.
+
+145
+00:11:05,210 --> 00:11:11,060
+Soup path: two plus one plus one is four. Cake path: two plus one plus one is four.
+
+146
+00:11:11,510 --> 00:11:16,710
+The meal is ready after four hours instead of six, for five plus seven, twelve coins.
+
+147
+00:11:17,160 --> 00:11:22,630
+Look at the contrast. In the lab, the shared job was cheaper. In the kitchen, it was not.
+
+148
+00:11:23,080 --> 00:11:26,090
+So we never guess. We always compare the prices.
+
+149
+00:11:26,540 --> 00:11:31,460
+So, remember: the same rule works in a lab, a kitchen, or any project.
+
+150
+00:11:31,910 --> 00:11:34,050
+Let us put the whole method together in one rule.
+
+151
+00:11:34,500 --> 00:11:38,020
+First, find the critical path. It is the longest path.
+
+152
+00:11:38,470 --> 00:11:41,900
+Second, on the critical path, find the cheapest day to buy.
+
+153
+00:11:42,350 --> 00:11:45,970
+Third, buy only one day. Then recalculate every path.
+
+154
+00:11:46,420 --> 00:11:49,740
+If several paths are critical, cut all of them, in the cheapest way.
+
+155
+00:11:50,190 --> 00:11:53,450
+Then repeat, as long as the earlier date is worth the price.
+
+156
+00:11:53,900 --> 00:11:56,660
+Let us say the key rule once more, in simple words.
+
+157
+00:11:57,110 --> 00:12:00,710
+Only shorten the longest road, and always buy the cheapest day on it.
+
+158
+00:12:01,160 --> 00:12:04,770
+Let us recap the lab. At first, it opened on day seven.
+
+159
+00:12:05,220 --> 00:12:08,840
+One wiring day, for six coins, moved the opening to day six.
+
+160
+00:12:09,290 --> 00:12:12,340
+One layout day, for nine coins, moved it to day five.
+
+161
+00:12:12,790 --> 00:12:16,440
+So the lab opened two days earlier, for fifteen coins in total.
+
+162
+00:12:16,890 --> 00:12:20,780
+And in the kitchen, the meal was ready two hours earlier, for twelve coins.
+
+163
+00:12:21,230 --> 00:12:27,370
+In the application, change the rush quotes, buy one day, and recalculate both paths before buying another.
+
+164
+00:12:27,820 --> 00:12:31,710
+To practise this yourself, open the application with the link in the description.

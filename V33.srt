@@ -1,0 +1,1643 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:08,840
+This is part 2 of project scheduling. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:09,290 --> 00:00:10,680
+Look at this empty laboratory.
+
+4
+00:00:11,130 --> 00:00:13,990
+A university wants to prepare this room for its students.
+
+5
+00:00:14,440 --> 00:00:17,500
+Four jobs must be completed before the laboratory can open.
+
+6
+00:00:17,950 --> 00:00:20,300
+First, the team prepares the layout of the room.
+
+7
+00:00:20,750 --> 00:00:23,100
+This job takes two days, and we call it L.
+
+8
+00:00:23,550 --> 00:00:26,340
+After the layout, two different teams can start working.
+
+9
+00:00:26,790 --> 00:00:30,090
+The wiring team needs four days, and we call its job W.
+
+10
+00:00:30,540 --> 00:00:33,480
+The bench team needs three days, and we call its job B.
+
+11
+00:00:33,930 --> 00:00:35,860
+These two teams can work at the same time.
+
+12
+00:00:36,310 --> 00:00:39,320
+Finally, an inspector checks the laboratory in one day.
+
+13
+00:00:39,770 --> 00:00:41,160
+We call this last job I.
+
+14
+00:00:41,610 --> 00:00:44,210
+But the inspector must wait until both teams finish.
+
+15
+00:00:44,660 --> 00:00:46,670
+Look at the arrows joining the four jobs.
+
+16
+00:00:47,120 --> 00:00:50,720
+Each arrow tells us that one job must finish before another can start.
+
+17
+00:00:51,170 --> 00:00:51,880
+Now we start.
+
+18
+00:00:52,330 --> 00:00:54,700
+Suppose everyone begins as early as possible.
+
+19
+00:00:55,150 --> 00:00:57,290
+The wiring team finishes on day six.
+
+20
+00:00:57,740 --> 00:00:59,630
+The bench team finishes on day five.
+
+21
+00:01:00,080 --> 00:01:01,810
+Can the inspector start on day five?
+
+22
+00:01:02,260 --> 00:01:04,599
+No, because the wiring is not finished.
+
+23
+00:01:05,050 --> 00:01:07,260
+So inspection must wait until day six.
+
+24
+00:01:07,710 --> 00:01:11,090
+Today we will find the opening day and the spare time of each team.
+
+25
+00:01:11,540 --> 00:01:13,690
+Now we need to calculate these dates carefully.
+
+26
+00:01:14,140 --> 00:01:16,330
+We want to know when every team can begin its work.
+
+27
+00:01:16,780 --> 00:01:18,450
+Look at the layout job on the left.
+
+28
+00:01:18,900 --> 00:01:20,450
+We start counting time from zero.
+
+29
+00:01:20,900 --> 00:01:23,420
+The earliest start of layout is therefore zero.
+
+30
+00:01:23,870 --> 00:01:25,220
+Layout takes two days.
+
+31
+00:01:25,670 --> 00:01:27,420
+Zero plus two equals two.
+
+32
+00:01:27,870 --> 00:01:29,670
+So its earliest finish is day two.
+
+33
+00:01:30,120 --> 00:01:31,530
+Look at the blue wiring job.
+
+34
+00:01:31,980 --> 00:01:34,120
+Wiring can start when the layout finishes.
+
+35
+00:01:34,570 --> 00:01:36,340
+Its earliest start is therefore two.
+
+36
+00:01:36,790 --> 00:01:38,470
+Two plus four equals six.
+
+37
+00:01:38,920 --> 00:01:41,230
+So the wiring team can finish on day six.
+
+38
+00:01:41,680 --> 00:01:47,520
+Your turn. The bench team starts on day two and works for three days. Find its earliest finish.
+
+39
+00:01:47,970 --> 00:01:54,970
+Your turn: calculate the earliest finish of the bench job.
+
+40
+00:01:55,420 --> 00:01:56,370
+Let us check together.
+
+41
+00:01:56,820 --> 00:01:58,550
+Two plus three equals five.
+
+42
+00:01:59,000 --> 00:02:01,040
+So the bench team finishes on day five.
+
+43
+00:02:01,490 --> 00:02:03,950
+Now look at inspection, where the two arrows meet.
+
+44
+00:02:04,400 --> 00:02:05,790
+Which finish time must we use?
+
+45
+00:02:06,240 --> 00:02:08,530
+We take six, because it is the larger number.
+
+46
+00:02:08,979 --> 00:02:11,370
+Inspection starts at six and takes one day.
+
+47
+00:02:11,820 --> 00:02:13,470
+Six plus one equals seven.
+
+48
+00:02:13,920 --> 00:02:16,350
+So the laboratory can open after seven days.
+
+49
+00:02:16,800 --> 00:02:19,100
+This calculation is called the forward pass.
+
+50
+00:02:19,550 --> 00:02:22,280
+We move from left to right, adding each job's duration.
+
+51
+00:02:22,730 --> 00:02:25,800
+When several arrows meet, we choose the largest arrival time.
+
+52
+00:02:26,250 --> 00:02:30,050
+Remember: add the duration, and choose the largest time when jobs meet.
+
+53
+00:02:30,500 --> 00:02:32,950
+Now we know the earliest possible opening day.
+
+54
+00:02:33,400 --> 00:02:36,970
+Next, we will find how late each team can start without changing that day.
+
+55
+00:02:37,420 --> 00:02:40,010
+We know the laboratory can open after seven days.
+
+56
+00:02:40,460 --> 00:02:42,710
+But must every team start as early as possible?
+
+57
+00:02:43,160 --> 00:02:46,020
+Perhaps some teams can start later without delaying the opening.
+
+58
+00:02:46,470 --> 00:02:48,770
+To answer this question, we begin at the end.
+
+59
+00:02:49,220 --> 00:02:51,130
+Look at the inspection job on the right.
+
+60
+00:02:51,580 --> 00:02:54,130
+We want inspection to finish no later than day seven.
+
+61
+00:02:54,580 --> 00:02:56,130
+Inspection needs one full day.
+
+62
+00:02:56,580 --> 00:02:58,420
+Seven minus one equals six.
+
+63
+00:02:58,870 --> 00:03:01,490
+So inspection must start no later than day six.
+
+64
+00:03:01,940 --> 00:03:04,320
+Now follow the blue arrow backwards to wiring.
+
+65
+00:03:04,770 --> 00:03:07,310
+Wiring must finish before inspection can begin.
+
+66
+00:03:07,760 --> 00:03:09,810
+Its latest finish is therefore six.
+
+67
+00:03:10,260 --> 00:03:11,690
+Wiring needs four days.
+
+68
+00:03:12,140 --> 00:03:13,860
+Six minus four equals two.
+
+69
+00:03:14,310 --> 00:03:16,180
+So wiring must start by day two.
+
+70
+00:03:16,630 --> 00:03:19,390
+In the same way, benches must finish by day six.
+
+71
+00:03:19,840 --> 00:03:21,570
+The bench job needs three days.
+
+72
+00:03:22,020 --> 00:03:23,780
+Six minus three equals three.
+
+73
+00:03:24,230 --> 00:03:26,170
+So benches must start by day three.
+
+74
+00:03:26,620 --> 00:03:27,930
+Now look at the layout job.
+
+75
+00:03:28,380 --> 00:03:29,770
+Two arrows leave this job.
+
+76
+00:03:30,220 --> 00:03:32,440
+Wiring needs the layout finished by day two.
+
+77
+00:03:32,890 --> 00:03:35,040
+Benches need the layout finished by day three.
+
+78
+00:03:35,490 --> 00:03:37,320
+Which time must the layout team respect?
+
+79
+00:03:37,770 --> 00:03:40,780
+Day two, because wiring cannot wait until day three.
+
+80
+00:03:41,230 --> 00:03:42,700
+So we choose the smaller number.
+
+81
+00:03:43,150 --> 00:03:44,940
+The latest finish of layout is two.
+
+82
+00:03:45,390 --> 00:03:47,740
+This calculation is called the backward pass.
+
+83
+00:03:48,190 --> 00:03:50,040
+We move backwards from the opening day.
+
+84
+00:03:50,490 --> 00:03:54,910
+Remember: when several jobs follow one job, choose the smallest latest start.
+
+85
+00:03:55,360 --> 00:03:58,820
+Next, we will complete the latest-time calculation for every job.
+
+86
+00:03:59,270 --> 00:04:02,580
+Let us organise the results so we can compare all four jobs.
+
+87
+00:04:03,030 --> 00:04:05,540
+Look at the two latest-time cells inside each job.
+
+88
+00:04:05,990 --> 00:04:08,730
+The latest finish tells us the last safe time to finish.
+
+89
+00:04:09,180 --> 00:04:11,850
+The latest start tells us the last safe time to begin.
+
+90
+00:04:12,300 --> 00:04:13,620
+How do we find the latest start?
+
+91
+00:04:14,070 --> 00:04:16,410
+We subtract the duration from the latest finish.
+
+92
+00:04:16,860 --> 00:04:19,790
+Let us complete the calculation, starting with inspection.
+
+93
+00:04:20,240 --> 00:04:23,090
+Its latest finish is seven, and its duration is one.
+
+94
+00:04:23,540 --> 00:04:25,380
+Seven minus one equals six.
+
+95
+00:04:25,830 --> 00:04:27,270
+Its latest start is six.
+
+96
+00:04:27,720 --> 00:04:28,590
+Now look at wiring.
+
+97
+00:04:29,040 --> 00:04:30,760
+Six minus four equals two.
+
+98
+00:04:31,210 --> 00:04:32,490
+Its latest start is two.
+
+99
+00:04:32,940 --> 00:04:34,440
+Next, look at benches.
+
+100
+00:04:34,890 --> 00:04:36,650
+Six minus three equals three.
+
+101
+00:04:37,100 --> 00:04:38,420
+Its latest start is three.
+
+102
+00:04:38,870 --> 00:04:41,290
+Finally, the latest finish of layout is two.
+
+103
+00:04:41,740 --> 00:04:43,080
+Layout needs two days.
+
+104
+00:04:43,530 --> 00:04:45,190
+Two minus two equals zero.
+
+105
+00:04:45,640 --> 00:04:47,960
+So the layout team must start at time zero.
+
+106
+00:04:48,410 --> 00:04:50,300
+Look at the four latest starts on the screen.
+
+107
+00:04:50,750 --> 00:04:53,640
+They are zero, two, three and six.
+
+108
+00:04:54,090 --> 00:04:56,270
+Notice something interesting about the bench job.
+
+109
+00:04:56,720 --> 00:04:59,770
+Its earliest start is two, but its latest start is three.
+
+110
+00:05:00,220 --> 00:05:03,070
+The team does not have to start immediately after layout.
+
+111
+00:05:03,520 --> 00:05:06,720
+The other three jobs have equal earliest and latest starts.
+
+112
+00:05:07,170 --> 00:05:10,620
+So those teams cannot delay their starts without delaying the project.
+
+113
+00:05:11,070 --> 00:05:14,040
+Remember: the forward pass finds the earliest times.
+
+114
+00:05:14,490 --> 00:05:17,880
+The backward pass finds the latest times that protect our opening day.
+
+115
+00:05:18,330 --> 00:05:20,870
+Now we can measure the spare time available to each team.
+
+116
+00:05:21,320 --> 00:05:23,620
+Look at the laboratory schedule on this time line.
+
+117
+00:05:24,070 --> 00:05:26,140
+Each coloured bar shows when a team works.
+
+118
+00:05:26,590 --> 00:05:28,520
+The numbers along the bottom show days.
+
+119
+00:05:28,970 --> 00:05:31,080
+The orange bench bar begins on day two.
+
+120
+00:05:31,530 --> 00:05:32,700
+It ends on day five.
+
+121
+00:05:33,150 --> 00:05:35,640
+Now imagine that the bench team arrives one day late.
+
+122
+00:05:36,090 --> 00:05:38,330
+Let us move its entire bar one day to the right.
+
+123
+00:05:38,780 --> 00:05:40,430
+The job now starts on day three.
+
+124
+00:05:40,880 --> 00:05:42,750
+Three plus three equals six.
+
+125
+00:05:43,200 --> 00:05:44,660
+It finishes on day six.
+
+126
+00:05:45,110 --> 00:05:46,690
+Does inspection need to start later?
+
+127
+00:05:47,140 --> 00:05:49,920
+No, inspection can still start on day six.
+
+128
+00:05:50,370 --> 00:05:52,590
+The laboratory still opens on day seven.
+
+129
+00:05:53,040 --> 00:05:55,060
+So the bench job has one day of spare time.
+
+130
+00:05:55,510 --> 00:05:57,400
+We call this spare time total float.
+
+131
+00:05:57,850 --> 00:06:01,550
+Total float measures how much a job can move without delaying the project.
+
+132
+00:06:02,000 --> 00:06:05,590
+We calculate it by subtracting the earliest start from the latest start.
+
+133
+00:06:06,040 --> 00:06:08,670
+For benches, three minus two equals one day.
+
+134
+00:06:09,120 --> 00:06:10,490
+Now look at the wiring team.
+
+135
+00:06:10,940 --> 00:06:16,440
+Your turn. Its latest start is two, and its earliest start is two. Find its total float.
+
+136
+00:06:16,890 --> 00:06:23,890
+Your turn: calculate the total float of wiring.
+
+137
+00:06:24,340 --> 00:06:25,280
+Let us check together.
+
+138
+00:06:25,730 --> 00:06:27,390
+Two minus two equals zero.
+
+139
+00:06:27,840 --> 00:06:31,590
+In the same way, layout has zero minus zero, which equals zero.
+
+140
+00:06:32,040 --> 00:06:35,520
+Inspection has six minus six, which also equals zero.
+
+141
+00:06:35,970 --> 00:06:38,300
+Only benches have positive total float.
+
+142
+00:06:38,750 --> 00:06:42,420
+Remember: latest start minus earliest start gives total float.
+
+143
+00:06:42,870 --> 00:06:45,270
+Total float protects the final project date.
+
+144
+00:06:45,720 --> 00:06:49,170
+Next, we will measure spare time using the start of the following job.
+
+145
+00:06:49,620 --> 00:06:51,940
+Total float protects the final opening day.
+
+146
+00:06:52,390 --> 00:06:55,420
+But a team may also want to protect the next team's starting day.
+
+147
+00:06:55,870 --> 00:06:58,730
+Let us look more closely at the space after the bench job.
+
+148
+00:06:59,180 --> 00:07:01,220
+Benches finish as early as day five.
+
+149
+00:07:01,670 --> 00:07:04,000
+Inspection begins as early as day six.
+
+150
+00:07:04,450 --> 00:07:07,220
+Look at the empty orange space between those two times.
+
+151
+00:07:07,670 --> 00:07:08,900
+How long is that space?
+
+152
+00:07:09,350 --> 00:07:11,230
+Six minus five equals one day.
+
+153
+00:07:11,680 --> 00:07:15,460
+The bench team can use this day without moving inspection's earliest start.
+
+154
+00:07:15,910 --> 00:07:17,650
+We call this spare time free float.
+
+155
+00:07:18,100 --> 00:07:21,340
+Free float protects the earliest starts of the jobs that follow.
+
+156
+00:07:21,790 --> 00:07:24,540
+For one following job, the calculation is simple.
+
+157
+00:07:24,990 --> 00:07:28,740
+Take its earliest start and subtract the current job's earliest finish.
+
+158
+00:07:29,190 --> 00:07:31,640
+For benches, inspection starts at six.
+
+159
+00:07:32,090 --> 00:07:33,290
+Benches finish at five.
+
+160
+00:07:33,740 --> 00:07:35,390
+Six minus five equals one.
+
+161
+00:07:35,840 --> 00:07:37,830
+So the free float of benches is one day.
+
+162
+00:07:38,280 --> 00:07:39,140
+Now look at wiring.
+
+163
+00:07:39,590 --> 00:07:42,880
+Wiring finishes at six, and inspection starts at six.
+
+164
+00:07:43,330 --> 00:07:45,190
+Six minus six equals zero.
+
+165
+00:07:45,640 --> 00:07:47,410
+So wiring has no free float.
+
+166
+00:07:47,860 --> 00:07:49,630
+Layout has two following jobs.
+
+167
+00:07:50,080 --> 00:07:51,780
+Both have an earliest start of two.
+
+168
+00:07:52,230 --> 00:07:55,680
+We choose the smaller earliest start whenever several jobs follow.
+
+169
+00:07:56,130 --> 00:07:58,040
+Here, both starts are equal to two.
+
+170
+00:07:58,490 --> 00:08:01,830
+Two minus the earliest finish of layout, two, equals zero.
+
+171
+00:08:02,280 --> 00:08:04,560
+So layout also has zero free float.
+
+172
+00:08:05,010 --> 00:08:06,720
+Inspection is the final job.
+
+173
+00:08:07,170 --> 00:08:09,740
+We use the project finish at seven as its next time.
+
+174
+00:08:10,190 --> 00:08:12,020
+Seven minus seven equals zero.
+
+175
+00:08:12,470 --> 00:08:14,200
+Its free float is also zero.
+
+176
+00:08:14,650 --> 00:08:18,400
+In this laboratory, total float and free float happen to be equal.
+
+177
+00:08:18,850 --> 00:08:21,850
+But they measure different things, and they are not always equal.
+
+178
+00:08:22,300 --> 00:08:25,340
+Remember: total float protects the project finish.
+
+179
+00:08:25,790 --> 00:08:28,580
+Free float protects the earliest start of the next job.
+
+180
+00:08:29,030 --> 00:08:31,970
+We will see the difference in another example before we finish.
+
+181
+00:08:32,419 --> 00:08:34,669
+Now we can answer the main question of this lesson.
+
+182
+00:08:35,120 --> 00:08:37,549
+Which jobs control the opening day of the laboratory?
+
+183
+00:08:38,000 --> 00:08:39,640
+Look at the project network again.
+
+184
+00:08:40,090 --> 00:08:42,650
+We have written the total float inside every job.
+
+185
+00:08:43,100 --> 00:08:45,250
+Layout has zero days of total float.
+
+186
+00:08:45,700 --> 00:08:47,550
+Wiring also has zero days.
+
+187
+00:08:48,000 --> 00:08:49,620
+Inspection has zero days.
+
+188
+00:08:50,070 --> 00:08:51,990
+Follow these three jobs with your eyes.
+
+189
+00:08:52,440 --> 00:08:54,950
+They form a connected path from the beginning to the end.
+
+190
+00:08:55,400 --> 00:08:56,630
+This is the important part.
+
+191
+00:08:57,080 --> 00:08:59,440
+A path is a connected sequence of jobs.
+
+192
+00:08:59,890 --> 00:09:01,890
+Let us calculate the duration of this path.
+
+193
+00:09:02,340 --> 00:09:05,280
+Layout takes two days, and wiring takes four days.
+
+194
+00:09:05,730 --> 00:09:07,410
+Two plus four equals six.
+
+195
+00:09:07,860 --> 00:09:09,240
+Inspection adds one more day.
+
+196
+00:09:09,690 --> 00:09:11,350
+Six plus one equals seven.
+
+197
+00:09:11,800 --> 00:09:13,450
+So this path takes seven days.
+
+198
+00:09:13,900 --> 00:09:15,880
+Now follow the path through the bench job.
+
+199
+00:09:16,330 --> 00:09:19,230
+Layout takes two days, and benches take three days.
+
+200
+00:09:19,680 --> 00:09:21,410
+Two plus three equals five.
+
+201
+00:09:21,860 --> 00:09:23,250
+Inspection adds one more day.
+
+202
+00:09:23,700 --> 00:09:25,490
+Five plus one equals six.
+
+203
+00:09:25,940 --> 00:09:27,670
+This second path takes six days.
+
+204
+00:09:28,120 --> 00:09:29,520
+Which path controls the opening?
+
+205
+00:09:29,970 --> 00:09:33,760
+The seven-day path, because inspection must wait for the longer branch.
+
+206
+00:09:34,210 --> 00:09:35,760
+We call this the critical path.
+
+207
+00:09:36,210 --> 00:09:39,660
+The critical path is a longest path through the project network.
+
+208
+00:09:40,110 --> 00:09:43,640
+In our schedule, every job on this path has zero total float.
+
+209
+00:09:44,090 --> 00:09:46,070
+Imagine wiring takes one extra day.
+
+210
+00:09:46,520 --> 00:09:50,230
+The new wiring duration becomes four plus one, or five days.
+
+211
+00:09:50,680 --> 00:09:53,430
+The path now takes two plus five plus one days.
+
+212
+00:09:53,880 --> 00:09:57,550
+Two plus five equals seven, and seven plus one equals eight.
+
+213
+00:09:58,000 --> 00:10:00,990
+The laboratory would open on day eight instead of day seven.
+
+214
+00:10:01,440 --> 00:10:04,910
+This is why the project manager must watch critical jobs carefully.
+
+215
+00:10:05,360 --> 00:10:09,180
+Remember: the critical path determines the earliest project finish.
+
+216
+00:10:09,630 --> 00:10:13,550
+For our laboratory, that path is layout, wiring and inspection.
+
+217
+00:10:14,000 --> 00:10:15,560
+Its duration is seven days.
+
+218
+00:10:16,010 --> 00:10:19,220
+Now imagine that the bench team receives more difficult equipment.
+
+219
+00:10:19,670 --> 00:10:22,440
+Installing the benches will take four days instead of three.
+
+220
+00:10:22,890 --> 00:10:24,660
+Everything else remains unchanged.
+
+221
+00:10:25,110 --> 00:10:26,530
+Will the laboratory open later?
+
+222
+00:10:26,980 --> 00:10:29,320
+Let us repeat both passes instead of guessing.
+
+223
+00:10:29,770 --> 00:10:31,340
+Layout still starts at zero.
+
+224
+00:10:31,790 --> 00:10:33,540
+Zero plus two equals two.
+
+225
+00:10:33,990 --> 00:10:36,370
+Wiring starts at two and takes four days.
+
+226
+00:10:36,820 --> 00:10:38,500
+Two plus four equals six.
+
+227
+00:10:38,950 --> 00:10:40,440
+Benches also start at two.
+
+228
+00:10:40,890 --> 00:10:42,540
+Their new duration is four days.
+
+229
+00:10:42,990 --> 00:10:44,670
+Two plus four equals six.
+
+230
+00:10:45,120 --> 00:10:47,090
+Now both teams finish on day six.
+
+231
+00:10:47,540 --> 00:10:49,440
+Inspection can start on day six.
+
+232
+00:10:49,890 --> 00:10:51,550
+Six plus one equals seven.
+
+233
+00:10:52,000 --> 00:10:53,820
+So the opening day has not changed.
+
+234
+00:10:54,270 --> 00:10:56,270
+Now let us work backwards from day seven.
+
+235
+00:10:56,720 --> 00:10:59,870
+Seven minus one equals six for inspection's latest start.
+
+236
+00:11:00,320 --> 00:11:02,430
+Both teams must finish by day six.
+
+237
+00:11:02,880 --> 00:11:05,420
+For wiring, six minus four equals two.
+
+238
+00:11:05,870 --> 00:11:08,930
+For benches, six minus four also equals two.
+
+239
+00:11:09,380 --> 00:11:12,080
+Layout must finish by the smaller of two and two.
+
+240
+00:11:12,530 --> 00:11:13,750
+That smaller time is two.
+
+241
+00:11:14,200 --> 00:11:17,050
+Two minus two equals zero for layout's latest start.
+
+242
+00:11:17,500 --> 00:11:19,750
+Now calculate the total float of benches.
+
+243
+00:11:20,200 --> 00:11:23,510
+Their latest start is two, and their earliest start is also two.
+
+244
+00:11:23,960 --> 00:11:25,620
+Two minus two equals zero.
+
+245
+00:11:26,070 --> 00:11:28,550
+The other jobs still have zero total float.
+
+246
+00:11:29,000 --> 00:11:30,190
+Look at the two paths now.
+
+247
+00:11:30,640 --> 00:11:33,660
+The wiring path takes two plus four plus one days.
+
+248
+00:11:34,110 --> 00:11:37,650
+Two plus four equals six, and six plus one equals seven.
+
+249
+00:11:38,100 --> 00:11:41,340
+The bench path also takes two plus four plus one days.
+
+250
+00:11:41,790 --> 00:11:43,660
+Its duration is also seven days.
+
+251
+00:11:44,110 --> 00:11:46,040
+So we now have two critical paths.
+
+252
+00:11:46,490 --> 00:11:48,400
+Can the manager watch only the wiring team?
+
+253
+00:11:48,850 --> 00:11:52,040
+No, because a delay on either path can delay the opening.
+
+254
+00:11:52,490 --> 00:11:55,770
+Remember: a project can have more than one critical path.
+
+255
+00:11:56,220 --> 00:11:59,360
+When two paths share the longest duration, both are critical.
+
+256
+00:11:59,810 --> 00:12:04,080
+The laboratory still opens after seven days, but there is no spare time left.
+
+257
+00:12:04,530 --> 00:12:07,260
+Now let us apply these ideas to a different project.
+
+258
+00:12:07,710 --> 00:12:08,730
+Look at this school hall.
+
+259
+00:12:09,180 --> 00:12:11,950
+The school is preparing a small event for its students.
+
+260
+00:12:12,400 --> 00:12:15,210
+Five jobs must be completed before the hall can open.
+
+261
+00:12:15,660 --> 00:12:18,380
+First, a team prepares the empty hall in one day.
+
+262
+00:12:18,830 --> 00:12:20,040
+We call this job H.
+
+263
+00:12:20,490 --> 00:12:22,900
+After that, two teams can begin their work.
+
+264
+00:12:23,350 --> 00:12:25,510
+One team decorates the hall in two days.
+
+265
+00:12:25,960 --> 00:12:27,100
+We call this job D.
+
+266
+00:12:27,550 --> 00:12:30,450
+After decorating, another team puts up signs in one day.
+
+267
+00:12:30,900 --> 00:12:32,150
+We call this job S.
+
+268
+00:12:32,600 --> 00:12:36,300
+At the same time, a technical team installs and tests the sound equipment.
+
+269
+00:12:36,750 --> 00:12:39,400
+This job takes five days, and we call it T.
+
+270
+00:12:39,850 --> 00:12:42,590
+Finally, the organiser checks the hall in one day.
+
+271
+00:12:43,040 --> 00:12:44,500
+We call this final check C.
+
+272
+00:12:44,950 --> 00:12:48,020
+The final check waits for both the signs and the sound equipment.
+
+273
+00:12:48,470 --> 00:12:50,490
+Look at the two branches of our new network.
+
+274
+00:12:50,940 --> 00:12:52,920
+We want to find the earliest opening day.
+
+275
+00:12:53,370 --> 00:12:56,140
+We also want to find the spare time of the decorating team.
+
+276
+00:12:56,590 --> 00:12:58,820
+First, let us perform the forward pass.
+
+277
+00:12:59,270 --> 00:13:01,030
+Preparing the hall starts at zero.
+
+278
+00:13:01,480 --> 00:13:03,120
+Zero plus one equals one.
+
+279
+00:13:03,570 --> 00:13:05,450
+So decorating can begin on day one.
+
+280
+00:13:05,900 --> 00:13:07,300
+Decorating takes two days.
+
+281
+00:13:07,750 --> 00:13:09,280
+One plus two equals three.
+
+282
+00:13:09,730 --> 00:13:11,400
+Decorating finishes on day three.
+
+283
+00:13:11,850 --> 00:13:13,750
+Putting up signs can start on day three.
+
+284
+00:13:14,200 --> 00:13:15,890
+Three plus one equals four.
+
+285
+00:13:16,340 --> 00:13:18,010
+The signs are ready on day four.
+
+286
+00:13:18,460 --> 00:13:20,310
+Now look at the sound equipment branch.
+
+287
+00:13:20,760 --> 00:13:22,520
+The technical team starts on day one.
+
+288
+00:13:22,970 --> 00:13:24,770
+One plus five equals six.
+
+289
+00:13:25,220 --> 00:13:27,490
+The sound equipment is ready on day six.
+
+290
+00:13:27,940 --> 00:13:30,270
+The final check must wait for both branches.
+
+291
+00:13:30,720 --> 00:13:32,390
+Which is larger, four or six?
+
+292
+00:13:32,840 --> 00:13:35,520
+Six, so the final check starts on day six.
+
+293
+00:13:35,970 --> 00:13:37,630
+Six plus one equals seven.
+
+294
+00:13:38,080 --> 00:13:40,270
+The school hall can open after seven days.
+
+295
+00:13:40,720 --> 00:13:44,490
+Notice that the decorations and signs are ready before the sound equipment.
+
+296
+00:13:44,940 --> 00:13:47,730
+This difference suggests that some spare time may be available.
+
+297
+00:13:48,180 --> 00:13:51,250
+Next, we will measure that spare time with the backward pass.
+
+298
+00:13:51,700 --> 00:13:54,210
+Now let us perform the backward pass for the school hall.
+
+299
+00:13:54,660 --> 00:13:56,530
+We begin with the opening time of seven.
+
+300
+00:13:56,980 --> 00:13:58,470
+The final check takes one day.
+
+301
+00:13:58,920 --> 00:14:00,750
+Seven minus one equals six.
+
+302
+00:14:01,200 --> 00:14:02,650
+Its latest start is six.
+
+303
+00:14:03,100 --> 00:14:05,630
+The signs must therefore be ready by day six.
+
+304
+00:14:06,080 --> 00:14:07,600
+Putting up signs takes one day.
+
+305
+00:14:08,050 --> 00:14:09,840
+Six minus one equals five.
+
+306
+00:14:10,290 --> 00:14:12,100
+The latest start of signs is five.
+
+307
+00:14:12,550 --> 00:14:15,010
+Decorating must finish before the signs begin.
+
+308
+00:14:15,460 --> 00:14:17,410
+Its latest finish is therefore five.
+
+309
+00:14:17,860 --> 00:14:19,460
+Five minus two equals three.
+
+310
+00:14:19,910 --> 00:14:22,010
+Decorating can start as late as day three.
+
+311
+00:14:22,460 --> 00:14:24,150
+Now look at the sound equipment job.
+
+312
+00:14:24,600 --> 00:14:26,150
+It must finish by day six.
+
+313
+00:14:26,600 --> 00:14:28,250
+Six minus five equals one.
+
+314
+00:14:28,700 --> 00:14:29,900
+Its latest start is one.
+
+315
+00:14:30,350 --> 00:14:33,350
+The hall preparation must respect both following jobs.
+
+316
+00:14:33,800 --> 00:14:35,770
+Decorating has a latest start of three.
+
+317
+00:14:36,220 --> 00:14:38,390
+The sound equipment has a latest start of one.
+
+318
+00:14:38,840 --> 00:14:40,870
+We choose the smaller number, which is one.
+
+319
+00:14:41,320 --> 00:14:43,090
+One minus one equals zero.
+
+320
+00:14:43,540 --> 00:14:45,660
+The preparation must start at time zero.
+
+321
+00:14:46,110 --> 00:14:48,620
+Now let us measure the decorating team's total float.
+
+322
+00:14:49,070 --> 00:14:52,100
+Its latest start is three, and its earliest start is one.
+
+323
+00:14:52,550 --> 00:14:54,460
+Three minus one equals two days.
+
+324
+00:14:54,910 --> 00:14:57,220
+So decorating has two days of total float.
+
+325
+00:14:57,670 --> 00:15:00,710
+It can move two days later without delaying the final opening.
+
+326
+00:15:01,160 --> 00:15:02,480
+But what about its free float?
+
+327
+00:15:02,930 --> 00:15:05,020
+Look at the arrow from decorating to signs.
+
+328
+00:15:05,470 --> 00:15:07,660
+Decorating finishes as early as day three.
+
+329
+00:15:08,110 --> 00:15:10,460
+The signs also start as early as day three.
+
+330
+00:15:10,910 --> 00:15:15,150
+Your turn. Find the free float of decorating by comparing these two times.
+
+331
+00:15:15,600 --> 00:15:22,600
+Your turn: subtract the earliest finish of decorating from the earliest start of signs.
+
+332
+00:15:23,050 --> 00:15:23,990
+Let us check together.
+
+333
+00:15:24,440 --> 00:15:26,240
+Three minus three equals zero.
+
+334
+00:15:26,690 --> 00:15:31,060
+So decorating has zero free float, even though its total float is two days.
+
+335
+00:15:31,510 --> 00:15:32,960
+Let us see why this matters.
+
+336
+00:15:33,410 --> 00:15:35,200
+Move decorating one day to the right.
+
+337
+00:15:35,650 --> 00:15:36,990
+It now starts on day two.
+
+338
+00:15:37,440 --> 00:15:38,910
+Two plus two equals four.
+
+339
+00:15:39,360 --> 00:15:41,620
+The decorating team now finishes on day four.
+
+340
+00:15:42,070 --> 00:15:43,960
+Can the signs team still start on day three?
+
+341
+00:15:44,410 --> 00:15:46,450
+No, it must wait until day four.
+
+342
+00:15:46,900 --> 00:15:48,400
+The signs team needs one day.
+
+343
+00:15:48,850 --> 00:15:50,440
+Four plus one equals five.
+
+344
+00:15:50,890 --> 00:15:53,830
+The signs are now ready on day five instead of day four.
+
+345
+00:15:54,280 --> 00:15:56,800
+But the sound equipment is still ready on day six.
+
+346
+00:15:57,250 --> 00:15:59,720
+So the final check can still start on day six.
+
+347
+00:16:00,170 --> 00:16:02,290
+The school hall still opens on day seven.
+
+348
+00:16:02,740 --> 00:16:05,560
+We have delayed another team without delaying the whole project.
+
+349
+00:16:06,010 --> 00:16:09,090
+That is the difference between total float and free float.
+
+350
+00:16:09,540 --> 00:16:11,850
+Total float protects the final opening day.
+
+351
+00:16:12,300 --> 00:16:15,550
+Free float protects the earliest starts of the following jobs.
+
+352
+00:16:16,000 --> 00:16:18,450
+Now calculate the spare time of the signs job.
+
+353
+00:16:18,900 --> 00:16:21,980
+Its latest start is five, and its earliest start is three.
+
+354
+00:16:22,430 --> 00:16:25,120
+Five minus three equals two days of total float.
+
+355
+00:16:25,570 --> 00:16:29,000
+Its earliest finish is four, and the final check starts at six.
+
+356
+00:16:29,450 --> 00:16:32,160
+Six minus four equals two days of free float.
+
+357
+00:16:32,610 --> 00:16:37,440
+Careful, these teams cannot both use their original two days of total float independently.
+
+358
+00:16:37,890 --> 00:16:41,590
+If decorating uses both days, the signs must start on day five.
+
+359
+00:16:42,040 --> 00:16:43,830
+Five plus one equals six.
+
+360
+00:16:44,280 --> 00:16:47,540
+The signs team then has no spare time left before the final check.
+
+361
+00:16:47,990 --> 00:16:50,720
+The two days of spare time are shared along this branch.
+
+362
+00:16:51,170 --> 00:16:53,440
+Finally, look at the path through the sound equipment.
+
+363
+00:16:53,890 --> 00:16:57,770
+Preparing the hall takes one day, and the sound equipment takes five days.
+
+364
+00:16:58,220 --> 00:17:00,020
+One plus five equals six.
+
+365
+00:17:00,470 --> 00:17:01,890
+The final check adds one day.
+
+366
+00:17:02,340 --> 00:17:03,990
+Six plus one equals seven.
+
+367
+00:17:04,440 --> 00:17:06,750
+This is the critical path of the school project.
+
+368
+00:17:07,200 --> 00:17:10,319
+The other path takes one plus two plus one plus one days.
+
+369
+00:17:10,770 --> 00:17:12,300
+One plus two equals three.
+
+370
+00:17:12,750 --> 00:17:14,430
+Three plus one equals four.
+
+371
+00:17:14,880 --> 00:17:16,480
+Four plus one equals five.
+
+372
+00:17:16,930 --> 00:17:18,970
+So the second path takes five days.
+
+373
+00:17:19,420 --> 00:17:21,420
+Seven minus five equals two days.
+
+374
+00:17:21,869 --> 00:17:25,150
+This explains the two days of spare time along the shorter branch.
+
+375
+00:17:25,599 --> 00:17:26,910
+Let us bring everything together.
+
+376
+00:17:27,359 --> 00:17:31,010
+We began with a university laboratory and four connected jobs.
+
+377
+00:17:31,460 --> 00:17:34,740
+We wanted to find its opening day and the spare time of each team.
+
+378
+00:17:35,190 --> 00:17:37,460
+First, we performed the forward pass.
+
+379
+00:17:37,910 --> 00:17:39,740
+We moved from the beginning towards the end.
+
+380
+00:17:40,190 --> 00:17:42,390
+We added each duration to its earliest start.
+
+381
+00:17:42,840 --> 00:17:46,700
+When several arrows entered a job, we selected the largest arrival time.
+
+382
+00:17:47,150 --> 00:17:49,880
+This gave us the earliest possible project finish.
+
+383
+00:17:50,330 --> 00:17:52,620
+Next, we performed the backward pass.
+
+384
+00:17:53,070 --> 00:17:56,130
+We started from that project finish and moved backwards.
+
+385
+00:17:56,580 --> 00:17:59,220
+We subtracted each duration from its latest finish.
+
+386
+00:17:59,670 --> 00:18:03,960
+When several arrows left a job, we selected the smallest following latest start.
+
+387
+00:18:04,410 --> 00:18:06,800
+This gave us the latest safe times for each job.
+
+388
+00:18:07,250 --> 00:18:09,090
+Then we calculated total float.
+
+389
+00:18:09,540 --> 00:18:11,470
+Latest start minus earliest start.
+
+390
+00:18:11,920 --> 00:18:15,590
+Total float tells us how much a job can move without delaying the project.
+
+391
+00:18:16,040 --> 00:18:17,880
+We also calculated free float.
+
+392
+00:18:18,330 --> 00:18:21,170
+Take the smallest earliest start of the following jobs.
+
+393
+00:18:21,620 --> 00:18:23,970
+Subtract the current job's earliest finish.
+
+394
+00:18:24,420 --> 00:18:27,230
+For a final job, use the project finish instead.
+
+395
+00:18:27,680 --> 00:18:32,510
+Free float tells us how much a job can move without delaying following jobs' earliest starts.
+
+396
+00:18:32,960 --> 00:18:36,350
+Finally, we followed the connected jobs with zero total float.
+
+397
+00:18:36,800 --> 00:18:39,820
+In our schedules, these jobs form the critical paths.
+
+398
+00:18:40,270 --> 00:18:43,950
+The critical path determines the earliest possible project finish.
+
+399
+00:18:44,400 --> 00:18:47,380
+Remember that a project can have several critical paths.
+
+400
+00:18:47,830 --> 00:18:52,700
+The laboratory example showed us how changing one duration can create another critical path.
+
+401
+00:18:53,150 --> 00:18:57,360
+The school example showed us why total float and free float can be different.
+
+402
+00:18:57,810 --> 00:19:02,130
+These calculations help project managers decide which jobs need the most attention.
+
+403
+00:19:02,580 --> 00:19:05,130
+A critical job has no spare time in our schedule.
+
+404
+00:19:05,580 --> 00:19:08,030
+A job with spare time gives the manager some freedom.
+
+405
+00:19:08,480 --> 00:19:11,600
+But the manager must still respect the arrows between jobs.
+
+406
+00:19:12,050 --> 00:19:15,950
+Try changing the laboratory's bench duration from three days to five days.
+
+407
+00:19:16,400 --> 00:19:19,100
+Repeat the forward pass to find the new opening day.
+
+408
+00:19:19,550 --> 00:19:22,520
+Then repeat the backward pass to find the new spare times.
+
+409
+00:19:22,970 --> 00:19:26,600
+Compare the paths and see which one now controls the laboratory opening.
+
+410
+00:19:27,050 --> 00:19:30,720
+This is how project scheduling helps us understand the effect of a change.
+
+411
+00:19:31,170 --> 00:19:35,050
+To practise this yourself, open the application with the link in the description.

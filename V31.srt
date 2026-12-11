@@ -1,0 +1,1487 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:09,150
+This is part 4 of network optimization. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:09,600 --> 00:00:11,570
+Look at this small distribution network.
+
+4
+00:00:12,020 --> 00:00:14,730
+On the left, we have a depot containing four crates.
+
+5
+00:00:15,180 --> 00:00:18,050
+On the right, we have a shop waiting for these four crates.
+
+6
+00:00:18,500 --> 00:00:21,080
+Between them, we have a smaller building called a hub.
+
+7
+00:00:21,530 --> 00:00:24,630
+A hub is a place where goods pass from one vehicle to another.
+
+8
+00:00:25,080 --> 00:00:27,510
+The depot must send all four crates to the shop.
+
+9
+00:00:27,960 --> 00:00:29,500
+There are two possible routes.
+
+10
+00:00:29,950 --> 00:00:32,960
+Look at the blue arrow connecting the depot directly to the shop.
+
+11
+00:00:33,410 --> 00:00:36,450
+Transport along this route costs five coins per crate.
+
+12
+00:00:36,900 --> 00:00:39,690
+Now look at the two orange arrows passing through the hub.
+
+13
+00:00:40,140 --> 00:00:44,050
+The first journey, from the depot to the hub, costs one coin per crate.
+
+14
+00:00:44,500 --> 00:00:48,370
+The second journey, from the hub to the shop, costs two coins per crate.
+
+15
+00:00:48,820 --> 00:00:50,110
+But there is an important limit.
+
+16
+00:00:50,560 --> 00:00:53,850
+The hub can handle only three crates during our delivery period.
+
+17
+00:00:54,300 --> 00:00:56,780
+Look at the three available places inside the hub.
+
+18
+00:00:57,230 --> 00:01:00,240
+A fourth crate cannot use this hub during the same period.
+
+19
+00:01:00,690 --> 00:01:01,790
+Our question is simple.
+
+20
+00:01:02,240 --> 00:01:06,320
+How can we deliver all four crates while spending the smallest possible amount of money?
+
+21
+00:01:06,770 --> 00:01:09,040
+Now let us describe the role of each location.
+
+22
+00:01:09,490 --> 00:01:12,290
+The depot must send four more crates than it receives.
+
+23
+00:01:12,740 --> 00:01:14,950
+We write positive four beside the depot.
+
+24
+00:01:15,400 --> 00:01:18,660
+The hub must send exactly as many crates as it receives.
+
+25
+00:01:19,110 --> 00:01:20,880
+We write zero beside the hub.
+
+26
+00:01:21,330 --> 00:01:23,940
+The shop must receive four more crates than it sends.
+
+27
+00:01:24,390 --> 00:01:26,350
+We write negative four beside the shop.
+
+28
+00:01:26,800 --> 00:01:30,230
+These numbers describe the required net outflow at each location.
+
+29
+00:01:30,680 --> 00:01:33,620
+Net outflow means the amount leaving minus the amount entering.
+
+30
+00:01:34,070 --> 00:01:37,750
+Notice that positive four plus zero minus four equals zero.
+
+31
+00:01:38,200 --> 00:01:40,870
+Every crate supplied by the depot has a destination.
+
+32
+00:01:41,320 --> 00:01:43,860
+The hub does not create or consume any crates.
+
+33
+00:01:44,310 --> 00:01:48,870
+So, remember: four crates must leave the depot, and four must reach the shop.
+
+34
+00:01:49,320 --> 00:01:52,550
+We can choose their routes, but we cannot change these requirements.
+
+35
+00:01:53,000 --> 00:01:53,700
+Now we start.
+
+36
+00:01:54,150 --> 00:01:57,970
+Before choosing a delivery plan, we need to understand the cost of each route.
+
+37
+00:01:58,420 --> 00:01:59,790
+Let us follow just one crate.
+
+38
+00:02:00,240 --> 00:02:03,390
+Watch the blue crate travel directly from the depot to the shop.
+
+39
+00:02:03,840 --> 00:02:06,030
+It uses only one transport connection.
+
+40
+00:02:06,480 --> 00:02:08,770
+The cost of this connection is five coins.
+
+41
+00:02:09,220 --> 00:02:11,760
+So the complete direct journey costs five coins.
+
+42
+00:02:12,210 --> 00:02:14,430
+Now let us send one crate through the hub instead.
+
+43
+00:02:14,880 --> 00:02:16,510
+Look at the first orange arrow.
+
+44
+00:02:16,960 --> 00:02:19,870
+Moving the crate from the depot to the hub costs one coin.
+
+45
+00:02:20,320 --> 00:02:23,540
+The crate has reached the hub, but its journey is not finished.
+
+46
+00:02:23,990 --> 00:02:25,550
+It still needs to reach the shop.
+
+47
+00:02:26,000 --> 00:02:27,630
+Look at the second orange arrow.
+
+48
+00:02:28,080 --> 00:02:30,380
+This part of the journey costs another two coins.
+
+49
+00:02:30,830 --> 00:02:34,350
+To find the complete cost, we must add both transport costs.
+
+50
+00:02:34,800 --> 00:02:36,330
+One plus two equals three.
+
+51
+00:02:36,780 --> 00:02:39,530
+So delivering one crate through the hub costs three coins.
+
+52
+00:02:39,980 --> 00:02:42,350
+Notice that we pay for both parts of the journey.
+
+53
+00:02:42,800 --> 00:02:46,210
+Careful: one coin is not the complete cost of the hub route.
+
+54
+00:02:46,660 --> 00:02:48,890
+The crate must continue from the hub to the shop.
+
+55
+00:02:49,340 --> 00:02:51,360
+Now look at the two complete route costs.
+
+56
+00:02:51,810 --> 00:02:53,740
+The direct route costs five coins.
+
+57
+00:02:54,190 --> 00:02:55,920
+The hub route costs three coins.
+
+58
+00:02:56,370 --> 00:02:58,370
+How much can we save by choosing the hub route?
+
+59
+00:02:58,820 --> 00:03:00,350
+We subtract three from five.
+
+60
+00:03:00,800 --> 00:03:02,800
+Five minus three equals two coins.
+
+61
+00:03:03,250 --> 00:03:07,140
+Every crate moved through the hub saves two coins compared with the direct route.
+
+62
+00:03:07,590 --> 00:03:11,250
+Your turn. Calculate the cost of sending two crates through the hub.
+
+63
+00:03:11,700 --> 00:03:18,700
+Your turn: calculate the total cost of two crates through the hub.
+
+64
+00:03:19,150 --> 00:03:20,090
+Let us check together.
+
+65
+00:03:20,540 --> 00:03:22,400
+The first crate costs three coins.
+
+66
+00:03:22,850 --> 00:03:25,180
+The second crate also costs three coins.
+
+67
+00:03:25,630 --> 00:03:27,670
+Three plus three equals six coins.
+
+68
+00:03:28,120 --> 00:03:31,020
+Sending two crates directly would cost two times five.
+
+69
+00:03:31,470 --> 00:03:32,770
+That equals ten coins.
+
+70
+00:03:33,220 --> 00:03:35,860
+Ten minus six equals four coins of savings.
+
+71
+00:03:36,310 --> 00:03:38,390
+So the hub route is cheaper for each crate.
+
+72
+00:03:38,840 --> 00:03:41,720
+But its capacity prevents us from sending every crate through it.
+
+73
+00:03:42,170 --> 00:03:44,850
+Next, we will build a complete delivery plan.
+
+74
+00:03:45,300 --> 00:03:48,270
+Now we need a complete plan that delivers all four crates.
+
+75
+00:03:48,720 --> 00:03:52,000
+We will begin with a simple plan, even if it is expensive.
+
+76
+00:03:52,450 --> 00:03:54,540
+Look at the four crates waiting at the depot.
+
+77
+00:03:54,990 --> 00:03:57,060
+Let us send all four directly to the shop.
+
+78
+00:03:57,510 --> 00:03:59,750
+Each crate costs five coins to deliver.
+
+79
+00:04:00,200 --> 00:04:02,170
+Four times five equals twenty coins.
+
+80
+00:04:02,620 --> 00:04:05,480
+Our starting delivery plan therefore costs twenty coins.
+
+81
+00:04:05,930 --> 00:04:07,140
+The hub remains empty.
+
+82
+00:04:07,590 --> 00:04:12,140
+Before trying to reduce the cost, we must check that this plan respects every requirement.
+
+83
+00:04:12,590 --> 00:04:14,140
+First, look at the depot.
+
+84
+00:04:14,590 --> 00:04:16,670
+Four crates leave, and no crates enter.
+
+85
+00:04:17,120 --> 00:04:19,410
+Four minus zero equals positive four.
+
+86
+00:04:19,860 --> 00:04:22,860
+This is exactly the required net outflow at the depot.
+
+87
+00:04:23,310 --> 00:04:24,620
+Next, look at the hub.
+
+88
+00:04:25,070 --> 00:04:27,230
+No crates enter, and no crates leave.
+
+89
+00:04:27,680 --> 00:04:29,810
+Zero minus zero equals zero.
+
+90
+00:04:30,260 --> 00:04:32,570
+The hub respects its required net outflow.
+
+91
+00:04:33,020 --> 00:04:34,520
+Finally, look at the shop.
+
+92
+00:04:34,970 --> 00:04:37,080
+No crates leave, and four crates enter.
+
+93
+00:04:37,530 --> 00:04:39,950
+Zero minus four equals negative four.
+
+94
+00:04:40,400 --> 00:04:43,080
+The shop also respects its required net outflow.
+
+95
+00:04:43,530 --> 00:04:46,110
+The hub uses zero of its three available places.
+
+96
+00:04:46,560 --> 00:04:48,460
+So the capacity limit is respected.
+
+97
+00:04:48,910 --> 00:04:52,990
+A plan that satisfies all our requirements is called a feasible flow.
+
+98
+00:04:53,440 --> 00:04:57,170
+Here, flow means the number of crates using each transport connection.
+
+99
+00:04:57,620 --> 00:05:00,480
+Our starting flow is feasible, but is it the cheapest?
+
+100
+00:05:00,930 --> 00:05:01,940
+Not necessarily.
+
+101
+00:05:02,390 --> 00:05:05,010
+Now let us describe the cost of any delivery plan.
+
+102
+00:05:05,460 --> 00:05:08,770
+A directed connection between two locations is called an arc.
+
+103
+00:05:09,220 --> 00:05:11,170
+Our network has three original arcs.
+
+104
+00:05:11,620 --> 00:05:14,700
+We multiply the flow on each arc by its cost per crate.
+
+105
+00:05:15,150 --> 00:05:17,690
+For the direct arc, this is five times its flow.
+
+106
+00:05:18,140 --> 00:05:20,780
+For the first hub arc, this is one times its flow.
+
+107
+00:05:21,230 --> 00:05:23,920
+For the second hub arc, this is two times its flow.
+
+108
+00:05:24,370 --> 00:05:26,810
+We add these three amounts to obtain the total cost.
+
+109
+00:05:27,260 --> 00:05:29,750
+Look at the cost calculation for our starting flow.
+
+110
+00:05:30,200 --> 00:05:31,860
+Five times four equals twenty.
+
+111
+00:05:32,310 --> 00:05:34,170
+One times zero equals zero.
+
+112
+00:05:34,620 --> 00:05:36,840
+Two times zero also equals zero.
+
+113
+00:05:37,290 --> 00:05:40,220
+Twenty plus zero plus zero equals twenty coins.
+
+114
+00:05:40,670 --> 00:05:43,680
+Our goal is to make this total cost as small as possible.
+
+115
+00:05:44,130 --> 00:05:46,210
+This is called a minimum-cost flow problem.
+
+116
+00:05:46,660 --> 00:05:51,940
+We must minimize the total arc cost while respecting every required net outflow and capacity.
+
+117
+00:05:52,390 --> 00:05:57,950
+In simple words, deliver the required goods, respect the limits, and spend as little as possible.
+
+118
+00:05:58,400 --> 00:06:01,280
+So we have a feasible starting flow costing twenty coins.
+
+119
+00:06:01,730 --> 00:06:05,600
+Next, we will learn how to change this flow without breaking its requirements.
+
+120
+00:06:06,050 --> 00:06:09,690
+Our starting flow delivers every crate, but we want to reduce its cost.
+
+121
+00:06:10,140 --> 00:06:12,640
+Why can we not simply add another crate to the hub route?
+
+122
+00:06:13,090 --> 00:06:16,090
+Because the shop would then receive five crates instead of four.
+
+123
+00:06:16,540 --> 00:06:20,200
+We must remove one direct shipment whenever we add one shipment through the hub.
+
+124
+00:06:20,650 --> 00:06:21,960
+Look at the blue direct arc.
+
+125
+00:06:22,410 --> 00:06:25,070
+It currently carries four crates at five coins each.
+
+126
+00:06:25,520 --> 00:06:28,310
+Suppose we reduce its flow from four crates to three.
+
+127
+00:06:28,760 --> 00:06:32,300
+The original direct cost was four times five, or twenty coins.
+
+128
+00:06:32,750 --> 00:06:36,220
+The new direct cost is three times five, or fifteen coins.
+
+129
+00:06:36,670 --> 00:06:39,160
+Fifteen minus twenty equals negative five.
+
+130
+00:06:39,610 --> 00:06:42,200
+The transport bill decreases by five coins.
+
+131
+00:06:42,650 --> 00:06:45,160
+We need a way to represent this decrease on our network.
+
+132
+00:06:45,610 --> 00:06:47,190
+Watch the new dashed arrow appear.
+
+133
+00:06:47,640 --> 00:06:49,860
+It points from the shop back towards the depot.
+
+134
+00:06:50,310 --> 00:06:52,350
+This new arrow is called a reverse arc.
+
+135
+00:06:52,800 --> 00:06:54,820
+Its cost is negative five coins.
+
+136
+00:06:55,270 --> 00:06:58,230
+Does this mean we physically transport a crate back to the depot?
+
+137
+00:06:58,680 --> 00:06:59,070
+No.
+
+138
+00:06:59,520 --> 00:07:03,610
+The reverse arc represents cancelling one unit of the original direct flow.
+
+139
+00:07:04,060 --> 00:07:08,020
+The negative cost represents the five coins we no longer need to spend.
+
+140
+00:07:08,470 --> 00:07:12,180
+We are changing a delivery plan before the goods are physically transported.
+
+141
+00:07:12,630 --> 00:07:16,020
+We are not asking the transport company to pay us for returning goods.
+
+142
+00:07:16,470 --> 00:07:18,380
+This distinction is very important.
+
+143
+00:07:18,830 --> 00:07:21,130
+Look at the four crates assigned to the direct arc.
+
+144
+00:07:21,580 --> 00:07:23,290
+How many of these shipments could we cancel?
+
+145
+00:07:23,740 --> 00:07:26,760
+At most four, because the current direct flow is four.
+
+146
+00:07:27,210 --> 00:07:30,680
+So the reverse arc initially allows up to four units of change.
+
+147
+00:07:31,130 --> 00:07:32,980
+Now look at the two orange hub arcs.
+
+148
+00:07:33,430 --> 00:07:35,300
+Both currently carry zero crates.
+
+149
+00:07:35,750 --> 00:07:40,300
+The hub can handle three crates, so both arcs have room for three additional crates.
+
+150
+00:07:40,750 --> 00:07:42,920
+These available changes form a new network.
+
+151
+00:07:43,370 --> 00:07:45,020
+We call it the residual network.
+
+152
+00:07:45,470 --> 00:07:48,600
+The residual network shows how we can change the current flow.
+
+153
+00:07:49,050 --> 00:07:51,890
+Forward arcs represent possible increases in flow.
+
+154
+00:07:52,340 --> 00:07:55,810
+Reverse arcs represent possible decreases in existing flow.
+
+155
+00:07:56,260 --> 00:07:59,420
+A reverse arc has the negative of the original arc cost.
+
+156
+00:07:59,870 --> 00:08:04,080
+Remember this rule: reversing one unit of flow cancels its original cost.
+
+157
+00:08:04,530 --> 00:08:09,550
+The residual network describes possible changes, not additional physical transport routes.
+
+158
+00:08:10,000 --> 00:08:13,660
+Now we can combine the two forward hub arcs with the reverse direct arc.
+
+159
+00:08:14,110 --> 00:08:16,440
+Now we reach the most important part of this lesson.
+
+160
+00:08:16,890 --> 00:08:19,840
+Look at the three highlighted arrows in the residual network.
+
+161
+00:08:20,290 --> 00:08:23,630
+We want to change the route of a crate without changing its destination.
+
+162
+00:08:24,080 --> 00:08:25,100
+Start at the depot.
+
+163
+00:08:25,550 --> 00:08:28,090
+Follow the first orange arrow towards the hub.
+
+164
+00:08:28,540 --> 00:08:30,580
+This adds one crate to the first hub arc.
+
+165
+00:08:31,030 --> 00:08:32,780
+Its cost is positive one coin.
+
+166
+00:08:33,230 --> 00:08:36,390
+Next, follow the second orange arrow from the hub to the shop.
+
+167
+00:08:36,840 --> 00:08:38,980
+This adds one crate to the second hub arc.
+
+168
+00:08:39,429 --> 00:08:41,350
+Its cost is positive two coins.
+
+169
+00:08:41,799 --> 00:08:45,660
+Finally, follow the dashed reverse arc from the shop back towards the depot.
+
+170
+00:08:46,110 --> 00:08:48,800
+This cancels one crate on the original direct route.
+
+171
+00:08:49,250 --> 00:08:51,260
+Its cost is negative five coins.
+
+172
+00:08:51,710 --> 00:08:53,880
+We have returned to the location where we started.
+
+173
+00:08:54,330 --> 00:08:56,390
+A closed route like this is called a cycle.
+
+174
+00:08:56,840 --> 00:08:59,380
+Now let us calculate the cost of the complete cycle.
+
+175
+00:08:59,830 --> 00:09:01,360
+One plus two equals three.
+
+176
+00:09:01,810 --> 00:09:04,010
+Three minus five equals negative two.
+
+177
+00:09:04,460 --> 00:09:07,940
+So the cycle has a total cost of negative two coins per crate.
+
+178
+00:09:08,390 --> 00:09:12,070
+We call this a negative-cost cycle, or simply a negative cycle.
+
+179
+00:09:12,520 --> 00:09:14,990
+It tells us that the current flow can become cheaper.
+
+180
+00:09:15,440 --> 00:09:19,080
+Every crate we reroute along this cycle reduces the bill by two coins.
+
+181
+00:09:19,530 --> 00:09:22,330
+Why does this change preserve the required net outflows?
+
+182
+00:09:22,780 --> 00:09:26,420
+At the depot, we add one hub shipment and remove one direct shipment.
+
+183
+00:09:26,870 --> 00:09:29,170
+The depot still sends four crates in total.
+
+184
+00:09:29,620 --> 00:09:33,060
+At the hub, we add one incoming crate and one outgoing crate.
+
+185
+00:09:33,510 --> 00:09:35,870
+The hub still has a net outflow of zero.
+
+186
+00:09:36,320 --> 00:09:40,140
+At the shop, we replace one direct delivery with one delivery through the hub.
+
+187
+00:09:40,590 --> 00:09:42,430
+The shop still receives four crates.
+
+188
+00:09:42,880 --> 00:09:46,140
+Now we must decide how many crates can use this negative cycle.
+
+189
+00:09:46,590 --> 00:09:49,490
+Look at the remaining capacities beside its three arrows.
+
+190
+00:09:49,940 --> 00:09:52,260
+The first hub arc allows three more crates.
+
+191
+00:09:52,710 --> 00:09:55,470
+The second hub arc also allows three more crates.
+
+192
+00:09:55,920 --> 00:09:58,980
+The reverse direct arc allows four crates to be cancelled.
+
+193
+00:09:59,430 --> 00:10:01,360
+Which of these three numbers is the smallest?
+
+194
+00:10:01,810 --> 00:10:02,230
+Three.
+
+195
+00:10:02,680 --> 00:10:04,940
+So we can move three crates around this cycle.
+
+196
+00:10:05,390 --> 00:10:08,670
+We cannot move four because the hub cannot handle the fourth crate.
+
+197
+00:10:09,120 --> 00:10:13,380
+The rule is to use the smallest available capacity along the negative cycle.
+
+198
+00:10:13,830 --> 00:10:17,860
+In other words, the most limited arc determines how much flow we can change.
+
+199
+00:10:18,310 --> 00:10:22,700
+Your turn. Each crate saves two coins, and we can reroute three crates.
+
+200
+00:10:23,150 --> 00:10:30,150
+Your turn: calculate the total saving and the new delivery cost.
+
+201
+00:10:30,600 --> 00:10:31,550
+Let us check together.
+
+202
+00:10:32,000 --> 00:10:34,590
+Three times two equals six coins of savings.
+
+203
+00:10:35,040 --> 00:10:36,820
+Our starting cost was twenty coins.
+
+204
+00:10:37,270 --> 00:10:39,630
+Twenty minus six equals fourteen coins.
+
+205
+00:10:40,080 --> 00:10:43,140
+Now watch three crates move from the direct route to the hub route.
+
+206
+00:10:43,590 --> 00:10:46,720
+Four minus three equals one crate remaining on the direct route.
+
+207
+00:10:47,170 --> 00:10:49,630
+The first hub arc now carries three crates.
+
+208
+00:10:50,080 --> 00:10:52,630
+The second hub arc also carries three crates.
+
+209
+00:10:53,080 --> 00:10:56,280
+So our new flow delivers all four crates for fourteen coins.
+
+210
+00:10:56,730 --> 00:11:00,180
+We have saved six coins without changing the delivery requirements.
+
+211
+00:11:00,630 --> 00:11:03,520
+Next, we must check whether another saving is possible.
+
+212
+00:11:03,970 --> 00:11:07,770
+We have found a cheaper plan, but finding a cheaper plan is not enough.
+
+213
+00:11:08,220 --> 00:11:11,690
+We want to know whether fourteen coins is the smallest possible cost.
+
+214
+00:11:12,140 --> 00:11:15,930
+Let us first calculate the new bill directly from the transport network.
+
+215
+00:11:16,380 --> 00:11:18,290
+Look at the blue arc carrying one crate.
+
+216
+00:11:18,740 --> 00:11:20,850
+One times five equals five coins.
+
+217
+00:11:21,300 --> 00:11:24,230
+Now look at the first orange arc carrying three crates.
+
+218
+00:11:24,680 --> 00:11:26,680
+Three times one equals three coins.
+
+219
+00:11:27,130 --> 00:11:29,810
+The second orange arc also carries three crates.
+
+220
+00:11:30,260 --> 00:11:32,170
+Three times two equals six coins.
+
+221
+00:11:32,620 --> 00:11:34,040
+Now we add the three costs.
+
+222
+00:11:34,490 --> 00:11:36,210
+Five plus three equals eight.
+
+223
+00:11:36,660 --> 00:11:38,980
+Eight plus six equals fourteen coins.
+
+224
+00:11:39,430 --> 00:11:41,230
+This confirms our earlier result.
+
+225
+00:11:41,680 --> 00:11:44,450
+The complete delivery really costs fourteen coins.
+
+226
+00:11:44,900 --> 00:11:47,780
+Now look at the three occupied places inside the hub.
+
+227
+00:11:48,230 --> 00:11:50,950
+Three minus three equals zero available places.
+
+228
+00:11:51,400 --> 00:11:53,680
+We cannot increase the hub flow any further.
+
+229
+00:11:54,130 --> 00:11:57,260
+So the forward hub arcs disappear from the residual network.
+
+230
+00:11:57,710 --> 00:12:01,280
+An arc with no remaining capacity cannot be used for another change.
+
+231
+00:12:01,730 --> 00:12:03,720
+But some reverse arcs are now available.
+
+232
+00:12:04,170 --> 00:12:06,300
+We can reduce the flow from the hub to the shop.
+
+233
+00:12:06,750 --> 00:12:09,140
+Its reverse cost is negative two coins.
+
+234
+00:12:09,590 --> 00:12:12,200
+We can also reduce the flow from the depot to the hub.
+
+235
+00:12:12,650 --> 00:12:14,810
+Its reverse cost is negative one coin.
+
+236
+00:12:15,260 --> 00:12:17,920
+We could replace one hub shipment with one direct shipment.
+
+237
+00:12:18,370 --> 00:12:20,400
+Let us calculate the cost of this change.
+
+238
+00:12:20,850 --> 00:12:23,960
+Look at the forward direct arc and the two reverse hub arcs.
+
+239
+00:12:24,410 --> 00:12:26,080
+The direct arc adds five coins.
+
+240
+00:12:26,530 --> 00:12:29,170
+Reversing the second hub arc removes two coins.
+
+241
+00:12:29,620 --> 00:12:32,200
+Reversing the first hub arc removes one coin.
+
+242
+00:12:32,650 --> 00:12:34,250
+Five minus two equals three.
+
+243
+00:12:34,700 --> 00:12:36,320
+Three minus one equals two.
+
+244
+00:12:36,770 --> 00:12:39,290
+This cycle has a positive cost of two coins.
+
+245
+00:12:39,740 --> 00:12:41,730
+Using it would increase our transport bill.
+
+246
+00:12:42,180 --> 00:12:45,590
+There is also a reverse direct arc with a cost of negative five.
+
+247
+00:12:46,040 --> 00:12:50,020
+Combining it with the forward direct arc gives five minus five, or zero.
+
+248
+00:12:50,470 --> 00:12:52,350
+This change simply cancels itself.
+
+249
+00:12:52,800 --> 00:12:54,210
+It cannot reduce the cost.
+
+250
+00:12:54,660 --> 00:12:57,520
+There are no other simple cycles in this residual network.
+
+251
+00:12:57,970 --> 00:12:59,750
+So no negative cycle remains.
+
+252
+00:13:00,200 --> 00:13:02,280
+Here is the key rule of minimum-cost flow.
+
+253
+00:13:02,730 --> 00:13:07,500
+A feasible flow is optimal when its residual network has no negative-cost cycle.
+
+254
+00:13:07,950 --> 00:13:11,240
+Optimal means that no other feasible flow has a smaller cost.
+
+255
+00:13:11,690 --> 00:13:12,760
+Why does this rule work?
+
+256
+00:13:13,210 --> 00:13:17,630
+Any change between two feasible flows must preserve the required net outflows.
+
+257
+00:13:18,080 --> 00:13:21,590
+Such a change can be separated into cycles in the residual network.
+
+258
+00:13:22,040 --> 00:13:25,980
+Without a negative cycle, those changes cannot produce a lower total cost.
+
+259
+00:13:26,430 --> 00:13:32,180
+Remember: if no negative cycle remains, the feasible flow already has the minimum possible cost.
+
+260
+00:13:32,630 --> 00:13:36,420
+Our final answer is three crates through the hub and one crate directly.
+
+261
+00:13:36,870 --> 00:13:39,350
+The minimum delivery cost is fourteen coins.
+
+262
+00:13:39,800 --> 00:13:44,450
+The depot supplies four crates, the hub handles three, and the shop receives four.
+
+263
+00:13:44,900 --> 00:13:48,630
+We have satisfied every requirement at the smallest possible cost.
+
+264
+00:13:49,080 --> 00:13:51,570
+Now let us apply the same method in a different setting.
+
+265
+00:13:52,020 --> 00:13:54,170
+Look at this small medical supply warehouse.
+
+266
+00:13:54,620 --> 00:13:57,910
+It must deliver two boxes of medical supplies to a clinic.
+
+267
+00:13:58,360 --> 00:14:02,470
+The warehouse can send the boxes directly or through a local distribution centre.
+
+268
+00:14:02,920 --> 00:14:05,470
+The direct journey costs six coins per box.
+
+269
+00:14:05,920 --> 00:14:10,110
+The journey from the warehouse to the distribution centre costs two coins per box.
+
+270
+00:14:10,560 --> 00:14:14,540
+The journey from the distribution centre to the clinic costs one coin per box.
+
+271
+00:14:14,990 --> 00:14:19,400
+But the distribution centre can handle only one box during this delivery period.
+
+272
+00:14:19,850 --> 00:14:23,340
+Our goal is to deliver both boxes at the smallest possible cost.
+
+273
+00:14:23,790 --> 00:14:26,500
+First, let us describe the required net outflows.
+
+274
+00:14:26,950 --> 00:14:31,640
+The warehouse must send two boxes, so its required net outflow is positive two.
+
+275
+00:14:32,090 --> 00:14:37,180
+The distribution centre passes boxes onward, so its required net outflow is zero.
+
+276
+00:14:37,630 --> 00:14:42,080
+The clinic receives two boxes, so its required net outflow is negative two.
+
+277
+00:14:42,530 --> 00:14:45,400
+Positive two plus zero minus two equals zero.
+
+278
+00:14:45,850 --> 00:14:47,460
+The supply matches the demand.
+
+279
+00:14:47,910 --> 00:14:50,350
+Let us begin by sending both boxes directly.
+
+280
+00:14:50,800 --> 00:14:52,860
+Each direct delivery costs six coins.
+
+281
+00:14:53,310 --> 00:14:55,390
+Two times six equals twelve coins.
+
+282
+00:14:55,840 --> 00:14:57,420
+This starting flow is feasible.
+
+283
+00:14:57,870 --> 00:15:01,820
+Both boxes reach the clinic, and the distribution centre remains empty.
+
+284
+00:15:02,270 --> 00:15:03,720
+Now we want to reduce the cost.
+
+285
+00:15:04,170 --> 00:15:06,950
+Look at the two arrows passing through the distribution centre.
+
+286
+00:15:07,400 --> 00:15:10,260
+Two plus one equals three coins for the complete journey.
+
+287
+00:15:10,710 --> 00:15:12,740
+This route is cheaper than the direct route.
+
+288
+00:15:13,190 --> 00:15:14,900
+Let us draw the reverse direct arc.
+
+289
+00:15:15,350 --> 00:15:18,310
+Cancelling one direct shipment removes six coins from the bill.
+
+290
+00:15:18,760 --> 00:15:21,530
+So the reverse arc has a cost of negative six.
+
+291
+00:15:21,980 --> 00:15:25,020
+It allows us to cancel up to two existing direct shipments.
+
+292
+00:15:25,470 --> 00:15:29,870
+The two forward arcs through the distribution centre each have an available capacity of one.
+
+293
+00:15:30,320 --> 00:15:34,010
+Your turn. Calculate the total cost of the cycle shown on the screen.
+
+294
+00:15:34,460 --> 00:15:41,460
+Your turn: calculate two plus one minus six.
+
+295
+00:15:41,910 --> 00:15:42,860
+Let us check together.
+
+296
+00:15:43,310 --> 00:15:44,850
+Two plus one equals three.
+
+297
+00:15:45,300 --> 00:15:47,570
+Three minus six equals negative three.
+
+298
+00:15:48,020 --> 00:15:51,560
+This negative cycle saves three coins for every box we reroute.
+
+299
+00:15:52,010 --> 00:15:55,370
+Now look at the available capacities of one, one and two.
+
+300
+00:15:55,820 --> 00:15:57,160
+The smallest number is one.
+
+301
+00:15:57,610 --> 00:15:59,730
+So we can reroute exactly one box.
+
+302
+00:16:00,180 --> 00:16:02,840
+One times three equals three coins of savings.
+
+303
+00:16:03,290 --> 00:16:05,110
+Our starting bill was twelve coins.
+
+304
+00:16:05,560 --> 00:16:07,640
+Twelve minus three equals nine coins.
+
+305
+00:16:08,090 --> 00:16:10,620
+Let us check this result using the new delivery plan.
+
+306
+00:16:11,070 --> 00:16:13,760
+One box goes directly and costs six coins.
+
+307
+00:16:14,210 --> 00:16:16,470
+One box goes through the distribution centre.
+
+308
+00:16:16,920 --> 00:16:20,890
+Its first journey costs two coins, and its second journey costs one coin.
+
+309
+00:16:21,340 --> 00:16:23,260
+Two plus one equals three coins.
+
+310
+00:16:23,710 --> 00:16:25,770
+Six plus three equals nine coins.
+
+311
+00:16:26,220 --> 00:16:28,240
+Both calculations give the same answer.
+
+312
+00:16:28,690 --> 00:16:30,510
+Now the distribution centre is full.
+
+313
+00:16:30,960 --> 00:16:33,760
+One minus one equals zero remaining capacity.
+
+314
+00:16:34,210 --> 00:16:37,080
+The cheaper forward cycle is no longer available.
+
+315
+00:16:37,530 --> 00:16:40,840
+Reversing our improvement would cost six minus one minus two.
+
+316
+00:16:41,290 --> 00:16:43,080
+Six minus one equals five.
+
+317
+00:16:43,530 --> 00:16:45,130
+Five minus two equals three.
+
+318
+00:16:45,580 --> 00:16:48,520
+That is a positive cycle, so it cannot reduce the bill.
+
+319
+00:16:48,970 --> 00:16:53,670
+The forward and reverse direct arcs together cost six minus six, which equals zero.
+
+320
+00:16:54,120 --> 00:16:55,750
+No negative cycle remains.
+
+321
+00:16:56,200 --> 00:16:59,190
+So nine coins is the minimum possible delivery cost.
+
+322
+00:16:59,640 --> 00:17:02,020
+Notice that the buildings and numbers have changed.
+
+323
+00:17:02,470 --> 00:17:04,530
+But the method remains exactly the same.
+
+324
+00:17:04,980 --> 00:17:07,930
+Next, let us see what happens when we change a capacity.
+
+325
+00:17:08,380 --> 00:17:10,589
+Let us return to our original freight network.
+
+326
+00:17:11,040 --> 00:17:14,200
+Remember, the depot must deliver four crates to the shop.
+
+327
+00:17:14,650 --> 00:17:17,200
+The direct route costs five coins per crate.
+
+328
+00:17:17,650 --> 00:17:21,010
+The hub route costs one plus two, or three coins per crate.
+
+329
+00:17:21,460 --> 00:17:25,150
+With a hub capacity of three, our minimum cost was fourteen coins.
+
+330
+00:17:25,599 --> 00:17:29,940
+Now imagine that the company increases the hub capacity from three crates to four.
+
+331
+00:17:30,390 --> 00:17:32,600
+Look at the new available place inside the hub.
+
+332
+00:17:33,050 --> 00:17:35,340
+Four minus three equals one available place.
+
+333
+00:17:35,790 --> 00:17:38,380
+The last direct crate can now travel through the hub.
+
+334
+00:17:38,830 --> 00:17:40,980
+Our negative cycle becomes available again.
+
+335
+00:17:41,430 --> 00:17:43,950
+Its cost is still one plus two minus five.
+
+336
+00:17:44,400 --> 00:17:45,930
+One plus two equals three.
+
+337
+00:17:46,380 --> 00:17:48,580
+Three minus five equals negative two.
+
+338
+00:17:49,030 --> 00:17:50,980
+We can use this cycle for one more crate.
+
+339
+00:17:51,430 --> 00:17:54,500
+One times two equals two coins of additional savings.
+
+340
+00:17:54,950 --> 00:17:57,180
+Fourteen minus two equals twelve coins.
+
+341
+00:17:57,630 --> 00:17:59,690
+Now all four crates travel through the hub.
+
+342
+00:18:00,140 --> 00:18:01,470
+Let us check the total cost.
+
+343
+00:18:01,920 --> 00:18:04,700
+Four times one equals four coins for the first journey.
+
+344
+00:18:05,150 --> 00:18:07,730
+Four times two equals eight coins for the second journey.
+
+345
+00:18:08,180 --> 00:18:10,270
+Four plus eight equals twelve coins.
+
+346
+00:18:10,720 --> 00:18:15,370
+So increasing the hub capacity by one crate reduces the minimum cost by two coins.
+
+347
+00:18:15,820 --> 00:18:18,870
+But would increasing the hub capacity to five create another saving?
+
+348
+00:18:19,320 --> 00:18:21,990
+No, because we have only four crates to deliver.
+
+349
+00:18:22,440 --> 00:18:24,690
+The direct route now carries zero crates.
+
+350
+00:18:25,140 --> 00:18:27,160
+There is no direct shipment left to cancel.
+
+351
+00:18:27,610 --> 00:18:29,840
+So the negative cycle cannot be used again.
+
+352
+00:18:30,290 --> 00:18:33,160
+An extra unused place in the hub does not reduce our bill.
+
+353
+00:18:33,610 --> 00:18:36,880
+This shows why we must check both capacity and existing flow.
+
+354
+00:18:37,330 --> 00:18:39,210
+Now let us recap the complete method.
+
+355
+00:18:39,660 --> 00:18:43,090
+First, we describe the required net outflow at every location.
+
+356
+00:18:43,540 --> 00:18:45,480
+Then we find a feasible starting flow.
+
+357
+00:18:45,930 --> 00:18:49,820
+Next, we build its residual network to represent the available changes.
+
+358
+00:18:50,270 --> 00:18:53,440
+We look for a negative cycle by adding its signed arc costs.
+
+359
+00:18:53,890 --> 00:18:57,330
+If we find one, we determine its smallest available capacity.
+
+360
+00:18:57,780 --> 00:19:00,770
+We change the flow by that amount and update the total cost.
+
+361
+00:19:01,220 --> 00:19:03,390
+Then we check the new residual network again.
+
+362
+00:19:03,840 --> 00:19:06,320
+We continue until no negative cycle remains.
+
+363
+00:19:06,770 --> 00:19:11,730
+Remember, a feasible flow with no negative cycle has the minimum possible cost.
+
+364
+00:19:12,180 --> 00:19:17,220
+The negative cycle helps us improve a delivery plan without changing its required net outflows.
+
+365
+00:19:17,670 --> 00:19:21,660
+Our original example saved six coins by moving three crates through the hub.
+
+366
+00:19:22,110 --> 00:19:25,180
+With additional hub capacity, it saved another two coins.
+
+367
+00:19:25,630 --> 00:19:30,280
+Our medical supply example used the same method to reduce its cost from twelve to nine coins.
+
+368
+00:19:30,730 --> 00:19:33,940
+In the application, try changing the hub capacity yourself.
+
+369
+00:19:34,390 --> 00:19:36,680
+Watch how the available residual arcs change.
+
+370
+00:19:37,130 --> 00:19:42,010
+Find a negative cycle, calculate its cost, and determine how much flow can be changed.
+
+371
+00:19:42,460 --> 00:19:45,810
+Then check the new bill and look for any remaining negative cycles.
+
+372
+00:19:46,260 --> 00:19:50,150
+To practise this yourself, open the application with the link in the description.

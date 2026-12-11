@@ -1,0 +1,1163 @@
+1
+00:00:00,800 --> 00:00:05,250
+Welcome. Today we meet seven special results that a linear program can give.
+
+2
+00:00:05,700 --> 00:00:13,060
+This is part 3 of linear programming in two dimensions. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:13,510 --> 00:00:14,790
+Let us remember our case.
+
+4
+00:00:15,240 --> 00:00:20,160
+Look at this small bakery. It makes two products: standard trays and rich trays.
+
+5
+00:00:20,610 --> 00:00:24,310
+Every morning, the baker decides how many trays of each kind to make.
+
+6
+00:00:24,760 --> 00:00:28,790
+But the baker cannot make any number of trays. Three things limit the work.
+
+7
+00:00:29,240 --> 00:00:33,400
+Look at the blue container. Its standard dough is enough for four standard trays.
+
+8
+00:00:33,850 --> 00:00:38,160
+Now look at the orange container. Its rich dough is enough for three rich trays.
+
+9
+00:00:38,610 --> 00:00:42,240
+And look at the green mixer. It mixes at most five trays a day.
+
+10
+00:00:42,690 --> 00:00:45,520
+Five trays in total, standard and rich together.
+
+11
+00:00:45,970 --> 00:00:50,490
+So the bakery has three limits, with the numbers four, three, and five.
+
+12
+00:00:50,940 --> 00:00:54,630
+Let us test one plan: four standard trays and three rich trays.
+
+13
+00:00:55,080 --> 00:00:57,190
+Each container has enough dough for this plan.
+
+14
+00:00:57,640 --> 00:01:01,380
+But four plus three equals seven, and the mixer holds only five.
+
+15
+00:01:01,830 --> 00:01:05,129
+Seven is more than five. So this plan does not fit.
+
+16
+00:01:05,580 --> 00:01:09,420
+So, remember the case: two kinds of trays, and three limits.
+
+17
+00:01:09,870 --> 00:01:12,500
+Now we write this case in maths, step by step.
+
+18
+00:01:12,950 --> 00:01:15,240
+We draw every plan for one day on a graph.
+
+19
+00:01:15,690 --> 00:01:19,480
+The bottom axis counts standard trays. We call this number x.
+
+20
+00:01:19,930 --> 00:01:23,610
+The side axis counts rich trays. We call this number y.
+
+21
+00:01:24,060 --> 00:01:26,690
+So one point on the graph is one plan for one day.
+
+22
+00:01:27,140 --> 00:01:31,120
+We allow fractions of a tray, for example half a tray for a smaller batch.
+
+23
+00:01:31,570 --> 00:01:36,180
+Each tray the baker sells earns coins. We give the prices later, when we need them.
+
+24
+00:01:36,630 --> 00:01:40,160
+Now the limits. Look at the blue line standing straight up at four.
+
+25
+00:01:40,610 --> 00:01:45,460
+Our standard dough is enough for at most four standard trays. So x is at most four.
+
+26
+00:01:45,910 --> 00:01:48,310
+Now look at the orange line lying flat at three.
+
+27
+00:01:48,760 --> 00:01:53,290
+Our rich dough is enough for at most three rich trays. So y is at most three.
+
+28
+00:01:53,740 --> 00:01:56,860
+And look at the slanted green line. This is the mixer line.
+
+29
+00:01:57,310 --> 00:02:02,460
+The mixer can hold at most five trays in total. So x plus y is at most five.
+
+30
+00:02:02,910 --> 00:02:08,210
+Each of these rules is called a constraint. A constraint is a rule that every plan must follow.
+
+31
+00:02:08,660 --> 00:02:13,680
+We also cannot make a negative number of trays. So x and y are at least zero.
+
+32
+00:02:14,130 --> 00:02:17,830
+Now look at the teal shaded area. It is called the feasible region.
+
+33
+00:02:18,280 --> 00:02:22,720
+The feasible region shows every plan that follows all the constraints at the same time.
+
+34
+00:02:23,170 --> 00:02:29,000
+See the five corners: zero zero, four zero, four one, two three, and zero three.
+
+35
+00:02:29,450 --> 00:02:33,360
+Look at the two ends of the mixer edge, the corners four one and two three.
+
+36
+00:02:33,810 --> 00:02:38,270
+Four plus one equals five. And two plus three also equals five.
+
+37
+00:02:38,720 --> 00:02:43,690
+So both corners fill the mixer exactly. No plan in the region has more than five trays.
+
+38
+00:02:44,140 --> 00:02:48,710
+Normally, the region is a closed shape, and the best plan sits at one of its corners.
+
+39
+00:02:49,160 --> 00:02:54,300
+But sometimes a problem behaves in a special way. Today we meet seven such special cases.
+
+40
+00:02:54,750 --> 00:02:55,450
+Now we start.
+
+41
+00:02:55,900 --> 00:02:59,420
+Here is the first special case. A customer sends a new order.
+
+42
+00:02:59,870 --> 00:03:03,190
+The order says: we must deliver at least six trays in total.
+
+43
+00:03:03,640 --> 00:03:05,790
+So x plus y must be six or more.
+
+44
+00:03:06,240 --> 00:03:12,080
+Look at the red line. It passes through six standard trays and zero rich, and through zero and six.
+
+45
+00:03:12,530 --> 00:03:17,960
+The order allows the plans on the far side of this line, away from zero. Look at the red shading.
+
+46
+00:03:18,410 --> 00:03:23,800
+Your turn. Take the corner two standard, three rich. Does it meet the order for six trays?
+
+47
+00:03:24,250 --> 00:03:31,250
+Your turn: add x and y, then compare the total with six.
+
+48
+00:03:31,700 --> 00:03:34,800
+Let us check together. Two plus three equals five.
+
+49
+00:03:35,250 --> 00:03:38,970
+Is five at least six? No. Five is one tray short.
+
+50
+00:03:39,420 --> 00:03:42,430
+So this corner fills the mixer, but it still fails the order.
+
+51
+00:03:42,880 --> 00:03:46,650
+In the same way, every plan in the teal region has five trays or fewer.
+
+52
+00:03:47,100 --> 00:03:49,930
+And every plan in the red region has six trays or more.
+
+53
+00:03:50,380 --> 00:03:54,300
+Look at the gap between the teal area and the red area. They never touch.
+
+54
+00:03:54,750 --> 00:03:58,070
+So no plan can follow the mixer rule and the order at the same time.
+
+55
+00:03:58,520 --> 00:04:03,940
+This is the important idea. When no plan follows all the constraints, we call the problem infeasible.
+
+56
+00:04:04,390 --> 00:04:09,640
+Infeasible means: there is no feasible solution at all. The feasible region is empty.
+
+57
+00:04:10,090 --> 00:04:14,620
+In real life, this tells the baker: this order is impossible with this mixer.
+
+58
+00:04:15,070 --> 00:04:19,519
+The baker must change something, for example buy a bigger mixer or refuse the order.
+
+59
+00:04:19,970 --> 00:04:24,500
+Careful: an empty region is not a mistake in the drawing. It is a real answer.
+
+60
+00:04:24,950 --> 00:04:31,660
+So, remember: if the shaded areas of the rules never overlap, there is no plan. The problem is infeasible.
+
+61
+00:04:32,110 --> 00:04:37,550
+Next, we remove this order and some limits, and we see the opposite problem: too much freedom.
+
+62
+00:04:38,000 --> 00:04:42,680
+Let us remove the order for six trays. Watch the red line and its shading disappear.
+
+63
+00:04:43,130 --> 00:04:46,100
+Now a second question: what happens if a region has no end?
+
+64
+00:04:46,550 --> 00:04:49,360
+To see this, watch two of the bakery limits fade away.
+
+65
+00:04:49,810 --> 00:04:54,490
+First the blue standard dough line goes. Imagine the standard dough is now unlimited.
+
+66
+00:04:54,940 --> 00:05:00,490
+Then the green mixer line goes. Imagine a huge mixer, so the total is not limited either.
+
+67
+00:05:00,940 --> 00:05:05,400
+Only the orange line stays. The rich dough still limits us to three rich trays.
+
+68
+00:05:05,850 --> 00:05:10,260
+Look at the teal strip. It lies under the orange line and runs to the right forever.
+
+69
+00:05:10,710 --> 00:05:16,580
+Now we need prices. Each standard tray earns three coins. Each rich tray earns two coins.
+
+70
+00:05:17,030 --> 00:05:19,890
+So the profit of a plan is three x plus two y.
+
+71
+00:05:20,340 --> 00:05:25,470
+This profit is our objective. The objective is the thing we want to improve, here the profit.
+
+72
+00:05:25,920 --> 00:05:29,740
+Let us start at zero trays of each kind. The profit there is zero.
+
+73
+00:05:30,190 --> 00:05:34,160
+Now we move right along the bottom axis. We make no rich trays at all.
+
+74
+00:05:34,610 --> 00:05:37,920
+One standard tray earns one times three, three coins.
+
+75
+00:05:38,370 --> 00:05:41,620
+Two standard trays earn two times three, six coins.
+
+76
+00:05:42,070 --> 00:05:47,100
+Ask yourself: what do ten standard trays earn? Ten times three equals thirty coins.
+
+77
+00:05:47,550 --> 00:05:51,990
+See the gold path along the bottom axis? The profit counter grows at every step.
+
+78
+00:05:52,440 --> 00:05:56,330
+Each extra standard tray adds three more coins, and nothing ever stops us.
+
+79
+00:05:56,780 --> 00:06:00,970
+This gold path is called a ray. That is spelled R, A, Y.
+
+80
+00:06:01,420 --> 00:06:04,730
+A ray starts at one point and goes on forever in one direction.
+
+81
+00:06:05,180 --> 00:06:08,550
+Our ray starts at zero zero and goes to the right with no end.
+
+82
+00:06:09,000 --> 00:06:11,780
+Along this ray, the profit grows without any limit.
+
+83
+00:06:12,230 --> 00:06:16,280
+So there is no best plan. For any plan, another plan earns more.
+
+84
+00:06:16,730 --> 00:06:21,600
+We call this an unbounded objective. Unbounded means: no limit, no upper bound.
+
+85
+00:06:22,050 --> 00:06:25,260
+In real life, this usually means we forgot a limit in our model.
+
+86
+00:06:25,710 --> 00:06:28,980
+No real bakery has unlimited dough and an unlimited mixer.
+
+87
+00:06:29,430 --> 00:06:31,610
+Now careful. This is a common trap.
+
+88
+00:06:32,060 --> 00:06:36,120
+A region that goes on forever does not always mean the profit goes on forever.
+
+89
+00:06:36,570 --> 00:06:40,710
+Let us change one price. Now each standard tray earns zero coins.
+
+90
+00:06:41,160 --> 00:06:44,170
+The profit is now only two coins for each rich tray.
+
+91
+00:06:44,620 --> 00:06:48,950
+The most rich trays we can make is three. Three times two equals six coins.
+
+92
+00:06:49,400 --> 00:06:52,840
+Look at the dot moving right along the top edge, at three rich trays.
+
+93
+00:06:53,290 --> 00:06:57,530
+Standard trays now earn nothing. So the counter stays at six coins all the way.
+
+94
+00:06:57,980 --> 00:07:03,400
+So the region has no end, but the best profit is six coins. The objective is not unbounded.
+
+95
+00:07:03,850 --> 00:07:09,670
+So, remember: unbounded means the profit has no limit, not only that the region has no end.
+
+96
+00:07:10,120 --> 00:07:14,590
+Next, we bring all the limits back, and we find a case with many best plans.
+
+97
+00:07:15,040 --> 00:07:18,600
+Look at the bakery graph again. All three limits are back in place.
+
+98
+00:07:19,050 --> 00:07:24,060
+Again the blue line at four, the orange line at three, and the green mixer line at five.
+
+99
+00:07:24,510 --> 00:07:28,950
+This time, the prices change. Both tray types earn two coins each.
+
+100
+00:07:29,400 --> 00:07:31,570
+So the profit is two x plus two y.
+
+101
+00:07:32,020 --> 00:07:34,860
+How do we find the best plan? We use a profit line.
+
+102
+00:07:35,310 --> 00:07:38,520
+A profit line joins all the plans that earn the same profit.
+
+103
+00:07:38,970 --> 00:07:43,270
+Look at the thin gold line near zero. Every point on it earns the same coins.
+
+104
+00:07:43,720 --> 00:07:45,920
+Now we slide the line up, without turning it.
+
+105
+00:07:46,370 --> 00:07:50,360
+Higher lines mean more profit. So we push it as far as the region allows.
+
+106
+00:07:50,810 --> 00:07:52,950
+We stop when it last touches the teal area.
+
+107
+00:07:53,400 --> 00:07:56,340
+Look what happens. It does not touch only one corner.
+
+108
+00:07:56,790 --> 00:08:00,540
+It lies along a whole edge: the mixer edge, from two three to four one.
+
+109
+00:08:00,990 --> 00:08:05,080
+Why? Because the gold line and the mixer line point in the same direction.
+
+110
+00:08:05,530 --> 00:08:09,430
+They are parallel. Parallel means they never meet, like two rails.
+
+111
+00:08:09,880 --> 00:08:12,120
+Let us check the profit at both ends of this edge.
+
+112
+00:08:12,570 --> 00:08:15,760
+First end: two standard trays and three rich trays.
+
+113
+00:08:16,210 --> 00:08:20,370
+Two times two equals four coins. Three times two equals six coins.
+
+114
+00:08:20,820 --> 00:08:22,710
+Four plus six equals ten coins.
+
+115
+00:08:23,160 --> 00:08:25,960
+Other end: four standard trays and one rich tray.
+
+116
+00:08:26,410 --> 00:08:30,410
+Four times two equals eight coins. One times two equals two coins.
+
+117
+00:08:30,860 --> 00:08:35,520
+Eight plus two also equals ten coins. Both ends earn the same ten coins.
+
+118
+00:08:35,970 --> 00:08:41,710
+Your turn. Take the plan in the middle: three standard trays and two rich trays. What profit?
+
+119
+00:08:42,159 --> 00:08:49,160
+Your turn: work out two x plus two y for x equals three, y equals two.
+
+120
+00:08:49,610 --> 00:08:52,880
+Let us check together. Three times two equals six coins.
+
+121
+00:08:53,330 --> 00:08:57,630
+Two times two equals four coins. Six plus four equals ten coins.
+
+122
+00:08:58,080 --> 00:09:01,310
+Ten again! The middle plan earns the same as both ends.
+
+123
+00:09:01,760 --> 00:09:05,750
+Here is why. Every plan on this edge fills the mixer with five trays.
+
+124
+00:09:06,200 --> 00:09:10,520
+Each tray earns two coins. Five times two gives ten coins every time.
+
+125
+00:09:10,970 --> 00:09:14,610
+We allow fractions. So the edge holds infinitely many plans.
+
+126
+00:09:15,060 --> 00:09:19,300
+For example, three and a half standard and one and a half rich trays.
+
+127
+00:09:19,750 --> 00:09:25,640
+This is the rule. When the best profit line lies along a whole edge, there are infinitely many best plans.
+
+128
+00:09:26,090 --> 00:09:29,850
+We call these multiple optimal solutions. Optimal means best.
+
+129
+00:09:30,300 --> 00:09:34,730
+So multiple optimal solutions means: more than one plan earns the best profit.
+
+130
+00:09:35,180 --> 00:09:39,540
+In real life, this is good news. The baker can choose any plan on the edge.
+
+131
+00:09:39,990 --> 00:09:44,550
+For example, the baker can pick the mix that customers like most, and lose nothing.
+
+132
+00:09:45,000 --> 00:09:50,380
+So, remember: a profit line parallel to a best edge gives a tie, and many best plans.
+
+133
+00:09:50,830 --> 00:09:53,510
+Next, we add a new rule that changes nothing at all.
+
+134
+00:09:53,960 --> 00:09:59,470
+Look at the bakery graph. The three limits are the same: four, three, and five.
+
+135
+00:09:59,920 --> 00:10:02,560
+Now a new question: does every rule really matter?
+
+136
+00:10:03,010 --> 00:10:05,610
+Look at the violet line appearing beyond the teal region.
+
+137
+00:10:06,060 --> 00:10:09,930
+It shows a new rule: the bakery can make at most seven trays in total.
+
+138
+00:10:10,380 --> 00:10:12,410
+So x plus y must be at most seven.
+
+139
+00:10:12,860 --> 00:10:18,110
+The line goes through seven standard and zero rich trays. Seven plus zero equals seven.
+
+140
+00:10:18,560 --> 00:10:23,840
+It also goes through zero standard and seven rich trays. Zero plus seven equals seven.
+
+141
+00:10:24,290 --> 00:10:27,910
+See how far the violet line is from the teal area? It never touches it.
+
+142
+00:10:28,360 --> 00:10:32,510
+Why? Because the mixer already allows only five trays or fewer.
+
+143
+00:10:32,960 --> 00:10:37,600
+Five is less than seven. So any plan that fits the mixer also fits the new rule.
+
+144
+00:10:38,050 --> 00:10:40,950
+Let us check one corner: four standard and one rich tray.
+
+145
+00:10:41,400 --> 00:10:46,050
+Four plus one equals five. Five is at most five, and also at most seven.
+
+146
+00:10:46,500 --> 00:10:51,050
+So this corner follows both rules. The same is true for every point in the region.
+
+147
+00:10:51,500 --> 00:10:54,220
+Now let us erase the violet line and watch carefully.
+
+148
+00:10:54,670 --> 00:10:58,060
+Every corner and every feasible point stays exactly where it was.
+
+149
+00:10:58,510 --> 00:11:01,090
+Nothing changed. The new rule did no work.
+
+150
+00:11:01,540 --> 00:11:03,190
+We call this a redundant constraint.
+
+151
+00:11:03,640 --> 00:11:08,320
+Redundant means extra, not needed: the other limits already make sure it is obeyed.
+
+152
+00:11:08,770 --> 00:11:13,650
+In real life, the baker can remove such a rule from the model. The answer stays the same.
+
+153
+00:11:14,100 --> 00:11:18,270
+But careful: not every new rule is redundant. Let us test a stricter one.
+
+154
+00:11:18,720 --> 00:11:22,410
+Now try a four-tray limit, instead of seven. Look at the red line.
+
+155
+00:11:22,860 --> 00:11:26,340
+Again check the corner with four standard trays and one rich tray.
+
+156
+00:11:26,790 --> 00:11:29,940
+Four plus one equals five, and five is more than four.
+
+157
+00:11:30,390 --> 00:11:34,070
+So this time, the corner breaks the new rule. It is cut off.
+
+158
+00:11:34,520 --> 00:11:38,390
+Look at the faded part of the region. Those plans are no longer allowed.
+
+159
+00:11:38,840 --> 00:11:43,070
+So the four-tray rule is not redundant, because it changes which plans are allowed.
+
+160
+00:11:43,520 --> 00:11:49,050
+Here is the test said simply: remove the rule. If the region stays the same, the rule is redundant.
+
+161
+00:11:49,500 --> 00:11:54,330
+So, remember: a redundant constraint lies outside the region and changes nothing.
+
+162
+00:11:54,780 --> 00:11:57,530
+Next, we look at a corner where too many lines meet.
+
+163
+00:11:57,980 --> 00:12:01,790
+Let us clear the four-tray rule. The region is back to its normal shape.
+
+164
+00:12:02,240 --> 00:12:06,210
+Now watch the orange rich dough line. It drops from three trays down to one.
+
+165
+00:12:06,660 --> 00:12:09,800
+Imagine the rich dough is now enough for only one rich tray.
+
+166
+00:12:10,250 --> 00:12:11,420
+So y is at most one.
+
+167
+00:12:11,870 --> 00:12:16,390
+Look at the teal region. It gets smaller, but the corner four one stays in place.
+
+168
+00:12:16,840 --> 00:12:20,490
+Now a question: how many lines pass through this corner? Let us count.
+
+169
+00:12:20,940 --> 00:12:26,300
+First, the blue standard dough line. It is there because x equals four, all the standard dough.
+
+170
+00:12:26,750 --> 00:12:31,870
+Second, the orange rich dough line. It is there because y equals one, all the rich dough.
+
+171
+00:12:32,320 --> 00:12:37,450
+Third, the green mixer line. It is there too, because four plus one equals five.
+
+172
+00:12:37,900 --> 00:12:39,680
+So three lines meet at one corner.
+
+173
+00:12:40,130 --> 00:12:44,240
+Why is that special? On a flat graph, two lines are enough to make a corner.
+
+174
+00:12:44,690 --> 00:12:46,410
+Here we have one line more than we need.
+
+175
+00:12:46,860 --> 00:12:48,390
+We call this a degenerate corner.
+
+176
+00:12:48,840 --> 00:12:52,880
+Degenerate simply means: more lines meet at the corner than are needed to make it.
+
+177
+00:12:53,330 --> 00:12:58,160
+It is still a normal plan. The baker can make four standard trays and one rich tray.
+
+178
+00:12:58,610 --> 00:13:04,070
+Ask yourself: is a degenerate corner a bad plan? No. It can even be the best plan.
+
+179
+00:13:04,520 --> 00:13:08,270
+Degenerate corners matter later, for methods that walk from corner to corner.
+
+180
+00:13:08,720 --> 00:13:12,970
+Careful: do not confuse a degenerate corner with multiple optimal solutions.
+
+181
+00:13:13,420 --> 00:13:17,010
+A degenerate corner tells us how many constraint lines meet at one point.
+
+182
+00:13:17,460 --> 00:13:21,260
+Multiple optimal solutions tell us how many plans earn the best profit.
+
+183
+00:13:21,710 --> 00:13:25,070
+The first is about lines. The second is about profit.
+
+184
+00:13:25,520 --> 00:13:30,640
+So, remember: a degenerate corner is a corner where three or more constraint lines meet.
+
+185
+00:13:31,090 --> 00:13:34,880
+Next, we see what happens when the whole feasible region becomes a line.
+
+186
+00:13:35,330 --> 00:13:39,850
+Watch the orange line go back up to three rich trays. Our normal limits are back.
+
+187
+00:13:40,300 --> 00:13:44,080
+Now look at the order slip. It asks for exactly five trays.
+
+188
+00:13:44,530 --> 00:13:48,320
+Before, the mixer allowed any total from zero to five trays.
+
+189
+00:13:48,770 --> 00:13:53,910
+The new order is an exact rule. x plus y must equal five, no more and no less.
+
+190
+00:13:54,360 --> 00:13:59,350
+Why does this change the picture? Because only plans with a total of exactly five are allowed.
+
+191
+00:13:59,800 --> 00:14:03,730
+Those plans all lie on the five-tray line. Watch the teal shading fade away.
+
+192
+00:14:04,180 --> 00:14:08,430
+Only one bright piece of the line remains. We call such a piece a line segment.
+
+193
+00:14:08,880 --> 00:14:11,840
+A line segment is a straight piece of line with two ends.
+
+194
+00:14:12,290 --> 00:14:15,480
+Let us find the first end. We use all three rich trays.
+
+195
+00:14:15,930 --> 00:14:20,160
+Five minus three leaves two standard trays. So this end is two three.
+
+196
+00:14:20,610 --> 00:14:23,460
+Now the other end. We use all four standard trays.
+
+197
+00:14:23,910 --> 00:14:27,610
+Five minus four leaves one rich tray. So this end is four one.
+
+198
+00:14:28,060 --> 00:14:31,600
+Look at the middle. Three standard and two rich trays also work.
+
+199
+00:14:32,050 --> 00:14:35,910
+Three plus two equals five. So three two is on the segment too.
+
+200
+00:14:36,360 --> 00:14:40,700
+A common mistake: we see no shaded area, and we think there is no solution.
+
+201
+00:14:41,150 --> 00:14:45,090
+That is wrong. Every point on the bright segment is still a feasible plan.
+
+202
+00:14:45,540 --> 00:14:50,330
+And because amounts can be fractions, even a short segment holds infinitely many plans.
+
+203
+00:14:50,780 --> 00:14:55,370
+Compare this with the first case, the infeasible one. There, nothing was allowed.
+
+204
+00:14:55,820 --> 00:15:00,670
+Here, a whole segment of plans is allowed. The region is thin, but not empty.
+
+205
+00:15:01,120 --> 00:15:06,200
+So, remember: an exact rule, an equals sign, shrinks the region to a line segment.
+
+206
+00:15:06,650 --> 00:15:10,600
+Next, we make this segment shorter and shorter, and see what is left.
+
+207
+00:15:11,050 --> 00:15:14,060
+Look at the five-tray segment, from two three to four one.
+
+208
+00:15:14,510 --> 00:15:17,630
+Now a last question: how small can a feasible region get?
+
+209
+00:15:18,080 --> 00:15:21,500
+Keep your eyes on the segment as the rich dough limit drops from three to two.
+
+210
+00:15:21,950 --> 00:15:27,120
+Your turn. With at most two rich trays and exactly five in total, where is the new end?
+
+211
+00:15:27,570 --> 00:15:34,570
+Your turn: work out five minus two on paper.
+
+212
+00:15:35,020 --> 00:15:38,010
+Let us check together. Five minus two equals three.
+
+213
+00:15:38,460 --> 00:15:43,010
+So we make three standard trays and two rich trays. The end moves to three two.
+
+214
+00:15:43,460 --> 00:15:46,360
+The segment is now shorter: from three two to four one.
+
+215
+00:15:46,810 --> 00:15:50,600
+Now lower the rich dough limit to one. The standard limit stays at four.
+
+216
+00:15:51,050 --> 00:15:54,790
+Five minus one equals four. So we need four standard trays.
+
+217
+00:15:55,240 --> 00:15:58,860
+That is exactly the standard limit. So the two ends meet at four one.
+
+218
+00:15:59,310 --> 00:16:01,380
+The segment has become one single point.
+
+219
+00:16:01,830 --> 00:16:04,350
+What if the rich dough were even less, say half a tray?
+
+220
+00:16:04,800 --> 00:16:09,930
+Then five minus a half needs four and a half standard trays. But we can make only four.
+
+221
+00:16:10,380 --> 00:16:14,670
+So with any less rich dough, the region would be empty, and the problem infeasible.
+
+222
+00:16:15,120 --> 00:16:20,940
+Right now, the region is not empty. It is one point: four standard trays and one rich tray.
+
+223
+00:16:21,390 --> 00:16:25,450
+Let us find its profit. We still earn two coins for each tray of either type.
+
+224
+00:16:25,900 --> 00:16:29,890
+Four times two equals eight coins. One times two equals two coins.
+
+225
+00:16:30,340 --> 00:16:32,250
+Eight plus two equals ten coins.
+
+226
+00:16:32,700 --> 00:16:35,480
+Unlike an infeasible problem, this one has a solution.
+
+227
+00:16:35,930 --> 00:16:38,740
+It is the only plan, so it is also the best plan.
+
+228
+00:16:39,190 --> 00:16:45,100
+In real life, the baker has no choice at all: four standard trays, one rich tray, ten coins.
+
+229
+00:16:45,550 --> 00:16:51,080
+So, remember: when the limits squeeze the segment to one point, that point is the only and best plan.
+
+230
+00:16:51,530 --> 00:16:56,820
+Next, we see that all seven cases also happen in a different place: a furniture workshop.
+
+231
+00:16:57,270 --> 00:17:00,860
+Look at this small furniture workshop. It makes chairs and tables.
+
+232
+00:17:01,310 --> 00:17:05,520
+Why a second place? To see that the seven cases are not only about bread.
+
+233
+00:17:05,970 --> 00:17:08,099
+We start with the case itself, from zero.
+
+234
+00:17:08,550 --> 00:17:12,150
+Two carpenters work here. They build chairs and tables by hand.
+
+235
+00:17:12,599 --> 00:17:16,660
+Every morning, they decide how many chairs and how many tables to build that day.
+
+236
+00:17:17,109 --> 00:17:20,210
+Each chair and each table they sell earns coins for the workshop.
+
+237
+00:17:20,660 --> 00:17:24,810
+The prices change in some of our cases. So we give each price when we need it.
+
+238
+00:17:25,260 --> 00:17:28,930
+Now the main limit. The team has time for only four items a day.
+
+239
+00:17:29,380 --> 00:17:31,600
+A chair takes the same work time as a table.
+
+240
+00:17:32,050 --> 00:17:36,400
+So four chairs, four tables, or any mix of four items fills the whole day.
+
+241
+00:17:36,850 --> 00:17:43,120
+Let us test two plans. Two chairs and two tables: two plus two equals four. It fits exactly.
+
+242
+00:17:43,570 --> 00:17:50,220
+Three chairs and two tables: three plus two equals five. Five is more than four, so it does not fit.
+
+243
+00:17:50,670 --> 00:17:54,940
+Now let us build its model, step by step. First, the decisions.
+
+244
+00:17:55,390 --> 00:17:59,260
+Let x be the number of chairs, and y the number of tables, each day.
+
+245
+00:17:59,710 --> 00:18:03,680
+As in the bakery, we allow fractions, for example a table half built today.
+
+246
+00:18:04,130 --> 00:18:08,830
+We cannot build a negative number of items. So x and y are at least zero.
+
+247
+00:18:09,280 --> 00:18:13,040
+The bottom axis counts chairs. The side axis counts tables.
+
+248
+00:18:13,490 --> 00:18:15,150
+Next, the limit in maths.
+
+249
+00:18:15,600 --> 00:18:19,490
+The team can make at most four items a day, chairs and tables together.
+
+250
+00:18:19,940 --> 00:18:25,270
+Look at the green line through four chairs and zero tables, and through zero chairs and four tables.
+
+251
+00:18:25,720 --> 00:18:28,820
+The teal triangle under it holds every plan the team can make.
+
+252
+00:18:29,270 --> 00:18:34,370
+So x plus y is at most four. Now let us visit our seven cases, one by one.
+
+253
+00:18:34,820 --> 00:18:38,150
+In each case, we add the limits or prices that the case needs.
+
+254
+00:18:38,600 --> 00:18:42,600
+Case one, infeasible. A customer wants at least five items.
+
+255
+00:18:43,050 --> 00:18:47,420
+But the team makes at most four. Four is less than five, so no plan works.
+
+256
+00:18:47,870 --> 00:18:53,030
+Case two, unbounded. Imagine the four-item limit is gone, and chairs are unlimited.
+
+257
+00:18:53,480 --> 00:18:58,250
+Each chair earns five coins. Ten chairs earn ten times five, fifty coins.
+
+258
+00:18:58,700 --> 00:19:03,130
+Each extra chair adds five more coins. So the profit keeps growing with no limit.
+
+259
+00:19:03,580 --> 00:19:10,680
+Case three, multiple optimal solutions. The four-item limit is back. Each chair and each table earns four coins.
+
+260
+00:19:11,130 --> 00:19:16,900
+The best plans make four items. Every four-item mix earns four times four, sixteen coins.
+
+261
+00:19:17,350 --> 00:19:22,570
+Your turn. Plan one chair and three tables: what profit, at four coins each?
+
+262
+00:19:23,020 --> 00:19:30,020
+Your turn: work out four times one plus four times three.
+
+263
+00:19:30,470 --> 00:19:34,910
+Let us check together. Four times one is four. Four times three is twelve.
+
+264
+00:19:35,360 --> 00:19:40,560
+Four plus twelve equals sixteen coins. The same sixteen, so it is another best plan.
+
+265
+00:19:41,010 --> 00:19:45,230
+Case four, redundant. Add a rule: at most six items in total.
+
+266
+00:19:45,680 --> 00:19:50,840
+The team already makes at most four. Four is less than six, so the six-item rule adds nothing.
+
+267
+00:19:51,290 --> 00:19:57,200
+Case five, degenerate. Take limits of three chairs, one table, and four items in total.
+
+268
+00:19:57,650 --> 00:20:01,310
+Here is the story. The wood in stock is enough for only three chairs.
+
+269
+00:20:01,760 --> 00:20:05,710
+And only one tabletop is left, so the team can build at most one table.
+
+270
+00:20:06,160 --> 00:20:08,990
+The time limit of four items a day stays as before.
+
+271
+00:20:09,440 --> 00:20:12,980
+At three chairs and one table, three plus one equals four.
+
+272
+00:20:13,430 --> 00:20:17,070
+So all three limits are reached at one corner. Three lines meet there.
+
+273
+00:20:17,520 --> 00:20:21,640
+Case six, a line segment. The team must make exactly four items.
+
+274
+00:20:22,090 --> 00:20:24,800
+There are at most three chairs and at most two tables.
+
+275
+00:20:25,250 --> 00:20:29,850
+Why? The wood is still enough for three chairs, and now two tabletops are in stock.
+
+276
+00:20:30,300 --> 00:20:34,210
+At one end, we make two tables. Four minus two leaves two chairs.
+
+277
+00:20:34,660 --> 00:20:38,920
+At the other end, we make three chairs. Four minus three leaves one table.
+
+278
+00:20:39,370 --> 00:20:43,700
+So the segment goes from two chairs and two tables to three chairs and one table.
+
+279
+00:20:44,150 --> 00:20:50,330
+Case seven, a single point. Exactly four items, at most three chairs, and at most one table.
+
+280
+00:20:50,780 --> 00:20:54,990
+This time, wood for three chairs, but again only one tabletop is left.
+
+281
+00:20:55,440 --> 00:21:00,310
+Three plus one equals four. So the only plan is three chairs and one table.
+
+282
+00:21:00,760 --> 00:21:04,050
+So the same seven cases appear in the bakery and in the workshop.
+
+283
+00:21:04,500 --> 00:21:07,880
+Let us recap the whole lesson. Look at the seven small pictures.
+
+284
+00:21:08,330 --> 00:21:13,310
+Empty: no plan follows all the rules. Unbounded: the profit grows forever.
+
+285
+00:21:13,760 --> 00:21:18,600
+Tied: a whole edge of best plans. Redundant: a rule that changes nothing.
+
+286
+00:21:19,050 --> 00:21:24,550
+Degenerate: three lines at one corner. Segment: an exact rule makes a line of plans.
+
+287
+00:21:25,000 --> 00:21:28,230
+Point: only one plan is left, so it is the best.
+
+288
+00:21:28,680 --> 00:21:33,180
+The big idea: always look at the picture first. It tells you which case you have.
+
+289
+00:21:33,630 --> 00:21:38,740
+Try changing the limits and profits to find an empty region, endless profit, or a best edge.
+
+290
+00:21:39,190 --> 00:21:44,540
+Then look for an extra limit, a corner where three lines meet, a segment, and a single point.
+
+291
+00:21:44,990 --> 00:21:48,880
+To practise this yourself, open the application with the link in the description.

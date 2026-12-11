@@ -1,0 +1,1423 @@
+1
+00:00:00,800 --> 00:00:02,190
+Look at this empty laboratory.
+
+2
+00:00:02,640 --> 00:00:06,490
+Today we will help a team prepare this laboratory for its first day of work.
+
+3
+00:00:06,940 --> 00:00:08,740
+The team has four jobs to complete.
+
+4
+00:00:09,190 --> 00:00:11,220
+But these jobs cannot happen in any order.
+
+5
+00:00:11,670 --> 00:00:14,310
+Some jobs must finish before other jobs can begin.
+
+6
+00:00:14,760 --> 00:00:16,560
+First, let us understand the work.
+
+7
+00:00:17,010 --> 00:00:19,580
+Then we will draw a picture that shows the correct order.
+
+8
+00:00:20,030 --> 00:00:23,630
+Finally, we will use that picture to find when the laboratory can open.
+
+9
+00:00:24,080 --> 00:00:25,500
+Look at the first job card.
+
+10
+00:00:25,950 --> 00:00:29,370
+The team must mark the positions of the equipment inside the laboratory.
+
+11
+00:00:29,820 --> 00:00:32,530
+We call this job layout, and we give it the letter L.
+
+12
+00:00:32,980 --> 00:00:34,480
+The layout takes two days.
+
+13
+00:00:34,930 --> 00:00:36,260
+Now look at the second card.
+
+14
+00:00:36,710 --> 00:00:39,440
+The electricians must install the electrical wiring.
+
+15
+00:00:39,890 --> 00:00:41,590
+We give this job the letter W.
+
+16
+00:00:42,040 --> 00:00:43,570
+The wiring takes four days.
+
+17
+00:00:44,020 --> 00:00:46,610
+Another team must install the laboratory benches.
+
+18
+00:00:47,060 --> 00:00:48,480
+We give this job the letter B.
+
+19
+00:00:48,930 --> 00:00:50,870
+Installing the benches takes three days.
+
+20
+00:00:51,320 --> 00:00:54,390
+Finally, someone must inspect the completed laboratory.
+
+21
+00:00:54,840 --> 00:00:56,420
+We give the inspection the letter I.
+
+22
+00:00:56,870 --> 00:00:58,380
+The inspection takes one day.
+
+23
+00:00:58,830 --> 00:01:00,230
+Now comes an important question.
+
+24
+00:01:00,680 --> 00:01:03,140
+Can the electricians start before the layout is ready?
+
+25
+00:01:03,590 --> 00:01:06,230
+No, because they need to know where the equipment will go.
+
+26
+00:01:06,680 --> 00:01:09,620
+The team installing the benches also needs the finished layout.
+
+27
+00:01:10,070 --> 00:01:12,360
+So both teams must wait until L finishes.
+
+28
+00:01:12,810 --> 00:01:15,960
+But the wiring team and the bench team can work at the same time.
+
+29
+00:01:16,410 --> 00:01:19,850
+We assume they have separate workers and enough space to work safely.
+
+30
+00:01:20,300 --> 00:01:21,370
+What about the inspection?
+
+31
+00:01:21,820 --> 00:01:24,400
+The inspector must wait until both teams finish.
+
+32
+00:01:24,850 --> 00:01:28,210
+An inspection of an unfinished laboratory would not meet our goal.
+
+33
+00:01:28,660 --> 00:01:31,050
+So we have four jobs, each with its own time.
+
+34
+00:01:31,500 --> 00:01:34,020
+We also have rules about the order of these jobs.
+
+35
+00:01:34,470 --> 00:01:37,360
+Our next step is to turn those rules into a clear picture.
+
+36
+00:01:37,810 --> 00:01:40,210
+Now we need a picture that shows who must wait for whom.
+
+37
+00:01:40,660 --> 00:01:43,300
+A simple list of jobs does not show this clearly.
+
+38
+00:01:43,750 --> 00:01:45,880
+Look at our four laboratory job cards.
+
+39
+00:01:46,330 --> 00:01:48,430
+Each card represents one piece of work.
+
+40
+00:01:48,880 --> 00:01:51,990
+In project scheduling, we call a piece of work an activity.
+
+41
+00:01:52,440 --> 00:01:55,980
+So layout is an activity, and wiring is another activity.
+
+42
+00:01:56,430 --> 00:01:58,820
+Each activity has a time that it needs to finish.
+
+43
+00:01:59,270 --> 00:02:01,380
+We will keep these four activities on the screen.
+
+44
+00:02:01,830 --> 00:02:03,750
+First, look at the blue layout card.
+
+45
+00:02:04,200 --> 00:02:07,140
+The wiring team cannot start until the layout finishes.
+
+46
+00:02:07,590 --> 00:02:09,539
+So we draw an arrow from L to W.
+
+47
+00:02:09,990 --> 00:02:12,700
+The arrow points towards the activity that must wait.
+
+48
+00:02:13,150 --> 00:02:15,940
+In the same way, the bench team needs the finished layout.
+
+49
+00:02:16,390 --> 00:02:18,150
+So we draw another arrow from L to B.
+
+50
+00:02:18,600 --> 00:02:20,760
+Notice that both arrows leave the same card.
+
+51
+00:02:21,210 --> 00:02:23,790
+They tell us that finishing L releases both teams.
+
+52
+00:02:24,240 --> 00:02:26,120
+Now look at the purple inspection card.
+
+53
+00:02:26,570 --> 00:02:29,160
+Can the inspector begin when only the wiring is ready?
+
+54
+00:02:29,610 --> 00:02:32,330
+No, because the benches must also be ready.
+
+55
+00:02:32,780 --> 00:02:34,730
+So we draw an arrow from W to I.
+
+56
+00:02:35,180 --> 00:02:37,010
+Then we draw another arrow from B to I.
+
+57
+00:02:37,460 --> 00:02:39,860
+Look at the two arrows entering the inspection card.
+
+58
+00:02:40,310 --> 00:02:43,910
+Both incoming activities must finish before the inspection can start.
+
+59
+00:02:44,360 --> 00:02:45,210
+Not just one of them.
+
+60
+00:02:45,660 --> 00:02:50,740
+A rule saying one activity must finish before another starts is called a precedence relationship.
+
+61
+00:02:51,190 --> 00:02:54,040
+Precedence simply tells us what must come before something else.
+
+62
+00:02:54,490 --> 00:02:57,820
+Careful, we do not draw an arrow between W and B.
+
+63
+00:02:58,270 --> 00:03:00,130
+Neither team needs to wait for the other team.
+
+64
+00:03:00,580 --> 00:03:03,650
+Adding such an arrow would introduce a rule that does not exist.
+
+65
+00:03:04,100 --> 00:03:06,620
+We also do not need a direct arrow from L to I.
+
+66
+00:03:07,070 --> 00:03:10,330
+The existing arrows already make the inspection wait for the layout.
+
+67
+00:03:10,780 --> 00:03:14,060
+Our finished picture contains four activities and four arrows.
+
+68
+00:03:14,510 --> 00:03:16,720
+This picture is called a precedence network.
+
+69
+00:03:17,170 --> 00:03:20,540
+In this drawing, each activity sits inside a box called a node.
+
+70
+00:03:20,990 --> 00:03:22,960
+We call this method activity on node.
+
+71
+00:03:23,410 --> 00:03:27,620
+Remember, the nodes represent work, and the arrows represent rules about order.
+
+72
+00:03:28,070 --> 00:03:30,440
+Draw the arrows that the project really needs.
+
+73
+00:03:30,890 --> 00:03:33,340
+Do not invent extra waiting between activities.
+
+74
+00:03:33,790 --> 00:03:35,610
+Now our network shows the correct order.
+
+75
+00:03:36,060 --> 00:03:39,620
+Next, we will discover when each activity can start and finish.
+
+76
+00:03:40,070 --> 00:03:42,620
+Now that we know the order, we can calculate the time.
+
+77
+00:03:43,070 --> 00:03:45,830
+Our goal is to find when the laboratory can be ready.
+
+78
+00:03:46,280 --> 00:03:48,050
+Look at the time scale below the network.
+
+79
+00:03:48,500 --> 00:03:51,610
+We begin at day zero, before any work has been done.
+
+80
+00:03:52,060 --> 00:03:55,390
+The numbers show how many days have passed since the project started.
+
+81
+00:03:55,840 --> 00:03:57,750
+Which activity can start immediately?
+
+82
+00:03:58,200 --> 00:04:00,800
+The layout, because no arrow enters its node.
+
+83
+00:04:01,250 --> 00:04:04,280
+The layout starts at day zero and needs two days.
+
+84
+00:04:04,730 --> 00:04:07,940
+To find its finish time, we add its starting time and its duration.
+
+85
+00:04:08,390 --> 00:04:10,870
+Duration means how much time an activity takes.
+
+86
+00:04:11,320 --> 00:04:13,070
+Zero plus two equals two.
+
+87
+00:04:13,520 --> 00:04:15,300
+So the layout finishes at day two.
+
+88
+00:04:15,750 --> 00:04:18,100
+Two days have passed since the project began.
+
+89
+00:04:18,550 --> 00:04:20,959
+Now follow the orange arrow towards the wiring.
+
+90
+00:04:21,410 --> 00:04:24,420
+The wiring team can start as soon as the layout finishes.
+
+91
+00:04:24,870 --> 00:04:26,500
+So W starts at day two.
+
+92
+00:04:26,950 --> 00:04:28,490
+The wiring takes four days.
+
+93
+00:04:28,940 --> 00:04:30,610
+Two plus four equals six.
+
+94
+00:04:31,060 --> 00:04:33,080
+So the wiring finishes at day six.
+
+95
+00:04:33,530 --> 00:04:35,400
+Look at the orange bar on the time scale.
+
+96
+00:04:35,850 --> 00:04:37,840
+It begins at two and ends at six.
+
+97
+00:04:38,290 --> 00:04:41,210
+Now it is your turn to calculate the finish time of the benches.
+
+98
+00:04:41,660 --> 00:04:44,590
+The bench team starts at day two and needs three days.
+
+99
+00:04:45,040 --> 00:04:47,660
+Your turn. At what day will the benches be ready?
+
+100
+00:04:48,110 --> 00:04:55,110
+Your turn: calculate the starting day plus the three days of work.
+
+101
+00:04:55,560 --> 00:04:56,510
+Let us check together.
+
+102
+00:04:56,960 --> 00:04:58,150
+The starting day is two.
+
+103
+00:04:58,600 --> 00:05:00,150
+The duration is three days.
+
+104
+00:05:00,600 --> 00:05:02,340
+Two plus three equals five.
+
+105
+00:05:02,790 --> 00:05:04,500
+So the benches finish at day five.
+
+106
+00:05:04,950 --> 00:05:05,940
+Look at the green bar.
+
+107
+00:05:06,390 --> 00:05:08,550
+It begins at the same time as the orange bar.
+
+108
+00:05:09,000 --> 00:05:11,190
+But the green bar finishes one day earlier.
+
+109
+00:05:11,640 --> 00:05:14,560
+Now we reach the most important calculation in this example.
+
+110
+00:05:15,010 --> 00:05:16,320
+When can the inspection start?
+
+111
+00:05:16,770 --> 00:05:18,490
+The benches are ready at day five.
+
+112
+00:05:18,940 --> 00:05:21,310
+But the wiring is not ready until day six.
+
+113
+00:05:21,760 --> 00:05:23,460
+Can the inspector start at day five?
+
+114
+00:05:23,910 --> 00:05:27,430
+No, because the inspection needs both activities to be finished.
+
+115
+00:05:27,880 --> 00:05:29,970
+The inspector must wait until day six.
+
+116
+00:05:30,420 --> 00:05:32,460
+We take the larger of the two finish times.
+
+117
+00:05:32,910 --> 00:05:35,150
+The larger of five and six is six.
+
+118
+00:05:35,600 --> 00:05:38,550
+So the earliest starting time of the inspection is day six.
+
+119
+00:05:39,000 --> 00:05:40,680
+The inspection needs one more day.
+
+120
+00:05:41,130 --> 00:05:42,790
+Six plus one equals seven.
+
+121
+00:05:43,240 --> 00:05:45,430
+Our laboratory can be ready at day seven.
+
+122
+00:05:45,880 --> 00:05:48,090
+Now consider a mistake that is easy to make.
+
+123
+00:05:48,540 --> 00:05:51,290
+Someone might add the durations of all four activities.
+
+124
+00:05:51,740 --> 00:05:53,420
+Two plus four equals six.
+
+125
+00:05:53,870 --> 00:05:55,550
+Six plus three equals nine.
+
+126
+00:05:56,000 --> 00:05:57,610
+Nine plus one equals ten.
+
+127
+00:05:58,060 --> 00:05:59,880
+That gives ten days instead of seven.
+
+128
+00:06:00,330 --> 00:06:02,270
+Why is that answer wrong for our laboratory?
+
+129
+00:06:02,720 --> 00:06:05,980
+Because the wiring and bench teams can work during the same days.
+
+130
+00:06:06,430 --> 00:06:09,440
+We do not need to finish one activity before starting the other.
+
+131
+00:06:09,890 --> 00:06:11,710
+Look again at the two parallel bars.
+
+132
+00:06:12,160 --> 00:06:14,290
+Their shared working time saves three days.
+
+133
+00:06:14,740 --> 00:06:16,390
+Ten minus seven equals three.
+
+134
+00:06:16,840 --> 00:06:20,140
+Remember this rule when several activities lead into one activity.
+
+135
+00:06:20,590 --> 00:06:23,050
+The next activity must wait for the latest finish.
+
+136
+00:06:23,500 --> 00:06:28,150
+In other words, every required activity must be ready before the next one begins.
+
+137
+00:06:28,600 --> 00:06:31,790
+Our network shows that the laboratory needs at least seven days.
+
+138
+00:06:32,240 --> 00:06:35,440
+We will now draw the same project using another type of network.
+
+139
+00:06:35,890 --> 00:06:37,670
+Look again at our laboratory network.
+
+140
+00:06:38,120 --> 00:06:40,200
+We placed each activity inside a node.
+
+141
+00:06:40,650 --> 00:06:42,900
+But there is another way to draw the same project.
+
+142
+00:06:43,350 --> 00:06:44,390
+Why learn another drawing?
+
+143
+00:06:44,840 --> 00:06:49,180
+Because both methods appear in project scheduling lessons, textbooks and exams.
+
+144
+00:06:49,630 --> 00:06:52,720
+Understanding both will help us read different project plans.
+
+145
+00:06:53,170 --> 00:06:55,080
+Let us start with the blue layout activity.
+
+146
+00:06:55,530 --> 00:06:58,650
+Instead of putting L inside a box, we put L above an arrow.
+
+147
+00:06:59,100 --> 00:07:00,990
+The arrow represents the layout work.
+
+148
+00:07:01,440 --> 00:07:04,200
+We write its duration, two days, below its name.
+
+149
+00:07:04,650 --> 00:07:06,980
+At the beginning of this arrow, we draw a circle.
+
+150
+00:07:07,430 --> 00:07:09,290
+At the end, we draw another circle.
+
+151
+00:07:09,740 --> 00:07:12,130
+Each circle represents a moment in the project.
+
+152
+00:07:12,580 --> 00:07:14,030
+We call this moment an event.
+
+153
+00:07:14,480 --> 00:07:16,710
+An event marks something starting or finishing.
+
+154
+00:07:17,160 --> 00:07:19,140
+The event itself does not take any time.
+
+155
+00:07:19,590 --> 00:07:22,210
+The work happens along the arrow between two events.
+
+156
+00:07:22,660 --> 00:07:23,860
+Look at the first circle.
+
+157
+00:07:24,310 --> 00:07:26,460
+This event marks the beginning of the project.
+
+158
+00:07:26,910 --> 00:07:27,960
+We give it the number one.
+
+159
+00:07:28,410 --> 00:07:30,450
+The next circle marks the end of the layout.
+
+160
+00:07:30,900 --> 00:07:32,000
+We give it the number two.
+
+161
+00:07:32,450 --> 00:07:34,820
+Activity L connects event one to event two.
+
+162
+00:07:35,270 --> 00:07:36,970
+The layout still takes two days.
+
+163
+00:07:37,420 --> 00:07:39,200
+So event one happens at day zero.
+
+164
+00:07:39,650 --> 00:07:41,410
+Zero plus two equals two.
+
+165
+00:07:41,860 --> 00:07:43,460
+Event two can happen at day two.
+
+166
+00:07:43,910 --> 00:07:45,730
+Now both teams can begin their work.
+
+167
+00:07:46,180 --> 00:07:48,990
+Let us first make a simple sketch of these two activities.
+
+168
+00:07:49,440 --> 00:07:51,460
+Draw the wiring arrow leaving event two.
+
+169
+00:07:51,910 --> 00:07:54,150
+Then draw the benches arrow leaving event two.
+
+170
+00:07:54,600 --> 00:07:57,270
+For now, let both arrows arrive at one shared event.
+
+171
+00:07:57,720 --> 00:08:01,150
+This shared event represents the moment when both activities are ready.
+
+172
+00:08:01,600 --> 00:08:03,440
+The wiring reaches it at day six.
+
+173
+00:08:03,890 --> 00:08:05,520
+The benches reach it at day five.
+
+174
+00:08:05,970 --> 00:08:09,810
+The event must wait until day six, because both activities are required.
+
+175
+00:08:10,260 --> 00:08:12,660
+Then the inspection arrow leaves that shared event.
+
+176
+00:08:13,110 --> 00:08:15,530
+It takes one day and finishes at day seven.
+
+177
+00:08:15,980 --> 00:08:19,000
+This way of drawing work is called activity on arrow.
+
+178
+00:08:19,450 --> 00:08:23,100
+The arrows represent activities, and the circles represent events.
+
+179
+00:08:23,550 --> 00:08:25,500
+Our sketch shows the correct waiting rule.
+
+180
+00:08:25,950 --> 00:08:28,440
+But it has one drawing problem that we still need to fix.
+
+181
+00:08:28,890 --> 00:08:31,750
+Look carefully at the wiring arrow and the benches arrow.
+
+182
+00:08:32,200 --> 00:08:34,970
+They have the same starting event and the same ending event.
+
+183
+00:08:35,419 --> 00:08:40,809
+In the standard activity-on-arrow method, two different activities must not share both event numbers.
+
+184
+00:08:41,260 --> 00:08:43,929
+We need a way to identify each activity separately.
+
+185
+00:08:44,380 --> 00:08:48,080
+Next, we will fix the drawing without changing the actual project.
+
+186
+00:08:48,530 --> 00:08:50,980
+Now we will correct the activity-on-arrow drawing.
+
+187
+00:08:51,430 --> 00:08:53,370
+We want to keep every original waiting rule.
+
+188
+00:08:53,820 --> 00:08:56,840
+But each real activity must have its own pair of event numbers.
+
+189
+00:08:57,290 --> 00:08:58,910
+Look at the orange wiring arrow.
+
+190
+00:08:59,360 --> 00:09:00,620
+It begins at event two.
+
+191
+00:09:01,070 --> 00:09:02,670
+Let us make it finish at event four.
+
+192
+00:09:03,120 --> 00:09:04,880
+Now look at the green benches arrow.
+
+193
+00:09:05,330 --> 00:09:06,870
+It also begins at event two.
+
+194
+00:09:07,320 --> 00:09:09,800
+But we give it a different ending event, event three.
+
+195
+00:09:10,250 --> 00:09:12,540
+So the wiring connects events two and four.
+
+196
+00:09:12,990 --> 00:09:15,220
+The benches connect events two and three.
+
+197
+00:09:15,670 --> 00:09:18,290
+We can now identify the two activities separately.
+
+198
+00:09:18,740 --> 00:09:19,940
+But have we finished our drawing?
+
+199
+00:09:20,390 --> 00:09:22,990
+Not yet, because we must check the inspection rule.
+
+200
+00:09:23,440 --> 00:09:25,460
+The inspection will begin at event four.
+
+201
+00:09:25,910 --> 00:09:28,980
+At the moment, only the wiring arrow enters event four.
+
+202
+00:09:29,430 --> 00:09:32,590
+The drawing no longer tells the inspector to wait for the benches.
+
+203
+00:09:33,040 --> 00:09:34,590
+We must restore that missing rule.
+
+204
+00:09:35,040 --> 00:09:37,920
+So we draw a dashed arrow from event three to event four.
+
+205
+00:09:38,370 --> 00:09:41,390
+This arrow does not represent any real laboratory work.
+
+206
+00:09:41,840 --> 00:09:44,370
+It simply tells event four to wait for event three.
+
+207
+00:09:44,820 --> 00:09:47,530
+We give this dashed arrow a duration of zero days.
+
+208
+00:09:47,980 --> 00:09:50,340
+An arrow like this is called a dummy activity.
+
+209
+00:09:50,790 --> 00:09:54,900
+A dummy activity represents a required relationship, not a real job.
+
+210
+00:09:55,350 --> 00:09:57,890
+It needs no workers, and it adds no working time.
+
+211
+00:09:58,340 --> 00:09:59,530
+Look at the complete drawing.
+
+212
+00:09:59,980 --> 00:10:02,140
+The layout connects events one and two.
+
+213
+00:10:02,590 --> 00:10:04,800
+The wiring connects events two and four.
+
+214
+00:10:05,250 --> 00:10:07,480
+The benches connect events two and three.
+
+215
+00:10:07,930 --> 00:10:10,210
+The dummy connects events three and four.
+
+216
+00:10:10,660 --> 00:10:13,920
+Finally, the inspection connects events four and five.
+
+217
+00:10:14,370 --> 00:10:16,540
+Now let us calculate the event times again.
+
+218
+00:10:16,990 --> 00:10:18,610
+Event one happens at day zero.
+
+219
+00:10:19,060 --> 00:10:20,530
+The layout needs two days.
+
+220
+00:10:20,980 --> 00:10:22,740
+Zero plus two equals two.
+
+221
+00:10:23,190 --> 00:10:24,900
+So event two happens at day two.
+
+222
+00:10:25,350 --> 00:10:27,010
+The benches take three more days.
+
+223
+00:10:27,460 --> 00:10:29,190
+Two plus three equals five.
+
+224
+00:10:29,640 --> 00:10:31,500
+So event three happens at day five.
+
+225
+00:10:31,950 --> 00:10:34,110
+Your turn. When can event four happen?
+
+226
+00:10:34,560 --> 00:10:38,120
+Compare the arrival through the wiring with the arrival through the zero-day dummy.
+
+227
+00:10:38,570 --> 00:10:45,570
+Your turn: calculate both arrival times and choose the larger one.
+
+228
+00:10:46,020 --> 00:10:48,270
+Let us check the two arrows entering event four.
+
+229
+00:10:48,720 --> 00:10:52,060
+First, the wiring starts at day two and takes four days.
+
+230
+00:10:52,510 --> 00:10:54,190
+Two plus four equals six.
+
+231
+00:10:54,640 --> 00:10:57,360
+Next, the dummy leaves event three at day five.
+
+232
+00:10:57,810 --> 00:10:59,760
+Five plus zero equals five.
+
+233
+00:11:00,210 --> 00:11:02,310
+Event four needs both of these arrivals.
+
+234
+00:11:02,760 --> 00:11:05,000
+The larger of six and five is six.
+
+235
+00:11:05,450 --> 00:11:07,340
+So event four happens at day six.
+
+236
+00:11:07,790 --> 00:11:09,340
+The inspection can now begin.
+
+237
+00:11:09,790 --> 00:11:11,450
+Six plus one equals seven.
+
+238
+00:11:11,900 --> 00:11:13,590
+Event five happens at day seven.
+
+239
+00:11:14,040 --> 00:11:17,130
+Notice that our project still finishes after seven days.
+
+240
+00:11:17,580 --> 00:11:20,410
+The dummy activity has not added any extra work.
+
+241
+00:11:20,860 --> 00:11:23,180
+It has only made the waiting rule clear in the drawing.
+
+242
+00:11:23,630 --> 00:11:27,310
+Careful, the zero on a dummy does not mean we can ignore its arrow.
+
+243
+00:11:27,760 --> 00:11:30,840
+The duration is zero, but the waiting rule still matters.
+
+244
+00:11:31,290 --> 00:11:35,500
+Remember, a dummy activity adds a relationship without adding working time.
+
+245
+00:11:35,950 --> 00:11:40,040
+Our two network methods now describe exactly the same laboratory project.
+
+246
+00:11:40,490 --> 00:11:42,430
+Let us try both methods in another setting.
+
+247
+00:11:42,880 --> 00:11:44,260
+Look at this small print shop.
+
+248
+00:11:44,710 --> 00:11:47,110
+The shop has received an order for a batch of books.
+
+249
+00:11:47,560 --> 00:11:50,220
+We want to know how soon the books can be ready for delivery.
+
+250
+00:11:50,670 --> 00:11:53,540
+First, a designer prepares the final files.
+
+251
+00:11:53,990 --> 00:11:56,570
+We call this activity D, and it takes one day.
+
+252
+00:11:57,020 --> 00:11:59,320
+Next, one team prints the book pages.
+
+253
+00:11:59,770 --> 00:12:02,420
+We call this activity P, and it takes two days.
+
+254
+00:12:02,870 --> 00:12:04,540
+Another team prints the book covers.
+
+255
+00:12:04,990 --> 00:12:07,750
+We call this activity C, and it takes four days.
+
+256
+00:12:08,200 --> 00:12:10,880
+Both printing teams need the finished design files.
+
+257
+00:12:11,330 --> 00:12:14,340
+They use separate machines, so they can work at the same time.
+
+258
+00:12:14,790 --> 00:12:17,770
+Finally, the shop must bind the pages and covers together.
+
+259
+00:12:18,220 --> 00:12:20,820
+We call this activity A, and it takes two days.
+
+260
+00:12:21,270 --> 00:12:23,990
+The binding team needs both the pages and the covers.
+
+261
+00:12:24,440 --> 00:12:27,910
+We now know the four activities, their durations and their waiting rules.
+
+262
+00:12:28,360 --> 00:12:30,630
+Let us draw the activity-on-node network.
+
+263
+00:12:31,080 --> 00:12:33,140
+First, place D inside a blue node.
+
+264
+00:12:33,590 --> 00:12:36,270
+Place P and C inside two separate nodes.
+
+265
+00:12:36,720 --> 00:12:38,220
+Draw one arrow from D to P.
+
+266
+00:12:38,670 --> 00:12:40,350
+Draw another arrow from D to C.
+
+267
+00:12:40,800 --> 00:12:43,190
+Both printing activities must wait for the design.
+
+268
+00:12:43,640 --> 00:12:45,730
+Now place A inside the final node.
+
+269
+00:12:46,180 --> 00:12:47,620
+Draw one arrow from P to A.
+
+270
+00:12:48,070 --> 00:12:49,770
+Then draw another arrow from C to A.
+
+271
+00:12:50,220 --> 00:12:53,080
+The binding team must wait for both printing activities.
+
+272
+00:12:53,530 --> 00:12:55,750
+Let us find the earliest finish time of the order.
+
+273
+00:12:56,200 --> 00:12:58,980
+The design starts at day zero and takes one day.
+
+274
+00:12:59,430 --> 00:13:01,080
+Zero plus one equals one.
+
+275
+00:13:01,530 --> 00:13:03,590
+So both printing teams can start at day one.
+
+276
+00:13:04,040 --> 00:13:05,770
+Printing the pages takes two days.
+
+277
+00:13:06,220 --> 00:13:07,750
+One plus two equals three.
+
+278
+00:13:08,200 --> 00:13:09,900
+The pages are ready at day three.
+
+279
+00:13:10,350 --> 00:13:11,990
+Printing the covers takes four days.
+
+280
+00:13:12,440 --> 00:13:14,170
+One plus four equals five.
+
+281
+00:13:14,620 --> 00:13:16,310
+The covers are ready at day five.
+
+282
+00:13:16,760 --> 00:13:20,670
+Your turn. When can the binding begin, and when will the order be ready?
+
+283
+00:13:21,120 --> 00:13:28,120
+Your turn: choose the later finish, then add two days.
+
+284
+00:13:28,570 --> 00:13:29,630
+Let us check your answer.
+
+285
+00:13:30,080 --> 00:13:32,800
+The binding team needs both the pages and the covers.
+
+286
+00:13:33,250 --> 00:13:35,000
+We compare day three with day five.
+
+287
+00:13:35,450 --> 00:13:36,890
+The larger number is five.
+
+288
+00:13:37,340 --> 00:13:39,120
+So the binding starts at day five.
+
+289
+00:13:39,570 --> 00:13:40,820
+It needs two more days.
+
+290
+00:13:41,270 --> 00:13:42,870
+Five plus two equals seven.
+
+291
+00:13:43,320 --> 00:13:45,760
+The complete order can be ready at day seven.
+
+292
+00:13:46,210 --> 00:13:48,360
+Notice something interesting about this example.
+
+293
+00:13:48,810 --> 00:13:51,150
+The upper printing activity finishes first.
+
+294
+00:13:51,600 --> 00:13:55,020
+In our laboratory example, the lower activity finished first.
+
+295
+00:13:55,470 --> 00:13:59,330
+So the position of an activity in the drawing does not decide its finish time.
+
+296
+00:13:59,780 --> 00:14:01,870
+We must always use the actual numbers.
+
+297
+00:14:02,320 --> 00:14:05,230
+Now let us change this into an activity-on-arrow network.
+
+298
+00:14:05,680 --> 00:14:08,220
+The design arrow connects events one and two.
+
+299
+00:14:08,670 --> 00:14:11,130
+The pages arrow connects events two and three.
+
+300
+00:14:11,580 --> 00:14:14,030
+The covers arrow connects events two and four.
+
+301
+00:14:14,480 --> 00:14:17,140
+A zero-day dummy connects events three and four.
+
+302
+00:14:17,590 --> 00:14:20,150
+The binding arrow connects events four and five.
+
+303
+00:14:20,600 --> 00:14:22,900
+We calculate the two arrivals at event four.
+
+304
+00:14:23,350 --> 00:14:26,640
+Through the covers, we get one plus four, which equals five.
+
+305
+00:14:27,090 --> 00:14:31,180
+Through the pages and dummy, we get three plus zero, which equals three.
+
+306
+00:14:31,630 --> 00:14:33,850
+The larger of five and three is five.
+
+307
+00:14:34,300 --> 00:14:36,180
+So event four happens at day five.
+
+308
+00:14:36,630 --> 00:14:38,230
+Five plus two equals seven.
+
+309
+00:14:38,680 --> 00:14:41,430
+Again, the complete order is ready at day seven.
+
+310
+00:14:41,880 --> 00:14:43,980
+Both drawing methods give the same result.
+
+311
+00:14:44,430 --> 00:14:48,090
+Our print shop has different jobs and different durations from the laboratory.
+
+312
+00:14:48,540 --> 00:14:51,060
+But the waiting rule works in exactly the same way.
+
+313
+00:14:51,510 --> 00:14:55,390
+When several activities must finish first, we wait for the latest finish.
+
+314
+00:14:55,840 --> 00:14:59,960
+The next activity cannot start until all its required activities are complete.
+
+315
+00:15:00,410 --> 00:15:02,930
+Before we finish, let us return to our laboratory.
+
+316
+00:15:03,380 --> 00:15:06,560
+We found that the laboratory could be ready after seven days.
+
+317
+00:15:07,010 --> 00:15:10,190
+That answer depends on the original rules about the order of work.
+
+318
+00:15:10,640 --> 00:15:12,520
+What happens if one of those rules changes?
+
+319
+00:15:12,970 --> 00:15:16,500
+Imagine the benches cannot be installed until the wiring is complete.
+
+320
+00:15:16,950 --> 00:15:20,050
+Perhaps the electricians now need the entire working area.
+
+321
+00:15:20,500 --> 00:15:21,350
+Look at the network.
+
+322
+00:15:21,800 --> 00:15:26,340
+Instead of starting the benches directly after the layout, we place them after the wiring.
+
+323
+00:15:26,790 --> 00:15:29,790
+The inspection still needs both the wiring and the benches.
+
+324
+00:15:30,240 --> 00:15:34,070
+But the new order already ensures the wiring finishes before the benches.
+
+325
+00:15:34,520 --> 00:15:37,150
+So we can draw one simple chain of four activities.
+
+326
+00:15:37,600 --> 00:15:42,390
+First comes the layout, then the wiring, then the benches, and finally the inspection.
+
+327
+00:15:42,840 --> 00:15:44,570
+Let us calculate the new finish time.
+
+328
+00:15:45,020 --> 00:15:47,710
+The layout starts at zero and needs two days.
+
+329
+00:15:48,160 --> 00:15:49,920
+Zero plus two equals two.
+
+330
+00:15:50,370 --> 00:15:52,970
+The wiring starts at two and needs four days.
+
+331
+00:15:53,420 --> 00:15:55,100
+Two plus four equals six.
+
+332
+00:15:55,550 --> 00:15:58,360
+The benches now start at six and need three days.
+
+333
+00:15:58,810 --> 00:16:00,490
+Six plus three equals nine.
+
+334
+00:16:00,940 --> 00:16:03,650
+The inspection starts at nine and needs one day.
+
+335
+00:16:04,100 --> 00:16:05,710
+Nine plus one equals ten.
+
+336
+00:16:06,160 --> 00:16:08,150
+The laboratory now needs ten days.
+
+337
+00:16:08,600 --> 00:16:10,740
+Our original plan needed seven days.
+
+338
+00:16:11,190 --> 00:16:12,830
+Ten minus seven equals three.
+
+339
+00:16:13,280 --> 00:16:15,730
+The new waiting rule adds three days to the project.
+
+340
+00:16:16,180 --> 00:16:19,230
+Notice that we did not change the duration of any activity.
+
+341
+00:16:19,680 --> 00:16:22,710
+We changed only the order in which the activities can happen.
+
+342
+00:16:23,160 --> 00:16:25,550
+This is why a correct precedence network matters.
+
+343
+00:16:26,000 --> 00:16:29,170
+An incorrect arrow can give us an incorrect project finish time.
+
+344
+00:16:29,620 --> 00:16:32,080
+Now let us remember the main ideas from this lesson.
+
+345
+00:16:32,530 --> 00:16:35,590
+First, identify the activities and their durations.
+
+346
+00:16:36,040 --> 00:16:40,570
+Next, identify which activities must finish before other activities can start.
+
+347
+00:16:41,020 --> 00:16:43,200
+Then draw those relationships as a network.
+
+348
+00:16:43,650 --> 00:16:46,770
+In activity on node, the nodes represent activities.
+
+349
+00:16:47,220 --> 00:16:52,130
+In activity on arrow, the arrows represent activities and the circles represent events.
+
+350
+00:16:52,580 --> 00:16:56,310
+A dummy activity can preserve a waiting rule without adding working time.
+
+351
+00:16:56,760 --> 00:16:59,010
+And remember our most important calculation.
+
+352
+00:16:59,460 --> 00:17:04,010
+When an activity needs several earlier activities, it must wait for the latest finish.
+
+353
+00:17:04,460 --> 00:17:07,260
+Try changing a waiting rule in the laboratory network.
+
+354
+00:17:07,710 --> 00:17:10,510
+Watch how the starting times and the final finish time change.
+
+355
+00:17:10,960 --> 00:17:14,099
+Then switch between the two drawing methods and compare their results.
+
+356
+00:17:14,550 --> 00:17:18,440
+To practise this yourself, open the application with the link in the description.

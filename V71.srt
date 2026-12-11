@@ -1,0 +1,287 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:10,680
+This is part 2 of Simulation and Testing an Operating Policy. If you have not watched part 1, watch it first. The link is in the description.
+
+3
+00:00:11,130 --> 00:00:16,090
+Look at the service desk at minute zero, where one clerk is free and nobody is waiting.
+
+4
+00:00:16,540 --> 00:00:20,630
+The clerk handles one job at a time, and there is one space for a waiting job.
+
+5
+00:00:21,080 --> 00:00:24,770
+The first job arrives at minute one and needs three minutes with the clerk.
+
+6
+00:00:25,220 --> 00:00:31,100
+The second arrives at minute two and needs two minutes, while the third arrives at seven and needs four.
+
+7
+00:00:31,550 --> 00:00:35,280
+We know when each job arrives, and we want to find out when the clerk can serve it.
+
+8
+00:00:35,730 --> 00:00:36,440
+Now we start.
+
+9
+00:00:36,890 --> 00:00:42,050
+To know when the desk next changes, we use a future-event calendar, a list of things scheduled to happen.
+
+10
+00:00:42,500 --> 00:00:46,420
+Put the first arrival on the calendar and look at the blue card marked minute one.
+
+11
+00:00:46,870 --> 00:00:51,870
+The desk stays empty until that card comes due, so we jump straight from minute zero to minute one.
+
+12
+00:00:52,320 --> 00:00:56,530
+We have reached the first arrival, and now we can use the state of the desk to handle it.
+
+13
+00:00:56,980 --> 00:01:01,590
+Look at the empty chair when job one arrives, because the chair tells us whether service can start.
+
+14
+00:01:02,040 --> 00:01:06,460
+The clerk is free, so job one sits down and starts service right away at minute one.
+
+15
+00:01:06,910 --> 00:01:10,820
+We need to know when the chair will be free again, so we work out when service ends.
+
+16
+00:01:11,270 --> 00:01:16,670
+Your turn. Job one starts at minute one and needs three minutes. At what minute will it leave?
+
+17
+00:01:17,120 --> 00:01:24,120
+Add the start time and the three minutes of service.
+
+18
+00:01:24,570 --> 00:01:29,640
+Let us check by following the clock along the service bar from one to two, three, and four.
+
+19
+00:01:30,090 --> 00:01:33,640
+One plus three equals four, so job one will leave at minute four.
+
+20
+00:01:34,090 --> 00:01:37,990
+We call that a departure, and we put its card on the calendar at minute four.
+
+21
+00:01:38,440 --> 00:01:43,040
+Now that we have handled the first arrival, put the next arrival on the calendar at minute two.
+
+22
+00:01:43,490 --> 00:01:48,870
+Which card comes first, the arrival at two or the departure at four? The arrival at two.
+
+23
+00:01:49,320 --> 00:01:53,390
+Jump to the earliest time on the calendar, with the departure card still there for later.
+
+24
+00:01:53,840 --> 00:01:58,430
+Job one is still with the clerk as job two arrives, so now we must decide where it goes.
+
+25
+00:01:58,880 --> 00:02:04,030
+Look at the occupied chair at minute two to see why job two cannot start as soon as it arrives.
+
+26
+00:02:04,480 --> 00:02:09,009
+Job one needs the chair until minute four, so we move job two into the waiting space.
+
+27
+00:02:09,460 --> 00:02:12,920
+We call the line of waiting jobs the queue, even when it has just one job.
+
+28
+00:02:13,370 --> 00:02:16,980
+When job two finally sits down, we will need to know how long it spent in the queue.
+
+29
+00:02:17,430 --> 00:02:22,060
+Write its arrival time, minute two, on the card that stays with it in the waiting space.
+
+30
+00:02:22,510 --> 00:02:27,310
+Which job is waiting right now? Only job two, since job one is already with the clerk.
+
+31
+00:02:27,760 --> 00:02:32,290
+Now that we have handled arrival two, put arrival three on the calendar at minute seven.
+
+32
+00:02:32,740 --> 00:02:37,600
+Look at the two cards left on the calendar, with a departure at four and an arrival at seven.
+
+33
+00:02:38,050 --> 00:02:42,740
+A common mistake is to take the arrival we just added and skip over the earlier departure.
+
+34
+00:02:43,190 --> 00:02:47,540
+Check every time on the calendar and jump to the earliest one, which here is minute four.
+
+35
+00:02:47,990 --> 00:02:51,700
+Job two is waiting with its arrival time saved, and job one is due to leave.
+
+36
+00:02:52,150 --> 00:02:56,700
+When that departure frees the chair, we can start job two and work out how long it waited.
+
+37
+00:02:57,150 --> 00:03:01,370
+Look at the chair at minute four as job one leaves and job two moves over from the queue.
+
+38
+00:03:01,820 --> 00:03:07,290
+Job two arrived at minute two and starts at four, so four minus two gives two minutes of waiting.
+
+39
+00:03:07,740 --> 00:03:12,040
+Now we need its departure time, so add its two minutes of service to its start time.
+
+40
+00:03:12,490 --> 00:03:17,320
+Four plus two equals six, so put job two's departure on the calendar at minute six.
+
+41
+00:03:17,770 --> 00:03:22,070
+Six comes before seven, so we jump to six and job two leaves the desk empty.
+
+42
+00:03:22,520 --> 00:03:27,060
+Jump from six to seven, where the empty chair lets job three start as soon as it arrives.
+
+43
+00:03:27,510 --> 00:03:31,810
+To find how long job three waited, subtract its arrival time from its start time.
+
+44
+00:03:32,260 --> 00:03:36,320
+Seven minus seven is zero, so job three spent zero minutes in the queue.
+
+45
+00:03:36,770 --> 00:03:41,920
+Seven plus four equals eleven, so schedule job three's departure and jump to minute eleven.
+
+46
+00:03:42,370 --> 00:03:46,980
+The last job leaves at eleven, and the desk is empty with no cards left on the calendar.
+
+47
+00:03:47,430 --> 00:03:52,240
+Job two waited two minutes, and jobs one and three both started as soon as they arrived.
+
+48
+00:03:52,690 --> 00:03:57,330
+Next, let us see what changes if job three arrives at the very minute job one leaves.
+
+49
+00:03:57,780 --> 00:04:03,220
+Move job three's arrival card from minute seven to minute four to test what happens when two events share a time.
+
+50
+00:04:03,670 --> 00:04:08,910
+Look just before minute four, when job one is in the chair and job two fills the only waiting space.
+
+51
+00:04:09,360 --> 00:04:15,120
+Your turn. Which event should we handle first to make space for job three, the arrival or the departure?
+
+52
+00:04:15,570 --> 00:04:22,570
+Choose which event to handle first.
+
+53
+00:04:23,020 --> 00:04:28,380
+Handle the departure first, so job one leaves and job two moves from the waiting space into the chair.
+
+54
+00:04:28,830 --> 00:04:33,790
+Now handle job three's arrival at that same minute, and let it take the waiting space we just freed.
+
+55
+00:04:34,240 --> 00:04:40,460
+If we handled the arrival first, the chair and waiting space would both be full, so job three would be turned away.
+
+56
+00:04:40,910 --> 00:04:46,460
+With departure first, job two still finishes at six, because four plus two equals six.
+
+57
+00:04:46,910 --> 00:04:51,120
+Job three starts at six, so six minus four gives two minutes of waiting.
+
+58
+00:04:51,570 --> 00:04:56,130
+Six plus four equals ten, so job three leaves at minute ten in this new run.
+
+59
+00:04:56,580 --> 00:05:01,520
+Both events happened at minute four, and handling the departure first made room for job three.
+
+60
+00:05:01,970 --> 00:05:06,560
+Now restore the original arrival time of seven so we can check the numbers from the first run.
+
+61
+00:05:07,010 --> 00:05:12,280
+With job three back at minute seven, look at the chair and queue together to check how many jobs remain.
+
+62
+00:05:12,730 --> 00:05:19,190
+After minute one, one arrival minus zero departures leaves one job. At two, two minus zero leaves two.
+
+63
+00:05:19,640 --> 00:05:25,980
+At minute four, two arrivals minus one departure leaves one job. At six, two minus two leaves zero.
+
+64
+00:05:26,430 --> 00:05:33,130
+At minute seven, three arrivals minus two departures leaves one job. At eleven, three minus three leaves zero.
+
+65
+00:05:33,580 --> 00:05:39,730
+After each event, count the jobs in the chair and queue, then check that arrivals minus departures gives the same number.
+
+66
+00:05:40,180 --> 00:05:45,160
+Try the same check at a car wash with one bay, one waiting space, and an empty bay at opening.
+
+67
+00:05:45,610 --> 00:05:50,470
+One car arrives at minute two and needs three minutes in the bay. No other cars arrive.
+
+68
+00:05:50,920 --> 00:05:56,630
+Jump from zero to two and start the wash. One arrival minus zero departures leaves one car in the bay.
+
+69
+00:05:57,080 --> 00:06:03,710
+Two plus three equals five, so schedule the departure at five and jump there. One minus one leaves zero.
+
+70
+00:06:04,160 --> 00:06:09,010
+In both places, we jump to the earliest event and check who is in service and who is waiting.
+
+71
+00:06:09,460 --> 00:06:14,740
+Try moving an arrival onto a departure time, then step through the calendar and check the queue after each event.
+
+72
+00:06:15,190 --> 00:06:19,070
+To practise this yourself, open the application with the link in the description.

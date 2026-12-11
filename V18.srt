@@ -1,0 +1,1391 @@
+1
+00:00:00,800 --> 00:00:04,570
+Today we ask a simple money question: what is one more unit of stock worth?
+
+2
+00:00:05,020 --> 00:00:12,570
+This is part 3 of duality and sensitivity analysis. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:13,020 --> 00:00:14,300
+Let us remember our case.
+
+4
+00:00:14,750 --> 00:00:19,670
+Look at this small bakery. It makes two products: standard trays and rich trays.
+
+5
+00:00:20,120 --> 00:00:24,050
+The teal trays are standard trays. The plum trays are rich trays.
+
+6
+00:00:24,500 --> 00:00:28,610
+Look at the earnings cards. Each standard tray adds three coins of profit.
+
+7
+00:00:29,060 --> 00:00:31,150
+Each rich tray adds two coins of profit.
+
+8
+00:00:31,600 --> 00:00:34,810
+So a standard tray earns one coin more than a rich tray.
+
+9
+00:00:35,260 --> 00:00:37,350
+Now look at the three limits beside the mixer.
+
+10
+00:00:37,800 --> 00:00:42,400
+First, the standard ingredients. They are enough for at most four standard trays.
+
+11
+00:00:42,850 --> 00:00:47,210
+Second, the rich ingredients. They are enough for at most three rich trays.
+
+12
+00:00:47,660 --> 00:00:53,040
+Third, the mixer. It holds only five trays altogether, standard and rich together.
+
+13
+00:00:53,490 --> 00:00:56,140
+In this video, we call the ingredients our stock.
+
+14
+00:00:56,590 --> 00:01:00,480
+One unit of standard stock means enough ingredients for one standard tray.
+
+15
+00:01:00,930 --> 00:01:03,830
+Our goal is to find the mix of trays with the most profit.
+
+16
+00:01:04,280 --> 00:01:08,030
+So what do we decide? How many trays of each kind we make in one day.
+
+17
+00:01:08,480 --> 00:01:10,190
+Let us give these two amounts letters.
+
+18
+00:01:10,640 --> 00:01:13,360
+Let x be the number of standard trays we make in one day.
+
+19
+00:01:13,810 --> 00:01:17,220
+In the same way, let y be the number of rich trays we make that day.
+
+20
+00:01:17,670 --> 00:01:22,660
+Now the goal. Each standard tray earns three coins, so x trays earn three x.
+
+21
+00:01:23,110 --> 00:01:26,550
+Each rich tray earns two coins, so y trays earn two y.
+
+22
+00:01:27,000 --> 00:01:30,400
+So we want to maximize three x plus two y, in coins per day.
+
+23
+00:01:30,850 --> 00:01:32,510
+Now each limit, one by one.
+
+24
+00:01:32,960 --> 00:01:37,130
+The standard stock allows at most four trays. So x is at most four.
+
+25
+00:01:37,580 --> 00:01:41,480
+The rich stock allows at most three trays. So y is at most three.
+
+26
+00:01:41,930 --> 00:01:46,410
+The mixer holds five trays in total. So x plus y is at most five.
+
+27
+00:01:46,860 --> 00:01:51,770
+And we cannot make a negative number of trays. So x and y are zero or more.
+
+28
+00:01:52,220 --> 00:01:56,650
+So our model has one goal and three main limits, and x and y are never negative.
+
+29
+00:01:57,100 --> 00:01:58,640
+Now let us find the best plan.
+
+30
+00:01:59,090 --> 00:02:03,130
+Which tray should we make first? The standard tray, because it earns more.
+
+31
+00:02:03,580 --> 00:02:06,470
+So we make all four standard trays that our stock allows.
+
+32
+00:02:06,920 --> 00:02:11,780
+Four trays use four of the five mixer spaces. Five minus four leaves one space.
+
+33
+00:02:12,230 --> 00:02:14,450
+We fill that last space with one rich tray.
+
+34
+00:02:14,900 --> 00:02:19,710
+Now the profit. Four standard trays earn four times three. That is twelve coins.
+
+35
+00:02:20,160 --> 00:02:23,600
+One rich tray earns one times two. That is two coins.
+
+36
+00:02:24,050 --> 00:02:26,330
+Twelve plus two equals fourteen coins.
+
+37
+00:02:26,780 --> 00:02:31,880
+So the best plan is four standard trays and one rich tray. It earns fourteen coins.
+
+38
+00:02:32,330 --> 00:02:35,160
+Look at the mixer now. All five spaces are full.
+
+39
+00:02:35,610 --> 00:02:41,410
+Now look at the graph. Across, x counts standard trays. Up, y counts rich trays.
+
+40
+00:02:41,860 --> 00:02:45,230
+The teal line is x equals four, the standard-stock limit.
+
+41
+00:02:45,680 --> 00:02:48,800
+The plum line is y equals three, the rich-stock limit.
+
+42
+00:02:49,250 --> 00:02:52,970
+The purple line is x plus y equals five, the full mixer.
+
+43
+00:02:53,420 --> 00:02:56,700
+The blue area holds every plan that obeys all three limits.
+
+44
+00:02:57,150 --> 00:03:01,870
+See the gold point at four, one? That is our best plan, with fourteen coins.
+
+45
+00:03:02,320 --> 00:03:03,030
+Now we start.
+
+46
+00:03:03,480 --> 00:03:07,070
+Here is our new question. What if a supplier brings more standard stock?
+
+47
+00:03:07,520 --> 00:03:10,700
+Say we get enough extra ingredients for one more standard tray.
+
+48
+00:03:11,150 --> 00:03:14,300
+Note: for now we do not count the cost of buying this stock.
+
+49
+00:03:14,750 --> 00:03:16,940
+We come back to that cost later in this video.
+
+50
+00:03:17,390 --> 00:03:20,150
+Look at the teal line. Watch it move from four to five.
+
+51
+00:03:20,600 --> 00:03:25,000
+The purple mixer line does not move. The mixer still holds five trays.
+
+52
+00:03:25,450 --> 00:03:28,250
+So here is a problem. The mixer is already full.
+
+53
+00:03:28,700 --> 00:03:31,780
+To make one more standard tray, we must take out one rich tray.
+
+54
+00:03:32,230 --> 00:03:34,420
+Four plus one gives five standard trays.
+
+55
+00:03:34,870 --> 00:03:37,060
+One minus one leaves zero rich trays.
+
+56
+00:03:37,510 --> 00:03:40,790
+See the gold point move from four, one to five, zero.
+
+57
+00:03:41,240 --> 00:03:46,370
+Now the new profit. Five standard trays earn five times three, or fifteen coins.
+
+58
+00:03:46,820 --> 00:03:49,030
+Zero rich trays earn zero coins.
+
+59
+00:03:49,480 --> 00:03:53,100
+So the best profit rises from fourteen coins to fifteen coins.
+
+60
+00:03:53,550 --> 00:03:57,830
+Fifteen minus fourteen equals one. So the extra stock unit adds one coin.
+
+61
+00:03:58,280 --> 00:04:00,600
+Careful: many people make a mistake here.
+
+62
+00:04:01,050 --> 00:04:05,390
+They say the extra stock is worth three coins, because a standard tray earns three.
+
+63
+00:04:05,840 --> 00:04:09,350
+But look at the mixer. To make room, we gave up one rich tray.
+
+64
+00:04:09,800 --> 00:04:13,200
+That rich tray earned two coins. We lost those two coins.
+
+65
+00:04:13,650 --> 00:04:18,060
+So we gain three coins and lose two coins. Three minus two equals one.
+
+66
+00:04:18,510 --> 00:04:21,510
+One coin is the true extra profit from this extra stock.
+
+67
+00:04:21,959 --> 00:04:26,020
+Before we go on, ask yourself: why is the answer not three coins?
+
+68
+00:04:26,470 --> 00:04:29,990
+Because the mixer was full. A rich tray had to leave to make room.
+
+69
+00:04:30,440 --> 00:04:34,160
+So, remember: one more unit of standard stock adds one coin here.
+
+70
+00:04:34,610 --> 00:04:38,720
+It brings three coins for the new tray, minus two coins for the lost rich tray.
+
+71
+00:04:39,170 --> 00:04:42,890
+Next, we move the stock the other way, and watch the best corner move.
+
+72
+00:04:43,340 --> 00:04:46,370
+Now a new question. What happens if we have less standard stock?
+
+73
+00:04:46,820 --> 00:04:51,300
+Why test this? Because we want to know if the one-coin value also works downwards.
+
+74
+00:04:51,750 --> 00:04:54,810
+Let us reduce standard stock from four units to three units.
+
+75
+00:04:55,260 --> 00:04:59,580
+Look at the teal line. It moves left, from x equals four to x equals three.
+
+76
+00:05:00,030 --> 00:05:02,820
+Now we look for the best plan inside the new blue area.
+
+77
+00:05:03,270 --> 00:05:09,360
+Start at the bottom. Three standard trays and no rich trays. That is the point three, zero.
+
+78
+00:05:09,810 --> 00:05:13,830
+This is one corner of the allowed area. But the mixer is not full there.
+
+79
+00:05:14,280 --> 00:05:17,090
+So let us move up along the teal line, adding rich trays.
+
+80
+00:05:17,540 --> 00:05:19,980
+We stop where the teal line meets the purple mixer line.
+
+81
+00:05:20,430 --> 00:05:22,880
+Three standard trays use three mixer spaces.
+
+82
+00:05:23,330 --> 00:05:26,220
+Five minus three leaves two spaces for rich trays.
+
+83
+00:05:26,670 --> 00:05:31,000
+So this corner is three, two. Three standard trays and two rich trays.
+
+84
+00:05:31,450 --> 00:05:37,430
+See the small mixer beside the graph. Three teal trays, two plum trays, all five spaces full.
+
+85
+00:05:37,880 --> 00:05:41,720
+Now look higher on the graph. There is another corner, at two, three.
+
+86
+00:05:42,170 --> 00:05:44,510
+There, the plum line meets the purple line.
+
+87
+00:05:44,960 --> 00:05:46,980
+Three rich trays use all the rich stock.
+
+88
+00:05:47,430 --> 00:05:52,480
+A full mixer with three rich trays has room for five minus three, two standard trays.
+
+89
+00:05:52,930 --> 00:05:57,380
+This corner does not move. The rich-stock limit and the mixer have not changed.
+
+90
+00:05:57,830 --> 00:06:00,790
+So which corner is better? Let us compare their profits.
+
+91
+00:06:01,240 --> 00:06:07,470
+First, the corner three, two. Three standard trays earn three times three. That is nine coins.
+
+92
+00:06:07,920 --> 00:06:11,270
+Two rich trays earn two times two. That is four coins.
+
+93
+00:06:11,720 --> 00:06:14,160
+Nine plus four equals thirteen coins.
+
+94
+00:06:14,610 --> 00:06:17,010
+In the same way, the other corner, two, three.
+
+95
+00:06:17,460 --> 00:06:21,030
+Two standard trays earn two times three. That is six coins.
+
+96
+00:06:21,480 --> 00:06:25,350
+Three rich trays earn three times two. That is also six coins.
+
+97
+00:06:25,800 --> 00:06:27,970
+Six plus six equals twelve coins.
+
+98
+00:06:28,420 --> 00:06:33,050
+Which one is larger? Thirteen. So the corner three, two is the best plan.
+
+99
+00:06:33,500 --> 00:06:37,580
+Let us also look at the change. With four units we earned fourteen coins.
+
+100
+00:06:38,030 --> 00:06:40,320
+With three units we earn thirteen coins.
+
+101
+00:06:40,770 --> 00:06:45,520
+Fourteen minus thirteen equals one. So losing one stock unit costs one coin.
+
+102
+00:06:45,970 --> 00:06:48,240
+That is the same one coin, in the other direction.
+
+103
+00:06:48,690 --> 00:06:53,260
+Why is three, two the best? It fills the mixer and uses all the standard stock.
+
+104
+00:06:53,710 --> 00:06:58,540
+Standard trays earn more. So in a full mixer, we want as many of them as possible.
+
+105
+00:06:58,990 --> 00:07:03,020
+If we swap one standard tray for one rich tray, profit falls by one coin.
+
+106
+00:07:03,470 --> 00:07:07,410
+This best corner moves when the teal line moves. We call it the moving corner.
+
+107
+00:07:07,860 --> 00:07:12,300
+Now we want one rule for any stock level, not only for three, four or five.
+
+108
+00:07:12,750 --> 00:07:14,350
+So we give the stock level a letter.
+
+109
+00:07:14,800 --> 00:07:17,520
+Let b be the number of standard trays our stock allows.
+
+110
+00:07:17,970 --> 00:07:23,730
+So b is the standard-stock limit. In this video, b was four, then five, then three.
+
+111
+00:07:24,180 --> 00:07:27,320
+Look at the teal line. Its label is now x equals b.
+
+112
+00:07:27,770 --> 00:07:30,320
+At the moving corner, we use all b standard units.
+
+113
+00:07:30,770 --> 00:07:34,250
+Then the mixer has five minus b spaces left for rich trays.
+
+114
+00:07:34,700 --> 00:07:37,880
+So the moving corner is the point b, five minus b.
+
+115
+00:07:38,330 --> 00:07:42,220
+Let us test this rule with b equals three. Five minus three is two.
+
+116
+00:07:42,670 --> 00:07:46,680
+So the corner is three, two. That matches the corner we found on the graph.
+
+117
+00:07:47,130 --> 00:07:51,080
+But careful. This rule makes sense only while the plan obeys every limit.
+
+118
+00:07:51,530 --> 00:07:57,000
+So, remember: the moving corner is b, five minus b. It follows the teal line.
+
+119
+00:07:57,450 --> 00:08:01,390
+When b grows by one, we gain a standard tray and lose a rich tray.
+
+120
+00:08:01,840 --> 00:08:05,560
+Next, we find exactly which values of b keep this corner allowed.
+
+121
+00:08:06,010 --> 00:08:09,840
+Now an important question. For which stock levels does the moving corner work?
+
+122
+00:08:10,290 --> 00:08:15,340
+Why does this matter? Because the one-coin value is true only while this corner is the best plan.
+
+123
+00:08:15,790 --> 00:08:19,270
+First, let us push the stock up. Set b equal to five.
+
+124
+00:08:19,720 --> 00:08:22,190
+Five minus five leaves zero rich trays.
+
+125
+00:08:22,640 --> 00:08:27,960
+So the moving corner reaches five, zero. All five mixer spaces hold standard trays.
+
+126
+00:08:28,410 --> 00:08:31,740
+Look at the gold point. It sits on the horizontal axis now.
+
+127
+00:08:32,190 --> 00:08:33,900
+What happens if we push b to six?
+
+128
+00:08:34,350 --> 00:08:39,539
+Our rule gives the point six, five minus six. Five minus six equals minus one.
+
+129
+00:08:39,990 --> 00:08:45,340
+That means minus one rich tray. Can we make minus one tray? No. That is impossible.
+
+130
+00:08:45,790 --> 00:08:50,100
+See the red ghost point below the axis. It is outside the allowed area.
+
+131
+00:08:50,550 --> 00:08:53,630
+So the moving corner works only when b is five or less.
+
+132
+00:08:54,080 --> 00:08:58,530
+In real life, the bakery may own more stock. But the mixer cannot use it all.
+
+133
+00:08:58,980 --> 00:09:02,910
+Now let us go the other way. Move the teal line left, to b equals two.
+
+134
+00:09:03,360 --> 00:09:06,980
+Two standard trays leave five minus two, or three mixer spaces.
+
+135
+00:09:07,430 --> 00:09:09,480
+Three rich trays fill those spaces.
+
+136
+00:09:09,930 --> 00:09:13,670
+And three rich trays use all the rich stock. Nothing is left over.
+
+137
+00:09:14,120 --> 00:09:16,800
+Leftover stock has a name. We call it slack.
+
+138
+00:09:17,250 --> 00:09:20,310
+Slack means: stock we have, but do not use.
+
+139
+00:09:20,760 --> 00:09:24,500
+Here, rich-stock slack is three minus three, which equals zero.
+
+140
+00:09:24,950 --> 00:09:28,100
+Now try b equals one, only one standard-stock unit.
+
+141
+00:09:28,550 --> 00:09:32,240
+A full mixer would need five minus one, or four rich trays.
+
+142
+00:09:32,690 --> 00:09:36,310
+But look at the plum line. We have stock for only three rich trays.
+
+143
+00:09:36,760 --> 00:09:39,910
+The slack would be three minus four. That is minus one.
+
+144
+00:09:40,360 --> 00:09:43,530
+Negative slack means the plan uses more stock than we have.
+
+145
+00:09:43,980 --> 00:09:47,590
+See the pale extra plum tray? We do not have the ingredients for it.
+
+146
+00:09:48,040 --> 00:09:52,080
+So that plan is not allowed. The moving corner fails at b equals one.
+
+147
+00:09:52,530 --> 00:09:55,160
+Now let us find one rule for the slack, for any b.
+
+148
+00:09:55,610 --> 00:09:59,930
+We have three units of rich stock. The moving corner uses five minus b of them.
+
+149
+00:10:00,380 --> 00:10:03,390
+So the slack is three minus the amount five minus b.
+
+150
+00:10:03,840 --> 00:10:07,610
+Let us open the brackets. We get three minus five, plus b.
+
+151
+00:10:08,060 --> 00:10:12,410
+Three minus five equals minus two. So the slack is minus two plus b.
+
+152
+00:10:12,860 --> 00:10:14,420
+We write this as b minus two.
+
+153
+00:10:14,870 --> 00:10:19,350
+Let us check with b equals two. Two minus two is zero. That matches.
+
+154
+00:10:19,800 --> 00:10:25,050
+Your turn. Take b equals four. How many rich trays, and what is the rich-stock slack?
+
+155
+00:10:25,500 --> 00:10:32,500
+Your turn: work out five minus four, then three minus that.
+
+156
+00:10:32,950 --> 00:10:37,350
+Let us check together. Five minus four is one. So we make one rich tray.
+
+157
+00:10:37,800 --> 00:10:41,670
+Three minus one is two. So two units of rich stock are left over.
+
+158
+00:10:42,120 --> 00:10:46,620
+And our rule says b minus two. Four minus two is two. The rule agrees.
+
+159
+00:10:47,070 --> 00:10:51,180
+Slack can never be negative. So b minus two must be zero or more.
+
+160
+00:10:51,630 --> 00:10:53,240
+That means b must be at least two.
+
+161
+00:10:53,690 --> 00:10:55,350
+Now let us put both ends together.
+
+162
+00:10:55,800 --> 00:10:58,390
+b must be at least two, because of the rich stock.
+
+163
+00:10:58,840 --> 00:11:01,420
+And b must be at most five, because of the mixer.
+
+164
+00:11:01,870 --> 00:11:05,220
+So the moving corner works when b is between two and five.
+
+165
+00:11:05,670 --> 00:11:10,370
+Look at the thick golden path. It runs from two, three down to five, zero.
+
+166
+00:11:10,820 --> 00:11:13,030
+This is the important idea of this video.
+
+167
+00:11:13,480 --> 00:11:17,300
+Inside this range, each extra standard tray pushes out one rich tray.
+
+168
+00:11:17,750 --> 00:11:21,970
+We gain three coins and lose two. Three minus two equals one coin.
+
+169
+00:11:22,420 --> 00:11:26,380
+This gain per extra stock unit has a name. We call it the shadow price.
+
+170
+00:11:26,830 --> 00:11:31,020
+In other words, a shadow price is the extra profit from one more unit of stock.
+
+171
+00:11:31,470 --> 00:11:36,590
+Here, the shadow price of standard stock is one coin, for b between two and five.
+
+172
+00:11:37,040 --> 00:11:40,580
+Careful: a shadow price is not the price a supplier asks.
+
+173
+00:11:41,030 --> 00:11:44,560
+It is what the extra stock is worth to us, inside our own plan.
+
+174
+00:11:45,010 --> 00:11:49,650
+Why the word shadow? No one writes this price on a label. It is hidden in the problem.
+
+175
+00:11:50,100 --> 00:11:54,860
+At the two ends, b equals two and b equals five, something special happens.
+
+176
+00:11:55,310 --> 00:11:59,290
+There, the value can be different for adding stock and for removing stock.
+
+177
+00:11:59,740 --> 00:12:04,030
+Outside this range, a different plan becomes best, and the value changes.
+
+178
+00:12:04,480 --> 00:12:09,660
+So, remember: the shadow price is one coin, but only while b stays from two to five.
+
+179
+00:12:10,110 --> 00:12:14,010
+Next, we test a small change inside this range: half a stock unit.
+
+180
+00:12:14,460 --> 00:12:17,850
+Now a new question. Does the shadow price work for small changes too?
+
+181
+00:12:18,300 --> 00:12:22,380
+Let us go back to four standard-stock units, and the best plan four, one.
+
+182
+00:12:22,830 --> 00:12:26,760
+Look at the gold point at four, one. It earns fourteen coins.
+
+183
+00:12:27,210 --> 00:12:29,640
+Now we add only half a unit of standard stock.
+
+184
+00:12:30,090 --> 00:12:34,490
+Can we make half a tray? In our model, yes. Fractions are allowed.
+
+185
+00:12:34,940 --> 00:12:38,830
+Half a tray uses half the ingredients and gives half the output of a full tray.
+
+186
+00:12:39,280 --> 00:12:41,630
+Four plus one half equals four and a half.
+
+187
+00:12:42,080 --> 00:12:44,740
+So we can now make four and a half standard trays.
+
+188
+00:12:45,190 --> 00:12:50,080
+Look at the gold point. It slides along the purple line to four and a half, one half.
+
+189
+00:12:50,530 --> 00:12:54,540
+The mixer has room for five minus four and a half. That is one half.
+
+190
+00:12:54,990 --> 00:12:56,330
+So we make half a rich tray.
+
+191
+00:12:56,780 --> 00:12:58,820
+Let us check every limit, one by one.
+
+192
+00:12:59,270 --> 00:13:05,110
+Standard stock: four and a half trays, and we have four and a half units. It fits.
+
+193
+00:13:05,560 --> 00:13:10,800
+Rich stock: half a tray, and we have three. One half is below three. It fits.
+
+194
+00:13:11,250 --> 00:13:16,500
+Mixer: four and a half plus one half equals five. The mixer is exactly full.
+
+195
+00:13:16,950 --> 00:13:18,990
+So the new plan obeys all three limits.
+
+196
+00:13:19,440 --> 00:13:24,130
+Your turn. What is the profit of four and a half standard trays and half a rich tray?
+
+197
+00:13:24,580 --> 00:13:31,580
+Your turn: work out four and a half times three, plus one half times two.
+
+198
+00:13:32,030 --> 00:13:36,810
+Let us check together. Four times three is twelve. Half of three is one and a half.
+
+199
+00:13:37,260 --> 00:13:41,150
+So four and a half standard trays earn thirteen and a half coins.
+
+200
+00:13:41,600 --> 00:13:45,040
+Half a rich tray earns one half times two. That is one coin.
+
+201
+00:13:45,490 --> 00:13:49,020
+Thirteen and a half plus one equals fourteen and a half coins.
+
+202
+00:13:49,470 --> 00:13:51,510
+Our old profit was fourteen coins.
+
+203
+00:13:51,960 --> 00:13:56,430
+Fourteen and a half minus fourteen equals one half. So we gained half a coin.
+
+204
+00:13:56,880 --> 00:13:58,870
+Now let us check this with the shadow price.
+
+205
+00:13:59,320 --> 00:14:03,840
+The shadow price is one coin per extra unit, inside the range two to five.
+
+206
+00:14:04,290 --> 00:14:08,220
+Four and a half is inside that range. So the shadow price applies.
+
+207
+00:14:08,670 --> 00:14:11,110
+Half a unit times one coin equals half a coin.
+
+208
+00:14:11,560 --> 00:14:16,650
+See the two numbers? The shadow price says half a coin. The real change is half a coin.
+
+209
+00:14:17,100 --> 00:14:21,480
+They match. So the shadow price predicts the gain without solving the problem again.
+
+210
+00:14:21,930 --> 00:14:23,770
+This is why shadow prices are useful.
+
+211
+00:14:24,220 --> 00:14:27,780
+One number tells us the gain for any change that stays in the range.
+
+212
+00:14:28,230 --> 00:14:29,720
+Now let us bring in the supplier.
+
+213
+00:14:30,170 --> 00:14:33,490
+Remember, the shadow price is not what the supplier charges.
+
+214
+00:14:33,940 --> 00:14:37,070
+It is the extra profit that the bakery can earn from more stock.
+
+215
+00:14:37,520 --> 00:14:40,730
+Say the supplier charges half a coin for this half unit of stock.
+
+216
+00:14:41,180 --> 00:14:44,050
+We gain half a coin of profit, and we pay half a coin.
+
+217
+00:14:44,500 --> 00:14:46,510
+One half minus one half equals zero.
+
+218
+00:14:46,960 --> 00:14:51,430
+So after paying, the bakery earns nothing extra. This purchase does not help.
+
+219
+00:14:51,880 --> 00:14:56,430
+Before we go on, ask yourself: what if the supplier asked only a quarter coin?
+
+220
+00:14:56,880 --> 00:15:01,760
+Then we gain one half and pay one quarter. One half minus one quarter is one quarter.
+
+221
+00:15:02,210 --> 00:15:04,980
+So we keep a quarter coin. Then buying is worth it.
+
+222
+00:15:05,430 --> 00:15:07,530
+So here is a simple rule for buying stock.
+
+223
+00:15:07,980 --> 00:15:12,300
+If the price for one unit is below the shadow price, buying raises our profit.
+
+224
+00:15:12,750 --> 00:15:17,800
+If it is above the shadow price, buying loses money. If it is equal, we gain nothing.
+
+225
+00:15:18,250 --> 00:15:23,410
+So, remember: inside the range, the shadow price times the change gives the extra profit.
+
+226
+00:15:23,860 --> 00:15:26,390
+Here, one half times one coin gives half a coin.
+
+227
+00:15:26,840 --> 00:15:31,030
+Next, we step outside the range, and see what happens to the shadow price.
+
+228
+00:15:31,480 --> 00:15:34,280
+Now let us leave the range. First we go above it.
+
+229
+00:15:34,730 --> 00:15:39,090
+Why test this? Because we said the shadow price can change outside the range.
+
+230
+00:15:39,540 --> 00:15:43,370
+Look at the teal line. We move the standard-stock limit from five to six.
+
+231
+00:15:43,820 --> 00:15:47,670
+Look at the purple line. The mixer still holds only five trays.
+
+232
+00:15:48,120 --> 00:15:51,980
+So the best plan stays at five standard trays and zero rich trays.
+
+233
+00:15:52,430 --> 00:15:56,730
+See the gold point? It does not move. It stays at five, zero.
+
+234
+00:15:57,180 --> 00:16:01,120
+We have stock for six standard trays, but mixer space for only five.
+
+235
+00:16:01,570 --> 00:16:05,980
+Six minus five equals one. So one unit of standard stock is not used.
+
+236
+00:16:06,430 --> 00:16:09,670
+That unused stock is slack again, this time in standard stock.
+
+237
+00:16:10,120 --> 00:16:13,930
+Five standard trays earn five times three, or fifteen coins.
+
+238
+00:16:14,380 --> 00:16:16,690
+So the best profit stays at fifteen coins.
+
+239
+00:16:17,140 --> 00:16:19,130
+Fifteen minus fifteen equals zero.
+
+240
+00:16:19,580 --> 00:16:21,920
+So the sixth stock unit adds no profit at all.
+
+241
+00:16:22,370 --> 00:16:24,120
+Its shadow price is now zero.
+
+242
+00:16:24,570 --> 00:16:27,800
+This makes sense. Stock that sits on the shelf earns nothing.
+
+243
+00:16:28,250 --> 00:16:32,260
+Now let us go below the range. What happens under two standard-stock units?
+
+244
+00:16:32,710 --> 00:16:36,480
+Imagine stock for only one standard tray. So b equals one.
+
+245
+00:16:36,930 --> 00:16:41,830
+We make one standard tray. And we make three rich trays, all that the rich stock allows.
+
+246
+00:16:42,280 --> 00:16:45,280
+The mixer uses one plus three, or four spaces.
+
+247
+00:16:45,730 --> 00:16:48,210
+Look at the mixer. One space stays empty.
+
+248
+00:16:48,660 --> 00:16:51,670
+Why empty? Because we have no more stock of either kind.
+
+249
+00:16:52,120 --> 00:16:54,180
+One standard tray earns three coins.
+
+250
+00:16:54,630 --> 00:16:57,770
+Three rich trays earn three times two, or six coins.
+
+251
+00:16:58,220 --> 00:17:00,300
+Three plus six equals nine coins.
+
+252
+00:17:00,750 --> 00:17:04,339
+So with one unit of standard stock, the best profit is nine coins.
+
+253
+00:17:04,790 --> 00:17:08,210
+Now let us add one standard-stock unit. b goes from one to two.
+
+254
+00:17:08,660 --> 00:17:14,109
+Your turn. With b equals two, we make two standard and three rich trays. What is the profit?
+
+255
+00:17:14,560 --> 00:17:21,560
+Your turn: work out the profit, then subtract nine.
+
+256
+00:17:22,010 --> 00:17:26,380
+Let us check together. Two plus three equals five, so the mixer is full.
+
+257
+00:17:26,829 --> 00:17:31,180
+Two standard trays earn six coins. Three rich trays earn six coins.
+
+258
+00:17:31,630 --> 00:17:33,790
+Six plus six equals twelve coins.
+
+259
+00:17:34,240 --> 00:17:36,430
+Twelve minus nine equals three coins.
+
+260
+00:17:36,880 --> 00:17:39,710
+So this extra stock unit adds three coins, not one.
+
+261
+00:17:40,160 --> 00:17:44,670
+Why three? Look at the mixer. The new standard tray fills the empty space.
+
+262
+00:17:45,120 --> 00:17:48,400
+No rich tray has to leave. So we keep all three coins.
+
+263
+00:17:48,850 --> 00:17:54,460
+Compare this with the middle range. There, a rich tray had to leave, and we kept only one coin.
+
+264
+00:17:54,910 --> 00:17:58,040
+So the value of stock depends on which limit stops production.
+
+265
+00:17:58,490 --> 00:18:00,350
+Let us say this again in simple words.
+
+266
+00:18:00,800 --> 00:18:04,530
+Extra stock is worth what it lets us add, minus what it pushes out.
+
+267
+00:18:04,980 --> 00:18:07,070
+Now look at the three sections under the graph.
+
+268
+00:18:07,520 --> 00:18:13,080
+Below two standard-stock units, each extra unit adds three coins. It fills empty mixer space.
+
+269
+00:18:13,530 --> 00:18:18,460
+Between two and five, each extra unit replaces a rich tray. It adds one coin.
+
+270
+00:18:18,910 --> 00:18:23,540
+Above five, the mixer is full of standard trays. Extra stock adds zero.
+
+271
+00:18:23,990 --> 00:18:27,720
+And at exactly two or exactly five, we are at a turning point.
+
+272
+00:18:28,170 --> 00:18:32,990
+At b equals two, adding stock gives one coin, but removing stock costs three coins.
+
+273
+00:18:33,440 --> 00:18:38,180
+At b equals five, adding stock gives zero, but removing stock costs one coin.
+
+274
+00:18:38,630 --> 00:18:43,010
+Before we go on, ask yourself: what is the shadow price at b equals four?
+
+275
+00:18:43,460 --> 00:18:47,400
+The answer is one coin, because four is between two and five.
+
+276
+00:18:47,850 --> 00:18:53,160
+So, remember: here the shadow price takes three values: three, one and zero.
+
+277
+00:18:53,610 --> 00:18:55,650
+Which one we get depends on the stock level b.
+
+278
+00:18:56,100 --> 00:18:59,780
+Next, we test the same idea in a new place: a print shop.
+
+279
+00:19:00,230 --> 00:19:03,550
+Now let us use the same idea in a new place, a print shop.
+
+280
+00:19:04,000 --> 00:19:08,450
+Why a second example? To see that the rule is general, not only for bakeries.
+
+281
+00:19:08,900 --> 00:19:13,570
+Picture a small print shop in a town. Each day it prints posters for its customers.
+
+282
+00:19:14,020 --> 00:19:17,850
+Look at the printing machine. It can print three posters in total each day.
+
+283
+00:19:18,300 --> 00:19:22,120
+See the three printing spaces. Every poster uses one space.
+
+284
+00:19:22,570 --> 00:19:26,700
+The shop makes two kinds of posters: colour posters and plain posters.
+
+285
+00:19:27,150 --> 00:19:30,750
+Look at the profit cards. A colour poster earns four coins.
+
+286
+00:19:31,200 --> 00:19:33,210
+A plain poster earns three coins.
+
+287
+00:19:33,660 --> 00:19:37,030
+So a colour poster earns one coin more than a plain poster.
+
+288
+00:19:37,480 --> 00:19:41,370
+Now the paper stock. Plain paper is enough for all three posters.
+
+289
+00:19:41,820 --> 00:19:44,470
+But colour paper is enough for at most two posters.
+
+290
+00:19:44,920 --> 00:19:49,270
+So the shop has three limits: the printer, the plain paper and the colour paper.
+
+291
+00:19:49,720 --> 00:19:52,900
+The owner wants the mix of posters with the most profit each day.
+
+292
+00:19:53,350 --> 00:19:57,390
+So what does the shop decide? How many posters of each kind it prints each day.
+
+293
+00:19:57,840 --> 00:20:01,370
+Let us build its model step by step, as we did for the bakery.
+
+294
+00:20:01,820 --> 00:20:04,550
+Let x be the number of colour posters printed in one day.
+
+295
+00:20:05,000 --> 00:20:08,640
+In the same way, let y be the number of plain posters printed that day.
+
+296
+00:20:09,090 --> 00:20:14,020
+Now the goal. Colour posters earn four coins, so x posters earn four x.
+
+297
+00:20:14,470 --> 00:20:18,290
+Plain posters earn three coins, so y posters earn three y.
+
+298
+00:20:18,740 --> 00:20:22,180
+So we want to maximize four x plus three y, in coins per day.
+
+299
+00:20:22,630 --> 00:20:24,290
+Now each limit, one by one.
+
+300
+00:20:24,740 --> 00:20:28,740
+Colour paper allows at most two posters. So x is at most two.
+
+301
+00:20:29,190 --> 00:20:33,230
+Plain paper allows at most three posters. So y is at most three.
+
+302
+00:20:33,680 --> 00:20:38,140
+The printer prints three posters in total. So x plus y is at most three.
+
+303
+00:20:38,590 --> 00:20:43,710
+And we cannot print a negative number of posters. So x and y are zero or more.
+
+304
+00:20:44,160 --> 00:20:49,310
+So the print shop model has one goal and three main limits, and x and y are never negative.
+
+305
+00:20:49,760 --> 00:20:53,180
+Look at this model. It has the same shape as the bakery model.
+
+306
+00:20:53,630 --> 00:20:56,810
+So colour paper plays the role of standard stock in the bakery.
+
+307
+00:20:57,260 --> 00:20:59,190
+And the printer plays the role of the mixer.
+
+308
+00:20:59,640 --> 00:21:03,360
+Which poster should we print first? Colour, because it earns more.
+
+309
+00:21:03,810 --> 00:21:08,360
+So the shop uses all its colour paper first, then fills the rest with plain posters.
+
+310
+00:21:08,810 --> 00:21:11,470
+That gives two colour posters and one plain poster.
+
+311
+00:21:11,920 --> 00:21:16,020
+Your turn. What is the profit of two colour posters and one plain poster?
+
+312
+00:21:16,470 --> 00:21:23,470
+Your turn: work out two times four, plus one times three.
+
+313
+00:21:23,920 --> 00:21:28,830
+Let us check together. Two colour posters earn two times four. That is eight coins.
+
+314
+00:21:29,280 --> 00:21:32,940
+One plain poster earns one times three. That is three coins.
+
+315
+00:21:33,390 --> 00:21:35,480
+Eight plus three equals eleven coins.
+
+316
+00:21:35,930 --> 00:21:37,940
+So the best plan earns eleven coins.
+
+317
+00:21:38,390 --> 00:21:41,060
+Now give the shop enough colour paper for one more poster.
+
+318
+00:21:41,510 --> 00:21:45,550
+The printer is full. So we replace the plain poster with a colour poster.
+
+319
+00:21:46,000 --> 00:21:49,600
+Look at the three spaces. All three now hold colour posters.
+
+320
+00:21:50,050 --> 00:21:52,100
+Three times four equals twelve coins.
+
+321
+00:21:52,550 --> 00:21:54,790
+Twelve minus eleven equals one extra coin.
+
+322
+00:21:55,240 --> 00:21:58,070
+So the extra unit of colour paper is worth one coin.
+
+323
+00:21:58,520 --> 00:22:03,110
+Why one coin? We gain four for the colour poster, and lose three for the plain poster.
+
+324
+00:22:03,560 --> 00:22:07,620
+Four minus three equals one. That is the shadow price of colour paper here.
+
+325
+00:22:08,070 --> 00:22:10,360
+Now add enough colour paper for a fourth poster.
+
+326
+00:22:10,810 --> 00:22:13,080
+But the printer still has only three spaces.
+
+327
+00:22:13,530 --> 00:22:17,010
+So the fourth colour sheet cannot be used. It stays on the shelf.
+
+328
+00:22:17,460 --> 00:22:21,190
+The profit stays at twelve coins. So the extra sheet adds zero.
+
+329
+00:22:21,640 --> 00:22:25,460
+Its shadow price is zero, just like the sixth stock unit in the bakery.
+
+330
+00:22:25,910 --> 00:22:28,630
+So the print shop shows the same pattern as the bakery.
+
+331
+00:22:29,080 --> 00:22:32,540
+Extra stock has value when it replaces a product that earns less.
+
+332
+00:22:32,990 --> 00:22:36,520
+Once the shared machine is full of the better product, more stock adds nothing.
+
+333
+00:22:36,970 --> 00:22:39,400
+Now let us go back to the bakery for the full picture.
+
+334
+00:22:39,850 --> 00:22:43,310
+Look at the stock slider, with turning points at two and five.
+
+335
+00:22:43,760 --> 00:22:48,790
+At b equals one, the best plan is one standard and three rich trays. Profit nine.
+
+336
+00:22:49,240 --> 00:22:54,290
+At b equals four, it is four standard trays and one rich tray. Profit fourteen.
+
+337
+00:22:54,740 --> 00:22:59,990
+At b equals six, it is five standard trays and zero rich trays. Profit fifteen.
+
+338
+00:23:00,440 --> 00:23:03,610
+The bakery had a third case that the print shop does not show.
+
+339
+00:23:04,060 --> 00:23:09,530
+When standard stock was below two, extra stock filled empty mixer space. It added three coins.
+
+340
+00:23:09,980 --> 00:23:11,710
+So, let us recap the whole lesson.
+
+341
+00:23:12,160 --> 00:23:15,450
+A shadow price is the extra profit from one more unit of stock.
+
+342
+00:23:15,900 --> 00:23:19,900
+We find it by asking what the extra stock lets us add, and what it pushes out.
+
+343
+00:23:20,350 --> 00:23:25,200
+In the bakery, it was three coins, then one coin, then zero, as the stock grew.
+
+344
+00:23:25,650 --> 00:23:30,680
+So a shadow price is true only inside its range. Outside the range, it changes.
+
+345
+00:23:31,130 --> 00:23:35,700
+And it is not the supplier's price. We buy stock only when the supplier asks less.
+
+346
+00:23:36,150 --> 00:23:41,880
+In the application, move standard stock below two, between two and five, and above five.
+
+347
+00:23:42,330 --> 00:23:45,680
+Watch the best mix and the extra profit change in each range.
+
+348
+00:23:46,130 --> 00:23:50,020
+To practise this yourself, open the application with the link in the description.

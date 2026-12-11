@@ -1,0 +1,1199 @@
+1
+00:00:00,800 --> 00:00:03,990
+Look at two warehouses on the left and three shops on the right.
+
+2
+00:00:04,440 --> 00:00:11,240
+This is part 2 of transportation problems. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:11,690 --> 00:00:15,270
+Today we build our first shipping plans, in three different ways.
+
+4
+00:00:15,720 --> 00:00:19,470
+Let us remember our case. We move crates from warehouses to shops.
+
+5
+00:00:19,920 --> 00:00:24,470
+A small company owns these two warehouses. A truck carries the crates to the shops.
+
+6
+00:00:24,920 --> 00:00:28,820
+Each shop sells the goods, so each shop needs a certain number of crates.
+
+7
+00:00:29,270 --> 00:00:33,400
+A delivery route joins each warehouse to each shop. Look at the six lines.
+
+8
+00:00:33,850 --> 00:00:37,010
+So what do we decide? How many crates to send on each route.
+
+9
+00:00:37,460 --> 00:00:40,180
+Warehouse A, the teal one, has five crates.
+
+10
+00:00:40,630 --> 00:00:43,490
+Warehouse B, the blue one, has seven crates.
+
+11
+00:00:43,940 --> 00:00:46,860
+Now look at the shops. Shop one needs four crates.
+
+12
+00:00:47,310 --> 00:00:50,860
+Shop two needs three crates. Shop three needs five crates.
+
+13
+00:00:51,310 --> 00:00:54,090
+First question: do we have enough crates for all the shops?
+
+14
+00:00:54,540 --> 00:00:58,250
+Let us add the supply. Five plus seven equals twelve crates.
+
+15
+00:00:58,700 --> 00:01:03,320
+Now the demand. Four plus three is seven. Seven plus five is twelve.
+
+16
+00:01:03,770 --> 00:01:08,020
+Twelve crates in the warehouses, and twelve crates needed. See the green badge.
+
+17
+00:01:08,470 --> 00:01:13,550
+The totals match. So every crate can leave, and every shop gets exactly what it needs.
+
+18
+00:01:14,000 --> 00:01:17,620
+But each route has a price. Sending one crate costs some coins.
+
+19
+00:01:18,070 --> 00:01:20,800
+The truck company charges us for every crate it carries.
+
+20
+00:01:21,250 --> 00:01:24,010
+Look at the small price tags on the routes from warehouse A.
+
+21
+00:01:24,460 --> 00:01:28,900
+From A, shop one costs three coins per crate. Shop two costs five.
+
+22
+00:01:29,350 --> 00:01:31,970
+And shop three costs only two coins per crate.
+
+23
+00:01:32,420 --> 00:01:34,160
+Now look at the routes from warehouse B.
+
+24
+00:01:34,610 --> 00:01:39,230
+From B, shop one costs four coins per crate. Shop two costs only one.
+
+25
+00:01:39,680 --> 00:01:41,920
+And shop three costs six coins per crate.
+
+26
+00:01:42,370 --> 00:01:46,500
+So the price depends on the route. Some routes are cheap, some are expensive.
+
+27
+00:01:46,950 --> 00:01:50,480
+And our limits? Each warehouse can send only the crates it has.
+
+28
+00:01:50,930 --> 00:01:53,360
+Each shop must get exactly the crates it needs.
+
+29
+00:01:53,810 --> 00:01:56,530
+Our goal is a shipping plan with a low total cost.
+
+30
+00:01:56,980 --> 00:02:00,750
+Now watch the map become a table. A table is easier to work with.
+
+31
+00:02:01,200 --> 00:02:04,290
+Each row is a warehouse. Each column is a shop.
+
+32
+00:02:04,740 --> 00:02:09,440
+Each box is called a cell. A cell is one route, from one warehouse to one shop.
+
+33
+00:02:09,889 --> 00:02:13,680
+For example, the cell in row A and column one is called A one.
+
+34
+00:02:14,130 --> 00:02:16,170
+Look at the small gold number in each cell.
+
+35
+00:02:16,620 --> 00:02:18,920
+It is the cost to send one crate on that route.
+
+36
+00:02:19,370 --> 00:02:23,790
+From warehouse A, the costs are three, five and two coins per crate.
+
+37
+00:02:24,240 --> 00:02:28,330
+From warehouse B, the costs are four, one and six coins per crate.
+
+38
+00:02:28,780 --> 00:02:32,520
+Before we go on, ask yourself: which route is the cheapest?
+
+39
+00:02:32,970 --> 00:02:36,580
+The answer is B two. One crate costs only one coin there.
+
+40
+00:02:37,030 --> 00:02:40,680
+Remember these costs. We will use them to compare our plans at the end.
+
+41
+00:02:41,130 --> 00:02:41,840
+Now we start.
+
+42
+00:02:42,290 --> 00:02:44,580
+Our first method is called northwest corner.
+
+43
+00:02:45,030 --> 00:02:49,110
+Why this name? On a map, north is the top, and west is the left.
+
+44
+00:02:49,560 --> 00:02:51,870
+So we start in the top-left cell, A one.
+
+45
+00:02:52,320 --> 00:02:55,810
+Warehouse A has five crates. Shop one needs four crates.
+
+46
+00:02:56,260 --> 00:02:59,210
+How many do we send? We always send the smaller number.
+
+47
+00:02:59,660 --> 00:03:03,190
+Four is smaller than five. So we send four crates through A one.
+
+48
+00:03:03,640 --> 00:03:07,710
+Why the smaller number? If we sent five, shop one would get one crate too many.
+
+49
+00:03:08,160 --> 00:03:09,660
+See the big teal four in the cell.
+
+50
+00:03:10,110 --> 00:03:13,830
+Now we update. Five minus four leaves one crate at warehouse A.
+
+51
+00:03:14,280 --> 00:03:17,640
+Four minus four leaves zero. Shop one needs nothing more.
+
+52
+00:03:18,090 --> 00:03:22,420
+So we close column one. Look, it becomes grey, but the four stays.
+
+53
+00:03:22,870 --> 00:03:27,810
+So, remember: the table holds the supply, the demand and the cost of each route.
+
+54
+00:03:28,260 --> 00:03:31,770
+And northwest corner starts at the top-left and sends the smaller number.
+
+55
+00:03:32,220 --> 00:03:35,380
+Next, we finish the northwest plan, cell by cell.
+
+56
+00:03:35,830 --> 00:03:39,030
+Look at the table. We have sent four crates from A to shop one.
+
+57
+00:03:39,480 --> 00:03:42,590
+Warehouse A still has one crate. Shop one is closed.
+
+58
+00:03:43,040 --> 00:03:47,160
+Where do we go next? The rule says: move right, or move down.
+
+59
+00:03:47,610 --> 00:03:50,840
+Row A still has a crate, so we move right, to A two.
+
+60
+00:03:51,290 --> 00:03:54,520
+Warehouse A has one crate left. Shop two needs three.
+
+61
+00:03:54,970 --> 00:03:59,230
+Which is smaller, one or three? One. So we send one crate.
+
+62
+00:03:59,680 --> 00:04:02,070
+One minus one leaves zero at warehouse A.
+
+63
+00:04:02,520 --> 00:04:06,150
+Three minus one leaves two. Shop two still needs two crates.
+
+64
+00:04:06,600 --> 00:04:09,640
+Warehouse A is empty now. So we close row A.
+
+65
+00:04:10,090 --> 00:04:13,010
+Row A is closed, so we move down, to B two.
+
+66
+00:04:13,460 --> 00:04:16,779
+Shop two still needs two crates. Warehouse B has seven.
+
+67
+00:04:17,230 --> 00:04:20,930
+The smaller of seven and two is two. So we send two crates.
+
+68
+00:04:21,380 --> 00:04:23,660
+Seven minus two leaves five at warehouse B.
+
+69
+00:04:24,110 --> 00:04:27,300
+Two minus two leaves zero. Shop two is now full.
+
+70
+00:04:27,750 --> 00:04:30,700
+So we close column two and move right, to B three.
+
+71
+00:04:31,150 --> 00:04:32,950
+Your turn. Look at B three.
+
+72
+00:04:33,400 --> 00:04:36,970
+Warehouse B has five crates left. Shop three needs five.
+
+73
+00:04:37,420 --> 00:04:40,380
+How many crates do we send, and what is left on each side?
+
+74
+00:04:40,830 --> 00:04:47,830
+Your turn: find the smaller number, then subtract it from both.
+
+75
+00:04:48,280 --> 00:04:52,010
+Let us check together. The smaller of five and five is five.
+
+76
+00:04:52,460 --> 00:04:54,550
+So we send all five crates through B three.
+
+77
+00:04:55,000 --> 00:04:57,540
+Five minus five leaves zero at warehouse B.
+
+78
+00:04:57,990 --> 00:05:00,880
+Five minus five also leaves zero at shop three.
+
+79
+00:05:01,330 --> 00:05:04,310
+Both finish at the same time. The plan is complete.
+
+80
+00:05:04,760 --> 00:05:07,940
+Now a careful check. Does every warehouse send all its crates?
+
+81
+00:05:08,390 --> 00:05:12,850
+Look at row A. Four plus one equals five. That is all of A's crates.
+
+82
+00:05:13,300 --> 00:05:18,440
+Look at row B. Zero plus two plus five equals seven. That is all of B's crates.
+
+83
+00:05:18,890 --> 00:05:21,960
+Now the shops. Does each shop get exactly what it needs?
+
+84
+00:05:22,410 --> 00:05:25,230
+Shop one receives four crates. It needs four.
+
+85
+00:05:25,680 --> 00:05:29,290
+Shop two receives one plus two, which is three. It needs three.
+
+86
+00:05:29,740 --> 00:05:32,420
+Shop three receives five. It needs five.
+
+87
+00:05:32,870 --> 00:05:36,970
+Every warehouse is empty, and every shop is full. See the green lights.
+
+88
+00:05:37,420 --> 00:05:40,630
+A plan that follows every rule is called a feasible plan.
+
+89
+00:05:41,080 --> 00:05:45,010
+In other words, a feasible plan is a plan we can really carry out.
+
+90
+00:05:45,460 --> 00:05:49,570
+Now notice something important. Northwest corner only moves right or down.
+
+91
+00:05:50,020 --> 00:05:51,950
+It never looks at the gold cost numbers.
+
+92
+00:05:52,400 --> 00:05:57,610
+For example, it sent five crates through B three, the most expensive route, at six coins.
+
+93
+00:05:58,060 --> 00:06:00,850
+So the plan is feasible, but it may cost a lot.
+
+94
+00:06:01,300 --> 00:06:06,240
+So, remember: northwest corner is fast and simple, but it ignores the costs.
+
+95
+00:06:06,690 --> 00:06:11,320
+We save this plan on a small card. Next, we try a method that uses the costs.
+
+96
+00:06:11,770 --> 00:06:14,400
+Now we put all twelve crates back in the warehouses.
+
+97
+00:06:14,850 --> 00:06:18,770
+Why start again? Because we want a second plan, built in a smarter way.
+
+98
+00:06:19,220 --> 00:06:24,040
+Same supply, same demand, same route costs. Only the method changes.
+
+99
+00:06:24,490 --> 00:06:26,430
+Our second method is called least cost.
+
+100
+00:06:26,880 --> 00:06:31,030
+Least cost means: we look for the cheapest open cell, not the top-left one.
+
+101
+00:06:31,480 --> 00:06:36,070
+An open cell is a route whose warehouse still has crates and whose shop still needs crates.
+
+102
+00:06:36,520 --> 00:06:42,220
+Let us scan the six gold costs: three, five, two, four, one, six.
+
+103
+00:06:42,670 --> 00:06:45,710
+Which is the smallest? One. It is in B two.
+
+104
+00:06:46,160 --> 00:06:49,200
+Warehouse B has seven crates. Shop two needs three.
+
+105
+00:06:49,650 --> 00:06:53,210
+The smaller number is three. So we send three crates through B two.
+
+106
+00:06:53,660 --> 00:06:58,000
+Why as many as possible? Because every crate on this route costs only one coin.
+
+107
+00:06:58,450 --> 00:07:00,770
+Seven minus three leaves four at warehouse B.
+
+108
+00:07:01,220 --> 00:07:04,350
+Three minus three leaves zero. Shop two is full.
+
+109
+00:07:04,800 --> 00:07:06,070
+So we close column two.
+
+110
+00:07:06,520 --> 00:07:09,140
+Now we look again, but only at the open cells.
+
+111
+00:07:09,590 --> 00:07:14,020
+The open costs are three and two in row A, and four and six in row B.
+
+112
+00:07:14,470 --> 00:07:17,400
+Which is the smallest now? Two, in cell A three.
+
+113
+00:07:17,850 --> 00:07:21,180
+Warehouse A has five crates. Shop three needs five.
+
+114
+00:07:21,630 --> 00:07:25,260
+The smaller number is five, so we send all five through A three.
+
+115
+00:07:25,710 --> 00:07:28,360
+Five minus five leaves zero at warehouse A.
+
+116
+00:07:28,810 --> 00:07:31,700
+Five minus five also leaves zero at shop three.
+
+117
+00:07:32,150 --> 00:07:34,560
+So we close row A and column three together.
+
+118
+00:07:35,010 --> 00:07:38,600
+Look at the table. Only one open cell is left: B one.
+
+119
+00:07:39,050 --> 00:07:42,430
+Warehouse B has four crates left. Shop one needs four.
+
+120
+00:07:42,880 --> 00:07:44,620
+So we send four crates through B one.
+
+121
+00:07:45,070 --> 00:07:48,430
+Four minus four leaves zero at B, and zero at shop one.
+
+122
+00:07:48,880 --> 00:07:51,880
+Let us read the new plan. Three crates go through B two.
+
+123
+00:07:52,330 --> 00:07:55,720
+Five crates go through A three. And four crates go through B one.
+
+124
+00:07:56,170 --> 00:08:01,150
+Now check the rows. A sends five. B sends three plus four, which is seven.
+
+125
+00:08:01,600 --> 00:08:06,420
+Check the shops. Shop one gets four, shop two gets three, shop three gets five.
+
+126
+00:08:06,870 --> 00:08:08,520
+So this plan is feasible too.
+
+127
+00:08:08,970 --> 00:08:11,860
+Let us say the least cost rule again, in simple words.
+
+128
+00:08:12,310 --> 00:08:15,300
+Pick the cheapest open cell. Send as much as you can.
+
+129
+00:08:15,750 --> 00:08:19,170
+Then update its row and its column, and close what is finished.
+
+130
+00:08:19,620 --> 00:08:23,630
+Careful: a common mistake is to pick a cheap cell that is already closed.
+
+131
+00:08:24,080 --> 00:08:27,730
+For example, B two still shows the lowest cost, one coin.
+
+132
+00:08:28,180 --> 00:08:32,140
+But shop two is already full. So B two is closed, and we skip it.
+
+133
+00:08:32,590 --> 00:08:36,870
+So, remember: least cost always fills the cheapest open route first.
+
+134
+00:08:37,320 --> 00:08:41,370
+Next, a third method. It asks what we lose if we miss a cheap route.
+
+135
+00:08:41,820 --> 00:08:45,810
+Look at the table again, with its original supply, demand and costs.
+
+136
+00:08:46,260 --> 00:08:48,750
+Our third method is named after William Vogel.
+
+137
+00:08:49,200 --> 00:08:53,230
+Why do we need a third method? Because the cheapest cell is not the whole story.
+
+138
+00:08:53,680 --> 00:08:57,920
+Sometimes missing a cheap route costs us a lot. Vogel looks at that loss.
+
+139
+00:08:58,370 --> 00:09:00,400
+Look at shop three, the third column.
+
+140
+00:09:00,850 --> 00:09:03,330
+Warehouse A can ship there for two coins per crate.
+
+141
+00:09:03,780 --> 00:09:06,100
+Warehouse B would charge six coins per crate.
+
+142
+00:09:06,550 --> 00:09:09,130
+If we miss the cheap route, how much more do we pay?
+
+143
+00:09:09,580 --> 00:09:12,870
+Six minus two. That is four coins more for every crate.
+
+144
+00:09:13,320 --> 00:09:15,070
+Vogel calls this gap the penalty.
+
+145
+00:09:15,520 --> 00:09:19,080
+The penalty is the extra cost per crate if we miss the cheapest route.
+
+146
+00:09:19,530 --> 00:09:23,970
+A big penalty is a warning: use this cheap route now, or pay much more later.
+
+147
+00:09:24,420 --> 00:09:28,740
+This is the important idea of this video. So let us see how to find a penalty.
+
+148
+00:09:29,190 --> 00:09:33,280
+For each open row and each open column, find its two cheapest costs.
+
+149
+00:09:33,730 --> 00:09:36,150
+Then subtract the smaller cost from the larger one.
+
+150
+00:09:36,600 --> 00:09:41,440
+Let us start with the rows. Look at row A: three, five and two.
+
+151
+00:09:41,890 --> 00:09:45,900
+The two cheapest are two and three. Three minus two equals one.
+
+152
+00:09:46,350 --> 00:09:48,100
+So row A has a penalty of one.
+
+153
+00:09:48,550 --> 00:09:53,860
+Now row B: four, one and six. The two cheapest are one and four.
+
+154
+00:09:54,310 --> 00:09:58,070
+Four minus one equals three. So row B has a penalty of three.
+
+155
+00:09:58,520 --> 00:10:01,660
+Now the columns. Shop one has costs three and four.
+
+156
+00:10:02,110 --> 00:10:05,650
+Four minus three equals one. So shop one has a penalty of one.
+
+157
+00:10:06,100 --> 00:10:10,350
+Your turn. Shop two has costs five and one. What is its penalty?
+
+158
+00:10:10,800 --> 00:10:17,800
+Your turn: subtract the smaller cost from the larger one.
+
+159
+00:10:18,250 --> 00:10:22,450
+Let us check together. The larger cost is five. The smaller is one.
+
+160
+00:10:22,900 --> 00:10:26,740
+Five minus one equals four. So shop two has a penalty of four.
+
+161
+00:10:27,190 --> 00:10:30,600
+We already found shop three: six minus two, also four.
+
+162
+00:10:31,050 --> 00:10:37,740
+Let us read all the penalties. Rows: one and three. Columns: one, four and four.
+
+163
+00:10:38,190 --> 00:10:43,340
+Which is the largest? Four. But two columns have it: shop two and shop three.
+
+164
+00:10:43,790 --> 00:10:46,210
+When two values are equal, we call it a tie.
+
+165
+00:10:46,660 --> 00:10:48,950
+A tie means we need one more rule to choose.
+
+166
+00:10:49,400 --> 00:10:53,440
+Here is our rule: choose the tied column whose cheapest route can take more crates.
+
+167
+00:10:53,890 --> 00:10:55,700
+Shop two's cheapest route is B two.
+
+168
+00:10:56,150 --> 00:10:59,810
+It can take the smaller of seven and three. That is three crates.
+
+169
+00:11:00,260 --> 00:11:02,220
+Shop three's cheapest route is A three.
+
+170
+00:11:02,670 --> 00:11:06,310
+It can take the smaller of five and five. That is five crates.
+
+171
+00:11:06,760 --> 00:11:09,580
+Five is more than three. So we choose shop three.
+
+172
+00:11:10,030 --> 00:11:14,800
+Inside shop three, we use its cheapest cell. That is A three, at two coins.
+
+173
+00:11:15,250 --> 00:11:19,360
+So, remember: the penalty is the gap between the two cheapest costs.
+
+174
+00:11:19,810 --> 00:11:24,000
+Vogel picks the largest penalty, then the cheapest cell in that row or column.
+
+175
+00:11:24,450 --> 00:11:27,390
+Next, we send the crates and finish the Vogel plan.
+
+176
+00:11:27,840 --> 00:11:29,780
+Look at the glowing cell, A three.
+
+177
+00:11:30,230 --> 00:11:35,100
+We chose shop three because its penalty was large, and its cheap route could take five crates.
+
+178
+00:11:35,550 --> 00:11:37,620
+Now we send those five crates through A three.
+
+179
+00:11:38,070 --> 00:11:42,030
+Warehouse A had five crates. Five minus five leaves zero.
+
+180
+00:11:42,480 --> 00:11:46,900
+Shop three needed five crates. Five minus five also leaves zero.
+
+181
+00:11:47,350 --> 00:11:49,560
+So we cross out row A and column three.
+
+182
+00:11:50,010 --> 00:11:53,570
+But we keep the five crates written in the table. See the teal five.
+
+183
+00:11:54,020 --> 00:11:57,150
+Now look at what remains. Only row B is still open.
+
+184
+00:11:57,600 --> 00:11:59,200
+Warehouse B has seven crates.
+
+185
+00:11:59,650 --> 00:12:02,700
+Shop one still needs four. Shop two still needs three.
+
+186
+00:12:03,150 --> 00:12:05,650
+Should we compute new penalties now? Let us think.
+
+187
+00:12:06,100 --> 00:12:09,400
+Each open shop has only one open route left, from warehouse B.
+
+188
+00:12:09,850 --> 00:12:13,990
+With only one route, there is no second cost, so there is no gap to compare.
+
+189
+00:12:14,440 --> 00:12:16,830
+So the shops' needs decide the rest of the plan.
+
+190
+00:12:17,280 --> 00:12:20,670
+First, shop one. We send four crates from B to shop one.
+
+191
+00:12:21,120 --> 00:12:23,820
+Seven minus four leaves three crates at warehouse B.
+
+192
+00:12:24,270 --> 00:12:28,600
+Four minus four leaves zero. Shop one is full, so we close its column.
+
+193
+00:12:29,050 --> 00:12:32,520
+Then shop two. We send the last three crates from B to shop two.
+
+194
+00:12:32,970 --> 00:12:35,410
+Three minus three leaves zero at warehouse B.
+
+195
+00:12:35,860 --> 00:12:38,610
+Three minus three also leaves zero at shop two.
+
+196
+00:12:39,060 --> 00:12:42,610
+Now we check, as always. Row A sends five crates.
+
+197
+00:12:43,060 --> 00:12:45,700
+Row B sends four plus three, which is seven.
+
+198
+00:12:46,150 --> 00:12:50,630
+The shops receive four, three and five. That is exactly what they need.
+
+199
+00:12:51,080 --> 00:12:52,690
+So the Vogel plan is feasible.
+
+200
+00:12:53,140 --> 00:12:56,470
+Now put it beside the least cost plan. Look at the two cards.
+
+201
+00:12:56,920 --> 00:13:00,550
+Before we go on, ask yourself: are these two plans different?
+
+202
+00:13:01,000 --> 00:13:03,960
+The answer is no. Both send five through A three.
+
+203
+00:13:04,410 --> 00:13:07,330
+Both send four through B one, and three through B two.
+
+204
+00:13:07,780 --> 00:13:13,030
+Only the order was different. Least cost started with B two. Vogel started with A three.
+
+205
+00:13:13,480 --> 00:13:17,170
+Careful: this does not mean the two methods always give the same plan.
+
+206
+00:13:17,620 --> 00:13:20,300
+In bigger tables, they often give different plans.
+
+207
+00:13:20,750 --> 00:13:26,610
+So, remember: Vogel fills the route with the largest penalty first, then repeats on what remains.
+
+208
+00:13:27,060 --> 00:13:30,260
+Next, we calculate the bill of each plan and compare them.
+
+209
+00:13:30,710 --> 00:13:34,320
+We now have three complete shipping plans. Look at the three cards.
+
+210
+00:13:34,770 --> 00:13:38,140
+Which plan is the cheapest? To know, we must compute each bill.
+
+211
+00:13:38,590 --> 00:13:40,650
+A bill means the total cost of a plan.
+
+212
+00:13:41,100 --> 00:13:45,940
+The rule: for each route, multiply the crates by the cost per crate. Then add.
+
+213
+00:13:46,390 --> 00:13:51,950
+Careful: use the gold route costs, not the Vogel penalties. Penalties only help us choose.
+
+214
+00:13:52,400 --> 00:13:54,300
+Let us start with the northwest corner plan.
+
+215
+00:13:54,750 --> 00:13:58,020
+Four crates go from A to shop one. Each costs three coins.
+
+216
+00:13:58,470 --> 00:14:00,320
+Four times three is twelve coins.
+
+217
+00:14:00,770 --> 00:14:05,820
+One crate goes from A to shop two, at five coins. One times five is five coins.
+
+218
+00:14:06,270 --> 00:14:10,780
+Two crates go from B to shop two, at one coin. Two times one is two coins.
+
+219
+00:14:11,230 --> 00:14:16,540
+Five crates go from B to shop three, at six coins. Five times six is thirty coins.
+
+220
+00:14:16,990 --> 00:14:19,130
+Now we add the four amounts, one at a time.
+
+221
+00:14:19,580 --> 00:14:21,700
+Twelve plus five equals seventeen.
+
+222
+00:14:22,150 --> 00:14:24,300
+Seventeen plus two equals nineteen.
+
+223
+00:14:24,750 --> 00:14:27,070
+Nineteen plus thirty equals forty-nine.
+
+224
+00:14:27,520 --> 00:14:30,430
+So the northwest corner plan costs forty-nine coins.
+
+225
+00:14:30,880 --> 00:14:34,590
+Look at the thirty. The expensive route B three makes most of this bill.
+
+226
+00:14:35,040 --> 00:14:40,610
+Now the least cost plan. Three crates through B two, five through A three, four through B one.
+
+227
+00:14:41,060 --> 00:14:46,840
+Your turn. Compute its bill: three times one, plus five times two, plus four times four.
+
+228
+00:14:47,290 --> 00:14:54,290
+Your turn: multiply each route, then add the three amounts.
+
+229
+00:14:54,740 --> 00:14:57,920
+Let us check together. Three times one is three coins.
+
+230
+00:14:58,370 --> 00:15:00,090
+Five times two is ten coins.
+
+231
+00:15:00,540 --> 00:15:02,470
+Four times four is sixteen coins.
+
+232
+00:15:02,920 --> 00:15:07,630
+Three plus ten equals thirteen. Thirteen plus sixteen equals twenty-nine.
+
+233
+00:15:08,080 --> 00:15:10,750
+So the least cost plan costs twenty-nine coins.
+
+234
+00:15:11,200 --> 00:15:16,560
+And Vogel? It uses the same three shipments. So its bill is also twenty-nine coins.
+
+235
+00:15:17,010 --> 00:15:20,830
+Now let us compare. Forty-nine minus twenty-nine equals twenty.
+
+236
+00:15:21,280 --> 00:15:24,300
+So the smarter methods save twenty coins on this one delivery.
+
+237
+00:15:24,750 --> 00:15:29,400
+Think of a real company that ships every day. Twenty coins a day becomes a lot of money.
+
+238
+00:15:29,850 --> 00:15:34,840
+So, remember: to compute a bill, multiply crates by cost on each route, then add.
+
+239
+00:15:35,290 --> 00:15:40,440
+Here, least cost and Vogel cost twenty-nine coins, and northwest corner costs forty-nine.
+
+240
+00:15:40,890 --> 00:15:45,600
+Next, a second, smaller example, to see the same idea in a new place.
+
+241
+00:15:46,050 --> 00:15:49,380
+Look at this new scene: two classrooms and two reading rooms.
+
+242
+00:15:49,830 --> 00:15:52,840
+Let us present this case first. It is a small school.
+
+243
+00:15:53,290 --> 00:15:56,630
+The school moves library books from the classrooms to the reading rooms.
+
+244
+00:15:57,080 --> 00:16:01,080
+A helper carries the books. Each classroom has a route to each reading room.
+
+245
+00:16:01,530 --> 00:16:04,930
+So there are two times two, four routes. Look at the four lines.
+
+246
+00:16:05,380 --> 00:16:09,200
+Each classroom has two books. Each reading room needs two books.
+
+247
+00:16:09,650 --> 00:16:13,120
+So classroom one has two books, and classroom two has two books.
+
+248
+00:16:13,570 --> 00:16:16,530
+Room one needs two books, and room two needs two books.
+
+249
+00:16:16,980 --> 00:16:22,410
+Supply is two plus two, four. Demand is two plus two, four. The totals match.
+
+250
+00:16:22,860 --> 00:16:26,500
+So every book can leave, and every room gets exactly what it needs.
+
+251
+00:16:26,950 --> 00:16:29,840
+What do we decide? How many books go along each route.
+
+252
+00:16:30,290 --> 00:16:33,800
+What do we pay? The helper charges some coins for every book carried.
+
+253
+00:16:34,250 --> 00:16:36,040
+Each route has its own price per book.
+
+254
+00:16:36,490 --> 00:16:39,350
+Look at the small price tags on the four routes of the map.
+
+255
+00:16:39,800 --> 00:16:43,320
+On the map, the route from classroom one to room one costs four coins.
+
+256
+00:16:43,770 --> 00:16:47,110
+The route from classroom two to room two also costs four coins.
+
+257
+00:16:47,560 --> 00:16:51,010
+The two routes that cross in the middle are cheap: one coin per book.
+
+258
+00:16:51,460 --> 00:16:54,950
+And our limits? Each classroom can send only the books it has.
+
+259
+00:16:55,400 --> 00:16:57,740
+Each room must get exactly the books it needs.
+
+260
+00:16:58,190 --> 00:17:02,460
+Our goal is the same as with the crates: move all the books at the lowest total cost.
+
+261
+00:17:02,910 --> 00:17:06,430
+Now let us turn this scene into a table, in the same way as before.
+
+262
+00:17:06,880 --> 00:17:10,069
+Each row is a classroom. Each column is a reading room.
+
+263
+00:17:10,520 --> 00:17:14,280
+So the table has two rows and two columns. That is four cells.
+
+264
+00:17:14,730 --> 00:17:18,040
+Each cell is one route, from one classroom to one reading room.
+
+265
+00:17:18,490 --> 00:17:23,780
+The supply, two and two, goes on the right. The demand, two and two, goes below.
+
+266
+00:17:24,230 --> 00:17:25,990
+Now look at the costs in the small table.
+
+267
+00:17:26,440 --> 00:17:29,040
+Classroom one to room one costs four coins per book.
+
+268
+00:17:29,490 --> 00:17:32,570
+Classroom two to room two also costs four coins per book.
+
+269
+00:17:33,020 --> 00:17:35,840
+The two crossing routes cost only one coin per book.
+
+270
+00:17:36,290 --> 00:17:39,440
+These are classroom one to room two, and classroom two to room one.
+
+271
+00:17:39,890 --> 00:17:43,840
+So row one reads four and one. Row two reads one and four.
+
+272
+00:17:44,290 --> 00:17:50,060
+Before we go on, ask yourself: which routes are cheap? The two crossing routes, at one coin.
+
+273
+00:17:50,510 --> 00:17:53,500
+Now the case is ready. Let us use our three methods on it.
+
+274
+00:17:53,950 --> 00:17:58,130
+First, northwest corner. We start top-left: classroom one to room one.
+
+275
+00:17:58,580 --> 00:18:02,300
+The smaller of two and two is two. So we send two books there.
+
+276
+00:18:02,750 --> 00:18:07,100
+Both the row and the column close. So we move to classroom two, room two.
+
+277
+00:18:07,550 --> 00:18:09,050
+There we send the other two books.
+
+278
+00:18:09,500 --> 00:18:12,180
+So northwest corner uses both four-coin routes.
+
+279
+00:18:12,630 --> 00:18:14,820
+Your turn. What is the bill of this plan?
+
+280
+00:18:15,270 --> 00:18:22,270
+Your turn: two books on each four-coin route. Multiply, then add.
+
+281
+00:18:22,720 --> 00:18:25,410
+Let us check together. Two times four is eight.
+
+282
+00:18:25,860 --> 00:18:28,170
+Eight plus eight equals sixteen coins.
+
+283
+00:18:28,620 --> 00:18:32,200
+Now least cost. The cheapest cells are the two one-coin routes.
+
+284
+00:18:32,650 --> 00:18:34,680
+We send two books through each crossing route.
+
+285
+00:18:35,130 --> 00:18:38,700
+Two times one is two. Two plus two equals four coins.
+
+286
+00:18:39,150 --> 00:18:43,200
+And Vogel? Every row and every column has the costs four and one.
+
+287
+00:18:43,650 --> 00:18:48,110
+So every penalty is four minus one, which is three. It is a tie everywhere.
+
+288
+00:18:48,560 --> 00:18:53,050
+We choose a one-coin route and send two books. Then we fill the other one-coin route.
+
+289
+00:18:53,500 --> 00:18:55,450
+So Vogel also costs four coins.
+
+290
+00:18:55,900 --> 00:18:59,570
+Sixteen coins against four coins. Here the costs matter a lot.
+
+291
+00:19:00,020 --> 00:19:05,440
+One more careful point. The best of these three plans is not always the cheapest possible plan.
+
+292
+00:19:05,890 --> 00:19:08,200
+These methods only build a good starting plan.
+
+293
+00:19:08,650 --> 00:19:12,260
+In a later part, we will learn how to check if a cheaper plan exists.
+
+294
+00:19:12,710 --> 00:19:14,440
+So, let us recap the whole lesson.
+
+295
+00:19:14,890 --> 00:19:19,450
+Northwest corner starts at the top-left. It is fast, but it ignores the costs.
+
+296
+00:19:19,900 --> 00:19:22,450
+Least cost fills the cheapest open route first.
+
+297
+00:19:22,900 --> 00:19:27,200
+Vogel finds the penalties, and fills the route with the largest penalty first.
+
+298
+00:19:27,650 --> 00:19:32,810
+In both our examples, least cost and Vogel gave cheaper starting plans than northwest corner.
+
+299
+00:19:33,260 --> 00:19:37,140
+Always check the rows and columns, then compute the bill with the real costs.
+
+300
+00:19:37,590 --> 00:19:41,480
+To practise this yourself, open the application with the link in the description.

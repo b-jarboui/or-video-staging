@@ -1,0 +1,191 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:10,100
+This is part 3 of Sequential Decisions Under Uncertainty. If you have not watched part 1, watch it first. The link is in the description.
+
+3
+00:00:10,550 --> 00:00:18,040
+Look at the delivery van. A sound van is in good condition and earns six coins each week. A worn van earns two coins each week.
+
+4
+00:00:18,490 --> 00:00:28,010
+At the start of each week, we can keep the van or pay five coins to replace it. A replacement starts that week's work sound and earns six coins before the replacement cost.
+
+5
+00:00:28,460 --> 00:00:35,960
+Follow the two arrows from a sound working week. There is a one-in-two chance the van wears out by next week. A worn van we keep stays worn.
+
+6
+00:00:36,410 --> 00:00:44,670
+In the two-week case, resale paid three coins for a sound van and zero for a worn van. We chose to keep a sound van and replace a worn van.
+
+7
+00:00:45,120 --> 00:00:53,580
+Now we start. The business runs week after week, with no planned sale. We count the current week's earnings today and give less weight to money farther away.
+
+8
+00:00:54,030 --> 00:01:01,660
+Look at the blue stack one week ahead. How much are those six coins worth today? Six times zero point nine equals five point four coins.
+
+9
+00:01:02,110 --> 00:01:09,510
+Now look at the two orange coins two weeks ahead. Your turn. Multiply two by zero point nine once for each week back to today.
+
+10
+00:01:09,960 --> 00:01:16,960
+Your turn. What are two coins in two weeks worth today?
+
+11
+00:01:17,410 --> 00:01:26,290
+Let us check together. Two times zero point nine is one point eight, one week from today. One point eight times zero point nine is one point six two today.
+
+12
+00:01:26,740 --> 00:01:37,460
+So one week ahead gives five point four coins today. Two weeks ahead gives one point six two. We call zero point nine the discount. Next, we use it to value a rule that runs every week.
+
+13
+00:01:37,910 --> 00:01:46,310
+Look at our two vans again. Before we change any decision, we need a rule to compare against. Suppose we always keep the van, whatever its condition.
+
+14
+00:01:46,760 --> 00:01:55,280
+A rule that tells us what to do in each condition is called a policy. Our first policy says keep in both cases. Let us find what that policy is worth.
+
+15
+00:01:55,730 --> 00:02:03,440
+Start at the amber van. A worn van earns two coins this week. Next week it is still worn, and we follow the very same policy.
+
+16
+00:02:03,890 --> 00:02:14,500
+Let W mean the total value when we start with a worn van. Next week's W is worth zero point nine times W today. So W equals two plus zero point nine W.
+
+17
+00:02:14,950 --> 00:02:25,240
+Look at the bar for W. Subtract zero point nine W from both sides. One minus zero point nine is zero point one, so zero point one W equals two.
+
+18
+00:02:25,690 --> 00:02:34,830
+Divide both sides by zero point one. Two divided by zero point one equals twenty. So always keeping a worn van is worth twenty coins in today's money.
+
+19
+00:02:35,280 --> 00:02:43,950
+Now start at the blue van. Let S mean the total value when we start with a sound van. We earn six this week and face two equally likely conditions next week.
+
+20
+00:02:44,400 --> 00:02:53,170
+Follow the two arrows. Half the time we get S next week, and half the time we get W. Each half times zero point nine equals zero point four five.
+
+21
+00:02:53,620 --> 00:03:02,710
+So S equals six plus zero point four five times the sum of S and W. Put twenty in for W. Zero point four five times twenty equals nine.
+
+22
+00:03:03,160 --> 00:03:15,300
+Six plus nine is fifteen. So S equals fifteen plus zero point four five S. Subtract zero point four five S from both sides. That leaves zero point five five S equal to fifteen.
+
+23
+00:03:15,750 --> 00:03:25,340
+Fifteen divided by zero point five five is about twenty-seven point two seven. So a sound start is worth about twenty-seven point two seven coins under always keep.
+
+24
+00:03:25,790 --> 00:03:35,500
+Remember what we measured. We got twenty from a worn start and about twenty-seven point two seven from a sound start. Next, we use these values to test replacing a worn van.
+
+25
+00:03:35,950 --> 00:03:44,500
+Look at the worn van and the two paths ahead. We know what keeping it is worth. Now we need to see whether paying for a replacement earns enough to justify the cost.
+
+26
+00:03:44,950 --> 00:03:53,850
+For this test, we change only today's decision. From next week onward, we use always keep. That gives both choices the same rule for valuing next week.
+
+27
+00:03:54,300 --> 00:04:03,820
+Follow the keep path first. We earn two now, and the van stays worn. Zero point nine times twenty equals eighteen. Two plus eighteen gives twenty coins.
+
+28
+00:04:04,270 --> 00:04:13,780
+Now follow the replace path. Pay five coins before work. The replacement earns six coins this week. Six minus five equals one coin left from this week.
+
+29
+00:04:14,230 --> 00:04:21,550
+Why might one coin today beat two? The replacement starts sound and can still be sound next week. Look at the two next-week branches.
+
+30
+00:04:22,000 --> 00:04:31,900
+Each branch has a one-in-two chance. The sound branch uses S, and the worn branch uses W. Half times zero point nine is zero point four five for each branch.
+
+31
+00:04:32,350 --> 00:04:39,850
+Your turn. Add the two old values, multiply their sum by zero point four five, and add one. Does the result beat twenty?
+
+32
+00:04:40,300 --> 00:04:47,300
+Your turn. What is replacing the worn van worth today?
+
+33
+00:04:47,750 --> 00:04:57,780
+Let us check together. Twenty-seven point two seven plus twenty gives forty-seven point two seven on the screen. Zero point four five times that sum gives about twenty-one point two seven.
+
+34
+00:04:58,230 --> 00:05:06,950
+Add this week's one coin. One plus twenty-one point two seven gives about twenty-two point two seven. That is about two point two seven coins more than keeping.
+
+35
+00:05:07,400 --> 00:05:16,320
+A common mistake is to compare just the one coin and the two coins from this week. Include this week's money and the discounted value of the possible conditions next week.
+
+36
+00:05:16,770 --> 00:05:25,800
+Replacing wins this test because the better chance of a sound van next week pays for the cost. Next, we repeat the comparison with updated values for both conditions.
+
+37
+00:05:26,250 --> 00:05:36,300
+Look at the old pair of values. We need to update both because a better choice next week can add value today. For each condition, compare keep and replace, then take the larger value.
+
+38
+00:05:36,750 --> 00:05:48,000
+Use the same old pair for both comparisons. From sound, both actions lead to a sound working week and the same wear chances. Keeping saves five coins, so its twenty-seven point two seven wins.
+
+39
+00:05:48,450 --> 00:05:59,380
+From worn, replacing wins with twenty-two point two seven against twenty. Read the new pair in order. Sound is about twenty-seven point two seven, and worn is about twenty-two point two seven.
+
+40
+00:05:59,830 --> 00:06:10,910
+Now use that whole pair for the next round. With the unrounded values, their sum is about forty-nine point five four five. Times zero point four five gives about twenty-two point two nine five.
+
+41
+00:06:11,360 --> 00:06:22,000
+From sound, six plus that amount rounds to twenty-eight point three zero. Replacing gives one plus that amount, or twenty-three point three zero. Keeping still gives five coins more.
+
+42
+00:06:22,450 --> 00:06:35,980
+From worn, the same replacement gives twenty-three point three zero. Keeping gives two plus zero point nine times the old worn value. That product is about twenty point zero five, so keeping gives about twenty-two point zero five.
+
+43
+00:06:36,430 --> 00:06:48,240
+So the second pair is about twenty-eight point three zero and twenty-three point three zero. In both rounds, we keep a sound van and replace a worn van. Each round keeps the better total for each condition.
+
+44
+00:06:48,690 --> 00:06:57,980
+Now look at a market stall's battery. A fresh battery earns five coins during the day, then becomes weak overnight. A weak battery earns one coin and stays weak.
+
+45
+00:06:58,430 --> 00:07:07,830
+A fresh replacement costs three coins, and the stall uses a daily discount of one half. If we always keep a weak battery, its value equals one plus half its value.
+
+46
+00:07:08,280 --> 00:07:17,060
+Subtract half its value, leaving half its value equal to one. One divided by one half gives two. So a weak start under always keep is worth two coins.
+
+47
+00:07:17,510 --> 00:07:28,660
+A replacement earns five minus three, or two coins today. Tomorrow it is weak, so half of two adds one coin. Two plus one is three. Three beats two, so we replace a weak battery.
+
+48
+00:07:29,110 --> 00:07:46,050
+We value a fixed policy first. Then we compare choices using today's money and the discounted value of what comes next. Try choosing an action for each van condition, changing the discount, and updating both values. To practise this yourself, open the application with the link in the description.

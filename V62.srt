@@ -1,0 +1,191 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:09,770
+This is part 6 of Inventory Theory and Replenishment. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:10,220 --> 00:00:17,710
+Look at the factory and the three months on the calendar. The factory makes goods in batches called lots. It starts with zero lots in stock.
+
+4
+00:00:18,160 --> 00:00:24,950
+Customers order four lots in month one, eight in month two, and five in month three. Each order is due in its own month.
+
+5
+00:00:25,400 --> 00:00:31,710
+The factory can make up to six lots each month during regular hours. It can also make extra lots by working overtime.
+
+6
+00:00:32,159 --> 00:00:39,070
+Keeping one lot in stock at month end costs one coin. Each lot made on overtime costs three extra coins. Now we start.
+
+7
+00:00:39,520 --> 00:00:47,120
+Let's see whether regular hours can cover all three orders. Look at the blue bars. For this first plan, we make six lots every month.
+
+8
+00:00:47,570 --> 00:00:54,860
+In month one, we start with zero and make six. Six minus four leaves two lots. Those two lots move into month two.
+
+9
+00:00:55,310 --> 00:01:02,770
+Look at the two gold lots beside the six blue lots. Two plus six gives eight. Eight minus eight leaves zero lots after month two.
+
+10
+00:01:03,220 --> 00:01:09,980
+Your turn. In month three, we start with zero and make six. The order is five. How many lots are left?
+
+11
+00:01:10,430 --> 00:01:17,430
+Your turn: find the stock left after month three.
+
+12
+00:01:17,880 --> 00:01:30,790
+Let's check. Zero plus six is six, and six minus five is one. We end the three months with two, zero, and one lot. The two saved lots cover the busy month. Next, we'll see what it costs to save them.
+
+13
+00:01:31,240 --> 00:01:37,790
+Look again at the order of eight in month two. Regular hours give us six. Eight minus six leaves two lots to find.
+
+14
+00:01:38,240 --> 00:01:45,070
+We want to meet that order at the lowest extra cost. Let's compare the cost of making the missing lots early with making them on overtime.
+
+15
+00:01:45,520 --> 00:01:51,670
+Look at the two gold lots on the shelf after month one. We make them during regular hours, then keep them until month two.
+
+16
+00:01:52,120 --> 00:01:57,590
+How long do we pay to keep them? One month per lot. Both lots leave the shelf when we fill the second order.
+
+17
+00:01:58,040 --> 00:02:05,160
+Two lots times one month gives two lot-months. A lot-month means keeping one lot for one month. Each lot-month costs one coin.
+
+18
+00:02:05,610 --> 00:02:11,730
+Two times one coin gives two coins. So we pay two coins to have both lots ready when the second order comes due.
+
+19
+00:02:12,180 --> 00:02:18,360
+Now let's look at the other plan. We make four lots in month one and use all four. Month two starts with an empty shelf.
+
+20
+00:02:18,810 --> 00:02:27,370
+Your turn. In month two, six regular lots leave two lots to make on overtime. Each overtime lot adds three coins. Find the extra cost.
+
+21
+00:02:27,820 --> 00:02:34,820
+Your turn: calculate the extra cost of two overtime lots.
+
+22
+00:02:35,270 --> 00:02:43,140
+Let's check. One overtime lot adds three coins, and the second adds another three. Three plus three equals six coins for the two lots.
+
+23
+00:02:43,590 --> 00:02:53,460
+Six minus two equals four. Making both lots early saves four coins. Even a mixed plan costs more: one coin for stock plus three for overtime equals four.
+
+24
+00:02:53,910 --> 00:03:04,260
+Here, each lot made one month early costs one extra coin, compared with three on overtime. Saving both lots gives the cheaper plan. Next, we'll write one rule to track every month.
+
+25
+00:03:04,710 --> 00:03:10,030
+Look at the shelf at the start of month two. We need one rule that follows each lot from production to delivery.
+
+26
+00:03:10,480 --> 00:03:17,020
+Let's count what comes in. Two lots come from last month. Six come from regular hours. Zero come from overtime.
+
+27
+00:03:17,470 --> 00:03:24,350
+Two plus six is eight, and adding zero still gives eight. The customers take eight, so eight minus eight leaves zero.
+
+28
+00:03:24,800 --> 00:03:30,060
+We call this count the stock balance. It tells us how many lots stay on the shelf after we fill the order.
+
+29
+00:03:30,510 --> 00:03:37,760
+On screen, I stands for ending stock. R stands for lots made during regular hours. O stands for lots made on overtime.
+
+30
+00:03:38,210 --> 00:03:46,300
+Here's the balance for any month. Ending stock equals last month's ending stock plus regular output plus overtime output, minus this month's order.
+
+31
+00:03:46,750 --> 00:03:53,300
+In plain words, start with what was left, add what we make, and take away what we deliver. We start month one with zero.
+
+32
+00:03:53,750 --> 00:04:00,760
+Regular output can be zero through six lots each month. Overtime output and ending stock must also be zero or more.
+
+33
+00:04:01,210 --> 00:04:07,990
+A common mistake is to let stock fall below zero in the busy month. A negative result means some of that month's order is still due.
+
+34
+00:04:08,440 --> 00:04:15,610
+Now we can price any plan. In each month, multiply ending stock by one and overtime output by three, then add those costs.
+
+35
+00:04:16,060 --> 00:04:27,200
+Add the three monthly costs and choose the plan with the smallest total. For six regular lots every month, overtime costs zero. Stock costs two plus zero plus one, which equals three coins.
+
+36
+00:04:27,650 --> 00:04:35,130
+The balance checks whether we deliver on time. The cost shows how much we pay for stock and overtime. Let's use both to find the best plan.
+
+37
+00:04:35,580 --> 00:04:42,570
+Look at month three. It starts empty and needs five lots. Let's make five there. Five minus five leaves zero.
+
+38
+00:04:43,020 --> 00:04:53,230
+Regular output is six, six, and five, with zero overtime. Ending stock is two, zero, and zero. Two plus zero plus zero costs two coins.
+
+39
+00:04:53,680 --> 00:05:02,850
+Why is two the lowest cost? Month two needs two lots beyond its six regular lots. Each costs at least one extra coin, and we pay exactly one for each.
+
+40
+00:05:03,300 --> 00:05:11,400
+Now raise the second order from eight to nine. Nine minus six leaves three lots to find. We can still save only six minus four, or two.
+
+41
+00:05:11,850 --> 00:05:20,680
+Three minus two leaves one. We make that lot on overtime in month two. Look at the order: two saved plus six regular gives eight, and one more gives nine.
+
+42
+00:05:21,130 --> 00:05:31,450
+Nine minus nine leaves zero. Month three still makes five and ships five, leaving zero. The revised plan costs two for stock plus three for overtime, or five coins.
+
+43
+00:05:31,900 --> 00:05:40,280
+Why can't we do better? One overtime lot is required by month two. The two other lots each cost at least one coin to provide early or on overtime.
+
+44
+00:05:40,730 --> 00:05:50,380
+Now look at a bakery planning bread in batches. Its monthly orders are two, five, and two. It starts empty and can bake three batches in regular hours each month.
+
+45
+00:05:50,830 --> 00:05:58,100
+Keeping a batch at month end costs two coins. Baking one on overtime adds five. Let's check how the bakery can fill its second order.
+
+46
+00:05:58,550 --> 00:06:07,270
+Three minus two leaves one batch from month one. In month two, one saved plus three regular gives four. Five minus four leaves one batch for overtime.
+
+47
+00:06:07,720 --> 00:06:20,150
+Four plus one gives five, and five minus five leaves zero. Month three makes two and ships two. One saved batch costs two, and one overtime batch costs five. Two plus five equals seven coins.
+
+48
+00:06:20,600 --> 00:06:36,460
+Carry stock when it costs less than overtime. Use overtime for any shortage that remains after you use the cheaper stock. Try a higher peak order or a different overtime price, then find the cheapest plan again. To practise this yourself, open the application with the link in the description.

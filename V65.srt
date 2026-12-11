@@ -1,0 +1,143 @@
+1
+00:00:00,800 --> 00:00:08,890
+Let us remember our case. Look at the blue van outside the delivery shop. The shop needs a van every year, and we must decide how often to replace it.
+
+2
+00:00:09,340 --> 00:00:17,140
+This is part 3 of Reliability, maintenance and replacement. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:17,590 --> 00:00:27,510
+Look at the left end of the line, marked today. The shop pays 100 coins to buy the van today. The red arrow shows money leaving the shop before the van makes its first delivery.
+
+4
+00:00:27,960 --> 00:00:37,800
+Now look at the marks for the ends of years one and two. Upkeep means the money spent to keep the van working. The shop pays six coins for upkeep at the first mark and 18 at the second.
+
+5
+00:00:38,250 --> 00:00:51,230
+The green arrows show resale, the money the shop gets when it sells the van. Selling after one year brings 80 coins. Selling after two years brings 60 coins. We will use a yearly discount rate of ten percent to account for when money moves.
+
+6
+00:00:51,680 --> 00:01:03,350
+Now we start. A cycle begins with a purchase and ends with a sale. We compare selling after one year with selling after two. In each plan, the shop buys an identical van at each sale and repeats the same cycle.
+
+7
+00:01:03,800 --> 00:01:15,010
+First, let us count the coins without adjusting for time. Follow the one-year line to the sale. We pay 100 to buy the van and six for upkeep. One hundred plus six is 106 coins paid.
+
+8
+00:01:15,460 --> 00:01:26,320
+At the sale, 80 coins come back to the shop. One hundred and six minus 80 is 26. This cycle lasts one year, so 26 divided by one is 26 coins per year.
+
+9
+00:01:26,770 --> 00:01:38,410
+Now look at the two-year line. The van stays with the shop after year one, so there is no sale at that mark. Your turn. Add the purchase and both upkeep payments, subtract the sale, and find the cost per year.
+
+10
+00:01:38,860 --> 00:01:45,860
+Your turn: work out the two-year cost per year.
+
+11
+00:01:46,310 --> 00:02:00,350
+Let us check together. One hundred plus six is 106. Add 18 to get 124 coins paid. Subtract the 60 coins from the sale to get 64. Divide 64 by two years to get 32 coins per year.
+
+12
+00:02:00,800 --> 00:02:13,780
+Before we adjust for time, the one-year cycle costs 26 coins per year. The two-year cycle costs 32. Our lines show when each payment and sale happens. Next, we use those dates to measure both cycles in today's coins.
+
+13
+00:02:14,230 --> 00:02:26,050
+Look again at today and the end of year one. Why do we need both dates? At ten percent, 100 coins today can grow by ten coins in one year. One hundred plus ten gives 110 coins next year.
+
+14
+00:02:26,500 --> 00:02:37,360
+We can also read that example backward. How many coins today would grow to 110 next year? Divide 110 by one point one to get 100. We call this move back to today discounting.
+
+15
+00:02:37,810 --> 00:02:49,120
+Money at the end of year two has two years to grow. Look at the two equal steps above the timeline. Ten percent adds a factor of one point one each year. One point one times one point one is one point two one.
+
+16
+00:02:49,570 --> 00:03:02,430
+Now follow the one-year cycle. The six-coin upkeep payment and the 80-coin sale happen on the same day. We can combine those amounts before moving them back. Eighty minus six leaves 74 coins coming in at the end of year one.
+
+17
+00:03:02,880 --> 00:03:18,680
+Divide 74 by one point one to get about 67 point 27 coins today. The purchase already happens today, so keep it at 100. Subtract the value of the money coming in from 100. The one-year cycle costs about 32 point 73 coins today.
+
+18
+00:03:19,130 --> 00:03:31,490
+Now look at the two-year cycle. The first year ends with six coins of upkeep and no sale. Divide six by one point one to get about five point 45 coins today. That first upkeep payment still adds to the cost.
+
+19
+00:03:31,940 --> 00:03:42,160
+At the end of year two, the shop receives 60 coins and pays 18 coins. Your turn. How many coins come in after upkeep, and which number do we divide by to bring them back to today?
+
+20
+00:03:42,610 --> 00:03:49,610
+Your turn: find the year-two amount and choose the divisor.
+
+21
+00:03:50,060 --> 00:04:01,850
+Let us check together. Sixty minus 18 leaves 42 coins coming in. That money arrives at the end of year two. Divide 42 by one point two one to get about 34 point 71 coins today.
+
+22
+00:04:02,300 --> 00:04:17,990
+Start with 100 and add the first upkeep payment in today's coins. That gives about 105 point 45. Subtract the year-two money coming in, worth about 34 point 71 today. Using the full values, we get about 70 point 74 coins.
+
+23
+00:04:18,440 --> 00:04:29,000
+Check the dates before you divide. We divide the year-one amount by one point one and the year-two amount by one point two one. Each amount moves back one step for every year between its date and today.
+
+24
+00:04:29,450 --> 00:04:42,240
+So both totals are now in today's coins. The one-year cycle costs 32 point 73, and the two-year cycle costs 70 point 74. Next, we turn each total into a cost per year so we can compare them.
+
+25
+00:04:42,690 --> 00:04:56,150
+Look at the equal gold coins on the timeline. The two-year cycle gives us an extra year of deliveries, so comparing cycle totals would be unfair. Instead, we ask what equal payment at each year-end would match each cycle's cost in today's coins.
+
+26
+00:04:56,600 --> 00:05:09,690
+First, let each gold coin stand for one coin paid at a year-end. One coin at the end of year one is worth one divided by one point one today. That is about zero point nine zero nine zero nine. The one-year plan has one such payment.
+
+27
+00:05:10,140 --> 00:05:23,810
+The two-year plan keeps that first payment and adds one at the end of year two. One divided by one point two one is about zero point eight two six four five. Add the two values to get about one point seven three five five four coins today.
+
+28
+00:05:24,260 --> 00:05:37,470
+That sum is the annuity factor for two years. An annuity factor tells us what one coin paid at each year-end is worth in today's coins. To find the equivalent annual cost, divide the cycle cost in today's coins by its annuity factor.
+
+29
+00:05:37,920 --> 00:05:54,170
+Use the full values from the calculation and round only the answer. For one year, divide about 32 point 73 by about zero point nine zero nine zero nine. We get 36 coins per year. So one payment of 36 at year-end matches the cost of that cycle.
+
+30
+00:05:54,620 --> 00:06:08,950
+For two years, divide about 70 point 74 by about one point seven three five five four. We get about 40 point 76 coins per year. A common mistake is to divide by two. Two would count both payments at their full value today.
+
+31
+00:06:09,400 --> 00:06:24,390
+Which bar is lower? The one-year bar is lower, at 36 coins per year against about 40 point 76. So the delivery shop should replace the van every year under these assumptions. Of the two ages we tested, one year has the lower annual cost.
+
+32
+00:06:24,840 --> 00:06:38,400
+Now look at a market cart that costs 50 coins today. Upkeep costs one coin after year one and three after year two. The cart sells for 40 coins at either date. We use the same ten percent rate and compare the same two repeatable cycles.
+
+33
+00:06:38,850 --> 00:06:56,070
+For one year, the sale brings in 40 minus one, or 39 coins after upkeep. Divide 39 by one point one to get about 35 point 45 today. Subtract that from 50 to get about 14 point 55. Dividing by the one-year factor gives 16 coins per year.
+
+34
+00:06:56,520 --> 00:07:10,920
+For two years, divide the first upkeep payment of one by one point one to get about zero point 91 today. The last year brings in 40 minus three, or 37. Divide 37 by one point two one to get about 30 point 58 today.
+
+35
+00:07:11,370 --> 00:07:27,110
+Add the first upkeep value to 50 for about 50 point 91. Subtract the resale value after upkeep to get about 20 point 33 today. Divide by the two-year factor to get about 11 point 71 per year. That is below 16, so keep the cart two years.
+
+36
+00:07:27,560 --> 00:07:43,700
+Bring each cycle's costs and resale back to today. Then divide the total by the factor for its own length and choose the lower annual cost. Try changing resale, upkeep or the discount rate and compare the results. To practise this yourself, open the application with the link in the description.

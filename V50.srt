@@ -1,0 +1,287 @@
+1
+00:00:00,800 --> 00:00:04,890
+Look at the two bike docks on this map, with East in blue and West in orange.
+
+2
+00:00:05,340 --> 00:00:09,100
+The bike team wants to know how many bikes may be waiting at each dock each morning.
+
+3
+00:00:09,550 --> 00:00:13,310
+At the start, all forty bikes are at East, so the West dock is empty.
+
+4
+00:00:13,760 --> 00:00:17,520
+Each night, a bike at East has a one in four chance of moving to West.
+
+5
+00:00:17,970 --> 00:00:21,190
+A bike at West has a one in two chance of moving to East each night.
+
+6
+00:00:21,640 --> 00:00:25,830
+The bikes that stay are still part of the count, so watch the loops back to each dock.
+
+7
+00:00:26,280 --> 00:00:30,050
+To choose the right arrow for a bike, first find the dock where it is right now.
+
+8
+00:00:30,500 --> 00:00:34,590
+For a bike now at West, we use the West chances, even if it started at East.
+
+9
+00:00:35,040 --> 00:00:40,560
+Each possible location is called a state, so this example has two states, East and West.
+
+10
+00:00:41,010 --> 00:00:45,560
+This is a Markov chain because the next night's chances depend only on the bike's current state.
+
+11
+00:00:46,010 --> 00:00:50,000
+So the chances for tonight come from where the bike is now, and we use them every night.
+
+12
+00:00:50,450 --> 00:00:54,940
+Next, we will put both docks' chances into a table that we can read one row at a time.
+
+13
+00:00:55,390 --> 00:00:59,790
+Let's turn the arrows into a table so we can find the right chance without tracing the map.
+
+14
+00:01:00,240 --> 00:01:04,260
+The row tells us where the bike starts tonight, and the column tells us where it ends.
+
+15
+00:01:04,709 --> 00:01:09,220
+Look at the top row, where the East column comes first and the West column comes second.
+
+16
+00:01:09,670 --> 00:01:14,310
+From East, one quarter goes to West, so the chance of staying is one minus one quarter.
+
+17
+00:01:14,760 --> 00:01:20,050
+One is four quarters, and four quarters minus one quarter leaves three quarters for staying at East.
+
+18
+00:01:20,500 --> 00:01:23,820
+Now look at the West row, where moving to East has a chance of one half.
+
+19
+00:01:24,270 --> 00:01:28,480
+One is two halves, and two halves minus one half leaves one half for staying at West.
+
+20
+00:01:28,930 --> 00:01:33,340
+Can a bike end anywhere else in this model? No, it must end at East or West.
+
+21
+00:01:33,790 --> 00:01:38,800
+In the East row, three quarters plus one quarter gives four quarters, which equals one whole.
+
+22
+00:01:39,250 --> 00:01:43,800
+In the West row, one half plus one half gives two halves, which also equals one whole.
+
+23
+00:01:44,250 --> 00:01:49,100
+So each row gives both possible destinations from one starting dock, and its chances add to one.
+
+24
+00:01:49,550 --> 00:01:53,150
+Now we can use the East row to find where we expect the forty bikes tomorrow.
+
+25
+00:01:53,600 --> 00:01:57,650
+Look at the forty bikes at East, ready for the first night, with none at West.
+
+26
+00:01:58,100 --> 00:02:02,150
+We want a forecast for each dock, so we apply the East row to all forty bikes.
+
+27
+00:02:02,600 --> 00:02:07,190
+Your turn. Use the one quarter chance to work out how many bikes we expect at West.
+
+28
+00:02:07,640 --> 00:02:14,640
+Your turn. Work out one quarter of forty.
+
+29
+00:02:15,090 --> 00:02:20,730
+Let's check together. Split forty into four equal groups, so forty divided by four is ten.
+
+30
+00:02:21,180 --> 00:02:25,160
+One quarter is one of those groups, so we expect ten bikes to move to West.
+
+31
+00:02:25,610 --> 00:02:30,770
+Three quarters is three groups of ten, and three times ten is thirty bikes staying at East.
+
+32
+00:02:31,220 --> 00:02:35,850
+Thirty plus ten equals forty, so the forecast still counts every bike in the system.
+
+33
+00:02:36,300 --> 00:02:41,120
+Will West always get exactly ten bikes on the first night? The actual count can vary.
+
+34
+00:02:41,570 --> 00:02:46,390
+We call ten the expected count because it is the average across many repeats of this first night.
+
+35
+00:02:46,840 --> 00:02:50,780
+So after one night we expect thirty bikes at East and ten bikes at West.
+
+36
+00:02:51,230 --> 00:02:55,360
+Next, we'll follow one bike for two nights to see how both starting docks contribute.
+
+37
+00:02:55,810 --> 00:02:59,920
+Follow one bike from East and look at the two paths that end at West after two nights.
+
+38
+00:03:00,370 --> 00:03:04,420
+We need both paths because the bike could already be at West halfway through its journey.
+
+39
+00:03:04,870 --> 00:03:09,350
+On the top path, the bike stays at East first, then moves to West on the second night.
+
+40
+00:03:09,800 --> 00:03:14,970
+Take one quarter of three quarters, so three quarters times one quarter is three sixteenths.
+
+41
+00:03:15,420 --> 00:03:19,800
+On the lower path, the bike moves to West first, then stays there on the second night.
+
+42
+00:03:20,250 --> 00:03:23,960
+Take one half of one quarter, so one quarter times one half is one eighth.
+
+43
+00:03:24,410 --> 00:03:29,380
+Your turn. Find the total chance of ending at West by adding three sixteenths and one eighth.
+
+44
+00:03:29,830 --> 00:03:36,830
+Your turn. Rewrite one eighth in sixteenths, then add.
+
+45
+00:03:37,280 --> 00:03:42,920
+One eighth is two sixteenths, and three sixteenths plus two sixteenths equals five sixteenths.
+
+46
+00:03:43,370 --> 00:03:48,530
+A common mistake is adding the chances along one path, where both moves must happen in order.
+
+47
+00:03:48,980 --> 00:03:53,430
+Multiply along each path, then add the results for the paths that end at the dock you want.
+
+48
+00:03:53,880 --> 00:03:58,800
+So the two paths give a five in sixteen chance of West, and next we'll look much further ahead.
+
+49
+00:03:59,250 --> 00:04:04,120
+Look at the arrows between the docks, because only those two arrows can change how bikes are shared.
+
+50
+00:04:04,570 --> 00:04:09,360
+To find a split that stays steady, we need as much expected movement east as west each night.
+
+51
+00:04:09,810 --> 00:04:13,530
+A quarter of the East share moves west, and half of the West share moves east.
+
+52
+00:04:13,980 --> 00:04:18,790
+So at balance, the East share divided by four equals the West share divided by two.
+
+53
+00:04:19,240 --> 00:04:23,830
+Multiply both sides by four, and we find that the East share is twice the West share.
+
+54
+00:04:24,280 --> 00:04:28,900
+Look at the three equal blocks, with two for East and one for West, making one whole.
+
+55
+00:04:29,350 --> 00:04:34,620
+One whole divided by three gives West one third, and two times one third gives East two thirds.
+
+56
+00:04:35,070 --> 00:04:40,270
+Let's check both arrows. One quarter of two thirds is two twelfths, which equals one sixth.
+
+57
+00:04:40,720 --> 00:04:45,700
+One half of one third is also one sixth, so the two docks trade equal shares on average.
+
+58
+00:04:46,150 --> 00:04:51,250
+This steady split is called stationary, meaning the expected shares stay the same if we start there.
+
+59
+00:04:51,700 --> 00:04:56,780
+Here the expected shares also get closer to the steady split each night, as the shrinking gaps show.
+
+60
+00:04:57,230 --> 00:05:02,350
+So the shares approach two thirds East and one third West, but will other rules always settle this way?
+
+61
+00:05:02,800 --> 00:05:06,800
+Look at the same docks with a new rule, where every bike switches docks every night.
+
+62
+00:05:07,250 --> 00:05:11,790
+We use this rule to see whether having a stationary split always makes the counts settle there.
+
+63
+00:05:12,240 --> 00:05:17,190
+Start with twenty bikes at each dock, and watch each dock lose twenty bikes and gain twenty bikes.
+
+64
+00:05:17,640 --> 00:05:23,330
+Twenty minus twenty plus twenty equals twenty, so the fifty-fifty split is stationary under the switch rule.
+
+65
+00:05:23,780 --> 00:05:28,930
+Now start all forty at East, and after one night all forty are at West, leaving East empty.
+
+66
+00:05:29,380 --> 00:05:33,830
+After two nights all forty are back at East, and the whole group keeps switching sides.
+
+67
+00:05:34,280 --> 00:05:39,850
+Imagine a hospital with four meal carts, two in each kitchen, where every cart changes kitchens each evening.
+
+68
+00:05:40,300 --> 00:05:45,420
+Each kitchen has two minus two plus two carts after the swap, so both counts stay at two.
+
+69
+00:05:45,870 --> 00:05:51,910
+In both examples, a stationary split stays put when we start there, even as individual bikes or carts move.
+
+70
+00:05:52,360 --> 00:05:56,790
+The all-East start shows why we also need to check what happens from a different starting split.
+
+71
+00:05:57,240 --> 00:06:03,180
+Try changing both chances of switching docks, then step forward from all East and watch whether the shares settle.
+
+72
+00:06:03,630 --> 00:06:07,510
+To practise this yourself, open the application with the link in the description.

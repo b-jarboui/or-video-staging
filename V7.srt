@@ -1,0 +1,1019 @@
+1
+00:00:00,800 --> 00:00:04,660
+Look at this bowl. It has three scoops of lentils and three scoops of oats.
+
+2
+00:00:05,110 --> 00:00:12,540
+This is part 2 of linear programming in two dimensions. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:12,990 --> 00:00:17,670
+Today we have a new goal. We do not want the most money. We want the lowest cost.
+
+4
+00:00:18,120 --> 00:00:19,220
+Let us meet our case.
+
+5
+00:00:19,670 --> 00:00:23,100
+A small school kitchen makes one healthy bowl for each child at lunch.
+
+6
+00:00:23,550 --> 00:00:26,760
+The cook fills each bowl with two foods: lentils and oats.
+
+7
+00:00:27,210 --> 00:00:32,229
+Our decision: how many scoops of lentils, and how many scoops of oats, go into one bowl.
+
+8
+00:00:32,680 --> 00:00:35,180
+Now look at the price tags above the two food jars.
+
+9
+00:00:35,630 --> 00:00:39,660
+One lentil scoop costs three coins. One oat scoop costs two coins.
+
+10
+00:00:40,110 --> 00:00:42,600
+So oats are cheaper, by one coin per scoop.
+
+11
+00:00:43,050 --> 00:00:46,350
+The cook pays for every scoop. So the cook wants the cheapest bowl.
+
+12
+00:00:46,800 --> 00:00:50,100
+But a bowl with very little food is cheap, and not healthy enough.
+
+13
+00:00:50,550 --> 00:00:54,840
+So every bowl must also follow two food rules. We meet them in a moment.
+
+14
+00:00:55,290 --> 00:00:58,740
+First we draw every allowed bowl. Then we find the cheapest one.
+
+15
+00:00:59,190 --> 00:01:02,640
+And we will see something new: an area on the graph that never ends.
+
+16
+00:01:03,090 --> 00:01:04,510
+Let us start with the food rules.
+
+17
+00:01:04,959 --> 00:01:09,370
+Look at the two meters beside the bowl. One is for protein, and one is for fibre.
+
+18
+00:01:09,820 --> 00:01:12,050
+Each meter has a green line at six units.
+
+19
+00:01:12,500 --> 00:01:17,290
+Our rule: every bowl needs at least six protein units and at least six fibre units.
+
+20
+00:01:17,740 --> 00:01:22,270
+At least six means six or more. Seven, nine or twelve are also fine.
+
+21
+00:01:22,720 --> 00:01:24,270
+Now look at the two food cards.
+
+22
+00:01:24,720 --> 00:01:28,000
+Each lentil scoop gives two protein units and one fibre unit.
+
+23
+00:01:28,450 --> 00:01:31,730
+Each oat scoop gives one protein unit and two fibre units.
+
+24
+00:01:32,180 --> 00:01:35,670
+So lentils are strong in protein, and oats are strong in fibre.
+
+25
+00:01:36,120 --> 00:01:39,790
+Now a question: does our bowl of three and three meet both rules?
+
+26
+00:01:40,240 --> 00:01:41,650
+Let us check protein first.
+
+27
+00:01:42,100 --> 00:01:45,480
+We have three lentil scoops. Each gives two protein units.
+
+28
+00:01:45,930 --> 00:01:48,860
+Three times two equals six protein units from lentils.
+
+29
+00:01:49,310 --> 00:01:52,760
+We also have three oat scoops. Each gives one protein unit.
+
+30
+00:01:53,210 --> 00:01:55,930
+Three times one equals three protein units from oats.
+
+31
+00:01:56,380 --> 00:01:58,910
+Six plus three equals nine protein units.
+
+32
+00:01:59,360 --> 00:02:03,610
+Look at the protein meter. It is at nine, above the green line at six.
+
+33
+00:02:04,060 --> 00:02:05,990
+So the bowl passes the protein rule.
+
+34
+00:02:06,440 --> 00:02:08,550
+Now, in the same way, let us check fibre.
+
+35
+00:02:09,000 --> 00:02:12,540
+Three lentil scoops give three times one, or three fibre units.
+
+36
+00:02:12,990 --> 00:02:16,220
+Three oat scoops give three times two, or six fibre units.
+
+37
+00:02:16,670 --> 00:02:20,940
+Three plus six equals nine fibre units. Nine is more than six.
+
+38
+00:02:21,390 --> 00:02:24,800
+So this bowl passes both rules. It is an allowed bowl.
+
+39
+00:02:25,250 --> 00:02:30,560
+Your turn. Take a bowl with one lentil scoop and three oat scoops. Does it pass protein?
+
+40
+00:02:31,010 --> 00:02:38,010
+Your turn: work out the protein of one lentil scoop and three oat scoops.
+
+41
+00:02:38,460 --> 00:02:42,470
+Let us check together. One times two is two protein units from lentils.
+
+42
+00:02:42,920 --> 00:02:45,590
+Three times one is three protein units from oats.
+
+43
+00:02:46,040 --> 00:02:49,600
+Two plus three equals five. Five is less than six.
+
+44
+00:02:50,050 --> 00:02:54,970
+So this bowl fails the protein rule. It is not allowed, even though its fibre is seven.
+
+45
+00:02:55,420 --> 00:02:59,520
+Checking bowls one by one is slow. So now we show every bowl on a graph.
+
+46
+00:02:59,970 --> 00:03:04,530
+Look at the bottom axis. It counts lentil scoops. We call this number x.
+
+47
+00:03:04,980 --> 00:03:09,540
+Now look at the side axis. It counts oat scoops. We call this number y.
+
+48
+00:03:09,990 --> 00:03:13,430
+Our bowl of three and three becomes the point three, three.
+
+49
+00:03:13,880 --> 00:03:16,590
+See the glowing point: three across and three up.
+
+50
+00:03:17,040 --> 00:03:21,440
+Now look at the purple line. It shows bowls with exactly six protein units.
+
+51
+00:03:21,890 --> 00:03:24,370
+Its rule is two x plus y equals six.
+
+52
+00:03:24,820 --> 00:03:30,050
+For example, at x equals three and y equals zero, two times three is six.
+
+53
+00:03:30,500 --> 00:03:34,650
+We need six or more. So we shade the side of the line that contains our bowl.
+
+54
+00:03:35,100 --> 00:03:39,290
+Why that side? Because our bowl has nine protein units, more than six.
+
+55
+00:03:39,740 --> 00:03:44,340
+Next, look at the green line. It shows bowls with exactly six fibre units.
+
+56
+00:03:44,790 --> 00:03:47,240
+Its rule is x plus two y equals six.
+
+57
+00:03:47,690 --> 00:03:50,550
+In the same way, we shade the side that contains our bowl.
+
+58
+00:03:51,000 --> 00:03:55,220
+We also need zero or more scoops of each food. No negative scoops.
+
+59
+00:03:55,670 --> 00:03:59,190
+So we stay to the right of the side axis, and above the bottom axis.
+
+60
+00:03:59,640 --> 00:04:02,570
+Now let us write our whole case in maths, step by step.
+
+61
+00:04:03,020 --> 00:04:07,000
+First, what we decide: x lentil scoops and y oat scoops in one bowl.
+
+62
+00:04:07,450 --> 00:04:11,850
+Second, our goal. One bowl costs three x plus two y coins.
+
+63
+00:04:12,300 --> 00:04:16,800
+We want the lowest cost. So we write: minimize three x plus two y.
+
+64
+00:04:17,250 --> 00:04:19,700
+Minimize means: make it as small as possible.
+
+65
+00:04:20,149 --> 00:04:23,780
+Third, the protein rule: two x plus y is at least six.
+
+66
+00:04:24,230 --> 00:04:27,490
+Fourth, the fibre rule: x plus two y is at least six.
+
+67
+00:04:27,940 --> 00:04:31,440
+Last, no negative scoops: x and y are both at least zero.
+
+68
+00:04:31,890 --> 00:04:35,490
+See how each rule matches the picture: two lines and two axes.
+
+69
+00:04:35,940 --> 00:04:38,440
+So our model has one goal and four rules.
+
+70
+00:04:38,890 --> 00:04:42,140
+Now look at the mint area. It is shaded by both colours.
+
+71
+00:04:42,590 --> 00:04:45,100
+Every point in it is a bowl that follows every rule.
+
+72
+00:04:45,550 --> 00:04:48,910
+This allowed area has a name. We call it the feasible region.
+
+73
+00:04:49,360 --> 00:04:52,110
+Feasible simply means: every rule is followed.
+
+74
+00:04:52,560 --> 00:04:58,060
+Careful: points on the lines are also allowed. On a line, the total is exactly six.
+
+75
+00:04:58,510 --> 00:05:00,970
+Another common mistake is to keep only the lines.
+
+76
+00:05:01,420 --> 00:05:06,570
+But many points beyond the lines also pass both rules, like our bowl at three, three.
+
+77
+00:05:07,020 --> 00:05:13,360
+So, remember: the feasible region holds every bowl with six or more protein and six or more fibre.
+
+78
+00:05:13,810 --> 00:05:17,460
+Its lower edge has corners. Next, we find them one by one.
+
+79
+00:05:17,910 --> 00:05:21,660
+Look at the lower edge of the feasible region. It bends in a few places.
+
+80
+00:05:22,110 --> 00:05:23,460
+Why do we care about this edge?
+
+81
+00:05:23,910 --> 00:05:27,650
+Cheap bowls use few scoops. So they sit low, near this edge.
+
+82
+00:05:28,100 --> 00:05:31,840
+The places where the edge bends are called corners. Let us find all of them.
+
+83
+00:05:32,290 --> 00:05:35,410
+We start on the side axis, where lentil scoops equal zero.
+
+84
+00:05:35,860 --> 00:05:38,430
+Here, oats alone must meet both food rules.
+
+85
+00:05:38,880 --> 00:05:40,770
+Each oat scoop gives one protein unit.
+
+86
+00:05:41,220 --> 00:05:45,010
+So for protein we need six divided by one, which is six scoops.
+
+87
+00:05:45,460 --> 00:05:47,810
+Each oat scoop also gives two fibre units.
+
+88
+00:05:48,260 --> 00:05:51,920
+So for fibre we need six divided by two, which is three scoops.
+
+89
+00:05:52,370 --> 00:05:54,980
+Which number do we keep, three or six?
+
+90
+00:05:55,430 --> 00:05:59,710
+Three oat scoops give only three protein units. That fails the protein rule.
+
+91
+00:06:00,160 --> 00:06:05,060
+Six oat scoops give six protein units and twelve fibre units. That passes both.
+
+92
+00:06:05,510 --> 00:06:07,420
+So we keep the larger number, six.
+
+93
+00:06:07,870 --> 00:06:11,430
+Mark the point zero, six. This is our first corner.
+
+94
+00:06:11,880 --> 00:06:14,570
+In words: no lentils and six oat scoops.
+
+95
+00:06:15,020 --> 00:06:16,970
+Now we follow the lower edge to the right.
+
+96
+00:06:17,420 --> 00:06:21,150
+Look where the purple and green lines cross. This is another corner.
+
+97
+00:06:21,600 --> 00:06:25,220
+This crossing is the hardest step today. So let us go slowly.
+
+98
+00:06:25,670 --> 00:06:30,400
+At this crossing, protein equals six and fibre equals six, both at once.
+
+99
+00:06:30,850 --> 00:06:35,960
+Our two equations are two x plus y equals six, and x plus two y equals six.
+
+100
+00:06:36,410 --> 00:06:39,550
+Both left sides equal six. So they equal each other.
+
+101
+00:06:40,000 --> 00:06:43,160
+We write: two x plus y equals x plus two y.
+
+102
+00:06:43,610 --> 00:06:46,330
+Now we remove one x and one y from both sides.
+
+103
+00:06:46,780 --> 00:06:51,080
+On the left, two x plus y, take away x and y, leaves one x.
+
+104
+00:06:51,530 --> 00:06:56,150
+On the right, x plus two y, take away x and y, leaves one y.
+
+105
+00:06:56,600 --> 00:06:59,930
+Both sides must still be equal. So x equals y.
+
+106
+00:07:00,380 --> 00:07:04,400
+What does x equals y mean? The bowl has equal amounts of lentils and oats.
+
+107
+00:07:04,850 --> 00:07:08,750
+So let us build the bowl from pairs: one lentil scoop and one oat scoop.
+
+108
+00:07:09,200 --> 00:07:12,410
+One pair gives two plus one, which is three protein units.
+
+109
+00:07:12,860 --> 00:07:17,300
+We need six protein units. Six divided by three equals two pairs.
+
+110
+00:07:17,750 --> 00:07:20,580
+Two pairs mean two lentil scoops and two oat scoops.
+
+111
+00:07:21,030 --> 00:07:25,450
+Let us check protein. Two times two is four. Two times one is two.
+
+112
+00:07:25,900 --> 00:07:29,510
+Four plus two equals six. Protein is exactly six.
+
+113
+00:07:29,960 --> 00:07:34,540
+Your turn. Check the fibre of this bowl: two lentil scoops and two oat scoops.
+
+114
+00:07:34,990 --> 00:07:41,990
+Your turn: work out the fibre on paper.
+
+115
+00:07:42,440 --> 00:07:46,610
+Let us check together. Two lentil scoops give two times one, which is two.
+
+116
+00:07:47,060 --> 00:07:49,700
+Two oat scoops give two times two, which is four.
+
+117
+00:07:50,150 --> 00:07:54,200
+Two plus four equals six. Fibre is also exactly six.
+
+118
+00:07:54,650 --> 00:07:57,940
+So the crossing is at two, two. This is our second corner.
+
+119
+00:07:58,390 --> 00:08:02,930
+In words: two lentil scoops and two oat scoops meet both rules exactly.
+
+120
+00:08:03,380 --> 00:08:07,020
+Now we follow the edge down to the bottom axis, where oats equal zero.
+
+121
+00:08:07,470 --> 00:08:10,240
+With no oats, lentils alone must meet both rules.
+
+122
+00:08:10,690 --> 00:08:14,490
+For protein: six divided by two equals three lentil scoops.
+
+123
+00:08:14,940 --> 00:08:17,280
+But careful: we must also check fibre.
+
+124
+00:08:17,730 --> 00:08:20,100
+Each lentil scoop gives only one fibre unit.
+
+125
+00:08:20,550 --> 00:08:24,250
+So for fibre we need six divided by one, which is six scoops.
+
+126
+00:08:24,700 --> 00:08:28,300
+Three lentil scoops give only three fibre units. That fails.
+
+127
+00:08:28,750 --> 00:08:33,860
+Six lentil scoops give six fibre units and twelve protein units. That passes both.
+
+128
+00:08:34,309 --> 00:08:38,500
+So the last corner is six, zero: six lentil scoops and no oats.
+
+129
+00:08:38,950 --> 00:08:43,120
+Do you see the pattern? On each axis, we keep the larger of the two numbers.
+
+130
+00:08:43,570 --> 00:08:49,840
+Look at the golden edge. It has three corners: zero, six; two, two; and six, zero.
+
+131
+00:08:50,290 --> 00:08:52,250
+Two straight pieces join these corners.
+
+132
+00:08:52,700 --> 00:08:57,550
+So, remember: the lower edge has three corners. We checked both rules at each one.
+
+133
+00:08:58,000 --> 00:09:01,530
+Next, we put a price on each corner and look for the cheapest bowl.
+
+134
+00:09:01,980 --> 00:09:04,450
+Now we have the three corners of the feasible region.
+
+135
+00:09:04,900 --> 00:09:08,030
+Our real question is money. Which bowl is the cheapest?
+
+136
+00:09:08,480 --> 00:09:14,110
+Look at the price tags. One lentil scoop costs three coins. One oat scoop costs two coins.
+
+137
+00:09:14,560 --> 00:09:17,850
+So for any bowl, the total cost is three x plus two y.
+
+138
+00:09:18,300 --> 00:09:22,200
+Three x is the cost of the lentils. Two y is the cost of the oats.
+
+139
+00:09:22,650 --> 00:09:25,550
+Let us start at the first corner, zero, six.
+
+140
+00:09:26,000 --> 00:09:28,130
+We buy no lentils and six oat scoops.
+
+141
+00:09:28,580 --> 00:09:30,660
+Six times two equals twelve coins.
+
+142
+00:09:31,110 --> 00:09:33,600
+So this bowl of only oats costs twelve coins.
+
+143
+00:09:34,050 --> 00:09:36,910
+Now, in the same way, the second corner, two, two.
+
+144
+00:09:37,360 --> 00:09:40,670
+Two lentil scoops cost two times three, which is six coins.
+
+145
+00:09:41,120 --> 00:09:44,140
+Two oat scoops cost two times two, which is four coins.
+
+146
+00:09:44,590 --> 00:09:46,640
+Six plus four equals ten coins.
+
+147
+00:09:47,090 --> 00:09:50,010
+So the bowl with two scoops of each food costs ten coins.
+
+148
+00:09:50,460 --> 00:09:54,840
+Your turn. The third corner is six, zero. How much does it cost?
+
+149
+00:09:55,290 --> 00:10:02,290
+Your turn: work out three x plus two y at six, zero.
+
+150
+00:10:02,740 --> 00:10:07,620
+Let us check together. Six lentil scoops cost six times three, which is eighteen.
+
+151
+00:10:08,070 --> 00:10:12,050
+No oats cost zero coins. So the total is eighteen coins.
+
+152
+00:10:12,500 --> 00:10:15,670
+Our three corner prices are twelve, ten and eighteen.
+
+153
+00:10:16,120 --> 00:10:21,240
+Which is the smallest? Ten. Twelve is more than ten, and eighteen is more than ten.
+
+154
+00:10:21,690 --> 00:10:26,650
+But wait. The feasible region has many other bowls. Why is checking corners enough?
+
+155
+00:10:27,100 --> 00:10:28,600
+Let us see the answer on the graph.
+
+156
+00:10:29,050 --> 00:10:31,860
+Imagine all bowls that cost exactly ten coins.
+
+157
+00:10:32,310 --> 00:10:35,470
+Their points form a straight line. We call it a cost line.
+
+158
+00:10:35,920 --> 00:10:39,950
+Look at the bright line. Its rule is three x plus two y equals ten.
+
+159
+00:10:40,400 --> 00:10:43,960
+Now we slide the cost line towards the bottom left, without turning it.
+
+160
+00:10:44,410 --> 00:10:48,680
+Each new line shows a lower total price. Watch the price meter go down.
+
+161
+00:10:49,130 --> 00:10:53,790
+Look at the ten-coin line. It touches the feasible region at one point: two, two.
+
+162
+00:10:54,240 --> 00:10:56,650
+Now try a lower line, for example eight coins.
+
+163
+00:10:57,100 --> 00:11:01,240
+It no longer touches the feasible region. No allowed bowl costs eight coins.
+
+164
+00:11:01,690 --> 00:11:04,290
+So ten coins is the lowest price we can reach.
+
+165
+00:11:04,740 --> 00:11:07,130
+Here is a second way to see why the corners are enough.
+
+166
+00:11:07,580 --> 00:11:11,140
+Take any allowed bowl above the lower edge. Keep its lentils fixed.
+
+167
+00:11:11,590 --> 00:11:15,940
+Now remove oat scoops, one by one, until the point reaches the lower edge.
+
+168
+00:11:16,390 --> 00:11:20,370
+The food rules still pass, and each removed oat scoop saves two coins.
+
+169
+00:11:20,820 --> 00:11:23,210
+So a cheapest bowl must sit on the lower edge.
+
+170
+00:11:23,660 --> 00:11:26,350
+What about bowls far to the right, with zero oats?
+
+171
+00:11:26,800 --> 00:11:31,010
+There, adding more lentils only raises the cost, by three coins each time.
+
+172
+00:11:31,460 --> 00:11:33,530
+Now look along each straight piece of the edge.
+
+173
+00:11:33,980 --> 00:11:37,700
+Along a straight piece, the price changes evenly, like a slope.
+
+174
+00:11:38,150 --> 00:11:40,680
+So it cannot be cheaper than both ends of that piece.
+
+175
+00:11:41,130 --> 00:11:43,970
+This is the key rule: the cheapest bowl is at a corner.
+
+176
+00:11:44,420 --> 00:11:47,610
+In other words, we only need to compare the prices of the corners.
+
+177
+00:11:48,060 --> 00:11:52,500
+So, the answer. The cheapest bowl has two lentil scoops and two oat scoops.
+
+178
+00:11:52,950 --> 00:11:56,100
+It meets both food rules exactly and costs ten coins.
+
+179
+00:11:56,550 --> 00:12:00,090
+Let us say it again: two scoops of each food, for ten coins.
+
+180
+00:12:00,540 --> 00:12:04,730
+So, remember: we compute the price at each corner and keep the smallest.
+
+181
+00:12:05,180 --> 00:12:09,270
+Next, we look at the strange shape of this feasible region: it never ends.
+
+182
+00:12:09,720 --> 00:12:12,760
+Look again at our cheapest bowl, with two scoops of each food.
+
+183
+00:12:13,210 --> 00:12:17,000
+Now a new question: how far up and right does the feasible region go?
+
+184
+00:12:17,450 --> 00:12:20,950
+Let us test it. We keep two oat scoops, and add more lentils.
+
+185
+00:12:21,400 --> 00:12:23,770
+More lentils mean more protein and more fibre.
+
+186
+00:12:24,220 --> 00:12:28,080
+So both totals stay at six or above. The bowl stays allowed.
+
+187
+00:12:28,530 --> 00:12:31,250
+On the graph, the point moves right from two, two.
+
+188
+00:12:31,700 --> 00:12:35,750
+Look at the bright arrow. It starts at two, two and goes right forever.
+
+189
+00:12:36,200 --> 00:12:37,660
+This path is called a ray.
+
+190
+00:12:38,110 --> 00:12:41,630
+A ray starts at one point and continues in one direction without end.
+
+191
+00:12:42,080 --> 00:12:44,820
+Every bowl on this ray passes both food rules.
+
+192
+00:12:45,270 --> 00:12:47,480
+Let t mean the number of extra lentil scoops.
+
+193
+00:12:47,930 --> 00:12:49,790
+At the start, t equals zero.
+
+194
+00:12:50,240 --> 00:12:53,730
+Then the bowl has two plus t lentil scoops and two oat scoops.
+
+195
+00:12:54,180 --> 00:12:58,630
+The first bowl costs ten coins. Every extra lentil scoop adds three coins.
+
+196
+00:12:59,080 --> 00:13:01,730
+So the new cost is ten plus three times t.
+
+197
+00:13:02,180 --> 00:13:05,030
+Let us add one lentil scoop. So t equals one.
+
+198
+00:13:05,480 --> 00:13:10,400
+The cost is ten plus three times one. Ten plus three equals thirteen coins.
+
+199
+00:13:10,850 --> 00:13:15,300
+The bowl of three lentil scoops and two oat scoops still passes both food rules.
+
+200
+00:13:15,750 --> 00:13:20,870
+Your turn. Add two extra lentil scoops, so t equals two. What is the cost?
+
+201
+00:13:21,320 --> 00:13:28,320
+Your turn: work out ten plus three times two.
+
+202
+00:13:28,770 --> 00:13:34,370
+Let us check together. Three times two is six. Ten plus six equals sixteen coins.
+
+203
+00:13:34,820 --> 00:13:39,040
+We can check it another way. The bowl has four lentil scoops and two oat scoops.
+
+204
+00:13:39,490 --> 00:13:44,610
+Four times three is twelve. Two times two is four. Twelve plus four is sixteen.
+
+205
+00:13:45,060 --> 00:13:49,190
+Both ways give sixteen. So the cost keeps rising as we move along the ray.
+
+206
+00:13:49,640 --> 00:13:53,860
+The feasible region continues without end. We call such a region unbounded.
+
+207
+00:13:54,310 --> 00:13:57,340
+Unbounded simply means: it has no end in some direction.
+
+208
+00:13:57,790 --> 00:14:01,360
+But look: the cheapest bowl still has a fixed price of ten coins.
+
+209
+00:14:01,810 --> 00:14:04,600
+So an unbounded region can still have a cheapest point.
+
+210
+00:14:05,050 --> 00:14:08,480
+Now let us see the same idea in a new place: a water stand.
+
+211
+00:14:08,930 --> 00:14:10,550
+Let us meet this new case first.
+
+212
+00:14:11,000 --> 00:14:14,290
+At a school sports day, a small stand gives water to the runners.
+
+213
+00:14:14,740 --> 00:14:18,020
+Before the race, the helpers buy bottles of water at a shop.
+
+214
+00:14:18,470 --> 00:14:21,830
+The shop sells two kinds of bottle: small ones and large ones.
+
+215
+00:14:22,280 --> 00:14:26,640
+Our decision: how many small bottles, and how many large bottles, to buy.
+
+216
+00:14:27,090 --> 00:14:29,370
+The stand needs at least six litres of water.
+
+217
+00:14:29,820 --> 00:14:33,650
+Small bottles hold one litre. Large bottles hold two litres.
+
+218
+00:14:34,100 --> 00:14:36,850
+Each bottle costs two coins, small or large.
+
+219
+00:14:37,300 --> 00:14:40,050
+So the large bottle gives more water for the same price.
+
+220
+00:14:40,500 --> 00:14:43,570
+Now let us build the model of this stand, step by step.
+
+221
+00:14:44,020 --> 00:14:47,990
+In this new case, x counts small bottles and y counts large bottles.
+
+222
+00:14:48,440 --> 00:14:52,870
+Each bottle costs two coins. So the total cost is two x plus two y.
+
+223
+00:14:53,320 --> 00:14:57,760
+We want the lowest cost. So we write: minimize two x plus two y.
+
+224
+00:14:58,210 --> 00:15:02,540
+Small bottles give x litres. Large bottles give two times y litres.
+
+225
+00:15:02,990 --> 00:15:06,100
+So the water rule is: x plus two y is at least six.
+
+226
+00:15:06,550 --> 00:15:10,850
+And we cannot buy negative bottles. So x and y are at least zero.
+
+227
+00:15:11,300 --> 00:15:14,810
+So the stand has one goal and one water rule. Now we solve it.
+
+228
+00:15:15,260 --> 00:15:17,310
+Every bottle holds at most two litres.
+
+229
+00:15:17,760 --> 00:15:22,510
+So to reach six litres, we need at least six divided by two, which is three bottles.
+
+230
+00:15:22,960 --> 00:15:26,260
+Three large bottles give three times two, which is six litres.
+
+231
+00:15:26,710 --> 00:15:29,140
+They cost three times two, which is six coins.
+
+232
+00:15:29,590 --> 00:15:34,960
+Can we do it cheaper? No. Two bottles hold at most four litres, which is not enough.
+
+233
+00:15:35,410 --> 00:15:38,540
+So the cheapest plan is three large bottles for six coins.
+
+234
+00:15:38,990 --> 00:15:42,130
+But we can keep adding bottles, and we still meet the water rule.
+
+235
+00:15:42,580 --> 00:15:46,870
+Each extra bottle adds two coins. A fourth bottle makes the price eight coins.
+
+236
+00:15:47,320 --> 00:15:51,460
+So again, the allowed choices never end, but the cheapest plan is fixed.
+
+237
+00:15:51,910 --> 00:15:55,160
+Unlimited allowed choices do not mean unlimited savings.
+
+238
+00:15:55,610 --> 00:15:59,000
+Now there is one important difference. Let us go back to our bowls.
+
+239
+00:15:59,450 --> 00:16:03,870
+Imagine each extra lentil scoop earned us three coins, instead of costing three.
+
+240
+00:16:04,320 --> 00:16:06,860
+Then we want the most money, not the lowest cost.
+
+241
+00:16:07,310 --> 00:16:11,070
+Along the ray, adding lentils forever keeps increasing our earnings.
+
+242
+00:16:11,520 --> 00:16:16,050
+Three coins, six coins, nine coins, and so on, with no end.
+
+243
+00:16:16,500 --> 00:16:19,960
+So there is no highest earning. This problem has no best answer.
+
+244
+00:16:20,410 --> 00:16:22,390
+Let us say the rule again in simple words.
+
+245
+00:16:22,840 --> 00:16:27,060
+When we look for the lowest cost, an unbounded region can still have a cheapest point.
+
+246
+00:16:27,510 --> 00:16:31,080
+When we look for the most money, an unbounded region may have no best point.
+
+247
+00:16:31,530 --> 00:16:32,920
+Let us recap the whole lesson.
+
+248
+00:16:33,370 --> 00:16:37,910
+First, we shaded the feasible region: every bowl that meets both food rules.
+
+249
+00:16:38,360 --> 00:16:43,390
+Then we found its three corners: zero, six; two, two; and six, zero.
+
+250
+00:16:43,840 --> 00:16:47,670
+Then we compared the corner prices: twelve, ten and eighteen.
+
+251
+00:16:48,120 --> 00:16:51,480
+The cheapest bowl has two scoops of each food, for ten coins.
+
+252
+00:16:51,930 --> 00:16:55,440
+And the region never ends, but the cheapest price stays ten coins.
+
+253
+00:16:55,890 --> 00:17:00,740
+In the application, try changing a nutrient target and watch the feasible region change.
+
+254
+00:17:01,190 --> 00:17:03,640
+Then slide the cost line and explore the ray.
+
+255
+00:17:04,089 --> 00:17:07,970
+To practise this yourself, open the application with the link in the description.

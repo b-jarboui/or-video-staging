@@ -1,0 +1,1747 @@
+1
+00:00:00,800 --> 00:00:02,060
+Look at this small workshop.
+
+2
+00:00:02,510 --> 00:00:05,310
+It produces two different products using two machines.
+
+3
+00:00:05,760 --> 00:00:09,060
+Today, we will help the workshop choose a profitable production plan.
+
+4
+00:00:09,510 --> 00:00:11,550
+But there is something special about this workshop.
+
+5
+00:00:12,000 --> 00:00:14,420
+Its products must be made in complete batches.
+
+6
+00:00:14,870 --> 00:00:17,120
+The blue batches contain the first product.
+
+7
+00:00:17,570 --> 00:00:19,870
+The orange batches contain the second product.
+
+8
+00:00:20,320 --> 00:00:22,240
+Each blue batch earns five coins.
+
+9
+00:00:22,690 --> 00:00:24,510
+Each orange batch earns four coins.
+
+10
+00:00:24,960 --> 00:00:27,390
+Now look at the two machines behind the products.
+
+11
+00:00:27,840 --> 00:00:30,480
+Machine A is available for seven hours each day.
+
+12
+00:00:30,930 --> 00:00:33,410
+Machine B is also available for seven hours.
+
+13
+00:00:33,860 --> 00:00:36,190
+One blue batch needs two hours on machine A.
+
+14
+00:00:36,640 --> 00:00:38,570
+It also needs one hour on machine B.
+
+15
+00:00:39,020 --> 00:00:40,400
+Now look at the orange batch.
+
+16
+00:00:40,850 --> 00:00:42,460
+It needs one hour on machine A.
+
+17
+00:00:42,910 --> 00:00:44,670
+And it needs two hours on machine B.
+
+18
+00:00:45,120 --> 00:00:48,520
+So both products need both machines, but in different amounts.
+
+19
+00:00:48,970 --> 00:00:51,100
+Let us give names to the amounts we must choose.
+
+20
+00:00:51,550 --> 00:00:53,070
+Let x count the blue batches.
+
+21
+00:00:53,520 --> 00:00:55,170
+Let y count the orange batches.
+
+22
+00:00:55,620 --> 00:00:58,540
+Our goal is to maximize five x plus four y.
+
+23
+00:00:58,990 --> 00:01:00,830
+Now let us write the rule for machine A.
+
+24
+00:01:01,280 --> 00:01:03,340
+The blue batches need two x hours.
+
+25
+00:01:03,790 --> 00:01:05,670
+The orange batches need y hours.
+
+26
+00:01:06,120 --> 00:01:08,850
+Together, two x plus y cannot exceed seven.
+
+27
+00:01:09,300 --> 00:01:12,580
+In the same way, machine B needs x plus two y hours.
+
+28
+00:01:13,030 --> 00:01:15,140
+This total also cannot exceed seven.
+
+29
+00:01:15,590 --> 00:01:16,620
+Now look at the graph.
+
+30
+00:01:17,070 --> 00:01:19,920
+Blue batches go across, and orange batches go up.
+
+31
+00:01:20,370 --> 00:01:22,600
+Both amounts must be zero or greater.
+
+32
+00:01:23,050 --> 00:01:25,000
+But notice something different about this graph.
+
+33
+00:01:25,450 --> 00:01:28,120
+We have marked separate points inside the shaded region.
+
+34
+00:01:28,570 --> 00:01:29,650
+Why separate points?
+
+35
+00:01:30,100 --> 00:01:32,500
+Because the workshop cannot produce half a batch.
+
+36
+00:01:32,950 --> 00:01:36,730
+It can produce zero, one, two, or more complete batches.
+
+37
+00:01:37,180 --> 00:01:38,970
+These whole numbers are called integers.
+
+38
+00:01:39,420 --> 00:01:43,420
+A model requiring some decisions to be integers is called integer programming.
+
+39
+00:01:43,870 --> 00:01:45,370
+Look at the point two, two.
+
+40
+00:01:45,820 --> 00:01:48,850
+It represents two blue batches and two orange batches.
+
+41
+00:01:49,300 --> 00:01:51,670
+Machine A needs two times two, plus two.
+
+42
+00:01:52,120 --> 00:01:54,380
+That is four plus two, or six hours.
+
+43
+00:01:54,830 --> 00:01:57,130
+Machine B needs two plus two times two.
+
+44
+00:01:57,580 --> 00:02:00,150
+That is two plus four, also six hours.
+
+45
+00:02:00,600 --> 00:02:02,070
+Both machines have enough time.
+
+46
+00:02:02,520 --> 00:02:05,260
+So this point represents a possible production plan.
+
+47
+00:02:05,710 --> 00:02:10,000
+Remember: every plan must respect both machine limits and the whole-number rule.
+
+48
+00:02:10,449 --> 00:02:15,420
+The shaded region shows the allowed area, but only its whole-number points are allowed plans.
+
+49
+00:02:15,870 --> 00:02:19,810
+Next, we will temporarily remove the whole-number rule to learn something useful.
+
+50
+00:02:20,260 --> 00:02:21,790
+Now look again at the shaded region.
+
+51
+00:02:22,240 --> 00:02:25,430
+Until now, we have allowed only the separate whole-number points.
+
+52
+00:02:25,880 --> 00:02:28,380
+But what happens if we temporarily allow fractions?
+
+53
+00:02:28,830 --> 00:02:29,780
+Why would we do this?
+
+54
+00:02:30,230 --> 00:02:33,410
+Because a problem allowing fractions is often easier to solve.
+
+55
+00:02:33,860 --> 00:02:36,650
+It can also tell us how much money we could possibly earn.
+
+56
+00:02:37,100 --> 00:02:39,220
+Watch the space between the separate points.
+
+57
+00:02:39,670 --> 00:02:42,230
+This entire shaded area now becomes available.
+
+58
+00:02:42,680 --> 00:02:44,980
+We have kept the machine limits exactly the same.
+
+59
+00:02:45,430 --> 00:02:47,280
+Only the whole-number rule has changed.
+
+60
+00:02:47,730 --> 00:02:51,410
+Removing that rule gives us what we call the linear programming relaxation.
+
+61
+00:02:51,860 --> 00:02:55,180
+Relaxation means making one or more rules less strict.
+
+62
+00:02:55,630 --> 00:02:57,860
+Here, we make the whole-number rule less strict.
+
+63
+00:02:58,310 --> 00:03:00,710
+Now let us find the best plan in this larger region.
+
+64
+00:03:01,160 --> 00:03:03,570
+Look at the point where the two machine lines cross.
+
+65
+00:03:04,020 --> 00:03:07,380
+At this point, both machines use all seven available hours.
+
+66
+00:03:07,830 --> 00:03:10,900
+The first equation is two x plus y equals seven.
+
+67
+00:03:11,350 --> 00:03:14,500
+The second equation is x plus two y equals seven.
+
+68
+00:03:14,950 --> 00:03:17,500
+Let us subtract the second equation from the first.
+
+69
+00:03:17,950 --> 00:03:19,550
+Two x minus x gives x.
+
+70
+00:03:20,000 --> 00:03:22,090
+One y minus two y gives minus y.
+
+71
+00:03:22,540 --> 00:03:24,230
+Seven minus seven gives zero.
+
+72
+00:03:24,680 --> 00:03:26,580
+So x minus y equals zero.
+
+73
+00:03:27,030 --> 00:03:28,630
+That means x and y are equal.
+
+74
+00:03:29,080 --> 00:03:31,320
+Now replace y with x in the first equation.
+
+75
+00:03:31,770 --> 00:03:33,560
+Two x plus x equals seven.
+
+76
+00:03:34,010 --> 00:03:35,900
+Adding gives three x equals seven.
+
+77
+00:03:36,350 --> 00:03:37,970
+Divide both sides by three.
+
+78
+00:03:38,420 --> 00:03:40,670
+So x equals seven divided by three.
+
+79
+00:03:41,120 --> 00:03:45,310
+And because both amounts are equal, y also equals seven divided by three.
+
+80
+00:03:45,760 --> 00:03:48,660
+Look at this gold point between the whole-number grid points.
+
+81
+00:03:49,110 --> 00:03:51,510
+Each amount is two and one third batches.
+
+82
+00:03:51,960 --> 00:03:53,590
+Now let us calculate its profit.
+
+83
+00:03:54,040 --> 00:03:57,950
+Five times seven divided by three gives thirty-five divided by three.
+
+84
+00:03:58,400 --> 00:04:01,990
+Four times seven divided by three gives twenty-eight divided by three.
+
+85
+00:04:02,440 --> 00:04:04,730
+Adding gives sixty-three divided by three.
+
+86
+00:04:05,180 --> 00:04:08,220
+Sixty-three divided by three equals twenty-one coins.
+
+87
+00:04:08,670 --> 00:04:10,850
+Can any plan earn more than twenty-one coins?
+
+88
+00:04:11,300 --> 00:04:12,990
+Let us check using the machine limits.
+
+89
+00:04:13,440 --> 00:04:16,779
+Two times the first machine expression gives four x plus two y.
+
+90
+00:04:17,230 --> 00:04:20,640
+Adding the second machine expression gives five x plus four y.
+
+91
+00:04:21,089 --> 00:04:23,200
+This is exactly our profit expression.
+
+92
+00:04:23,650 --> 00:04:27,260
+The corresponding hour limits give two times seven, plus seven.
+
+93
+00:04:27,710 --> 00:04:29,860
+Fourteen plus seven equals twenty-one.
+
+94
+00:04:30,310 --> 00:04:33,000
+So no allowed plan can earn more than twenty-one coins.
+
+95
+00:04:33,450 --> 00:04:37,320
+Our crossing point reaches this amount, making it a best fractional plan.
+
+96
+00:04:37,770 --> 00:04:39,280
+We call twenty-one an upper bound.
+
+97
+00:04:39,730 --> 00:04:42,770
+An upper bound is an amount the best profit cannot exceed.
+
+98
+00:04:43,220 --> 00:04:46,710
+Careful: this fractional plan is not a valid whole-batch plan.
+
+99
+00:04:47,160 --> 00:04:49,510
+But its profit still gives us useful information.
+
+100
+00:04:49,960 --> 00:04:54,260
+Remember: allowing fractions can give us an upper bound on the best whole-number profit.
+
+101
+00:04:54,710 --> 00:04:57,940
+The whole-number answer cannot be better than the best fractional answer.
+
+102
+00:04:58,390 --> 00:05:01,310
+Now we need to find the best plan using complete batches.
+
+103
+00:05:01,760 --> 00:05:04,200
+We now know that twenty-one coins is an upper bound.
+
+104
+00:05:04,650 --> 00:05:06,670
+But the workshop needs complete batches.
+
+105
+00:05:07,120 --> 00:05:09,500
+So what should we do with seven divided by three?
+
+106
+00:05:09,950 --> 00:05:12,300
+A common idea is to round both amounts down.
+
+107
+00:05:12,750 --> 00:05:14,580
+Two and one third becomes two.
+
+108
+00:05:15,030 --> 00:05:16,890
+The same thing happens to the other amount.
+
+109
+00:05:17,340 --> 00:05:20,490
+Look at the gold point moving to the whole-number point two, two.
+
+110
+00:05:20,940 --> 00:05:23,860
+We have already checked that both machines can handle this plan.
+
+111
+00:05:24,310 --> 00:05:25,940
+Now let us calculate its profit.
+
+112
+00:05:26,390 --> 00:05:29,010
+Two blue batches earn two times five coins.
+
+113
+00:05:29,460 --> 00:05:30,650
+That gives ten coins.
+
+114
+00:05:31,100 --> 00:05:33,710
+Two orange batches earn two times four coins.
+
+115
+00:05:34,160 --> 00:05:35,230
+That gives eight coins.
+
+116
+00:05:35,680 --> 00:05:38,050
+Ten plus eight equals eighteen coins.
+
+117
+00:05:38,500 --> 00:05:41,840
+So rounding down gives us a valid plan worth eighteen coins.
+
+118
+00:05:42,290 --> 00:05:44,470
+But is eighteen the largest possible profit?
+
+119
+00:05:44,920 --> 00:05:46,840
+Look at another whole-number point on the right.
+
+120
+00:05:47,290 --> 00:05:50,560
+This point represents three blue batches and one orange batch.
+
+121
+00:05:51,010 --> 00:05:54,160
+Your turn. Check both machine limits for this new plan.
+
+122
+00:05:54,610 --> 00:06:01,610
+Your turn: calculate 2 × 3 + 1 and 3 + 2 × 1.
+
+123
+00:06:02,060 --> 00:06:03,010
+Let us check together.
+
+124
+00:06:03,460 --> 00:06:05,970
+Machine A needs two times three, plus one.
+
+125
+00:06:06,420 --> 00:06:08,450
+Six plus one equals seven hours.
+
+126
+00:06:08,900 --> 00:06:11,560
+So machine A uses exactly its available time.
+
+127
+00:06:12,010 --> 00:06:14,280
+Machine B needs three plus two times one.
+
+128
+00:06:14,730 --> 00:06:16,730
+Three plus two equals five hours.
+
+129
+00:06:17,180 --> 00:06:20,610
+Five is less than seven, so this machine also has enough time.
+
+130
+00:06:21,060 --> 00:06:22,660
+Now let us calculate the profit.
+
+131
+00:06:23,110 --> 00:06:26,780
+Three blue batches earn three times five, or fifteen coins.
+
+132
+00:06:27,230 --> 00:06:29,120
+One orange batch earns four coins.
+
+133
+00:06:29,570 --> 00:06:32,020
+Fifteen plus four equals nineteen coins.
+
+134
+00:06:32,470 --> 00:06:34,040
+Compare the two plans on the screen.
+
+135
+00:06:34,490 --> 00:06:36,690
+The rounded plan earns eighteen coins.
+
+136
+00:06:37,140 --> 00:06:39,190
+Our new plan earns nineteen coins.
+
+137
+00:06:39,640 --> 00:06:42,430
+So simply rounding the fractional answer can lose money.
+
+138
+00:06:42,880 --> 00:06:44,110
+This is the important part.
+
+139
+00:06:44,560 --> 00:06:48,340
+Finding a valid whole-number plan is not the same as finding the best plan.
+
+140
+00:06:48,790 --> 00:06:51,840
+Let us check whether any other whole-number plan can beat nineteen.
+
+141
+00:06:52,290 --> 00:06:55,140
+Machine A allows at most three complete blue batches.
+
+142
+00:06:55,590 --> 00:06:59,140
+So x can only be zero, one, two, or three.
+
+143
+00:06:59,590 --> 00:07:01,550
+We will check these four possible amounts.
+
+144
+00:07:02,000 --> 00:07:05,680
+When x is zero, machine B allows at most three orange batches.
+
+145
+00:07:06,130 --> 00:07:11,050
+Zero blue batches and three orange batches earn three times four, or twelve coins.
+
+146
+00:07:11,500 --> 00:07:15,000
+When x is one, machine B leaves six hours for orange batches.
+
+147
+00:07:15,450 --> 00:07:18,380
+Six divided by two equals three orange batches.
+
+148
+00:07:18,830 --> 00:07:22,370
+One blue batch and three orange batches earn five plus twelve.
+
+149
+00:07:22,820 --> 00:07:24,350
+That gives seventeen coins.
+
+150
+00:07:24,800 --> 00:07:28,300
+When x is two, machine B leaves five hours for orange batches.
+
+151
+00:07:28,750 --> 00:07:31,080
+Five divided by two is two and a half.
+
+152
+00:07:31,530 --> 00:07:33,640
+Only two complete orange batches fit.
+
+153
+00:07:34,090 --> 00:07:36,740
+This gives our earlier profit of eighteen coins.
+
+154
+00:07:37,190 --> 00:07:41,050
+When x is three, machine A leaves only one hour for orange batches.
+
+155
+00:07:41,500 --> 00:07:43,270
+So only one orange batch fits.
+
+156
+00:07:43,720 --> 00:07:46,590
+We already calculated its profit as nineteen coins.
+
+157
+00:07:47,040 --> 00:07:50,500
+For each blue amount, we have used the largest allowed orange amount.
+
+158
+00:07:50,950 --> 00:07:51,960
+Why can we do this?
+
+159
+00:07:52,410 --> 00:07:55,090
+Because every extra orange batch earns four more coins.
+
+160
+00:07:55,540 --> 00:07:59,290
+Now compare twelve, seventeen, eighteen, and nineteen.
+
+161
+00:07:59,740 --> 00:08:00,960
+Nineteen is the largest.
+
+162
+00:08:01,410 --> 00:08:05,250
+So the best whole-number plan is three blue batches and one orange batch.
+
+163
+00:08:05,700 --> 00:08:07,570
+It earns nineteen coins each day.
+
+164
+00:08:08,020 --> 00:08:12,980
+Remember: the fractional answer gives an upper bound, not necessarily a whole-number answer.
+
+165
+00:08:13,430 --> 00:08:17,730
+Rounding can give a useful starting plan, but it does not guarantee the best plan.
+
+166
+00:08:18,180 --> 00:08:21,590
+Now let us make the workshop more realistic by adding an opening fee.
+
+167
+00:08:22,040 --> 00:08:24,200
+Look at the production line for blue batches.
+
+168
+00:08:24,650 --> 00:08:28,290
+Before making any blue batches, the workshop must prepare this line.
+
+169
+00:08:28,740 --> 00:08:32,429
+Suppose this preparation costs two coins each day the line is opened.
+
+170
+00:08:32,880 --> 00:08:35,950
+It costs two coins whether we make one blue batch or three.
+
+171
+00:08:36,400 --> 00:08:39,350
+If the line stays closed, there is no preparation cost.
+
+172
+00:08:39,799 --> 00:08:42,530
+This changes the money the workshop keeps at the end of the day.
+
+173
+00:08:42,980 --> 00:08:45,550
+Look at our best whole-number plan from the previous step.
+
+174
+00:08:46,000 --> 00:08:48,160
+Three blue batches and one orange batch.
+
+175
+00:08:48,610 --> 00:08:52,530
+Together, these batches earn nineteen coins before the opening fee.
+
+176
+00:08:52,980 --> 00:08:55,110
+But the blue production line must be opened.
+
+177
+00:08:55,560 --> 00:08:57,230
+So we subtract the two-coin fee.
+
+178
+00:08:57,680 --> 00:09:00,280
+Nineteen minus two equals seventeen coins.
+
+179
+00:09:00,730 --> 00:09:02,970
+The workshop now keeps seventeen coins.
+
+180
+00:09:03,420 --> 00:09:06,650
+What happens if we make no blue batches and three orange batches?
+
+181
+00:09:07,100 --> 00:09:09,750
+The orange batches earn three times four coins.
+
+182
+00:09:10,200 --> 00:09:11,410
+That gives twelve coins.
+
+183
+00:09:11,860 --> 00:09:13,470
+The blue line can stay closed.
+
+184
+00:09:13,920 --> 00:09:15,980
+So there is no two-coin fee to subtract.
+
+185
+00:09:16,430 --> 00:09:18,350
+The workshop keeps all twelve coins.
+
+186
+00:09:18,800 --> 00:09:21,990
+Now we need a mathematical way to describe this opening decision.
+
+187
+00:09:22,440 --> 00:09:24,740
+Look at the switch beside the blue production line.
+
+188
+00:09:25,190 --> 00:09:27,660
+The switch has only two possible positions.
+
+189
+00:09:28,110 --> 00:09:29,630
+Off means the line is closed.
+
+190
+00:09:30,080 --> 00:09:31,450
+On means the line is open.
+
+191
+00:09:31,900 --> 00:09:33,450
+Let us call this new decision b.
+
+192
+00:09:33,900 --> 00:09:36,340
+When b equals zero, the line is closed.
+
+193
+00:09:36,790 --> 00:09:38,870
+When b equals one, the line is open.
+
+194
+00:09:39,320 --> 00:09:43,640
+A variable with only these two possible values is called a binary variable.
+
+195
+00:09:44,090 --> 00:09:46,990
+Binary means that we choose between zero and one.
+
+196
+00:09:47,440 --> 00:09:48,770
+Now look at the opening fee.
+
+197
+00:09:49,220 --> 00:09:50,940
+We write the fee as two times b.
+
+198
+00:09:51,390 --> 00:09:54,320
+When b is zero, two times zero equals zero.
+
+199
+00:09:54,770 --> 00:09:56,820
+So a closed line has no opening fee.
+
+200
+00:09:57,270 --> 00:09:59,700
+When b is one, two times one equals two.
+
+201
+00:10:00,150 --> 00:10:02,040
+So an open line costs two coins.
+
+202
+00:10:02,490 --> 00:10:05,040
+We can now include the opening fee in our profit rule.
+
+203
+00:10:05,490 --> 00:10:09,300
+Our new goal is to maximize five x plus four y minus two b.
+
+204
+00:10:09,750 --> 00:10:12,530
+The first two terms give the money earned by the batches.
+
+205
+00:10:12,980 --> 00:10:15,180
+The last term subtracts the opening fee.
+
+206
+00:10:15,630 --> 00:10:17,970
+Notice that we subtract the fee only once.
+
+207
+00:10:18,420 --> 00:10:21,010
+We do not subtract two coins for every blue batch.
+
+208
+00:10:21,460 --> 00:10:25,580
+Your turn. Suppose we make two blue batches and two orange batches.
+
+209
+00:10:26,030 --> 00:10:29,220
+The blue line is open. How much money does the workshop keep?
+
+210
+00:10:29,670 --> 00:10:36,670
+Your turn: calculate 5 × 2 + 4 × 2 − 2 × 1.
+
+211
+00:10:37,120 --> 00:10:38,060
+Let us check together.
+
+212
+00:10:38,510 --> 00:10:40,060
+Five times two equals ten.
+
+213
+00:10:40,510 --> 00:10:41,870
+Four times two equals eight.
+
+214
+00:10:42,320 --> 00:10:44,200
+Ten plus eight equals eighteen.
+
+215
+00:10:44,650 --> 00:10:47,620
+The opening fee is two times one, which equals two.
+
+216
+00:10:48,070 --> 00:10:50,510
+Eighteen minus two equals sixteen coins.
+
+217
+00:10:50,960 --> 00:10:54,330
+So this plan now earns sixteen coins after the opening fee.
+
+218
+00:10:54,780 --> 00:10:58,700
+Remember: a binary variable lets us represent a yes-or-no decision.
+
+219
+00:10:59,150 --> 00:11:02,990
+Multiplying the fee by b makes the fee apply only when the line opens.
+
+220
+00:11:03,440 --> 00:11:05,140
+But our model is not complete yet.
+
+221
+00:11:05,590 --> 00:11:08,940
+We still need a rule connecting the switch to the number of blue batches.
+
+222
+00:11:09,390 --> 00:11:12,530
+Now we must connect the blue production line to its opening switch.
+
+223
+00:11:12,980 --> 00:11:14,140
+Why do we need another rule?
+
+224
+00:11:14,590 --> 00:11:17,840
+Because our profit expression alone does not connect x and b.
+
+225
+00:11:18,290 --> 00:11:22,190
+Imagine that the model chooses three blue batches and one orange batch.
+
+226
+00:11:22,640 --> 00:11:24,640
+But it also chooses b equals zero.
+
+227
+00:11:25,090 --> 00:11:26,070
+Look at what happens.
+
+228
+00:11:26,520 --> 00:11:28,940
+The model counts the profit from the blue batches.
+
+229
+00:11:29,390 --> 00:11:31,030
+But it does not pay the opening fee.
+
+230
+00:11:31,480 --> 00:11:33,520
+Five times three gives fifteen coins.
+
+231
+00:11:33,970 --> 00:11:35,600
+Four times one gives four coins.
+
+232
+00:11:36,050 --> 00:11:38,180
+Two times zero gives no opening fee.
+
+233
+00:11:38,630 --> 00:11:41,690
+Fifteen plus four minus zero gives nineteen coins.
+
+234
+00:11:42,140 --> 00:11:45,080
+Mathematically, our current rules would allow this result.
+
+235
+00:11:45,530 --> 00:11:49,290
+But physically, the workshop cannot produce blue batches on a closed line.
+
+236
+00:11:49,740 --> 00:11:52,030
+So we must add a rule that prevents this mistake.
+
+237
+00:11:52,480 --> 00:11:55,860
+First, let us find the largest possible number of blue batches.
+
+238
+00:11:56,310 --> 00:11:58,270
+Look at the seven-hour limit on machine A.
+
+239
+00:11:58,720 --> 00:12:01,090
+Each blue batch needs two hours on this machine.
+
+240
+00:12:01,540 --> 00:12:05,760
+If we make no orange batches, all seven hours are available for blue batches.
+
+241
+00:12:06,210 --> 00:12:08,980
+Seven divided by two equals three and a half.
+
+242
+00:12:09,430 --> 00:12:11,570
+But the blue batches must be whole numbers.
+
+243
+00:12:12,020 --> 00:12:14,610
+So we can make at most three complete blue batches.
+
+244
+00:12:15,060 --> 00:12:17,640
+Three blue batches need six hours on machine A.
+
+245
+00:12:18,090 --> 00:12:20,180
+They also need three hours on machine B.
+
+246
+00:12:20,630 --> 00:12:22,100
+Both machines have enough time.
+
+247
+00:12:22,550 --> 00:12:25,580
+Therefore, three is a valid maximum for the blue amount.
+
+248
+00:12:26,030 --> 00:12:28,370
+Now let us use this number with our opening switch.
+
+249
+00:12:28,820 --> 00:12:31,570
+We write x is less than or equal to three times b.
+
+250
+00:12:32,020 --> 00:12:33,480
+Look carefully at this new rule.
+
+251
+00:12:33,930 --> 00:12:35,940
+First, suppose the switch is off.
+
+252
+00:12:36,390 --> 00:12:37,620
+Then b equals zero.
+
+253
+00:12:38,070 --> 00:12:39,930
+Three times zero equals zero.
+
+254
+00:12:40,380 --> 00:12:42,710
+So x must be less than or equal to zero.
+
+255
+00:12:43,160 --> 00:12:44,500
+But x cannot be negative.
+
+256
+00:12:44,950 --> 00:12:47,020
+Therefore, x must equal zero.
+
+257
+00:12:47,470 --> 00:12:50,180
+A closed line cannot produce any blue batches.
+
+258
+00:12:50,630 --> 00:12:52,170
+Now suppose the switch is on.
+
+259
+00:12:52,620 --> 00:12:53,680
+Then b equals one.
+
+260
+00:12:54,130 --> 00:12:55,750
+Three times one equals three.
+
+261
+00:12:56,200 --> 00:12:58,430
+So x must be less than or equal to three.
+
+262
+00:12:58,880 --> 00:13:02,900
+The line can produce zero, one, two, or three blue batches.
+
+263
+00:13:03,350 --> 00:13:05,330
+The original machine limits still apply.
+
+264
+00:13:05,780 --> 00:13:08,490
+Opening the line does not give us extra machine hours.
+
+265
+00:13:08,940 --> 00:13:14,060
+Before we go on, ask yourself: can we produce two blue batches when b equals zero?
+
+266
+00:13:14,510 --> 00:13:17,540
+No, because two is greater than three times zero.
+
+267
+00:13:17,990 --> 00:13:20,170
+This new rule correctly rejects that plan.
+
+268
+00:13:20,620 --> 00:13:23,070
+Can we open the line and produce no blue batches?
+
+269
+00:13:23,520 --> 00:13:25,420
+Yes, the new rule allows that.
+
+270
+00:13:25,870 --> 00:13:29,020
+But opening an unused line costs two coins for no benefit.
+
+271
+00:13:29,470 --> 00:13:32,960
+So a best plan will not choose that unnecessary fee in this model.
+
+272
+00:13:33,410 --> 00:13:36,130
+Now let us return to the four possible blue amounts.
+
+273
+00:13:36,580 --> 00:13:40,180
+With zero blue batches, the best profit remains twelve coins.
+
+274
+00:13:40,630 --> 00:13:43,480
+With one blue batch, we subtract two from seventeen.
+
+275
+00:13:43,930 --> 00:13:45,300
+That gives fifteen coins.
+
+276
+00:13:45,750 --> 00:13:49,020
+With two blue batches, eighteen minus two equals sixteen.
+
+277
+00:13:49,470 --> 00:13:53,000
+With three blue batches, nineteen minus two equals seventeen.
+
+278
+00:13:53,450 --> 00:13:57,020
+Compare twelve, fifteen, sixteen, and seventeen.
+
+279
+00:13:57,470 --> 00:13:59,680
+The largest amount is seventeen coins.
+
+280
+00:14:00,130 --> 00:14:03,790
+So the best plan still makes three blue batches and one orange batch.
+
+281
+00:14:04,240 --> 00:14:07,820
+The blue line is open, and the workshop keeps seventeen coins.
+
+282
+00:14:08,270 --> 00:14:11,370
+Remember this rule: x must be less than or equal to three b.
+
+283
+00:14:11,820 --> 00:14:14,540
+When the line is closed, production must be zero.
+
+284
+00:14:14,990 --> 00:14:17,950
+When it is open, production may reach its allowed maximum.
+
+285
+00:14:18,400 --> 00:14:22,470
+Next, we will introduce a different decision that does not require whole numbers.
+
+286
+00:14:22,920 --> 00:14:25,330
+Our workshop now has two kinds of decisions.
+
+287
+00:14:25,780 --> 00:14:27,560
+The batches must be whole numbers.
+
+288
+00:14:28,010 --> 00:14:30,270
+The opening switch must be zero or one.
+
+289
+00:14:30,720 --> 00:14:33,240
+But not every decision needs to follow these rules.
+
+290
+00:14:33,690 --> 00:14:35,160
+Look at the clock above machine A.
+
+291
+00:14:35,610 --> 00:14:37,750
+The machine normally works for seven hours.
+
+292
+00:14:38,200 --> 00:14:41,050
+Suppose the workshop can purchase up to half an extra hour.
+
+293
+00:14:41,500 --> 00:14:43,800
+The price is two coins for each extra hour.
+
+294
+00:14:44,250 --> 00:14:46,900
+We must now decide how much extra time to purchase.
+
+295
+00:14:47,350 --> 00:14:50,210
+Let h represent the extra hours purchased for machine A.
+
+296
+00:14:50,660 --> 00:14:52,770
+The workshop may purchase no extra time.
+
+297
+00:14:53,220 --> 00:14:55,300
+It may also purchase a quarter of an hour.
+
+298
+00:14:55,750 --> 00:14:57,260
+Or it may purchase half an hour.
+
+299
+00:14:57,710 --> 00:15:01,120
+Unlike batches, hours can be divided into smaller amounts.
+
+300
+00:15:01,570 --> 00:15:05,050
+A variable that allows fractions is called a continuous variable.
+
+301
+00:15:05,500 --> 00:15:06,840
+So h is continuous.
+
+302
+00:15:07,290 --> 00:15:09,800
+We write h is greater than or equal to zero.
+
+303
+00:15:10,250 --> 00:15:13,010
+And h is less than or equal to zero point five.
+
+304
+00:15:13,460 --> 00:15:15,200
+Now look at the machine A capacity.
+
+305
+00:15:15,650 --> 00:15:17,290
+It was originally seven hours.
+
+306
+00:15:17,740 --> 00:15:20,970
+With the extra purchase, it becomes seven plus h hours.
+
+307
+00:15:21,420 --> 00:15:23,400
+So we replace the first machine limit.
+
+308
+00:15:23,850 --> 00:15:27,490
+Two x plus y must now be less than or equal to seven plus h.
+
+309
+00:15:27,940 --> 00:15:30,160
+The machine B limit stays exactly the same.
+
+310
+00:15:30,610 --> 00:15:32,970
+We are not purchasing extra time for machine B.
+
+311
+00:15:33,420 --> 00:15:36,470
+Next, we must include the price of the purchased hours.
+
+312
+00:15:36,920 --> 00:15:38,380
+One hour costs two coins.
+
+313
+00:15:38,830 --> 00:15:41,030
+So h hours cost two times h coins.
+
+314
+00:15:41,480 --> 00:15:44,080
+Half an hour costs two times zero point five.
+
+315
+00:15:44,530 --> 00:15:45,560
+That gives one coin.
+
+316
+00:15:46,010 --> 00:15:50,570
+Our new profit expression is five x plus four y minus two b minus two h.
+
+317
+00:15:51,020 --> 00:15:54,900
+The workshop now pays for opening the blue line and purchasing extra time.
+
+318
+00:15:55,350 --> 00:15:57,200
+But should it actually purchase that half hour?
+
+319
+00:15:57,650 --> 00:16:00,170
+Let us test a plan that needed more machine A time.
+
+320
+00:16:00,620 --> 00:16:03,510
+Look at three blue batches and two orange batches.
+
+321
+00:16:03,960 --> 00:16:07,610
+Your turn. Can machine A handle this plan after purchasing half an hour?
+
+322
+00:16:08,060 --> 00:16:15,060
+Your turn: compare 2 × 3 + 2 with 7 + 0.5.
+
+323
+00:16:15,510 --> 00:16:16,790
+Let us calculate together.
+
+324
+00:16:17,240 --> 00:16:18,960
+Two times three equals six.
+
+325
+00:16:19,410 --> 00:16:21,280
+Six plus two equals eight hours.
+
+326
+00:16:21,730 --> 00:16:24,770
+The new capacity is seven plus zero point five.
+
+327
+00:16:25,220 --> 00:16:26,990
+That gives seven and a half hours.
+
+328
+00:16:27,440 --> 00:16:29,980
+Eight hours is more than seven and a half hours.
+
+329
+00:16:30,430 --> 00:16:32,100
+So the plan still does not fit.
+
+330
+00:16:32,550 --> 00:16:34,770
+Now look at all the whole-number points on the graph.
+
+331
+00:16:35,220 --> 00:16:37,190
+The machine A line has moved slightly.
+
+332
+00:16:37,640 --> 00:16:40,160
+But it has not included any new whole-number points.
+
+333
+00:16:40,610 --> 00:16:41,130
+Why not?
+
+334
+00:16:41,580 --> 00:16:44,730
+Every complete batch uses a whole number of machine A hours.
+
+335
+00:16:45,180 --> 00:16:48,200
+So the total required hours must also be a whole number.
+
+336
+00:16:48,650 --> 00:16:52,370
+After seven hours, the next possible larger total is eight hours.
+
+337
+00:16:52,820 --> 00:16:54,640
+An extra half hour cannot reach eight.
+
+338
+00:16:55,090 --> 00:16:58,790
+The blue production maximum also remains three complete batches.
+
+339
+00:16:59,240 --> 00:17:01,850
+Four blue batches would need eight hours on machine A.
+
+340
+00:17:02,300 --> 00:17:05,540
+So our opening rule x is at most three b remains valid.
+
+341
+00:17:05,990 --> 00:17:10,160
+Purchasing extra time would cost money without creating a better production plan.
+
+342
+00:17:10,609 --> 00:17:13,450
+The best choice here is to purchase zero extra hours.
+
+343
+00:17:13,900 --> 00:17:17,250
+Our best plan remains three blue batches and one orange batch.
+
+344
+00:17:17,700 --> 00:17:20,430
+It keeps seventeen coins after paying the opening fee.
+
+345
+00:17:20,880 --> 00:17:23,250
+Now look at the three kinds of decisions in our model.
+
+346
+00:17:23,700 --> 00:17:26,619
+The variables x and y count complete batches.
+
+347
+00:17:27,069 --> 00:17:28,440
+They are integer variables.
+
+348
+00:17:28,890 --> 00:17:31,330
+The variable b controls the opening decision.
+
+349
+00:17:31,780 --> 00:17:33,290
+It is a binary variable.
+
+350
+00:17:33,740 --> 00:17:35,970
+The variable h measures purchased hours.
+
+351
+00:17:36,420 --> 00:17:37,900
+It is a continuous variable.
+
+352
+00:17:38,350 --> 00:17:43,930
+A linear model combining integer and continuous variables is called mixed-integer linear programming.
+
+353
+00:17:44,380 --> 00:17:47,530
+Mixed means that the model contains different kinds of variables.
+
+354
+00:17:47,980 --> 00:17:52,450
+Remember: choose the type of each variable according to the real decision it represents.
+
+355
+00:17:52,900 --> 00:17:55,260
+Do not force every variable to be a whole number.
+
+356
+00:17:55,710 --> 00:17:59,450
+And do not allow fractions when the real decision requires complete items.
+
+357
+00:17:59,900 --> 00:18:03,690
+Now let us visit another workshop where purchasing half an hour actually helps.
+
+358
+00:18:04,140 --> 00:18:06,360
+Look at this small furniture repair workshop.
+
+359
+00:18:06,810 --> 00:18:08,730
+It receives chairs that need repair.
+
+360
+00:18:09,180 --> 00:18:13,570
+Each completed chair earns five coins before the opening and extra-time costs.
+
+361
+00:18:14,020 --> 00:18:16,570
+Repairing one chair needs one and a half hours.
+
+362
+00:18:17,020 --> 00:18:20,280
+The workshop has two and a half regular working hours.
+
+363
+00:18:20,730 --> 00:18:23,780
+Preparing the repair station costs two coins if we open it.
+
+364
+00:18:24,230 --> 00:18:26,970
+The workshop can also purchase up to half an extra hour.
+
+365
+00:18:27,420 --> 00:18:29,190
+Each extra hour costs two coins.
+
+366
+00:18:29,640 --> 00:18:32,370
+Now the owner must decide how many chairs to repair.
+
+367
+00:18:32,820 --> 00:18:37,070
+The owner must also decide whether to open the station and purchase extra time.
+
+368
+00:18:37,520 --> 00:18:39,910
+Let us first look at the problem without extra time.
+
+369
+00:18:40,360 --> 00:18:42,520
+One chair needs one and a half hours.
+
+370
+00:18:42,970 --> 00:18:45,510
+Two chairs need two times one and a half hours.
+
+371
+00:18:45,960 --> 00:18:47,070
+That gives three hours.
+
+372
+00:18:47,520 --> 00:18:50,590
+Three hours is more than the available two and a half hours.
+
+373
+00:18:51,040 --> 00:18:53,730
+So only one complete chair fits without extra time.
+
+374
+00:18:54,180 --> 00:18:55,760
+One chair earns five coins.
+
+375
+00:18:56,210 --> 00:18:58,530
+Opening the repair station costs two coins.
+
+376
+00:18:58,980 --> 00:19:01,000
+Five minus two equals three coins.
+
+377
+00:19:01,450 --> 00:19:04,140
+So repairing one chair gives three coins of profit.
+
+378
+00:19:04,590 --> 00:19:06,730
+Now suppose we purchase half an extra hour.
+
+379
+00:19:07,180 --> 00:19:09,790
+Two and a half plus half an hour equals three hours.
+
+380
+00:19:10,240 --> 00:19:13,480
+Look at the two chairs fitting exactly inside the new working time.
+
+381
+00:19:13,930 --> 00:19:16,900
+Two chairs need three hours, and we now have three hours.
+
+382
+00:19:17,350 --> 00:19:20,390
+So the extra half hour makes another complete chair possible.
+
+383
+00:19:20,840 --> 00:19:22,320
+Let us calculate the new profit.
+
+384
+00:19:22,770 --> 00:19:25,550
+Two chairs earn two times five, or ten coins.
+
+385
+00:19:26,000 --> 00:19:27,940
+Opening the station costs two coins.
+
+386
+00:19:28,390 --> 00:19:31,310
+Half an extra hour costs two times zero point five.
+
+387
+00:19:31,760 --> 00:19:32,800
+That gives one coin.
+
+388
+00:19:33,250 --> 00:19:34,780
+Ten minus two equals eight.
+
+389
+00:19:35,230 --> 00:19:37,280
+Eight minus one equals seven coins.
+
+390
+00:19:37,730 --> 00:19:40,790
+So the workshop keeps seven coins when it repairs two chairs.
+
+391
+00:19:41,240 --> 00:19:42,420
+Compare the two plans.
+
+392
+00:19:42,870 --> 00:19:45,100
+Without extra time, we earn three coins.
+
+393
+00:19:45,550 --> 00:19:47,950
+With half an extra hour, we earn seven coins.
+
+394
+00:19:48,400 --> 00:19:50,480
+Seven minus three equals four coins.
+
+395
+00:19:50,930 --> 00:19:54,240
+Purchasing the half hour increases our profit by four coins.
+
+396
+00:19:54,690 --> 00:19:57,120
+This time, purchasing extra time is useful.
+
+397
+00:19:57,570 --> 00:19:59,600
+Now let us write the mathematical model.
+
+398
+00:20:00,050 --> 00:20:01,770
+Let q count the completed chairs.
+
+399
+00:20:02,220 --> 00:20:04,800
+The variable q must be a nonnegative whole number.
+
+400
+00:20:05,250 --> 00:20:07,050
+Let b represent the opening decision.
+
+401
+00:20:07,500 --> 00:20:09,800
+The variable b must be zero or one.
+
+402
+00:20:10,250 --> 00:20:12,190
+Let h represent the purchased hours.
+
+403
+00:20:12,640 --> 00:20:16,570
+The variable h may take any value from zero to zero point five.
+
+404
+00:20:17,020 --> 00:20:19,750
+Our working time is two and a half plus h.
+
+405
+00:20:20,200 --> 00:20:22,720
+The chairs need one and a half times q hours.
+
+406
+00:20:23,170 --> 00:20:26,730
+So one point five q must be at most two point five plus h.
+
+407
+00:20:27,180 --> 00:20:29,710
+Now we need to connect the chairs to the opening decision.
+
+408
+00:20:30,160 --> 00:20:32,210
+At most three working hours are available.
+
+409
+00:20:32,660 --> 00:20:35,180
+Three divided by one and a half equals two.
+
+410
+00:20:35,630 --> 00:20:37,760
+So no more than two chairs can be repaired.
+
+411
+00:20:38,210 --> 00:20:40,670
+We write q must be less than or equal to two b.
+
+412
+00:20:41,120 --> 00:20:43,880
+When b equals zero, no chairs can be repaired.
+
+413
+00:20:44,330 --> 00:20:48,910
+When b equals one, up to two chairs can be repaired, subject to the time limit.
+
+414
+00:20:49,360 --> 00:20:53,800
+Finally, our goal is to maximize five q minus two b minus two h.
+
+415
+00:20:54,250 --> 00:20:56,320
+Five q gives the money earned by the chairs.
+
+416
+00:20:56,770 --> 00:20:58,300
+Two b gives the opening fee.
+
+417
+00:20:58,750 --> 00:21:00,910
+Two h gives the cost of the purchased hours.
+
+418
+00:21:01,360 --> 00:21:04,320
+We have only three possible whole-number amounts to compare.
+
+419
+00:21:04,770 --> 00:21:09,490
+Repairing zero chairs without opening the station or purchasing time gives zero coins.
+
+420
+00:21:09,940 --> 00:21:13,100
+Repairing one chair needs no extra time and gives three coins.
+
+421
+00:21:13,550 --> 00:21:17,510
+Repairing two chairs needs exactly half an extra hour and gives seven coins.
+
+422
+00:21:17,960 --> 00:21:21,020
+Purchasing unnecessary time would only reduce the profit.
+
+423
+00:21:21,470 --> 00:21:24,110
+So seven coins is the largest possible profit.
+
+424
+00:21:24,560 --> 00:21:29,290
+The best plan repairs two chairs, opens the station, and purchases half an hour.
+
+425
+00:21:29,740 --> 00:21:32,200
+Now let us remember the main ideas from this lesson.
+
+426
+00:21:32,650 --> 00:21:36,140
+Use integer variables for decisions that require complete items.
+
+427
+00:21:36,590 --> 00:21:40,160
+Use binary variables for decisions with two possible states.
+
+428
+00:21:40,610 --> 00:21:44,020
+Use continuous variables for amounts that may contain fractions.
+
+429
+00:21:44,470 --> 00:21:47,710
+Connect these decisions with rules that describe what can really happen.
+
+430
+00:21:48,160 --> 00:21:52,850
+And remember that rounding a fractional solution does not always find the best whole-number solution.
+
+431
+00:21:53,300 --> 00:21:57,340
+When you practise, try allowing fractions and then requiring whole batches again.
+
+432
+00:21:57,790 --> 00:22:00,700
+Compare the profits when you add or remove an opening fee.
+
+433
+00:22:01,150 --> 00:22:05,240
+Try purchasing extra machine hours and watch how the available plans change.
+
+434
+00:22:05,690 --> 00:22:09,070
+Notice whether the extra time creates any new whole-number plans.
+
+435
+00:22:09,520 --> 00:22:13,360
+The important skill is choosing rules that describe the real problem correctly.
+
+436
+00:22:13,810 --> 00:22:18,050
+A good model must respect the limits, the costs, and the type of every decision.
+
+437
+00:22:18,500 --> 00:22:22,380
+To practise this yourself, open the application with the link in the description.

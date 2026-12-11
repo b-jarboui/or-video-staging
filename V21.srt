@@ -1,0 +1,1087 @@
+1
+00:00:00,800 --> 00:00:04,120
+Look at this map. Two depots send crates to three shops.
+
+2
+00:00:04,570 --> 00:00:08,980
+Imagine a small fruit company. Every morning, its trucks carry crates of fruit.
+
+3
+00:00:09,430 --> 00:00:13,130
+A depot is a big store room. It keeps crates until we send them.
+
+4
+00:00:13,580 --> 00:00:16,570
+Today we learn to put this kind of problem into one clear table.
+
+5
+00:00:17,020 --> 00:00:20,970
+First we build the table. Then we check it. Then we compute its cost.
+
+6
+00:00:21,420 --> 00:00:24,430
+At the end, we see what to do when the numbers do not match.
+
+7
+00:00:24,880 --> 00:00:29,110
+Look at the blue depot. This is depot A. It holds five crates.
+
+8
+00:00:29,560 --> 00:00:34,090
+Now look at the purple depot. This is depot B. It holds seven crates.
+
+9
+00:00:34,540 --> 00:00:38,100
+On the right are the three shops. Each shop is waiting for crates.
+
+10
+00:00:38,550 --> 00:00:43,080
+Shop one needs four crates. Shop two needs three. Shop three needs five.
+
+11
+00:00:43,530 --> 00:00:47,580
+See the thin lines between the depots and the shops? Each line is a route.
+
+12
+00:00:48,030 --> 00:00:52,660
+How many routes are there? Two depots times three shops. That is six routes.
+
+13
+00:00:53,110 --> 00:00:57,180
+Each route has a price. We pay some coins for every crate a truck carries.
+
+14
+00:00:57,630 --> 00:01:01,480
+Some routes are short and cheap. Other routes are long and expensive.
+
+15
+00:01:01,930 --> 00:01:04,440
+We will read the exact price of each route in a moment.
+
+16
+00:01:04,890 --> 00:01:07,890
+Here they are. Look at the gold tag on each route line.
+
+17
+00:01:08,340 --> 00:01:11,270
+From depot A, one crate to shop one costs three coins.
+
+18
+00:01:11,720 --> 00:01:16,280
+To shop two, it costs five coins. To shop three, only two coins.
+
+19
+00:01:16,730 --> 00:01:19,770
+From depot B, one crate to shop one costs four coins.
+
+20
+00:01:20,220 --> 00:01:25,010
+To shop two, it costs only one coin. To shop three, it costs six coins.
+
+21
+00:01:25,460 --> 00:01:29,460
+So the price depends on the route: where the crate starts, and where it goes.
+
+22
+00:01:29,910 --> 00:01:32,400
+We pay this price again for every crate on that route.
+
+23
+00:01:32,850 --> 00:01:34,230
+Our job has two parts.
+
+24
+00:01:34,680 --> 00:01:37,900
+First, we decide how many crates travel along each route.
+
+25
+00:01:38,350 --> 00:01:42,030
+Second, we want the total delivery cost to be as low as possible.
+
+26
+00:01:42,480 --> 00:01:46,520
+Real companies face this problem every day, with trucks, ships and trains.
+
+27
+00:01:46,970 --> 00:01:50,210
+On a map, six routes and many numbers are hard to follow.
+
+28
+00:01:50,660 --> 00:01:54,490
+So we put everything in one table. We call it a transportation table.
+
+29
+00:01:54,940 --> 00:01:58,730
+Let us draw it. We draw two rows, one row for each depot.
+
+30
+00:01:59,180 --> 00:02:02,140
+Then we draw three columns, one column for each shop.
+
+31
+00:02:02,590 --> 00:02:04,800
+Look at the box where row A meets column one.
+
+32
+00:02:05,250 --> 00:02:07,180
+Each box in the table is called a cell.
+
+33
+00:02:07,630 --> 00:02:12,600
+Each cell is one route. This cell, A1, is the route from depot A to shop one.
+
+34
+00:02:13,050 --> 00:02:16,800
+In the same way, cell B3 is the route from depot B to shop three.
+
+35
+00:02:17,250 --> 00:02:21,010
+Before we go on, ask yourself: which route is cell B2?
+
+36
+00:02:21,460 --> 00:02:26,660
+The answer: from depot B to shop two. The row gives the depot, the column gives the shop.
+
+37
+00:02:27,110 --> 00:02:29,760
+Now watch four crates travel from depot A to shop one.
+
+38
+00:02:30,210 --> 00:02:32,330
+We write a big four inside cell A1.
+
+39
+00:02:32,780 --> 00:02:36,660
+This number is an amount that we choose. We call it a decision variable.
+
+40
+00:02:37,110 --> 00:02:42,050
+In other words, a decision variable is one choice in our plan: the crates on one route.
+
+41
+00:02:42,500 --> 00:02:45,950
+Our table has six cells, so we have six decision variables.
+
+42
+00:02:46,400 --> 00:02:51,640
+Careful: we cannot send a negative number of crates. Minus two crates makes no sense.
+
+43
+00:02:52,090 --> 00:02:54,910
+So every amount in a cell must be zero or more.
+
+44
+00:02:55,360 --> 00:02:57,650
+Now the second part of each cell: the cost.
+
+45
+00:02:58,100 --> 00:03:00,540
+Look at the small gold number in the corner of each cell.
+
+46
+00:03:00,990 --> 00:03:05,070
+It is the cost of sending one crate on that route. We call it the cost per crate.
+
+47
+00:03:05,520 --> 00:03:11,070
+From depot A, the costs to shops one, two and three are three, five and two coins.
+
+48
+00:03:11,520 --> 00:03:15,030
+From depot B, the costs are four, one and six coins.
+
+49
+00:03:15,480 --> 00:03:20,550
+Which route is the cheapest? Look for the smallest gold number. It is B2, one coin.
+
+50
+00:03:21,000 --> 00:03:25,370
+And which route is the most expensive? B3, with six coins per crate.
+
+51
+00:03:25,820 --> 00:03:28,380
+Careful: do not mix the two kinds of numbers.
+
+52
+00:03:28,830 --> 00:03:33,200
+The big number counts crates. The small gold number counts coins for one crate.
+
+53
+00:03:33,650 --> 00:03:38,570
+So, remember: rows are depots, columns are shops, and each cell is one route.
+
+54
+00:03:39,020 --> 00:03:41,660
+Next, we check how many crates depot A has left.
+
+55
+00:03:42,110 --> 00:03:45,260
+Look again at our table. Cell A1 holds four crates.
+
+56
+00:03:45,710 --> 00:03:48,990
+Now a question: how many crates are still waiting at depot A?
+
+57
+00:03:49,440 --> 00:03:53,030
+We need to know, because a depot cannot send crates it does not have.
+
+58
+00:03:53,480 --> 00:03:56,150
+The number of crates a depot has is called its supply.
+
+59
+00:03:56,600 --> 00:03:58,820
+Supply means: what the depot can give.
+
+60
+00:03:59,270 --> 00:04:04,850
+We write each supply at the end of its row. Depot A: five. Depot B: seven.
+
+61
+00:04:05,300 --> 00:04:08,130
+Let us count. Depot A started with five crates.
+
+62
+00:04:08,580 --> 00:04:10,490
+It already sent four crates to shop one.
+
+63
+00:04:10,940 --> 00:04:12,480
+Five minus four equals one.
+
+64
+00:04:12,930 --> 00:04:15,160
+So one crate is still waiting at depot A.
+
+65
+00:04:15,610 --> 00:04:19,010
+Let us send that crate to shop two. We write one in cell A2.
+
+66
+00:04:19,459 --> 00:04:21,970
+Now depot A has no crates left for shop three.
+
+67
+00:04:22,420 --> 00:04:27,540
+So we write zero in cell A3. Zero is a real choice: no crates on that route.
+
+68
+00:04:27,990 --> 00:04:30,730
+Now let us read across the first row, from left to right.
+
+69
+00:04:31,180 --> 00:04:33,650
+The amounts are four, one and zero.
+
+70
+00:04:34,100 --> 00:04:38,010
+Four plus one equals five. Five plus zero is still five.
+
+71
+00:04:38,460 --> 00:04:41,630
+Look at the supply at the end of the row. It is also five.
+
+72
+00:04:42,080 --> 00:04:46,710
+So the row total matches depot A's supply. Every crate of depot A has a route.
+
+73
+00:04:47,160 --> 00:04:51,260
+This is the supply rule: each row total must equal that depot's supply.
+
+74
+00:04:51,710 --> 00:04:55,040
+Said another way: what leaves a depot is exactly what it has.
+
+75
+00:04:55,490 --> 00:04:58,900
+This rule holds when we plan to send all the crates, as we do here.
+
+76
+00:04:59,350 --> 00:05:03,810
+What if the row total were six? Then depot A would send a crate it does not have.
+
+77
+00:05:04,260 --> 00:05:08,630
+And if the row total were four? Then one crate would stay at the depot, with no route.
+
+78
+00:05:09,080 --> 00:05:12,120
+Careful: many beginners add the small gold numbers here.
+
+79
+00:05:12,570 --> 00:05:16,070
+For the supply check, we add only the big numbers, the crates.
+
+80
+00:05:16,520 --> 00:05:19,940
+The gold numbers are coins. We use them later, for the cost.
+
+81
+00:05:20,390 --> 00:05:24,730
+So, remember: rows check supply, and we add crates, not costs.
+
+82
+00:05:25,180 --> 00:05:28,530
+Next, we look down the columns, at what each shop receives.
+
+83
+00:05:28,980 --> 00:05:32,470
+Depot A has sent all its crates. Now let us look at the shops.
+
+84
+00:05:32,920 --> 00:05:36,340
+Why? Because a plan must also give each shop what it needs.
+
+85
+00:05:36,790 --> 00:05:39,450
+The number of crates a shop needs is called its demand.
+
+86
+00:05:39,900 --> 00:05:42,050
+Demand means: what the shop asks for.
+
+87
+00:05:42,500 --> 00:05:46,440
+We write each demand below its column: four, three and five.
+
+88
+00:05:46,890 --> 00:05:49,740
+Look at the column of shop one. It needs four crates.
+
+89
+00:05:50,190 --> 00:05:52,530
+It already receives four crates from depot A.
+
+90
+00:05:52,980 --> 00:05:54,550
+Four is exactly what it needs.
+
+91
+00:05:55,000 --> 00:05:59,000
+So depot B sends nothing to shop one. We write zero in cell B1.
+
+92
+00:05:59,450 --> 00:06:01,080
+Now look at the column of shop two.
+
+93
+00:06:01,530 --> 00:06:05,620
+Shop two needs three crates. From depot A, it receives only one.
+
+94
+00:06:06,070 --> 00:06:07,690
+Three minus one equals two.
+
+95
+00:06:08,140 --> 00:06:10,090
+So shop two still needs two crates.
+
+96
+00:06:10,540 --> 00:06:13,450
+Depot B has seven crates. It can send those two.
+
+97
+00:06:13,900 --> 00:06:19,000
+We write two in cell B2. Remember, that is the cheapest route, one coin per crate.
+
+98
+00:06:19,450 --> 00:06:22,130
+Let us check the column. We read it from top to bottom.
+
+99
+00:06:22,580 --> 00:06:26,770
+One plus two equals three. And shop two needs three. It matches.
+
+100
+00:06:27,220 --> 00:06:31,030
+This is the demand rule: each column total must equal that shop's demand.
+
+101
+00:06:31,480 --> 00:06:35,090
+Said another way: what arrives at a shop is exactly what it needs.
+
+102
+00:06:35,540 --> 00:06:37,650
+Now look at the two rules side by side.
+
+103
+00:06:38,100 --> 00:06:40,400
+Rows are depots, and rows check supply.
+
+104
+00:06:40,850 --> 00:06:43,270
+Columns are shops, and columns check demand.
+
+105
+00:06:43,720 --> 00:06:47,140
+Now, how many crates are left at depot B? Let us find out.
+
+106
+00:06:47,590 --> 00:06:53,230
+Your turn. Depot B had seven crates. It sent zero and two. How many are left?
+
+107
+00:06:53,680 --> 00:07:00,680
+Your turn: work it out on paper.
+
+108
+00:07:01,130 --> 00:07:04,130
+Let us check together. Seven minus zero is seven.
+
+109
+00:07:04,580 --> 00:07:08,400
+Seven minus two is five. So depot B still has five crates.
+
+110
+00:07:08,850 --> 00:07:13,350
+And look at shop three. It still needs five crates. Nothing has arrived yet.
+
+111
+00:07:13,800 --> 00:07:19,170
+Five crates left at depot B, five crates needed at shop three. The numbers fit perfectly.
+
+112
+00:07:19,620 --> 00:07:23,380
+So, remember: we read rows for supply and columns for demand.
+
+113
+00:07:23,830 --> 00:07:26,810
+Next, we finish the plan and compute what it costs.
+
+114
+00:07:27,260 --> 00:07:30,040
+Let us send depot B's last five crates to shop three.
+
+115
+00:07:30,490 --> 00:07:34,100
+We write five in cell B3. Now all six cells have a number.
+
+116
+00:07:34,550 --> 00:07:37,400
+Before we compute any cost, we check the whole plan.
+
+117
+00:07:37,850 --> 00:07:43,030
+Look at depot B's row: zero plus two plus five equals seven. That is its supply.
+
+118
+00:07:43,480 --> 00:07:48,270
+Look at shop three's column: zero plus five equals five. That is its demand.
+
+119
+00:07:48,720 --> 00:07:51,420
+Every row and every column now matches its total.
+
+120
+00:07:51,870 --> 00:07:55,530
+Now let us add all the supplies: five plus seven equals twelve.
+
+121
+00:07:55,980 --> 00:07:59,710
+And all the demands: four plus three plus five equals twelve.
+
+122
+00:08:00,160 --> 00:08:02,940
+Twelve crates are available, and twelve crates are needed.
+
+123
+00:08:03,390 --> 00:08:05,840
+Now the money. How much does this plan cost?
+
+124
+00:08:06,290 --> 00:08:10,440
+Here is the rule: for each route, multiply the crates by the cost per crate.
+
+125
+00:08:10,890 --> 00:08:12,590
+Then add the results of all the routes.
+
+126
+00:08:13,040 --> 00:08:19,150
+First, cell A1. Four crates, three coins each. Four times three is twelve coins.
+
+127
+00:08:19,600 --> 00:08:24,260
+In the same way, cell A2. One crate times five coins is five coins.
+
+128
+00:08:24,710 --> 00:08:28,080
+Cell B2. Two crates times one coin is two coins.
+
+129
+00:08:28,530 --> 00:08:32,289
+Cell B3. Five crates times six coins is thirty coins.
+
+130
+00:08:32,740 --> 00:08:37,190
+And the cells with zero? Zero crates cost zero coins, whatever the price.
+
+131
+00:08:37,640 --> 00:08:39,789
+Now we add the four costs, one by one.
+
+132
+00:08:40,240 --> 00:08:42,360
+Twelve plus five equals seventeen.
+
+133
+00:08:42,809 --> 00:08:44,960
+Seventeen plus two equals nineteen.
+
+134
+00:08:45,410 --> 00:08:47,730
+Nineteen plus thirty equals forty-nine.
+
+135
+00:08:48,180 --> 00:08:52,210
+So this plan costs forty-nine coins. Look at the big gold total.
+
+136
+00:08:52,660 --> 00:08:56,510
+This is the important question of this lesson: is forty-nine the cheapest cost?
+
+137
+00:08:56,960 --> 00:09:01,130
+Look at cell B3. Five crates use a route that costs six coins each.
+
+138
+00:09:01,580 --> 00:09:05,140
+That is the most expensive route in the table. Maybe we can avoid it.
+
+139
+00:09:05,590 --> 00:09:06,900
+Let us try a second plan.
+
+140
+00:09:07,350 --> 00:09:12,050
+Depot A sends all five crates to shop three. That route costs only two coins.
+
+141
+00:09:12,500 --> 00:09:16,360
+Depot B sends four crates to shop one, and three crates to shop two.
+
+142
+00:09:16,810 --> 00:09:18,230
+All the other cells are zero.
+
+143
+00:09:18,680 --> 00:09:23,910
+Check the rows: depot A sends five. Depot B sends four plus three, seven.
+
+144
+00:09:24,360 --> 00:09:29,190
+Check the columns: shop one gets four, shop two gets three, shop three gets five.
+
+145
+00:09:29,640 --> 00:09:32,080
+So this second plan also follows every rule.
+
+146
+00:09:32,530 --> 00:09:36,860
+Your turn. Compute the cost of this second plan. Use the gold numbers.
+
+147
+00:09:37,310 --> 00:09:44,310
+Your turn: multiply crates by cost on each route, then add.
+
+148
+00:09:44,760 --> 00:09:49,390
+Let us check together. Cell A3: five crates times two coins is ten.
+
+149
+00:09:49,840 --> 00:09:52,980
+Cell B1: four crates times four coins is sixteen.
+
+150
+00:09:53,430 --> 00:09:56,610
+Cell B2: three crates times one coin is three.
+
+151
+00:09:57,060 --> 00:10:01,530
+Ten plus sixteen is twenty-six. Twenty-six plus three is twenty-nine.
+
+152
+00:10:01,980 --> 00:10:04,450
+So the second plan costs twenty-nine coins.
+
+153
+00:10:04,900 --> 00:10:08,910
+Forty-nine minus twenty-nine equals twenty. We save twenty coins.
+
+154
+00:10:09,360 --> 00:10:12,970
+Both plans follow every rule. But one plan is much cheaper.
+
+155
+00:10:13,420 --> 00:10:16,960
+So a plan that follows the rules is not always the cheapest plan.
+
+156
+00:10:17,410 --> 00:10:22,490
+Said another way: matching rows and columns is needed, but it does not find the best plan.
+
+157
+00:10:22,940 --> 00:10:26,350
+Later parts of this series show methods that search for the cheapest plan.
+
+158
+00:10:26,800 --> 00:10:31,640
+So, remember: the cost is crates times cost per crate, added over all routes.
+
+159
+00:10:32,090 --> 00:10:35,750
+Next, we ask: what happens when supply and demand are not equal?
+
+160
+00:10:36,200 --> 00:10:40,500
+Look at the two totals again: twelve crates of supply, twelve crates of demand.
+
+161
+00:10:40,950 --> 00:10:44,830
+When total supply equals total demand, we call the table balanced.
+
+162
+00:10:45,280 --> 00:10:49,370
+Balanced means: the two totals are equal, like the two sides of a scale.
+
+163
+00:10:49,820 --> 00:10:53,190
+In a balanced table, every row and every column can match.
+
+164
+00:10:53,640 --> 00:10:57,400
+But in real life, the totals are often not equal. So what do we do?
+
+165
+00:10:57,850 --> 00:11:01,580
+Let us bring back our first plan, the one that cost forty-nine coins.
+
+166
+00:11:02,030 --> 00:11:04,660
+Now imagine depot A receives one extra crate.
+
+167
+00:11:05,110 --> 00:11:08,310
+Depot A now has six crates. Depot B still has seven.
+
+168
+00:11:08,760 --> 00:11:11,810
+Total supply: six plus seven equals thirteen.
+
+169
+00:11:12,260 --> 00:11:17,080
+The shops still need four, three and five crates. Total demand is twelve.
+
+170
+00:11:17,530 --> 00:11:20,910
+Thirteen minus twelve equals one. There is one extra crate.
+
+171
+00:11:21,360 --> 00:11:26,660
+Look at depot A's row: four plus one plus zero is five, but the supply is six.
+
+172
+00:11:27,110 --> 00:11:30,040
+The row cannot match. One crate has nowhere to go.
+
+173
+00:11:30,490 --> 00:11:31,990
+So the table is not balanced.
+
+174
+00:11:32,440 --> 00:11:36,380
+Here is the trick. We add a pretend shop. We call it a dummy shop.
+
+175
+00:11:36,830 --> 00:11:40,390
+Dummy means: not real. No truck ever drives to this shop.
+
+176
+00:11:40,840 --> 00:11:44,340
+The dummy shop stands for crates that stay at the depot, in storage.
+
+177
+00:11:44,790 --> 00:11:48,360
+It gets a new column, the fourth column, with a demand of one crate.
+
+178
+00:11:48,810 --> 00:11:52,780
+Why one? Because one is the extra supply: thirteen minus twelve.
+
+179
+00:11:53,230 --> 00:11:58,400
+Now total demand is twelve plus one, which equals thirteen. Both totals are thirteen.
+
+180
+00:11:58,850 --> 00:12:03,330
+Storage is not free. Say that keeping one crate in storage costs two coins.
+
+181
+00:12:03,780 --> 00:12:06,540
+So each dummy cell gets a cost per crate of two coins.
+
+182
+00:12:06,990 --> 00:12:09,650
+Now we keep all the real deliveries of our first plan.
+
+183
+00:12:10,100 --> 00:12:13,880
+We put depot A's extra crate in the dummy column. We write one there.
+
+184
+00:12:14,330 --> 00:12:16,110
+Depot B's dummy cell gets zero.
+
+185
+00:12:16,560 --> 00:12:22,100
+Check depot A's row: four plus one plus zero plus one equals six. It matches.
+
+186
+00:12:22,550 --> 00:12:28,390
+Check depot B's row: zero plus two plus five plus zero equals seven. It matches.
+
+187
+00:12:28,840 --> 00:12:32,910
+Check the dummy column: one plus zero equals one. It matches too.
+
+188
+00:12:33,360 --> 00:12:37,000
+Now, how much does this plan cost? Only one new route is used.
+
+189
+00:12:37,450 --> 00:12:42,580
+Your turn. One crate goes to storage, at two coins per crate. What is the new total?
+
+190
+00:12:43,030 --> 00:12:50,030
+Your turn: compute the storage cost, then add it to forty-nine.
+
+191
+00:12:50,480 --> 00:12:54,100
+Let us check together. One crate times two coins is two coins.
+
+192
+00:12:54,550 --> 00:12:57,030
+Forty-nine plus two equals fifty-one coins.
+
+193
+00:12:57,480 --> 00:13:02,180
+So this plan delivers twelve real crates, stores one, and costs fifty-one coins.
+
+194
+00:13:02,630 --> 00:13:05,940
+Careful: balancing the table does not make the plan the cheapest.
+
+195
+00:13:06,390 --> 00:13:10,570
+It only makes the table complete, so that every row and column can match.
+
+196
+00:13:11,020 --> 00:13:16,230
+So, remember: extra supply needs a dummy shop, with a demand equal to the extra crates.
+
+197
+00:13:16,680 --> 00:13:19,900
+Next, we look at the opposite case: too little supply.
+
+198
+00:13:20,350 --> 00:13:24,010
+Let us go back to the balanced table: depot A has five crates again.
+
+199
+00:13:24,460 --> 00:13:27,730
+We remove the dummy shop. Twelve real crates are available.
+
+200
+00:13:28,180 --> 00:13:31,760
+Now a new change. Shop three needs six crates instead of five.
+
+201
+00:13:32,210 --> 00:13:35,240
+Why is this a problem? Let us compute the totals and see.
+
+202
+00:13:35,690 --> 00:13:38,660
+Total supply: five plus seven equals twelve.
+
+203
+00:13:39,110 --> 00:13:42,790
+Total demand: four plus three plus six equals thirteen.
+
+204
+00:13:43,240 --> 00:13:46,450
+Thirteen minus twelve equals one. One crate is missing.
+
+205
+00:13:46,900 --> 00:13:50,830
+Our real depots cannot send that crate. They simply do not have it.
+
+206
+00:13:51,280 --> 00:13:55,210
+So this time, we add a pretend depot. We call it a dummy depot.
+
+207
+00:13:55,660 --> 00:13:59,130
+It gets a new row, the third row, with a supply of one crate.
+
+208
+00:13:59,580 --> 00:14:03,100
+The dummy depot stands for demand that the real depots cannot meet.
+
+209
+00:14:03,550 --> 00:14:08,660
+Look at the two cases. Extra supply gave a new column. Extra demand gives a new row.
+
+210
+00:14:09,110 --> 00:14:13,850
+A missing crate also has a price. The shop is unhappy, or must buy elsewhere.
+
+211
+00:14:14,300 --> 00:14:17,230
+Say that each missing crate costs a penalty of nine coins.
+
+212
+00:14:17,680 --> 00:14:20,390
+A penalty is a cost we pay for not doing something.
+
+213
+00:14:20,840 --> 00:14:23,610
+So each dummy cell gets a cost per crate of nine coins.
+
+214
+00:14:24,060 --> 00:14:26,740
+Again we keep the real deliveries of our first plan.
+
+215
+00:14:27,190 --> 00:14:30,020
+We put the missing crate in the dummy row, under shop three.
+
+216
+00:14:30,470 --> 00:14:33,510
+So the dummy row reads zero, zero and one.
+
+217
+00:14:33,960 --> 00:14:39,150
+Look at shop three's column: zero plus five plus one equals six. It matches.
+
+218
+00:14:39,600 --> 00:14:42,880
+But careful: only five real crates arrive at shop three.
+
+219
+00:14:43,330 --> 00:14:46,200
+The one in the dummy row is a crate that was never delivered.
+
+220
+00:14:46,650 --> 00:14:52,540
+Total supply is now twelve plus one, thirteen. Total demand is thirteen. Balanced.
+
+221
+00:14:52,990 --> 00:14:56,510
+The penalty is one crate times nine coins, which is nine coins.
+
+222
+00:14:56,960 --> 00:14:59,530
+Forty-nine plus nine equals fifty-eight coins.
+
+223
+00:14:59,980 --> 00:15:03,970
+So this plan costs fifty-eight coins, and shop three is one crate short.
+
+224
+00:15:04,420 --> 00:15:08,240
+Again, this plan is balanced, but not necessarily the cheapest.
+
+225
+00:15:08,690 --> 00:15:14,010
+So, remember: extra demand needs a dummy depot, with a supply equal to the missing crates.
+
+226
+00:15:14,460 --> 00:15:17,530
+Now let us use the same ideas in a new place: a school.
+
+227
+00:15:17,980 --> 00:15:22,090
+Look at this small school. At lunch time, every classroom needs hot meals.
+
+228
+00:15:22,540 --> 00:15:24,650
+Two kitchens send meals to two classrooms.
+
+229
+00:15:25,100 --> 00:15:28,040
+A meal travels from a kitchen to a classroom on a small cart.
+
+230
+00:15:28,490 --> 00:15:31,530
+Kitchen one has two meals. Kitchen two has three meals.
+
+231
+00:15:31,980 --> 00:15:35,220
+These are the supplies of the two kitchens: what each kitchen can give.
+
+232
+00:15:35,670 --> 00:15:39,320
+Classroom one needs one meal. Classroom two needs four meals.
+
+233
+00:15:39,770 --> 00:15:43,330
+These are the demands of the two classrooms: what each classroom asks for.
+
+234
+00:15:43,780 --> 00:15:48,380
+How many routes are there? Two kitchens times two classrooms. That is four routes.
+
+235
+00:15:48,830 --> 00:15:53,260
+Each route has a price. The school pays some coins for every meal a cart carries.
+
+236
+00:15:53,710 --> 00:15:57,980
+Kitchen one is near classroom one, so that trip is cheap: two coins per meal.
+
+237
+00:15:58,430 --> 00:16:01,480
+Its trip to classroom two is longer: four coins per meal.
+
+238
+00:16:01,930 --> 00:16:05,600
+Kitchen two is right next to classroom two: only one coin per meal.
+
+239
+00:16:06,050 --> 00:16:09,320
+But its trip to classroom one is long: five coins per meal.
+
+240
+00:16:09,770 --> 00:16:12,770
+What do we decide? How many meals travel on each route.
+
+241
+00:16:13,220 --> 00:16:16,780
+And what do we want? To deliver all the meals at the lowest total cost.
+
+242
+00:16:17,230 --> 00:16:20,110
+Now let us build the table for this school, step by step.
+
+243
+00:16:20,560 --> 00:16:23,090
+We draw two rows, one row for each kitchen.
+
+244
+00:16:23,540 --> 00:16:26,610
+Then we draw two columns, one column for each classroom.
+
+245
+00:16:27,060 --> 00:16:29,850
+So the table has four cells, one cell for each route.
+
+246
+00:16:30,300 --> 00:16:33,880
+Each cell holds a decision variable: the number of meals on that route.
+
+247
+00:16:34,330 --> 00:16:38,820
+So this table has four decision variables, and each one must be zero or more.
+
+248
+00:16:39,270 --> 00:16:42,870
+At the end of each row, we write the supply: two and three.
+
+249
+00:16:43,320 --> 00:16:46,820
+Below each column, we write the demand: one and four.
+
+250
+00:16:47,270 --> 00:16:54,760
+Is this table balanced? Supply is two plus three, five. Demand is one plus four, five. Yes.
+
+251
+00:16:55,210 --> 00:16:57,750
+So we need no dummy row and no dummy column.
+
+252
+00:16:58,200 --> 00:17:01,560
+Now we write the price of each route as a small gold number in its cell.
+
+253
+00:17:02,010 --> 00:17:07,359
+Look at the gold costs. From kitchen one: two coins to classroom one, four to classroom two.
+
+254
+00:17:07,810 --> 00:17:12,410
+From kitchen two: five coins to classroom one, and one coin to classroom two.
+
+255
+00:17:12,859 --> 00:17:16,160
+Here is a plan. Kitchen one sends one meal to each classroom.
+
+256
+00:17:16,609 --> 00:17:20,910
+Kitchen two sends zero meals to classroom one, and three meals to classroom two.
+
+257
+00:17:21,359 --> 00:17:26,950
+Check the rows. One plus one is two. Zero plus three is three. Both match.
+
+258
+00:17:27,400 --> 00:17:33,160
+Check the columns. One plus zero is one. One plus three is four. Both match.
+
+259
+00:17:33,610 --> 00:17:36,300
+Your turn. Compute the cost of this meal plan.
+
+260
+00:17:36,750 --> 00:17:43,750
+Your turn: multiply meals by cost on each route, then add.
+
+261
+00:17:44,200 --> 00:17:48,690
+Let us check together. One times two is two. One times four is four.
+
+262
+00:17:49,140 --> 00:17:52,740
+Zero times five is zero. Three times one is three.
+
+263
+00:17:53,190 --> 00:17:56,570
+Two plus four plus zero plus three equals nine coins.
+
+264
+00:17:57,020 --> 00:17:59,780
+So the school pays nine coins to deliver all the meals.
+
+265
+00:18:00,230 --> 00:18:01,960
+So, let us recap the whole lesson.
+
+266
+00:18:02,410 --> 00:18:08,400
+First, the transportation table: rows are depots, columns are shops, and each cell is a route.
+
+267
+00:18:08,850 --> 00:18:14,660
+Second, the rules: each row total equals its supply, each column total equals its demand.
+
+268
+00:18:15,110 --> 00:18:19,610
+Third, the cost: crates times cost per crate, added over all routes.
+
+269
+00:18:20,060 --> 00:18:25,970
+If the totals differ, we balance: a dummy shop for extra supply, a dummy depot for extra demand.
+
+270
+00:18:26,420 --> 00:18:31,480
+And a valid plan is not always the cheapest: twenty-nine coins was cheaper than forty-nine.
+
+271
+00:18:31,930 --> 00:18:35,640
+Balancing makes the table ready for the methods that search for the lowest cost.
+
+272
+00:18:36,090 --> 00:18:39,980
+To practise this yourself, open the application with the link in the description.

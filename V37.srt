@@ -1,0 +1,1827 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:04,600
+This is part 2 of integer programming.
+
+3
+00:00:05,050 --> 00:00:08,970
+If you have not watched part 1, watch it first: the link is in the description.
+
+4
+00:00:09,420 --> 00:00:12,130
+Look at this small factory with two production machines.
+
+5
+00:00:12,580 --> 00:00:14,960
+The factory makes two products in batches.
+
+6
+00:00:15,410 --> 00:00:17,630
+The blue batches earn five coins each.
+
+7
+00:00:18,080 --> 00:00:20,370
+The orange batches earn four coins each.
+
+8
+00:00:20,820 --> 00:00:23,010
+Both products need time on both machines.
+
+9
+00:00:23,460 --> 00:00:26,020
+A blue batch needs two hours on the first machine.
+
+10
+00:00:26,470 --> 00:00:28,640
+It also needs one hour on the second machine.
+
+11
+00:00:29,090 --> 00:00:31,640
+An orange batch needs one hour on the first machine.
+
+12
+00:00:32,090 --> 00:00:34,420
+It also needs two hours on the second machine.
+
+13
+00:00:34,870 --> 00:00:37,430
+Each machine is available for seven hours per day.
+
+14
+00:00:37,880 --> 00:00:40,860
+Let x count blue batches and y count orange batches.
+
+15
+00:00:41,310 --> 00:00:44,230
+Our goal is to maximize five x plus four y.
+
+16
+00:00:44,680 --> 00:00:48,140
+The first machine gives the limit two x plus y, at most seven.
+
+17
+00:00:48,590 --> 00:00:51,650
+The second machine gives x plus two y, at most seven.
+
+18
+00:00:52,100 --> 00:00:54,460
+Both amounts must be zero or positive.
+
+19
+00:00:54,910 --> 00:00:57,440
+And the factory can produce only whole batches.
+
+20
+00:00:57,890 --> 00:00:58,590
+Now we start.
+
+21
+00:00:59,040 --> 00:01:00,770
+Look at the shaded region on the graph.
+
+22
+00:01:01,220 --> 00:01:04,140
+First, we temporarily allow fractions of batches.
+
+23
+00:01:04,590 --> 00:01:07,000
+This gives us a larger set of possible plans.
+
+24
+00:01:07,450 --> 00:01:09,330
+We call this problem the relaxation.
+
+25
+00:01:09,780 --> 00:01:12,350
+Look at the gold corner where both machine lines meet.
+
+26
+00:01:12,800 --> 00:01:16,020
+At this corner, both machines use exactly seven hours.
+
+27
+00:01:16,470 --> 00:01:19,130
+Subtract the second equation from the first equation.
+
+28
+00:01:19,580 --> 00:01:21,530
+We get x minus y equals zero.
+
+29
+00:01:21,980 --> 00:01:23,420
+So x and y are equal.
+
+30
+00:01:23,870 --> 00:01:25,900
+Replace y with x in the first equation.
+
+31
+00:01:26,350 --> 00:01:28,190
+Two x plus x gives three x.
+
+32
+00:01:28,640 --> 00:01:29,860
+Three x equals seven.
+
+33
+00:01:30,310 --> 00:01:32,560
+So x equals seven divided by three.
+
+34
+00:01:33,010 --> 00:01:34,900
+And y has exactly the same value.
+
+35
+00:01:35,350 --> 00:01:37,500
+Now let us calculate the money at this corner.
+
+36
+00:01:37,950 --> 00:01:40,740
+Five times seven thirds gives thirty-five thirds.
+
+37
+00:01:41,190 --> 00:01:43,620
+Four times seven thirds gives twenty-eight thirds.
+
+38
+00:01:44,070 --> 00:01:45,880
+Adding them gives sixty-three thirds.
+
+39
+00:01:46,330 --> 00:01:49,370
+Sixty-three divided by three equals twenty-one coins.
+
+40
+00:01:49,820 --> 00:01:52,670
+This is the largest possible margin in the relaxation.
+
+41
+00:01:53,120 --> 00:01:56,030
+We can also prove this directly from the two machine limits.
+
+42
+00:01:56,480 --> 00:01:58,780
+Multiply the first machine limit by two.
+
+43
+00:01:59,230 --> 00:02:01,890
+We get four x plus two y, at most fourteen.
+
+44
+00:02:02,340 --> 00:02:03,670
+Add the second machine limit.
+
+45
+00:02:04,120 --> 00:02:06,930
+We get five x plus four y, at most twenty-one.
+
+46
+00:02:07,380 --> 00:02:10,430
+So no possible plan can earn more than twenty-one coins.
+
+47
+00:02:10,880 --> 00:02:13,200
+But can the factory produce seven thirds of a batch?
+
+48
+00:02:13,650 --> 00:02:15,840
+No, because batches must be whole.
+
+49
+00:02:16,290 --> 00:02:19,610
+Twenty-one is therefore an upper bound, not a valid whole-batch answer.
+
+50
+00:02:20,060 --> 00:02:23,060
+An upper bound tells us how large the answer could possibly be.
+
+51
+00:02:23,510 --> 00:02:27,390
+Remember: every whole-batch plan must earn twenty-one coins or less.
+
+52
+00:02:27,840 --> 00:02:30,170
+Now we need a way to find the best whole-batch plan.
+
+53
+00:02:30,620 --> 00:02:32,490
+Look again at the gold point on our graph.
+
+54
+00:02:32,940 --> 00:02:35,820
+Its horizontal position is seven divided by three.
+
+55
+00:02:36,270 --> 00:02:37,910
+That is two and one third.
+
+56
+00:02:38,360 --> 00:02:39,330
+Why is this a problem?
+
+57
+00:02:39,780 --> 00:02:41,850
+Because x must count whole blue batches.
+
+58
+00:02:42,300 --> 00:02:44,910
+Two blue batches are allowed as a whole-number amount.
+
+59
+00:02:45,360 --> 00:02:48,310
+Three blue batches are also allowed as a whole-number amount.
+
+60
+00:02:48,760 --> 00:02:51,090
+But two and one third is not allowed.
+
+61
+00:02:51,540 --> 00:02:54,360
+Now let us divide the problem into two smaller problems.
+
+62
+00:02:54,810 --> 00:02:57,460
+On the left, we allow at most two blue batches.
+
+63
+00:02:57,910 --> 00:03:00,920
+On the right, we require at least three blue batches.
+
+64
+00:03:01,370 --> 00:03:03,360
+Look at the two vertical lines on the graph.
+
+65
+00:03:03,810 --> 00:03:05,970
+The blue line stands at x equals two.
+
+66
+00:03:06,420 --> 00:03:08,780
+The orange line stands at x equals three.
+
+67
+00:03:09,230 --> 00:03:12,780
+The space between these lines contains no whole-number value of x.
+
+68
+00:03:13,230 --> 00:03:16,410
+So we can remove this space without losing any whole-batch plan.
+
+69
+00:03:16,860 --> 00:03:20,480
+Ask yourself: where does a plan with zero blue batches belong?
+
+70
+00:03:20,930 --> 00:03:22,300
+It belongs to the left problem.
+
+71
+00:03:22,750 --> 00:03:25,030
+Where does a plan with four blue batches belong?
+
+72
+00:03:25,480 --> 00:03:28,880
+It belongs to the right problem, if it satisfies the machine limits.
+
+73
+00:03:29,330 --> 00:03:32,830
+Every whole-batch plan belongs to exactly one of these two problems.
+
+74
+00:03:33,280 --> 00:03:35,320
+We call each smaller problem a branch.
+
+75
+00:03:35,770 --> 00:03:38,030
+Making these two branches is called branching.
+
+76
+00:03:38,480 --> 00:03:40,810
+Look at the tree appearing below the original problem.
+
+77
+00:03:41,260 --> 00:03:43,230
+The original problem is called the root.
+
+78
+00:03:43,680 --> 00:03:45,870
+Each box in this tree represents a problem.
+
+79
+00:03:46,320 --> 00:03:48,810
+The left box adds the rule x is at most two.
+
+80
+00:03:49,260 --> 00:03:51,720
+The right box adds the rule x is at least three.
+
+81
+00:03:52,170 --> 00:03:54,590
+Both branches keep the original machine limits.
+
+82
+00:03:55,040 --> 00:03:56,820
+Both also keep the original goal.
+
+83
+00:03:57,270 --> 00:03:59,730
+We have changed only the allowed values of x.
+
+84
+00:04:00,180 --> 00:04:03,190
+Careful: we have not simply rounded the fractional answer.
+
+85
+00:04:03,640 --> 00:04:06,650
+Rounding could give us a bad plan or an impossible plan.
+
+86
+00:04:07,100 --> 00:04:10,960
+Instead, we keep every possible whole-batch plan in our two branches.
+
+87
+00:04:11,410 --> 00:04:16,149
+Remember the rule: split around the fractional value using its two neighbouring whole numbers.
+
+88
+00:04:16,600 --> 00:04:18,899
+Here, the two numbers are two and three.
+
+89
+00:04:19,350 --> 00:04:21,430
+No valid whole-batch plan has been lost.
+
+90
+00:04:21,880 --> 00:04:25,120
+Next, we find a good plan and calculate a new bound.
+
+91
+00:04:25,570 --> 00:04:28,950
+Before exploring every branch, we want a valid whole-batch plan.
+
+92
+00:04:29,400 --> 00:04:30,390
+Why do we want one now?
+
+93
+00:04:30,840 --> 00:04:33,400
+Because it gives us a result that other plans must beat.
+
+94
+00:04:33,850 --> 00:04:35,570
+Look at the point three, one.
+
+95
+00:04:36,020 --> 00:04:39,130
+This plan means three blue batches and one orange batch.
+
+96
+00:04:39,580 --> 00:04:41,000
+Let us check the first machine.
+
+97
+00:04:41,450 --> 00:04:43,890
+Three blue batches need two times three hours.
+
+98
+00:04:44,340 --> 00:04:45,510
+That gives six hours.
+
+99
+00:04:45,960 --> 00:04:47,840
+One orange batch needs one more hour.
+
+100
+00:04:48,290 --> 00:04:50,320
+Six plus one equals seven hours.
+
+101
+00:04:50,770 --> 00:04:53,220
+So the first machine has exactly enough time.
+
+102
+00:04:53,670 --> 00:04:54,970
+Now check the second machine.
+
+103
+00:04:55,420 --> 00:04:57,360
+Three blue batches need three hours.
+
+104
+00:04:57,810 --> 00:04:59,640
+One orange batch needs two hours.
+
+105
+00:05:00,090 --> 00:05:02,090
+Three plus two equals five hours.
+
+106
+00:05:02,540 --> 00:05:04,930
+Seven minus five leaves two hours available.
+
+107
+00:05:05,380 --> 00:05:07,410
+So both machine limits are satisfied.
+
+108
+00:05:07,860 --> 00:05:09,840
+And both batch amounts are whole numbers.
+
+109
+00:05:10,290 --> 00:05:13,010
+Your turn. How many coins does this plan earn?
+
+110
+00:05:13,460 --> 00:05:20,460
+Your turn: calculate five times three plus four times one.
+
+111
+00:05:20,910 --> 00:05:21,850
+Let us check together.
+
+112
+00:05:22,300 --> 00:05:23,970
+Five times three equals fifteen.
+
+113
+00:05:24,420 --> 00:05:25,940
+Four times one equals four.
+
+114
+00:05:26,390 --> 00:05:28,400
+Fifteen plus four equals nineteen.
+
+115
+00:05:28,850 --> 00:05:31,580
+So the factory can earn nineteen coins with this plan.
+
+116
+00:05:32,030 --> 00:05:34,700
+We save this plan as our best known whole-batch plan.
+
+117
+00:05:35,150 --> 00:05:37,320
+This best known plan is called the incumbent.
+
+118
+00:05:37,770 --> 00:05:41,300
+Remember: the incumbent must always be a valid whole-batch plan.
+
+119
+00:05:41,750 --> 00:05:44,500
+It is not necessarily the best possible plan yet.
+
+120
+00:05:44,950 --> 00:05:47,670
+Now look at the left branch, where x is at most two.
+
+121
+00:05:48,120 --> 00:05:52,720
+Its highest relaxed margin occurs at x equals two and y equals two and a half.
+
+122
+00:05:53,170 --> 00:05:54,000
+Let us see why.
+
+123
+00:05:54,450 --> 00:05:57,770
+The second machine limit is x plus two y, at most seven.
+
+124
+00:05:58,220 --> 00:05:59,420
+Put two in place of x.
+
+125
+00:05:59,870 --> 00:06:02,210
+We get two plus two y, at most seven.
+
+126
+00:06:02,660 --> 00:06:04,470
+Subtract two from both sides.
+
+127
+00:06:04,920 --> 00:06:06,280
+Two y is at most five.
+
+128
+00:06:06,730 --> 00:06:07,660
+Divide by two.
+
+129
+00:06:08,110 --> 00:06:09,980
+So y can reach two and a half.
+
+130
+00:06:10,430 --> 00:06:12,460
+Does this point respect the first machine limit?
+
+131
+00:06:12,910 --> 00:06:14,430
+Two times two equals four.
+
+132
+00:06:14,880 --> 00:06:17,510
+Four plus two and a half equals six and a half.
+
+133
+00:06:17,960 --> 00:06:20,180
+That is below seven, so the point fits.
+
+134
+00:06:20,630 --> 00:06:22,010
+Now calculate its margin.
+
+135
+00:06:22,460 --> 00:06:24,010
+Five times two equals ten.
+
+136
+00:06:24,460 --> 00:06:26,390
+Four times two and a half equals ten.
+
+137
+00:06:26,840 --> 00:06:28,450
+Ten plus ten equals twenty.
+
+138
+00:06:28,900 --> 00:06:30,920
+Why can no other point in this branch earn more?
+
+139
+00:06:31,370 --> 00:06:35,070
+Write the goal as three x plus two times the second machine expression.
+
+140
+00:06:35,520 --> 00:06:38,580
+Three x is at most six, because x is at most two.
+
+141
+00:06:39,030 --> 00:06:41,770
+Twice the second machine expression is at most fourteen.
+
+142
+00:06:42,220 --> 00:06:44,200
+Six plus fourteen equals twenty.
+
+143
+00:06:44,650 --> 00:06:47,120
+So twenty is the upper bound of the left branch.
+
+144
+00:06:47,570 --> 00:06:51,240
+Our incumbent earns nineteen, but this branch could still earn more.
+
+145
+00:06:51,690 --> 00:06:53,470
+We cannot close the left branch yet.
+
+146
+00:06:53,920 --> 00:06:55,240
+We must continue checking it.
+
+147
+00:06:55,690 --> 00:06:58,390
+Now we need another way to avoid unnecessary work.
+
+148
+00:06:58,840 --> 00:07:02,090
+Some groups of plans cannot satisfy the machine limits at all.
+
+149
+00:07:02,540 --> 00:07:04,370
+Look at the orange branch on the right.
+
+150
+00:07:04,820 --> 00:07:08,250
+Every plan in this branch requires at least three blue batches.
+
+151
+00:07:08,700 --> 00:07:11,960
+Imagine that we also require at least two orange batches.
+
+152
+00:07:12,410 --> 00:07:14,870
+Look at the area where these two new requirements meet.
+
+153
+00:07:15,320 --> 00:07:18,360
+The smallest allowed plan in that area is three, two.
+
+154
+00:07:18,810 --> 00:07:21,110
+Could the factory produce even this smallest plan?
+
+155
+00:07:21,560 --> 00:07:24,900
+Your turn. Check how many hours the first machine needs.
+
+156
+00:07:25,350 --> 00:07:32,350
+Your turn: calculate two times three plus two.
+
+157
+00:07:32,800 --> 00:07:33,740
+Let us check together.
+
+158
+00:07:34,190 --> 00:07:36,630
+Three blue batches need two times three hours.
+
+159
+00:07:37,080 --> 00:07:38,250
+That gives six hours.
+
+160
+00:07:38,700 --> 00:07:40,880
+Two orange batches need two more hours.
+
+161
+00:07:41,330 --> 00:07:43,190
+Six plus two equals eight hours.
+
+162
+00:07:43,640 --> 00:07:46,400
+But the first machine has only seven hours available.
+
+163
+00:07:46,850 --> 00:07:48,180
+Eight is greater than seven.
+
+164
+00:07:48,630 --> 00:07:51,690
+So even the smallest plan in this area needs too much time.
+
+165
+00:07:52,140 --> 00:07:53,550
+Would adding another blue batch help?
+
+166
+00:07:54,000 --> 00:07:57,030
+No, because another blue batch requires more machine time.
+
+167
+00:07:57,480 --> 00:07:58,990
+Would adding another orange batch help?
+
+168
+00:07:59,440 --> 00:08:02,180
+No, because that also requires more machine time.
+
+169
+00:08:02,630 --> 00:08:06,160
+Every plan in this area needs at least eight hours on the first machine.
+
+170
+00:08:06,610 --> 00:08:09,230
+So every plan in this area breaks the same limit.
+
+171
+00:08:09,680 --> 00:08:11,950
+We say that this group of plans is infeasible.
+
+172
+00:08:12,400 --> 00:08:16,250
+Infeasible means that no plan in the group can satisfy all the limits.
+
+173
+00:08:16,700 --> 00:08:18,600
+Look at the red cross over this area.
+
+174
+00:08:19,050 --> 00:08:21,170
+We do not need to calculate its best margin.
+
+175
+00:08:21,620 --> 00:08:23,070
+There is no valid plan here.
+
+176
+00:08:23,520 --> 00:08:26,740
+Closing a branch without exploring it further is called pruning.
+
+177
+00:08:27,190 --> 00:08:30,360
+This example shows pruning because a problem is infeasible.
+
+178
+00:08:30,810 --> 00:08:33,630
+Notice that we have not closed the entire right branch.
+
+179
+00:08:34,080 --> 00:08:37,330
+We have only ruled out the area with at least two orange batches.
+
+180
+00:08:37,780 --> 00:08:42,169
+Remember: an impossible group of plans cannot contain the best valid plan.
+
+181
+00:08:42,620 --> 00:08:43,919
+We can safely remove it.
+
+182
+00:08:44,370 --> 00:08:47,590
+Next, we return to the left branch and divide it again.
+
+183
+00:08:48,040 --> 00:08:49,390
+Look again at our left branch.
+
+184
+00:08:49,840 --> 00:08:52,010
+Its relaxed solution earns twenty coins.
+
+185
+00:08:52,460 --> 00:08:55,470
+But this solution uses two and a half orange batches.
+
+186
+00:08:55,920 --> 00:08:57,820
+We cannot produce half an orange batch.
+
+187
+00:08:58,270 --> 00:09:00,200
+So this time, we branch on y.
+
+188
+00:09:00,650 --> 00:09:04,240
+What are the whole numbers immediately below and above two and a half?
+
+189
+00:09:04,690 --> 00:09:06,040
+They are two and three.
+
+190
+00:09:06,490 --> 00:09:09,170
+The first new branch requires y to be at most two.
+
+191
+00:09:09,620 --> 00:09:12,310
+The second new branch requires y to be at least three.
+
+192
+00:09:12,760 --> 00:09:15,670
+Both new branches still require x to be at most two.
+
+193
+00:09:16,120 --> 00:09:18,120
+Look at the horizontal lines on our graph.
+
+194
+00:09:18,570 --> 00:09:22,390
+Every whole-batch plan in the left branch belongs to one of these new branches.
+
+195
+00:09:22,840 --> 00:09:24,870
+First, let us study the lower branch.
+
+196
+00:09:25,320 --> 00:09:28,690
+Here, x cannot exceed two and y cannot exceed two.
+
+197
+00:09:29,140 --> 00:09:31,050
+Each blue batch earns five coins.
+
+198
+00:09:31,500 --> 00:09:33,330
+Each orange batch earns four coins.
+
+199
+00:09:33,780 --> 00:09:37,880
+So the largest possible contribution from blue batches is five times two.
+
+200
+00:09:38,330 --> 00:09:39,530
+That gives ten coins.
+
+201
+00:09:39,980 --> 00:09:43,920
+The largest possible contribution from orange batches is four times two.
+
+202
+00:09:44,370 --> 00:09:45,440
+That gives eight coins.
+
+203
+00:09:45,890 --> 00:09:47,770
+Ten plus eight equals eighteen.
+
+204
+00:09:48,220 --> 00:09:51,510
+Can we actually produce two blue batches and two orange batches?
+
+205
+00:09:51,960 --> 00:09:53,370
+Let us check the first machine.
+
+206
+00:09:53,820 --> 00:09:55,350
+Two times two equals four.
+
+207
+00:09:55,800 --> 00:09:57,620
+Four plus two equals six hours.
+
+208
+00:09:58,070 --> 00:09:59,280
+Six is below seven.
+
+209
+00:09:59,730 --> 00:10:01,030
+Now check the second machine.
+
+210
+00:10:01,480 --> 00:10:03,990
+Two plus two times two gives two plus four.
+
+211
+00:10:04,440 --> 00:10:06,110
+That also equals six hours.
+
+212
+00:10:06,560 --> 00:10:08,410
+So this plan fits both machines.
+
+213
+00:10:08,860 --> 00:10:12,050
+The upper bound of this branch is exactly eighteen coins.
+
+214
+00:10:12,500 --> 00:10:13,760
+Look at our saved incumbent.
+
+215
+00:10:14,210 --> 00:10:16,040
+It already earns nineteen coins.
+
+216
+00:10:16,490 --> 00:10:19,260
+Can a branch limited to eighteen coins improve our incumbent?
+
+217
+00:10:19,710 --> 00:10:22,340
+No, because eighteen is less than nineteen.
+
+218
+00:10:22,790 --> 00:10:24,200
+So we close this branch.
+
+219
+00:10:24,650 --> 00:10:27,590
+Now let us study the upper branch, where y is at least three.
+
+220
+00:10:28,040 --> 00:10:29,590
+Look at its small shaded region.
+
+221
+00:10:30,040 --> 00:10:32,730
+The second machine has only seven hours available.
+
+222
+00:10:33,180 --> 00:10:36,110
+Three orange batches already need two times three hours.
+
+223
+00:10:36,560 --> 00:10:37,740
+That gives six hours.
+
+224
+00:10:38,190 --> 00:10:41,220
+Seven minus six leaves only one hour for blue batches.
+
+225
+00:10:41,670 --> 00:10:43,880
+So when y equals three, x can reach one.
+
+226
+00:10:44,330 --> 00:10:48,860
+Your turn. Calculate the margin of one blue batch and three orange batches.
+
+227
+00:10:49,310 --> 00:10:56,310
+Your turn: calculate five times one plus four times three.
+
+228
+00:10:56,760 --> 00:10:58,460
+Five times one equals five.
+
+229
+00:10:58,910 --> 00:11:00,390
+Four times three equals twelve.
+
+230
+00:11:00,840 --> 00:11:03,230
+Five plus twelve equals seventeen coins.
+
+231
+00:11:03,680 --> 00:11:05,100
+Let us check the first machine.
+
+232
+00:11:05,550 --> 00:11:07,100
+Two times one equals two.
+
+233
+00:11:07,550 --> 00:11:09,590
+Two plus three equals five hours.
+
+234
+00:11:10,040 --> 00:11:13,060
+The second machine needs one plus six, or seven hours.
+
+235
+00:11:13,510 --> 00:11:14,680
+So the plan is valid.
+
+236
+00:11:15,130 --> 00:11:18,140
+But could making more orange batches give a higher relaxed margin?
+
+237
+00:11:18,590 --> 00:11:20,050
+Look at the second machine line.
+
+238
+00:11:20,500 --> 00:11:23,720
+Adding one orange batch would require two extra machine hours.
+
+239
+00:11:24,170 --> 00:11:27,310
+We would need to remove two blue batches to free those hours.
+
+240
+00:11:27,760 --> 00:11:29,700
+Two blue batches earn ten coins.
+
+241
+00:11:30,150 --> 00:11:32,410
+One orange batch earns only four coins.
+
+242
+00:11:32,860 --> 00:11:34,910
+Four minus ten equals minus six.
+
+243
+00:11:35,360 --> 00:11:39,220
+So moving along this line toward more orange batches reduces the margin.
+
+244
+00:11:39,670 --> 00:11:42,500
+The same is true when we move by a fraction of a batch.
+
+245
+00:11:42,950 --> 00:11:46,900
+Therefore, the highest relaxed margin in this branch is seventeen coins.
+
+246
+00:11:47,350 --> 00:11:49,880
+Seventeen is less than our incumbent of nineteen.
+
+247
+00:11:50,330 --> 00:11:51,890
+So we close this branch too.
+
+248
+00:11:52,340 --> 00:11:55,220
+Now both smaller branches of the left problem are closed.
+
+249
+00:11:55,670 --> 00:11:57,500
+Neither can improve our saved plan.
+
+250
+00:11:57,950 --> 00:12:00,190
+This is the important rule of branch and bound.
+
+251
+00:12:00,640 --> 00:12:03,350
+When a branch cannot beat the incumbent, we can close it.
+
+252
+00:12:03,800 --> 00:12:07,620
+In other words, an upper bound no higher than our best known value is enough.
+
+253
+00:12:08,070 --> 00:12:11,480
+We do not need to test every whole-batch plan inside that branch.
+
+254
+00:12:11,930 --> 00:12:13,990
+The entire left branch is now finished.
+
+255
+00:12:14,440 --> 00:12:16,720
+Next, we check the remaining right branch.
+
+256
+00:12:17,170 --> 00:12:19,400
+Only the original right branch remains open.
+
+257
+00:12:19,850 --> 00:12:21,600
+Look at the orange region on the graph.
+
+258
+00:12:22,050 --> 00:12:23,790
+Here, x must be at least three.
+
+259
+00:12:24,240 --> 00:12:27,080
+We already know one valid plan inside this branch.
+
+260
+00:12:27,530 --> 00:12:30,920
+It is our incumbent, three blue batches and one orange batch.
+
+261
+00:12:31,370 --> 00:12:34,140
+But we still need to prove that no better plan exists here.
+
+262
+00:12:34,590 --> 00:12:37,260
+Let us temporarily allow fractional batches again.
+
+263
+00:12:37,710 --> 00:12:39,120
+Start at x equals three.
+
+264
+00:12:39,570 --> 00:12:43,020
+The first machine needs two times three hours for the blue batches.
+
+265
+00:12:43,470 --> 00:12:44,650
+That gives six hours.
+
+266
+00:12:45,100 --> 00:12:46,840
+Seven minus six leaves one hour.
+
+267
+00:12:47,290 --> 00:12:49,560
+Each orange batch needs one hour on this machine.
+
+268
+00:12:50,010 --> 00:12:51,050
+So y can reach one.
+
+269
+00:12:51,500 --> 00:12:53,210
+Look at the point three, one.
+
+270
+00:12:53,660 --> 00:12:56,580
+We already checked that it satisfies both machine limits.
+
+271
+00:12:57,030 --> 00:12:59,970
+Its margin is five times three plus four times one.
+
+272
+00:13:00,420 --> 00:13:01,980
+That gives fifteen plus four.
+
+273
+00:13:02,430 --> 00:13:04,260
+The result is nineteen coins.
+
+274
+00:13:04,710 --> 00:13:08,200
+Now we must check whether a larger value of x could improve this margin.
+
+275
+00:13:08,650 --> 00:13:10,260
+Look at the first machine boundary.
+
+276
+00:13:10,710 --> 00:13:13,610
+For every additional blue batch, we need two more hours.
+
+277
+00:13:14,060 --> 00:13:18,230
+To free those hours, we must remove two orange batches along this boundary.
+
+278
+00:13:18,680 --> 00:13:21,140
+One additional blue batch earns five coins.
+
+279
+00:13:21,590 --> 00:13:24,830
+Removing two orange batches loses two times four coins.
+
+280
+00:13:25,280 --> 00:13:26,800
+That is a loss of eight coins.
+
+281
+00:13:27,250 --> 00:13:29,280
+Five minus eight equals minus three.
+
+282
+00:13:29,730 --> 00:13:32,610
+So increasing x along this boundary reduces the margin.
+
+283
+00:13:33,060 --> 00:13:36,320
+The margin also decreases if we move by a fraction of a batch.
+
+284
+00:13:36,770 --> 00:13:38,420
+We can check this with the machine limit.
+
+285
+00:13:38,870 --> 00:13:40,940
+Two x plus y cannot exceed seven.
+
+286
+00:13:41,390 --> 00:13:43,060
+Multiply this limit by four.
+
+287
+00:13:43,510 --> 00:13:46,080
+Eight x plus four y cannot exceed twenty-eight.
+
+288
+00:13:46,530 --> 00:13:48,620
+Our goal is five x plus four y.
+
+289
+00:13:49,070 --> 00:13:51,800
+That is eight x plus four y, minus three x.
+
+290
+00:13:52,250 --> 00:13:55,020
+So our goal cannot exceed twenty-eight minus three x.
+
+291
+00:13:55,470 --> 00:13:57,460
+In this branch, x is at least three.
+
+292
+00:13:57,910 --> 00:13:59,590
+Three times three equals nine.
+
+293
+00:14:00,040 --> 00:14:02,180
+Twenty-eight minus nine equals nineteen.
+
+294
+00:14:02,630 --> 00:14:06,160
+This proves that the right branch cannot earn more than nineteen coins.
+
+295
+00:14:06,610 --> 00:14:07,800
+And look at its best point.
+
+296
+00:14:08,250 --> 00:14:10,120
+Both coordinates are whole numbers.
+
+297
+00:14:10,570 --> 00:14:14,010
+A solution with whole-number coordinates is called an integral solution.
+
+298
+00:14:14,460 --> 00:14:16,950
+Here, the relaxed solution is already integral.
+
+299
+00:14:17,400 --> 00:14:19,530
+So there is no need to create another branch.
+
+300
+00:14:19,980 --> 00:14:24,180
+The best relaxed value is nineteen, and a valid whole-batch plan reaches it.
+
+301
+00:14:24,630 --> 00:14:27,660
+Therefore, we close the right branch at nineteen coins.
+
+302
+00:14:28,110 --> 00:14:32,190
+Remember: when the best relaxed solution is integral, that branch is solved.
+
+303
+00:14:32,640 --> 00:14:35,860
+Allowing fractions did not give us a better answer in this branch.
+
+304
+00:14:36,310 --> 00:14:39,110
+Now every branch of our original problem is closed.
+
+305
+00:14:39,560 --> 00:14:41,140
+Look at our complete branching tree.
+
+306
+00:14:41,590 --> 00:14:44,410
+We began with a relaxed solution worth twenty-one coins.
+
+307
+00:14:44,860 --> 00:14:47,300
+But that solution contained fractions of batches.
+
+308
+00:14:47,750 --> 00:14:50,060
+So we divided the problem into two branches.
+
+309
+00:14:50,510 --> 00:14:52,660
+The left branch had an upper bound of twenty.
+
+310
+00:14:53,110 --> 00:14:56,400
+We divided it again because its solution still contained a fraction.
+
+311
+00:14:56,850 --> 00:15:00,310
+Its two smaller branches had upper bounds of eighteen and seventeen.
+
+312
+00:15:00,760 --> 00:15:02,880
+Both were below our incumbent of nineteen.
+
+313
+00:15:03,330 --> 00:15:05,320
+So neither branch could improve our plan.
+
+314
+00:15:05,770 --> 00:15:08,660
+The right branch had a best relaxed value of nineteen.
+
+315
+00:15:09,110 --> 00:15:12,000
+And its best relaxed solution used only whole batches.
+
+316
+00:15:12,450 --> 00:15:15,100
+Therefore, the right branch was solved directly.
+
+317
+00:15:15,550 --> 00:15:19,040
+Notice that every whole-batch plan belonged to one of the branches we checked.
+
+318
+00:15:19,490 --> 00:15:23,130
+We did not lose any possible whole-batch plan when we divided the problem.
+
+319
+00:15:23,580 --> 00:15:26,010
+And no closed branch can improve our incumbent.
+
+320
+00:15:26,460 --> 00:15:28,300
+This is why we can now prove our answer.
+
+321
+00:15:28,750 --> 00:15:31,860
+The largest possible whole-batch margin is nineteen coins.
+
+322
+00:15:32,310 --> 00:15:35,730
+The factory should make three blue batches and one orange batch.
+
+323
+00:15:36,180 --> 00:15:38,600
+Let us read the result in terms of the real factory.
+
+324
+00:15:39,050 --> 00:15:41,080
+The first machine works for seven hours.
+
+325
+00:15:41,530 --> 00:15:43,600
+The second machine works for five hours.
+
+326
+00:15:44,050 --> 00:15:46,040
+The factory earns nineteen coins.
+
+327
+00:15:46,490 --> 00:15:48,360
+Now look at the two values on the screen.
+
+328
+00:15:48,810 --> 00:15:51,060
+At the beginning, our upper bound was twenty-one.
+
+329
+00:15:51,510 --> 00:15:53,770
+Our best known whole-batch plan earned nineteen.
+
+330
+00:15:54,220 --> 00:15:56,330
+Twenty-one minus nineteen equals two.
+
+331
+00:15:56,780 --> 00:16:00,050
+At that stage, we could not rule out an improvement of two coins.
+
+332
+00:16:00,500 --> 00:16:04,990
+The difference between our overall upper bound and incumbent is called the optimality gap.
+
+333
+00:16:05,440 --> 00:16:08,150
+Now every branch has been solved or safely closed.
+
+334
+00:16:08,600 --> 00:16:10,820
+Our proven overall upper bound is nineteen.
+
+335
+00:16:11,270 --> 00:16:13,160
+Our incumbent also earns nineteen.
+
+336
+00:16:13,610 --> 00:16:15,730
+Nineteen minus nineteen equals zero.
+
+337
+00:16:16,180 --> 00:16:18,070
+So the optimality gap is zero.
+
+338
+00:16:18,520 --> 00:16:21,410
+A gap of zero means that no better value is possible.
+
+339
+00:16:21,860 --> 00:16:25,650
+This is the difference between finding a good plan and proving the best plan.
+
+340
+00:16:26,100 --> 00:16:28,660
+Remember: the incumbent gives us a valid answer.
+
+341
+00:16:29,110 --> 00:16:31,120
+The bounds prove how good that answer can be.
+
+342
+00:16:31,570 --> 00:16:33,740
+When both values meet, we have finished.
+
+343
+00:16:34,190 --> 00:16:36,800
+Now let us practise the same method in a different setting.
+
+344
+00:16:37,250 --> 00:16:38,740
+Look at this small gift workshop.
+
+345
+00:16:39,190 --> 00:16:42,520
+The workshop prepares large gift boxes and small gift boxes.
+
+346
+00:16:42,970 --> 00:16:44,920
+Each large box earns five coins.
+
+347
+00:16:45,370 --> 00:16:47,270
+Each small box earns two coins.
+
+348
+00:16:47,720 --> 00:16:50,320
+Both types of boxes need time at the packing table.
+
+349
+00:16:50,770 --> 00:16:52,980
+A large box takes two hours to prepare.
+
+350
+00:16:53,430 --> 00:16:54,980
+A small box takes one hour.
+
+351
+00:16:55,430 --> 00:16:58,330
+The packing table is available for five hours each day.
+
+352
+00:16:58,780 --> 00:17:01,200
+The workshop sells only complete boxes.
+
+353
+00:17:01,650 --> 00:17:04,660
+So we must choose whole numbers of large and small boxes.
+
+354
+00:17:05,109 --> 00:17:06,430
+Let a count large boxes.
+
+355
+00:17:06,880 --> 00:17:08,310
+Let b count small boxes.
+
+356
+00:17:08,760 --> 00:17:11,260
+Our goal is to maximize five a plus two b.
+
+357
+00:17:11,710 --> 00:17:14,760
+The time limit is two a plus b, at most five.
+
+358
+00:17:15,210 --> 00:17:17,569
+Both amounts must be zero or positive.
+
+359
+00:17:18,020 --> 00:17:20,030
+And both amounts must be whole numbers.
+
+360
+00:17:20,480 --> 00:17:22,030
+Now let us use branch and bound.
+
+361
+00:17:22,480 --> 00:17:25,420
+First, we temporarily allow fractions of boxes.
+
+362
+00:17:25,869 --> 00:17:27,410
+Look at the triangle on our graph.
+
+363
+00:17:27,859 --> 00:17:30,320
+Which product earns more money for each hour of work?
+
+364
+00:17:30,770 --> 00:17:33,390
+A large box earns five coins in two hours.
+
+365
+00:17:33,840 --> 00:17:37,150
+Five divided by two equals two and a half coins per hour.
+
+366
+00:17:37,600 --> 00:17:39,980
+A small box earns two coins in one hour.
+
+367
+00:17:40,430 --> 00:17:42,980
+Two divided by one equals two coins per hour.
+
+368
+00:17:43,430 --> 00:17:45,310
+So large boxes earn more per hour.
+
+369
+00:17:45,760 --> 00:17:49,610
+In the relaxation, we can use all five hours to produce large boxes.
+
+370
+00:17:50,060 --> 00:17:53,430
+Five divided by two equals two and a half large boxes.
+
+371
+00:17:53,880 --> 00:17:56,340
+We make no small boxes in this relaxed plan.
+
+372
+00:17:56,790 --> 00:17:58,100
+Let us calculate the margin.
+
+373
+00:17:58,550 --> 00:18:01,380
+Five times two and a half equals twelve and a half.
+
+374
+00:18:01,830 --> 00:18:04,670
+So the first upper bound is twelve and a half coins.
+
+375
+00:18:05,120 --> 00:18:08,420
+But two and a half boxes is not a valid whole-box amount.
+
+376
+00:18:08,870 --> 00:18:10,020
+Now we branch on a.
+
+377
+00:18:10,470 --> 00:18:13,190
+The first branch allows at most two large boxes.
+
+378
+00:18:13,640 --> 00:18:16,670
+The second branch requires at least three large boxes.
+
+379
+00:18:17,120 --> 00:18:20,240
+Look at the branch requiring three or more large boxes.
+
+380
+00:18:20,690 --> 00:18:23,140
+Three large boxes need two times three hours.
+
+381
+00:18:23,590 --> 00:18:24,890
+That equals six hours.
+
+382
+00:18:25,340 --> 00:18:28,330
+But the packing table is available for only five hours.
+
+383
+00:18:28,780 --> 00:18:30,290
+Six is greater than five.
+
+384
+00:18:30,740 --> 00:18:32,450
+So this branch is infeasible.
+
+385
+00:18:32,900 --> 00:18:34,310
+We close it immediately.
+
+386
+00:18:34,760 --> 00:18:37,540
+Now look at the branch allowing at most two large boxes.
+
+387
+00:18:37,990 --> 00:18:40,170
+We know that large boxes earn more per hour.
+
+388
+00:18:40,620 --> 00:18:43,640
+So let us use the two large boxes allowed in this branch.
+
+389
+00:18:44,090 --> 00:18:46,510
+Two large boxes need two times two hours.
+
+390
+00:18:46,960 --> 00:18:48,060
+That gives four hours.
+
+391
+00:18:48,510 --> 00:18:50,250
+Five minus four leaves one hour.
+
+392
+00:18:50,700 --> 00:18:52,880
+We can use this hour to make one small box.
+
+393
+00:18:53,330 --> 00:18:56,150
+Our plan is two large boxes and one small box.
+
+394
+00:18:56,600 --> 00:18:57,910
+Let us calculate the margin.
+
+395
+00:18:58,360 --> 00:18:59,910
+Five times two equals ten.
+
+396
+00:19:00,360 --> 00:19:01,910
+Two times one equals two.
+
+397
+00:19:02,360 --> 00:19:04,330
+Ten plus two equals twelve coins.
+
+398
+00:19:04,780 --> 00:19:06,630
+Both box amounts are whole numbers.
+
+399
+00:19:07,080 --> 00:19:09,390
+And the plan uses exactly five hours.
+
+400
+00:19:09,840 --> 00:19:11,700
+So we save this plan as our incumbent.
+
+401
+00:19:12,150 --> 00:19:14,600
+But we still need to check the upper bound of this branch.
+
+402
+00:19:15,050 --> 00:19:16,780
+Look at our goal and our time limit.
+
+403
+00:19:17,230 --> 00:19:19,380
+We can write five a plus two b in another way.
+
+404
+00:19:19,830 --> 00:19:22,630
+It equals two times the time expression, plus a.
+
+405
+00:19:23,080 --> 00:19:25,010
+The time expression is at most five.
+
+406
+00:19:25,460 --> 00:19:26,840
+Twice five equals ten.
+
+407
+00:19:27,290 --> 00:19:29,050
+And a is at most two in this branch.
+
+408
+00:19:29,500 --> 00:19:31,090
+Ten plus two equals twelve.
+
+409
+00:19:31,540 --> 00:19:34,540
+So no plan in this branch can earn more than twelve coins.
+
+410
+00:19:34,990 --> 00:19:37,600
+Our whole-box plan already reaches twelve coins.
+
+411
+00:19:38,050 --> 00:19:41,580
+We close this branch because its best relaxed solution is integral.
+
+412
+00:19:42,030 --> 00:19:43,630
+Now both branches are closed.
+
+413
+00:19:44,080 --> 00:19:47,320
+The workshop should make two large boxes and one small box.
+
+414
+00:19:47,770 --> 00:19:50,080
+The proven largest margin is twelve coins.
+
+415
+00:19:50,530 --> 00:19:53,470
+The final upper bound and the incumbent both equal twelve.
+
+416
+00:19:53,920 --> 00:19:55,710
+Twelve minus twelve equals zero.
+
+417
+00:19:56,160 --> 00:19:58,320
+So the optimality gap is zero again.
+
+418
+00:19:58,770 --> 00:20:02,170
+Notice that the story changed, but the method did not change.
+
+419
+00:20:02,620 --> 00:20:04,920
+We allowed fractions to obtain an upper bound.
+
+420
+00:20:05,370 --> 00:20:07,900
+We divided the problem around a fractional value.
+
+421
+00:20:08,350 --> 00:20:11,900
+Then we saved a valid whole-number plan and closed branches safely.
+
+422
+00:20:12,350 --> 00:20:14,560
+Let us finish by putting the whole method together.
+
+423
+00:20:15,010 --> 00:20:18,240
+Branch and bound helps us solve problems with whole-number requirements.
+
+424
+00:20:18,690 --> 00:20:22,270
+First, we temporarily allow fractions and solve the relaxation.
+
+425
+00:20:22,720 --> 00:20:25,760
+For a maximization problem, this gives us an upper bound.
+
+426
+00:20:26,210 --> 00:20:29,180
+The upper bound tells us what no valid plan can exceed.
+
+427
+00:20:29,630 --> 00:20:32,800
+Next, we save a valid whole-number plan whenever we find one.
+
+428
+00:20:33,250 --> 00:20:36,040
+The best valid plan we have found becomes our incumbent.
+
+429
+00:20:36,490 --> 00:20:39,520
+If we find a better valid plan, we replace the incumbent.
+
+430
+00:20:39,970 --> 00:20:43,500
+When a relaxed solution contains a fraction, we may need to branch.
+
+431
+00:20:43,950 --> 00:20:46,860
+We divide the allowed values around the fractional value.
+
+432
+00:20:47,310 --> 00:20:49,380
+We keep every possible whole-number plan.
+
+433
+00:20:49,830 --> 00:20:52,440
+Now remember the three reasons for closing a branch.
+
+434
+00:20:52,890 --> 00:20:55,540
+First, a branch may contain no valid plan.
+
+435
+00:20:55,990 --> 00:20:59,010
+We saw this when a machine needed more hours than were available.
+
+436
+00:20:59,460 --> 00:21:02,510
+Second, its upper bound may be no higher than the incumbent.
+
+437
+00:21:02,960 --> 00:21:06,490
+We saw this when eighteen coins could not improve nineteen coins.
+
+438
+00:21:06,940 --> 00:21:10,230
+Third, its best relaxed solution may already be integral.
+
+439
+00:21:10,680 --> 00:21:14,970
+In that case, the relaxation gives the best whole-number answer for that branch.
+
+440
+00:21:15,420 --> 00:21:18,020
+If this answer improves our incumbent, we save it.
+
+441
+00:21:18,470 --> 00:21:21,060
+We continue until every branch is safely closed.
+
+442
+00:21:21,510 --> 00:21:23,020
+Why does this method save work?
+
+443
+00:21:23,470 --> 00:21:26,950
+Because we can remove many possible plans using a single bound.
+
+444
+00:21:27,400 --> 00:21:30,120
+We do not need to examine every plan individually.
+
+445
+00:21:30,570 --> 00:21:33,870
+But we must never close a branch that could still contain a better plan.
+
+446
+00:21:34,320 --> 00:21:36,360
+That is why correct bounds are so important.
+
+447
+00:21:36,810 --> 00:21:38,510
+Remember our two final answers.
+
+448
+00:21:38,960 --> 00:21:43,100
+The factory makes three blue batches and one orange batch for nineteen coins.
+
+449
+00:21:43,550 --> 00:21:47,420
+The workshop makes two large boxes and one small box for twelve coins.
+
+450
+00:21:47,870 --> 00:21:51,380
+In both examples, the final optimality gap is zero.
+
+451
+00:21:51,830 --> 00:21:53,650
+We have not merely found good plans.
+
+452
+00:21:54,100 --> 00:21:56,690
+We have proved that no better whole-number plans exist.
+
+453
+00:21:57,140 --> 00:21:59,720
+Now try choosing a branch and finding its upper bound.
+
+454
+00:22:00,170 --> 00:22:02,510
+Save a valid whole-number plan as your incumbent.
+
+455
+00:22:02,960 --> 00:22:07,080
+Compare each new bound with your incumbent before deciding whether to close the branch.
+
+456
+00:22:07,530 --> 00:22:10,230
+Continue until the optimality gap reaches zero.
+
+457
+00:22:10,680 --> 00:22:14,570
+To practise this yourself, open the application with the link in the description.

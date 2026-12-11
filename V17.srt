@@ -1,0 +1,1259 @@
+1
+00:00:00,800 --> 00:00:04,350
+Today we learn how to prove that a production plan is the very best one.
+
+2
+00:00:04,800 --> 00:00:12,330
+This is part 2 of duality and sensitivity analysis. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:12,780 --> 00:00:14,060
+Let us remember our case.
+
+4
+00:00:14,510 --> 00:00:19,050
+Look at this small bakery. It makes two types of trays: standard and rich.
+
+5
+00:00:19,500 --> 00:00:23,430
+The teal trays are standard trays. The plum trays are rich trays.
+
+6
+00:00:23,880 --> 00:00:28,170
+Each standard tray earns three coins. Each rich tray earns two coins.
+
+7
+00:00:28,620 --> 00:00:32,820
+But the bakery cannot make as many trays as it likes. It has three limits.
+
+8
+00:00:33,270 --> 00:00:37,660
+Look at the teal rack. Its standard stock is enough for at most four standard trays.
+
+9
+00:00:38,110 --> 00:00:42,150
+In the same way, the plum rack has rich stock for at most three rich trays.
+
+10
+00:00:42,600 --> 00:00:47,350
+And look at the mixer. It can prepare at most five trays in total, of both types.
+
+11
+00:00:47,800 --> 00:00:50,890
+So we have one goal, the most coins, and three limits.
+
+12
+00:00:51,340 --> 00:00:54,440
+Now let us write this case as a model, one line at a time.
+
+13
+00:00:54,890 --> 00:00:59,100
+Let x be the number of standard trays per day. Let y be the number of rich trays.
+
+14
+00:00:59,550 --> 00:01:05,489
+Each standard tray earns three coins, each rich tray two. So we maximize three x plus two y.
+
+15
+00:01:05,940 --> 00:01:08,810
+The teal rack gives the first limit: x is at most four.
+
+16
+00:01:09,260 --> 00:01:12,390
+The plum rack gives the second limit: y is at most three.
+
+17
+00:01:12,840 --> 00:01:16,220
+The mixer gives the third limit: x plus y is at most five.
+
+18
+00:01:16,670 --> 00:01:20,550
+And no amount can be negative. So x and y are at least zero.
+
+19
+00:01:21,000 --> 00:01:24,630
+Now look at one plan: two standard trays and two rich trays.
+
+20
+00:01:25,080 --> 00:01:28,650
+Two standard trays earn two times three. That is six coins.
+
+21
+00:01:29,100 --> 00:01:32,450
+Two rich trays earn two times two. That is four coins.
+
+22
+00:01:32,900 --> 00:01:37,180
+Six plus four equals ten. So this plan brings ten coins of profit.
+
+23
+00:01:37,630 --> 00:01:40,630
+Is ten the best the bakery can do? We do not know yet.
+
+24
+00:01:41,080 --> 00:01:45,020
+Trying every plan would take a long time. So we need a smarter way to check.
+
+25
+00:01:45,470 --> 00:01:46,180
+Now we start.
+
+26
+00:01:46,630 --> 00:01:51,560
+Imagine a buyer who wants to buy all the bakery's resources: the stock and the mixer slots.
+
+27
+00:01:52,010 --> 00:01:56,130
+The buyer makes a bid. A bid is an offer of prices for these resources.
+
+28
+00:01:56,580 --> 00:01:58,080
+Look at the three price tags.
+
+29
+00:01:58,530 --> 00:02:03,170
+Standard stock costs one coin per unit. Rich stock costs zero coins per unit.
+
+30
+00:02:03,620 --> 00:02:05,630
+And each mixer slot costs two coins.
+
+31
+00:02:06,080 --> 00:02:09,639
+Why would the bakery care about these prices? Let us look at one tray.
+
+32
+00:02:10,090 --> 00:02:13,940
+Every standard tray uses one standard-stock unit and one mixer slot.
+
+33
+00:02:14,390 --> 00:02:18,230
+So its resource charge is one plus two. That equals three coins.
+
+34
+00:02:18,680 --> 00:02:22,120
+Look: three coins is exactly what a standard tray earns.
+
+35
+00:02:22,570 --> 00:02:26,970
+In the same way, every rich tray uses one rich-stock unit and one mixer slot.
+
+36
+00:02:27,420 --> 00:02:32,920
+Its resource charge is zero plus two. That equals two coins, again exactly its profit.
+
+37
+00:02:33,370 --> 00:02:36,850
+The buyer must follow two rules. Look at the two rule cards.
+
+38
+00:02:37,300 --> 00:02:41,200
+Rule one: each tray's resource charge must cover what that tray earns.
+
+39
+00:02:41,650 --> 00:02:46,210
+Why? Otherwise the bakery would rather bake that tray than sell its resources.
+
+40
+00:02:46,660 --> 00:02:49,740
+Rule two: no resource price can be below zero.
+
+41
+00:02:50,190 --> 00:02:54,200
+Before we go on, ask yourself: does our bid follow both rules?
+
+42
+00:02:54,650 --> 00:02:59,920
+The answer is yes. Three covers three, two covers two, and no price is negative.
+
+43
+00:03:00,370 --> 00:03:04,360
+We call this a feasible bid. Feasible bid simply means an allowed bid.
+
+44
+00:03:04,810 --> 00:03:08,330
+Now let us price everything the bakery has. Look at the receipt.
+
+45
+00:03:08,780 --> 00:03:11,960
+Four standard-stock units times one coin equals four coins.
+
+46
+00:03:12,410 --> 00:03:15,820
+Three rich-stock units times zero coins equals zero coins.
+
+47
+00:03:16,270 --> 00:03:19,230
+Five mixer slots times two coins equals ten coins.
+
+48
+00:03:19,680 --> 00:03:22,500
+Four plus zero plus ten equals fourteen coins.
+
+49
+00:03:22,950 --> 00:03:27,220
+So the full bid is fourteen coins. Our first plan earns only ten.
+
+50
+00:03:27,670 --> 00:03:32,940
+So, remember: a feasible bid covers every tray, and it has no negative price.
+
+51
+00:03:33,390 --> 00:03:35,670
+Here, the full bid is fourteen coins.
+
+52
+00:03:36,120 --> 00:03:40,660
+Next question: can the bakery find an allowed plan that earns the full fourteen coins?
+
+53
+00:03:41,110 --> 00:03:44,120
+Now we look for a better plan. Look at the bakery graph.
+
+54
+00:03:44,570 --> 00:03:49,460
+Across the bottom, we count standard trays. Up the side, we count rich trays.
+
+55
+00:03:49,910 --> 00:03:52,480
+See the three lines. They are our three limits.
+
+56
+00:03:52,930 --> 00:03:57,990
+The upright line at four is the standard stock. The flat line at three is the rich stock.
+
+57
+00:03:58,440 --> 00:04:01,620
+The slanted line is the mixer: x plus y equals five.
+
+58
+00:04:02,070 --> 00:04:05,030
+Here x counts standard trays and y counts rich trays.
+
+59
+00:04:05,480 --> 00:04:07,960
+The soft green area holds every allowed plan.
+
+60
+00:04:08,410 --> 00:04:11,800
+See the small grey dot at two, two? That is our ten-coin plan.
+
+61
+00:04:12,250 --> 00:04:15,690
+Now let us move the point to four standard trays and one rich tray.
+
+62
+00:04:16,140 --> 00:04:18,910
+First, we check that this plan follows every limit.
+
+63
+00:04:19,360 --> 00:04:23,870
+Four standard trays use all four standard-stock units. Four is not more than four.
+
+64
+00:04:24,320 --> 00:04:27,460
+One rich tray uses only one of the three rich-stock units.
+
+65
+00:04:27,910 --> 00:04:32,700
+And the mixer? Four plus one equals five. So the mixer is exactly full.
+
+66
+00:04:33,150 --> 00:04:35,290
+So the plan four, one is allowed.
+
+67
+00:04:35,740 --> 00:04:40,560
+Your turn. Plan four standard trays and one rich tray: how many coins does it earn?
+
+68
+00:04:41,010 --> 00:04:48,010
+Your turn: work out three times four, plus two times one, on paper.
+
+69
+00:04:48,460 --> 00:04:53,450
+Let us check together. Four standard trays earn four times three. That is twelve coins.
+
+70
+00:04:53,900 --> 00:04:57,350
+One rich tray earns one times two. That is two coins.
+
+71
+00:04:57,800 --> 00:05:00,070
+Twelve plus two equals fourteen coins.
+
+72
+00:05:00,520 --> 00:05:05,360
+Look at the two badges. The bakery earns fourteen, and the full bid is fourteen.
+
+73
+00:05:05,810 --> 00:05:08,540
+So the profit exactly matches the buyer's full bid.
+
+74
+00:05:08,990 --> 00:05:13,800
+This is the important idea of this video. Why does this match prove that the plan is best?
+
+75
+00:05:14,250 --> 00:05:16,200
+Let us think about any allowed plan at all.
+
+76
+00:05:16,650 --> 00:05:18,950
+Add up the resource charges of all its trays.
+
+77
+00:05:19,400 --> 00:05:23,850
+That sum is at least the plan's profit, because every tray's charge covers its earnings.
+
+78
+00:05:24,300 --> 00:05:28,280
+But an allowed plan uses only part of the resources, or at most all of them.
+
+79
+00:05:28,730 --> 00:05:33,830
+No price is negative. So the used resources cost at most the full fourteen coins.
+
+80
+00:05:34,280 --> 00:05:38,910
+So the chain is: profit is at most the charges, and the charges are at most fourteen.
+
+81
+00:05:39,360 --> 00:05:42,330
+So every allowed plan earns fourteen coins or less.
+
+82
+00:05:42,780 --> 00:05:47,360
+Fourteen is a ceiling. A ceiling is a value that no allowed plan can pass.
+
+83
+00:05:47,810 --> 00:05:51,080
+Look at the gold line on the profit display. That is the ceiling.
+
+84
+00:05:51,530 --> 00:05:55,970
+Our plan four, one touches that ceiling. So no plan can earn more than it.
+
+85
+00:05:56,420 --> 00:06:01,110
+So fourteen is the highest possible profit. We call this best value the optimum.
+
+86
+00:06:01,560 --> 00:06:03,370
+Let us say the rule again in other words.
+
+87
+00:06:03,820 --> 00:06:08,340
+If an allowed plan earns as much as a feasible bid costs, the plan is the best.
+
+88
+00:06:08,790 --> 00:06:11,110
+Careful: many people make a mistake here.
+
+89
+00:06:11,560 --> 00:06:15,590
+They see ten below fourteen, and they think the ten-coin plan is already best.
+
+90
+00:06:16,040 --> 00:06:20,670
+It is not. A gap only says that ten might be improved. It proves nothing yet.
+
+91
+00:06:21,120 --> 00:06:25,280
+The bid gives a ceiling. A plan that reaches the ceiling proves it is the best.
+
+92
+00:06:25,730 --> 00:06:30,090
+And see what we gained: we proved the answer without checking every possible plan.
+
+93
+00:06:30,540 --> 00:06:34,610
+So, remember: a feasible bid is a ceiling for every allowed plan.
+
+94
+00:06:35,060 --> 00:06:39,430
+When a plan reaches it, the plan is best. Here both are fourteen coins.
+
+95
+00:06:39,880 --> 00:06:43,250
+Next, we look at the resources this best plan leaves unused.
+
+96
+00:06:43,700 --> 00:06:47,790
+Look again at the bakery's best plan: four standard trays and one rich tray.
+
+97
+00:06:48,240 --> 00:06:52,650
+Why look at what is left over? Because left-over resources tell us about the prices.
+
+98
+00:06:53,100 --> 00:06:54,960
+Now look at the three resource racks.
+
+99
+00:06:55,410 --> 00:06:58,740
+The rich-stock rack has three spaces, but we use only one.
+
+100
+00:06:59,190 --> 00:07:02,890
+Three minus one equals two. So two spaces stay unused.
+
+101
+00:07:03,340 --> 00:07:07,130
+We call this unused amount slack. Slack is what a limit has left over.
+
+102
+00:07:07,580 --> 00:07:09,710
+So rich stock has two units of slack.
+
+103
+00:07:10,160 --> 00:07:13,630
+Standard stock has four minus four. That is zero slack.
+
+104
+00:07:14,080 --> 00:07:17,670
+The mixer has five minus five. That is also zero slack.
+
+105
+00:07:18,120 --> 00:07:22,060
+So only one resource has slack: the rich stock, with two units.
+
+106
+00:07:22,510 --> 00:07:26,130
+Now a question: what if the buyer charged something for that unused rich stock?
+
+107
+00:07:26,580 --> 00:07:30,970
+Imagine one coin for each unused rich-stock unit. Look at the two small tags.
+
+108
+00:07:31,420 --> 00:07:34,140
+Two unused units times one coin equals two coins.
+
+109
+00:07:34,590 --> 00:07:38,940
+These two coins are in the full bid, but the bakery's plan never uses that stock.
+
+110
+00:07:39,390 --> 00:07:42,520
+So the full bid would be at least two coins above the plan's profit.
+
+111
+00:07:42,970 --> 00:07:45,540
+Could another price remove this difference? No.
+
+112
+00:07:45,990 --> 00:07:50,780
+Every tray's charge must already cover what the tray earns. No charge can go below that.
+
+113
+00:07:51,230 --> 00:07:54,470
+But our best plan and our matching bid are both fourteen coins.
+
+114
+00:07:54,920 --> 00:07:57,000
+There is no room for even one extra coin.
+
+115
+00:07:57,450 --> 00:08:00,540
+So the two unused rich-stock units must have a price of zero.
+
+116
+00:08:00,990 --> 00:08:06,450
+Look: two unused units times zero coins equals zero. The extra charge disappears.
+
+117
+00:08:06,900 --> 00:08:09,730
+This is one half of a rule called complementary slackness.
+
+118
+00:08:10,180 --> 00:08:13,130
+It is a long name, so let us say it in simple words.
+
+119
+00:08:13,580 --> 00:08:17,560
+If a resource is left over, its price must be zero in a matching bid.
+
+120
+00:08:18,010 --> 00:08:21,180
+In other words: unused stock is worth nothing to the buyer.
+
+121
+00:08:21,630 --> 00:08:26,530
+Think of real life. Extra rich stock that stays on the shelf adds no coins to our profit.
+
+122
+00:08:26,980 --> 00:08:29,660
+So that stock is worth zero coins to the bakery.
+
+123
+00:08:30,110 --> 00:08:32,679
+Careful: the opposite is not always true.
+
+124
+00:08:33,130 --> 00:08:35,980
+A fully used resource may still have a price of zero.
+
+125
+00:08:36,429 --> 00:08:40,919
+Ask yourself: if the mixer had one free slot, what would its matching price be?
+
+126
+00:08:41,370 --> 00:08:44,360
+The answer is zero, because that slot would be left over.
+
+127
+00:08:44,810 --> 00:08:50,470
+So, remember: slack is what a limit leaves over. A resource with slack gets price zero.
+
+128
+00:08:50,920 --> 00:08:54,170
+Next, we look at the same rule from the side of the trays we make.
+
+129
+00:08:54,620 --> 00:08:59,080
+Now look at the trays we actually make: four standard trays and one rich tray.
+
+130
+00:08:59,530 --> 00:09:03,330
+Each tray has a resource charge. Each tray also has a profit.
+
+131
+00:09:03,780 --> 00:09:07,520
+Why compare them? Because any extra charge would also open a gap.
+
+132
+00:09:07,970 --> 00:09:12,070
+Suppose the buyer charged four coins for each standard tray, instead of three.
+
+133
+00:09:12,520 --> 00:09:16,800
+The bid could still follow both rules. Four coins still cover three coins.
+
+134
+00:09:17,250 --> 00:09:20,520
+But four minus three equals one extra coin per standard tray.
+
+135
+00:09:20,970 --> 00:09:25,550
+We make four standard trays. Four times one extra coin equals four extra coins.
+
+136
+00:09:26,000 --> 00:09:29,100
+Look at the red difference. The bid is now above the profit.
+
+137
+00:09:29,550 --> 00:09:32,450
+Can the rich tray cancel this extra charge? No.
+
+138
+00:09:32,900 --> 00:09:37,160
+Its resource charge must also be at least its profit. It cannot go below.
+
+139
+00:09:37,610 --> 00:09:42,230
+So, if the full bid matches the profit, every tray we make has no extra charge.
+
+140
+00:09:42,680 --> 00:09:46,300
+Now let us write this with letters. We need names for the three prices.
+
+141
+00:09:46,750 --> 00:09:48,900
+Let u be the price of one standard-stock unit.
+
+142
+00:09:49,350 --> 00:09:51,380
+Let v be the price of one rich-stock unit.
+
+143
+00:09:51,830 --> 00:09:54,220
+And let w be the price of one mixer slot.
+
+144
+00:09:54,670 --> 00:09:58,380
+A standard tray uses one standard-stock unit and one mixer slot.
+
+145
+00:09:58,830 --> 00:10:03,740
+So its resource charge is u plus w. Rule one says u plus w is at least three.
+
+146
+00:10:04,190 --> 00:10:07,580
+We call a price rule tight when the charge equals the profit exactly.
+
+147
+00:10:08,030 --> 00:10:11,320
+We make standard trays. So their price rule must be tight.
+
+148
+00:10:11,770 --> 00:10:13,800
+That gives u plus w equals three.
+
+149
+00:10:14,250 --> 00:10:18,480
+In the same way, a rich tray uses one rich-stock unit and one mixer slot.
+
+150
+00:10:18,930 --> 00:10:23,650
+Its charge is v plus w, and rule one says v plus w is at least two.
+
+151
+00:10:24,100 --> 00:10:27,750
+We also make a rich tray. So this price rule is tight too.
+
+152
+00:10:28,200 --> 00:10:30,320
+That gives v plus w equals two.
+
+153
+00:10:30,770 --> 00:10:33,210
+This is the other half of complementary slackness.
+
+154
+00:10:33,660 --> 00:10:38,200
+If we make a positive amount of a product, its charge equals its profit in a matching bid.
+
+155
+00:10:38,650 --> 00:10:42,810
+Said more simply: every tray we bake is priced at exactly what it earns.
+
+156
+00:10:43,260 --> 00:10:47,730
+Ask yourself: if we made no rich trays, must v plus w equal two?
+
+157
+00:10:48,180 --> 00:10:51,270
+The answer is no. Then it only must be two or more.
+
+158
+00:10:51,720 --> 00:10:57,620
+So, remember: unused resource, price zero. Product made, charge equals profit.
+
+159
+00:10:58,070 --> 00:11:01,520
+Now we have two exact equations, and we know that v is zero.
+
+160
+00:11:01,970 --> 00:11:04,380
+Next, we use them to work out every price.
+
+161
+00:11:04,830 --> 00:11:08,070
+Let us solve our two price equations, one small move at a time.
+
+162
+00:11:08,520 --> 00:11:12,780
+Why solve them? Because we want to find the matching bid ourselves, not just check it.
+
+163
+00:11:13,230 --> 00:11:17,230
+Look at the plum tag. We know that unused rich stock has a price of zero.
+
+164
+00:11:17,680 --> 00:11:18,920
+So v equals zero.
+
+165
+00:11:19,370 --> 00:11:23,020
+Now look at the rich-tray equation: v plus w equals two.
+
+166
+00:11:23,470 --> 00:11:24,970
+We replace v with zero.
+
+167
+00:11:25,420 --> 00:11:29,190
+Zero plus w equals two. So w equals two.
+
+168
+00:11:29,640 --> 00:11:32,020
+So the mixer price is two coins per slot.
+
+169
+00:11:32,470 --> 00:11:36,630
+Now look at the standard-tray equation. It says u plus w equals three.
+
+170
+00:11:37,080 --> 00:11:41,410
+Your turn. We know w equals two. What is u? Take a pen.
+
+171
+00:11:41,860 --> 00:11:48,860
+Your turn: put two in place of w, then find u.
+
+172
+00:11:49,310 --> 00:11:52,180
+Let us check together. We replace w with two.
+
+173
+00:11:52,630 --> 00:11:54,260
+We get u plus two equals three.
+
+174
+00:11:54,710 --> 00:11:57,600
+Three minus two equals one. So u equals one.
+
+175
+00:11:58,050 --> 00:12:00,620
+So the standard-stock price is one coin per unit.
+
+176
+00:12:01,070 --> 00:12:06,030
+Look at the three tags: u equals one, v equals zero, w equals two.
+
+177
+00:12:06,480 --> 00:12:09,060
+These are the same prices as the buyer's bid at the start.
+
+178
+00:12:09,510 --> 00:12:12,420
+Now let us check the full bid again, line by line.
+
+179
+00:12:12,870 --> 00:12:16,780
+Four units times one is four. Three units times zero is zero.
+
+180
+00:12:17,230 --> 00:12:21,540
+Five slots times two is ten. Four plus zero plus ten equals fourteen.
+
+181
+00:12:21,990 --> 00:12:25,530
+And the best plan earns fourteen. The two numbers match once more.
+
+182
+00:12:25,980 --> 00:12:30,290
+Let us also check rule one. u plus w is one plus two, which is three.
+
+183
+00:12:30,740 --> 00:12:33,760
+And v plus w is zero plus two, which is two.
+
+184
+00:12:34,210 --> 00:12:39,370
+Both tray charges cover their profits, and no price is negative. So the bid is feasible.
+
+185
+00:12:39,820 --> 00:12:44,730
+So, remember: the zero price came from slack, and the other two came from tight rules.
+
+186
+00:12:45,180 --> 00:12:49,410
+Next, we find the same prices in another way, straight from the simplex table.
+
+187
+00:12:49,860 --> 00:12:53,730
+The simplex method solves these problems step by step, using a table.
+
+188
+00:12:54,180 --> 00:12:58,060
+This table is called a tableau. Tableau is just a French word for table.
+
+189
+00:12:58,510 --> 00:13:02,850
+Why look at it? Because the tableau already holds the prices, if we know where to look.
+
+190
+00:13:03,300 --> 00:13:05,030
+Look at the bakery's final tableau.
+
+191
+00:13:05,480 --> 00:13:09,290
+It describes our best plan: four standard trays and one rich tray.
+
+192
+00:13:09,740 --> 00:13:12,930
+Find the bottom row. It shows how the profit would change.
+
+193
+00:13:13,380 --> 00:13:14,820
+We call it the net gain row.
+
+194
+00:13:15,270 --> 00:13:18,430
+In this table, a positive gain means profit goes up.
+
+195
+00:13:18,880 --> 00:13:20,990
+A negative gain means profit goes down.
+
+196
+00:13:21,440 --> 00:13:23,180
+Now look at the three slack columns.
+
+197
+00:13:23,630 --> 00:13:28,120
+They stand for unused standard stock, unused rich stock and unused mixer space.
+
+198
+00:13:28,570 --> 00:13:32,040
+See their net gains: minus one, zero and minus two.
+
+199
+00:13:32,490 --> 00:13:35,840
+Why is the mixer entry minus two? Let us find out on the graph.
+
+200
+00:13:36,290 --> 00:13:39,190
+Imagine we keep standard production fixed at four trays.
+
+201
+00:13:39,640 --> 00:13:43,780
+We leave one more mixer slot empty. Then we must make one fewer rich tray.
+
+202
+00:13:44,230 --> 00:13:47,630
+See the point move from four, one down to four, zero.
+
+203
+00:13:48,080 --> 00:13:51,560
+One rich tray earns two coins. So we lose two coins.
+
+204
+00:13:52,010 --> 00:13:56,030
+The profit falls from fourteen to twelve. That is a change of minus two.
+
+205
+00:13:56,480 --> 00:14:01,030
+So the mixer entry minus two means: one empty mixer slot costs us two coins.
+
+206
+00:14:01,480 --> 00:14:04,610
+Now the standard-stock entry. Let us check it in the same way.
+
+207
+00:14:05,060 --> 00:14:12,360
+Your turn. Leave one standard-stock unit empty, but keep the mixer full. That is plan three, two. What is its profit?
+
+208
+00:14:12,810 --> 00:14:19,810
+Your turn: work out three times three, plus two times two.
+
+209
+00:14:20,260 --> 00:14:24,720
+Let us check together. Three times three is nine. Two times two is four.
+
+210
+00:14:25,170 --> 00:14:27,610
+Nine plus four equals thirteen coins.
+
+211
+00:14:28,060 --> 00:14:32,800
+Fourteen minus thirteen is one. So we lose one coin. That is the minus one.
+
+212
+00:14:33,250 --> 00:14:37,900
+And the rich-stock entry is zero, because rich stock already has two empty spaces.
+
+213
+00:14:38,350 --> 00:14:40,280
+One more empty space changes nothing.
+
+214
+00:14:40,730 --> 00:14:45,720
+Now the key move. To find resource prices, reverse the signs of the slack entries.
+
+215
+00:14:46,170 --> 00:14:47,850
+Minus one becomes positive one.
+
+216
+00:14:48,300 --> 00:14:49,580
+Zero stays zero.
+
+217
+00:14:50,030 --> 00:14:51,850
+Minus two becomes positive two.
+
+218
+00:14:52,300 --> 00:14:57,880
+Look: one, zero, two. These are exactly the prices we calculated before.
+
+219
+00:14:58,330 --> 00:15:02,340
+Standard stock costs one, rich stock zero, and mixer space two.
+
+220
+00:15:02,790 --> 00:15:07,380
+So a price tells us how many coins one unit of that resource is worth to the bakery.
+
+221
+00:15:07,830 --> 00:15:12,950
+Let us say the rule again. Each resource price is minus its slack entry in the net gain row.
+
+222
+00:15:13,400 --> 00:15:16,970
+Careful: check the label of the row before you reverse any signs.
+
+223
+00:15:17,420 --> 00:15:20,860
+Some tableau formats already show these numbers with the opposite sign.
+
+224
+00:15:21,310 --> 00:15:26,770
+So, remember: the slack columns of the final tableau show the prices, with the sign reversed.
+
+225
+00:15:27,220 --> 00:15:30,420
+Next, we see what happens when the bakery's limits disappear.
+
+226
+00:15:30,870 --> 00:15:33,980
+Now a different question: does a matching bid always exist?
+
+227
+00:15:34,430 --> 00:15:38,620
+Let us look at a case where it does not. Look at the bakery graph with its three limits.
+
+228
+00:15:39,070 --> 00:15:41,450
+First, let us hear the story of this new case.
+
+229
+00:15:41,900 --> 00:15:45,400
+Imagine the bakery gets a very large delivery of standard stock.
+
+230
+00:15:45,850 --> 00:15:48,410
+Now it has far more standard stock than it could ever use.
+
+231
+00:15:48,860 --> 00:15:52,770
+Then the bakery buys a huge new mixer. Its slots never run out.
+
+232
+00:15:53,220 --> 00:15:58,650
+The bakery still decides the same two things: how many standard trays and how many rich trays.
+
+233
+00:15:59,100 --> 00:16:04,780
+The money stays the same. A standard tray earns three coins. A rich tray earns two coins.
+
+234
+00:16:05,230 --> 00:16:10,830
+But look at the plum rack. It did not change. It still holds stock for at most three rich trays.
+
+235
+00:16:11,280 --> 00:16:16,190
+So this new case has one goal, the most coins, and only one limit: the rich stock.
+
+236
+00:16:16,640 --> 00:16:20,570
+Now we remove two limits: the standard-stock limit and the mixer limit.
+
+237
+00:16:21,020 --> 00:16:24,460
+See the two lines fade away. Only the rich-stock line remains.
+
+238
+00:16:24,910 --> 00:16:27,660
+The bakery can still make at most three rich trays.
+
+239
+00:16:28,110 --> 00:16:30,610
+But nothing now limits the number of standard trays.
+
+240
+00:16:31,060 --> 00:16:34,900
+Here x still counts standard trays per day, and y counts rich trays per day.
+
+241
+00:16:35,350 --> 00:16:39,420
+Let us write this new model. We still maximize three x plus two y.
+
+242
+00:16:39,870 --> 00:16:43,520
+Why the same goal? Because each tray still earns the same coins.
+
+243
+00:16:43,970 --> 00:16:48,680
+Now the only limits are: y is at most three, and x and y are at least zero.
+
+244
+00:16:49,130 --> 00:16:52,460
+Look at the allowed area. It stretches to the right without an end.
+
+245
+00:16:52,910 --> 00:16:56,210
+Let us set rich production to zero and follow the arrow to the right.
+
+246
+00:16:56,660 --> 00:17:00,870
+Five standard trays earn five times three. That equals fifteen coins.
+
+247
+00:17:01,320 --> 00:17:04,190
+Fifteen is already above our old fourteen-coin bid.
+
+248
+00:17:04,640 --> 00:17:06,190
+So the old ceiling is broken.
+
+249
+00:17:06,640 --> 00:17:10,890
+Six standard trays earn six times three. That equals eighteen coins.
+
+250
+00:17:11,339 --> 00:17:13,960
+Every extra standard tray adds another three coins.
+
+251
+00:17:14,410 --> 00:17:17,640
+Ask yourself: how much do one hundred standard trays earn?
+
+252
+00:17:18,089 --> 00:17:21,550
+The answer is one hundred times three, which is three hundred coins.
+
+253
+00:17:22,000 --> 00:17:24,900
+If we go far enough, we can pass any fixed bid amount.
+
+254
+00:17:25,349 --> 00:17:27,290
+This arrow is called an improving ray.
+
+255
+00:17:27,740 --> 00:17:32,370
+An improving ray is a direction we can follow without end, while profit keeps rising.
+
+256
+00:17:32,820 --> 00:17:36,970
+This problem has unbounded profit. Unbounded means: no upper limit.
+
+257
+00:17:37,420 --> 00:17:40,450
+So why does no bid work now? Look at the standard tray.
+
+258
+00:17:40,900 --> 00:17:43,530
+The buyer can only price resources that have a limit.
+
+259
+00:17:43,980 --> 00:17:46,960
+Now a standard tray uses no limited resource at all.
+
+260
+00:17:47,410 --> 00:17:49,760
+So its resource charge is zero coins.
+
+261
+00:17:50,210 --> 00:17:54,080
+Zero can never cover three coins. So rule one always fails.
+
+262
+00:17:54,530 --> 00:17:57,550
+No bid can follow the rules, so no bid can give a ceiling.
+
+263
+00:17:58,000 --> 00:18:02,870
+The old fourteen-coin bid no longer applies, because two of its resources are gone.
+
+264
+00:18:03,320 --> 00:18:07,820
+So, remember: when profit can grow without end, no feasible bid exists.
+
+265
+00:18:08,270 --> 00:18:12,700
+Before we finish, let us use the same ideas in a second shop: a print shop.
+
+266
+00:18:13,150 --> 00:18:15,680
+Look at this print shop. It makes posters.
+
+267
+00:18:16,130 --> 00:18:18,700
+Before any calculation, let us get to know this shop.
+
+268
+00:18:19,150 --> 00:18:23,080
+Every day, the owner decides one thing: how many posters to print.
+
+269
+00:18:23,530 --> 00:18:27,600
+Look at the paper tray and the printer. These are the shop's two resources.
+
+270
+00:18:28,050 --> 00:18:32,040
+It has paper for at most three posters. And it has four printer slots.
+
+271
+00:18:32,490 --> 00:18:35,710
+Each poster uses one sheet of paper and one printer slot.
+
+272
+00:18:36,160 --> 00:18:37,890
+Each poster earns two coins.
+
+273
+00:18:38,340 --> 00:18:43,070
+So the shop has one goal, the most coins, and two limits: paper and printer.
+
+274
+00:18:43,520 --> 00:18:45,910
+Now let us build its model, step by step.
+
+275
+00:18:46,360 --> 00:18:49,250
+Let p be the number of posters the shop prints in one day.
+
+276
+00:18:49,700 --> 00:18:55,370
+Each poster earns two coins. So the profit is two times p. We maximize two p.
+
+277
+00:18:55,820 --> 00:19:01,730
+Paper first. Each poster uses one sheet, and there are three sheets. So p is at most three.
+
+278
+00:19:02,180 --> 00:19:06,790
+In the same way, the printer. There are four slots. So p is at most four.
+
+279
+00:19:07,240 --> 00:19:11,940
+And the shop cannot print a negative number of posters. So p is at least zero.
+
+280
+00:19:12,390 --> 00:19:16,380
+Now the buyer. This buyer wants to buy the shop's paper and printer slots.
+
+281
+00:19:16,830 --> 00:19:20,870
+The bid gives a price for one sheet of paper, and a price for one printer slot.
+
+282
+00:19:21,320 --> 00:19:26,710
+Rule one: a poster's charge, paper price plus printer price, must cover its two coins.
+
+283
+00:19:27,160 --> 00:19:30,710
+Rule two is the same as before: no price can be below zero.
+
+284
+00:19:31,160 --> 00:19:34,620
+Suppose the shop makes three posters. Let us check the limits.
+
+285
+00:19:35,070 --> 00:19:38,820
+Three posters use all three sheets. Three is not more than three.
+
+286
+00:19:39,270 --> 00:19:43,610
+They use three printer slots. Four minus three equals one unused printer slot.
+
+287
+00:19:44,060 --> 00:19:45,960
+So the printer has one unit of slack.
+
+288
+00:19:46,410 --> 00:19:50,280
+What does our slack rule say? A resource left over gets price zero.
+
+289
+00:19:50,730 --> 00:19:53,360
+So the printer price must be zero in a matching bid.
+
+290
+00:19:53,810 --> 00:19:58,310
+And we make posters. So the poster charge must equal its profit, two coins.
+
+291
+00:19:58,760 --> 00:20:03,290
+Paper price plus zero equals two. So paper costs two coins per sheet.
+
+292
+00:20:03,740 --> 00:20:09,130
+Now compare the two totals. Profit: three posters times two coins equals six coins.
+
+293
+00:20:09,580 --> 00:20:15,780
+Bid: three sheets times two, plus four slots times zero. That is six plus zero, six coins.
+
+294
+00:20:16,230 --> 00:20:20,500
+Six and six. They match, so three posters is the best plan.
+
+295
+00:20:20,950 --> 00:20:26,550
+Now a contrast. Here is another feasible bid: paper costs zero, printer slots cost two.
+
+296
+00:20:27,000 --> 00:20:32,370
+Does it follow rule one? Zero plus two equals two. It covers the poster's two coins.
+
+297
+00:20:32,820 --> 00:20:37,570
+Your turn. What is the full price of this second bid? Three sheets and four slots.
+
+298
+00:20:38,020 --> 00:20:45,020
+Your turn: work out three times zero, plus four times two.
+
+299
+00:20:45,470 --> 00:20:50,110
+Let us check together. Three times zero is zero. Four times two is eight.
+
+300
+00:20:50,560 --> 00:20:52,810
+Zero plus eight equals eight coins.
+
+301
+00:20:53,260 --> 00:20:58,300
+Eight is above six. This bid gives a ceiling, but it does not prove that six is best.
+
+302
+00:20:58,750 --> 00:21:00,740
+Only the matching six-coin bid proves it.
+
+303
+00:21:01,190 --> 00:21:02,920
+So, let us recap the whole lesson.
+
+304
+00:21:03,370 --> 00:21:06,960
+A feasible bid gives a ceiling on the profit of every allowed plan.
+
+305
+00:21:07,410 --> 00:21:10,340
+An allowed plan that reaches that ceiling is the best plan.
+
+306
+00:21:10,790 --> 00:21:13,790
+Unused resources get zero prices in a matching bid.
+
+307
+00:21:14,240 --> 00:21:17,320
+Products we actually make have charges equal to their profits.
+
+308
+00:21:17,770 --> 00:21:21,040
+If profit can grow without end, no feasible bid exists.
+
+309
+00:21:21,490 --> 00:21:25,940
+In the application, change the plan and the bid, and check the rules for each one.
+
+310
+00:21:26,390 --> 00:21:30,660
+Then subtract the plan's profit from the full bid. We call this difference the gap.
+
+311
+00:21:31,110 --> 00:21:34,700
+For our first bakery plan, fourteen minus ten equals four.
+
+312
+00:21:35,150 --> 00:21:38,480
+For the best plan, fourteen minus fourteen equals zero.
+
+313
+00:21:38,930 --> 00:21:41,240
+So here is the big idea, one last time.
+
+314
+00:21:41,690 --> 00:21:46,070
+A zero gap between an allowed plan and a feasible bid proves the plan is best.
+
+315
+00:21:46,520 --> 00:21:50,410
+To practise this yourself, open the application with the link in the description.

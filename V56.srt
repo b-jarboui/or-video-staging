@@ -1,0 +1,191 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:09,980
+This is part 4 of Queueing Theory and Service Capacity. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:10,430 --> 00:00:22,170
+Look at the door and the single repair bench. Jobs arrive from outside at an average of six per hour. Arrivals are random and independent, with the same average rate throughout. We call these Poisson arrivals.
+
+4
+00:00:22,620 --> 00:00:37,890
+One clerk repairs one job at a time. Repair times are exponential, so some repairs are short and others take much longer. The clerk averages eight repairs per hour of work. With room for everyone, the average wait before repair is twenty-two and a half minutes.
+
+5
+00:00:38,340 --> 00:00:39,050
+Now we start.
+
+6
+00:00:39,500 --> 00:00:57,830
+Look at the two marked spaces. One is at the repair bench, and one is for a waiting job. When both are occupied, the next job is turned away. The model is called M/M/1/2. The two M's describe the arrival gaps and repair times. One counts clerks, and two counts all spaces.
+
+7
+00:00:58,280 --> 00:01:14,290
+How often is the hall full? Look at the pictures for zero jobs, one job, and two jobs. Over time, the average flow between each pair of neighbouring pictures balances in both directions. Jobs enter at rate six when there is room. The busy clerk finishes jobs at rate eight.
+
+8
+00:01:14,740 --> 00:01:28,000
+So each picture gets three quarters of the weight of the picture before it. That is six divided by eight, or three quarters. Start with a weight of one for the empty hall. Multiply one by three quarters to get three quarters for the hall with one job.
+
+9
+00:01:28,450 --> 00:01:40,810
+Now multiply three quarters by three quarters. Three times three is nine, and four times four is sixteen. So the full hall has weight nine sixteenths. Think of each weight as a share before we divide by the total.
+
+10
+00:01:41,260 --> 00:01:58,130
+Look at the three bars. One is sixteen sixteenths, and three quarters is twelve sixteenths. Sixteen plus twelve is twenty-eight. Add nine and we get thirty-seven. All the bars together have weight thirty-seven sixteenths. The full bar takes nine of those thirty-seven equal pieces.
+
+11
+00:01:58,580 --> 00:02:09,000
+So the hall is full for nine thirty-sevenths of the time. These outside arrivals see the full hall in that same share of their attempts. That makes nine thirty-sevenths the share of jobs turned away.
+
+12
+00:02:09,449 --> 00:02:21,290
+The two spaces include the bench, so a job in repair uses one space. The full hall accounts for nine out of every thirty-seven attempts on average. Next, we use that result to find how many jobs get in.
+
+13
+00:02:21,740 --> 00:02:30,180
+Watch the door as attempted arrivals come toward it. Some get in, and some turn away. We need the rate of jobs that enter because those are the jobs we count inside.
+
+14
+00:02:30,630 --> 00:02:36,960
+Your turn. On average, nine of every thirty-seven attempts are turned away. How many of those thirty-seven attempts get in?
+
+15
+00:02:37,410 --> 00:02:44,410
+Your turn: subtract the attempts turned away from thirty-seven.
+
+16
+00:02:44,860 --> 00:03:01,570
+Let us check. Thirty-seven minus nine equals twenty-eight. So twenty-eight thirty-sevenths of attempted arrivals get in. Multiply six attempts per hour by twenty-eight thirty-sevenths. Six times twenty-eight is one hundred sixty-eight, so we get one hundred sixty-eight thirty-sevenths of a job per hour.
+
+17
+00:03:02,020 --> 00:03:15,330
+That is about four point five four jobs per hour. Over time, every job admitted gets repaired, so the average completion rate is the same. We call that rate the throughput. It tells us how many jobs the hall finishes per hour on average.
+
+18
+00:03:15,780 --> 00:03:32,120
+Now look inside the hall. We need the average number of jobs inside to work out the length of a visit. The empty hall counts zero jobs. Multiply one job by twelve thirty-sevenths to get twelve thirty-sevenths. Multiply two jobs by nine thirty-sevenths to get eighteen thirty-sevenths.
+
+19
+00:03:32,570 --> 00:03:47,190
+Add twelve and eighteen to get thirty. So the average number inside is thirty thirty-sevenths of a job, or about zero point eight one. That average includes time with an empty hall. At any one moment, the hall holds zero, one, or two whole jobs.
+
+20
+00:03:47,640 --> 00:04:03,620
+To find the average visit, divide the average number inside by the rate of jobs passing through. This is Little's law. The common denominator of thirty-seven cancels, leaving thirty divided by one hundred sixty-eight hours. Divide both numbers by six to get five twenty-eighths of an hour.
+
+21
+00:04:04,070 --> 00:04:15,880
+We want minutes, so multiply by sixty. Five times sixty is three hundred. Three hundred divided by twenty-eight is about ten point seven one minutes. That is the average time from entry to the end of repair.
+
+22
+00:04:16,329 --> 00:04:29,920
+Here is a common mistake. Six per hour counts every attempt, including jobs turned away. Use the admitted rate when your count includes only jobs inside. In other words, the jobs you count and the jobs you time must come from the same group.
+
+23
+00:04:30,370 --> 00:04:44,130
+How much of the visit is spent waiting? The average repair takes sixty divided by eight, or seven and a half minutes. Subtract seven and a half from ten point seven one. That leaves about three point two one minutes of waiting before repair.
+
+24
+00:04:44,580 --> 00:04:57,770
+The hall finishes about four point five four jobs per hour. An admitted job spends about ten point seven one minutes inside, including its repair. Next, we remove the space limit and see what changes when repair times vary.
+
+25
+00:04:58,220 --> 00:05:10,420
+Look at the waiting lane as it extends beyond the old barrier. Now there is room for every arrival. Keep the same clerk and the same outside arrival rate. We can now compare two repair patterns without losing jobs at the door.
+
+26
+00:05:10,870 --> 00:05:26,250
+Watch the two repair timelines in turn. On the first, every repair takes exactly seven and a half minutes. On the second, repair times are exponential and still average seven and a half minutes. Both patterns have an average service rate of eight jobs per busy hour.
+
+27
+00:05:26,700 --> 00:05:40,500
+Why pay attention to the spread? Watch a long repair keep the bench busy as more jobs arrive. Those jobs must wait for the remaining repair time. A short repair can clear the bench sooner, but an arrival is more likely to land during a long repair.
+
+28
+00:05:40,950 --> 00:05:56,930
+First, let us find the busy share for both patterns. Six jobs arrive per hour, and the clerk can finish eight per busy hour on average. Six divided by eight is zero point seven five. One minus zero point seven five is zero point two five, the idle share.
+
+29
+00:05:57,380 --> 00:06:10,240
+Look at the repair-time blocks. We square each repair time, then average those squares. The rule uses that average because a long repair can create a long wait for several jobs. Squaring gives the longer repair times more weight.
+
+30
+00:06:10,690 --> 00:06:22,220
+For fixed repair times, every repair takes one eighth of an hour. Multiply one eighth by one eighth to get one sixty-fourth of an hour squared. Every square is the same, so their average is one sixty-fourth.
+
+31
+00:06:22,670 --> 00:06:36,810
+For exponential repair times, the average square is twice the square of the average time. That is a property of this repair pattern. Two times one sixty-fourth gives two sixty-fourths of an hour squared. The average repair time stays at one eighth of an hour.
+
+32
+00:06:37,260 --> 00:06:51,470
+Now look at the waiting rule. Multiply the outside arrival rate by the average squared repair time. Divide that result by twice the idle share. Twice zero point two five is zero point five. This part of the rule is the same for both patterns.
+
+33
+00:06:51,920 --> 00:07:10,490
+Start with fixed repair times. Six times one sixty-fourth is six sixty-fourths. Dividing by zero point five doubles it to twelve sixty-fourths of an hour. Multiply by sixty minutes per hour. Twelve times sixty is seven hundred twenty, and dividing by sixty-four gives eleven point two five minutes.
+
+34
+00:07:10,940 --> 00:07:18,990
+Your turn. The average square doubles for exponential repairs, and the rest of the rule stays the same. What is twice eleven point two five minutes?
+
+35
+00:07:19,440 --> 00:07:26,440
+Your turn: double eleven point two five minutes.
+
+36
+00:07:26,890 --> 00:07:43,210
+Eleven point two five plus eleven point two five gives twenty-two point five minutes. Both results measure waiting before repair. The same average repair time can give different waits because repair times have a different spread. Next, let us see what happens when the arrival rate itself can change.
+
+37
+00:07:43,660 --> 00:07:57,300
+Look behind the repair bench. This time, all repair jobs come from four machines in the same workshop. Each running machine fails randomly and independently at a rate of one and a half per hour. A broken machine stays down until the clerk repairs it.
+
+38
+00:07:57,750 --> 00:08:10,300
+Keep the hall open, with one clerk and exponential repair times averaging eight jobs per busy hour. One machine is repaired at a time. Other broken machines wait. A repaired machine goes back to work and can fail again.
+
+39
+00:08:10,750 --> 00:08:25,480
+Why count the running machines? A machine stops producing new repair jobs as soon as it fails. Look at all four green lights. Four machines are running, so we multiply four by one and a half. That gives six possible new repair jobs per hour at that moment.
+
+40
+00:08:25,930 --> 00:08:40,929
+Now one light goes dark. Four minus one leaves three machines running. Three times one and a half is four and a half failures per hour. Now a second light goes dark. Four minus two leaves two running, and two times one and a half is three failures per hour.
+
+41
+00:08:41,380 --> 00:08:54,800
+So with two machines down, the arrival rate is three per hour. Is that the average rate for the whole day? It is the rate while two machines are down. Every failure or completed repair changes how many machines are running, so the rate can change again.
+
+42
+00:08:55,250 --> 00:09:09,540
+Look at the four machine lights one more time. With three machines down, one running machine gives one and a half failures per hour. With all four down, zero times one and a half is zero. The workshop must finish a repair before another machine can fail.
+
+43
+00:09:09,990 --> 00:09:23,560
+We call this a finite-source model because the jobs come from a limited set of machines. To get the arrival rate, count the machines that are running. Then multiply by the failure rate of one running machine. The rate follows the number of machines still at work.
+
+44
+00:09:24,010 --> 00:09:38,450
+Now look at a hospital with three portable scanners in use. Only those three scanners send jobs to its technician. Each working scanner develops faults at an average rate of two per hour. The technician repairs one at a time, averaging four repairs per busy hour.
+
+45
+00:09:38,900 --> 00:09:54,290
+A broken scanner waits for its turn and returns to use after repair. When all three scanners are working, three times two gives six faults per hour. Suppose two scanners break. Three minus two leaves one working. One times two gives two faults per hour in that state.
+
+46
+00:09:54,740 --> 00:10:05,330
+The same rule works in the hospital. Count the equipment still working, then multiply by the fault rate of one working unit. When fewer units are working, fewer new repair jobs can arrive.
+
+47
+00:10:05,780 --> 00:10:17,730
+Choose a queue model by looking at how the service actually works. Count spaces, including the one in use. Check how much repair times vary. Then ask whether jobs come from outside or from a fixed group of machines.
+
+48
+00:10:18,180 --> 00:10:32,210
+Try setting a space limit, changing the spread of repair times, or making one machine idle. Compare the completed jobs per hour and the average time spent waiting after each change. To practise this yourself, open the application with the link in the description.

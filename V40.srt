@@ -1,0 +1,1163 @@
+1
+00:00:00,800 --> 00:00:04,050
+Look at this small delivery van and the three parcels beside it.
+
+2
+00:00:04,500 --> 00:00:07,650
+Today, we will help the driver choose the best parcels to deliver.
+
+3
+00:00:08,100 --> 00:00:10,920
+First, we will understand the problem using pictures.
+
+4
+00:00:11,370 --> 00:00:14,180
+Then we will build a table and use it to find the best load.
+
+5
+00:00:14,630 --> 00:00:15,720
+Look inside the van.
+
+6
+00:00:16,170 --> 00:00:18,640
+There are five spaces available for parcels.
+
+7
+00:00:19,090 --> 00:00:21,130
+Each space can hold one unit of weight.
+
+8
+00:00:21,580 --> 00:00:24,230
+So the van can carry a total weight of five units.
+
+9
+00:00:24,680 --> 00:00:26,800
+Now look at the blue parcel, marked A.
+
+10
+00:00:27,250 --> 00:00:30,200
+It weighs two units, and delivering it earns three coins.
+
+11
+00:00:30,650 --> 00:00:33,300
+Next, look at the orange parcel, marked B.
+
+12
+00:00:33,750 --> 00:00:36,700
+It weighs three units, and delivering it earns four coins.
+
+13
+00:00:37,150 --> 00:00:41,090
+Finally, the purple parcel C weighs four units and earns six coins.
+
+14
+00:00:41,540 --> 00:00:43,670
+Each parcel can be delivered only once.
+
+15
+00:00:44,120 --> 00:00:47,020
+We must either take the whole parcel or leave it behind.
+
+16
+00:00:47,470 --> 00:00:49,930
+We cannot divide a parcel into smaller pieces.
+
+17
+00:00:50,380 --> 00:00:52,050
+Which parcels should the driver take?
+
+18
+00:00:52,500 --> 00:00:56,070
+Parcel C earns the most money when we look at each parcel separately.
+
+19
+00:00:56,520 --> 00:00:59,170
+But taking two smaller parcels might earn even more.
+
+20
+00:00:59,620 --> 00:01:02,210
+We need a method that compares these choices correctly.
+
+21
+00:01:02,660 --> 00:01:04,660
+We will make one decision for each parcel.
+
+22
+00:01:05,110 --> 00:01:08,500
+First we decide about A, then B, and finally C.
+
+23
+00:01:08,950 --> 00:01:10,690
+Each decision is called a stage.
+
+24
+00:01:11,140 --> 00:01:13,420
+So our problem has three decision stages.
+
+25
+00:01:13,870 --> 00:01:18,900
+Remember, our goal is the largest possible earnings without exceeding five units of weight.
+
+26
+00:01:19,350 --> 00:01:23,260
+Next, we need a way to remember how much space remains after each decision.
+
+27
+00:01:23,710 --> 00:01:24,960
+Look at our empty van again.
+
+28
+00:01:25,410 --> 00:01:28,830
+Before we choose any parcels, all five spaces are available.
+
+29
+00:01:29,280 --> 00:01:30,940
+Now let us make our first decision.
+
+30
+00:01:31,390 --> 00:01:33,420
+Suppose we decide to take parcel A.
+
+31
+00:01:33,870 --> 00:01:35,810
+Watch the blue parcel move into the van.
+
+32
+00:01:36,260 --> 00:01:38,860
+Parcel A occupies two of our five spaces.
+
+33
+00:01:39,310 --> 00:01:42,130
+How many spaces remain available for the other parcels?
+
+34
+00:01:42,580 --> 00:01:44,250
+We calculate five minus two.
+
+35
+00:01:44,700 --> 00:01:46,300
+Five minus two equals three.
+
+36
+00:01:46,750 --> 00:01:49,680
+So the next decision begins with three spaces available.
+
+37
+00:01:50,130 --> 00:01:52,490
+Notice the large number three beside the van.
+
+38
+00:01:52,940 --> 00:01:55,030
+We call this number the remaining capacity.
+
+39
+00:01:55,480 --> 00:01:57,880
+It tells us how much more weight the van can carry.
+
+40
+00:01:58,330 --> 00:02:00,900
+When we reach parcel B, we need to know this number.
+
+41
+00:02:01,350 --> 00:02:03,930
+We do not need to reconsider every earlier decision.
+
+42
+00:02:04,380 --> 00:02:08,080
+For future loading decisions, knowing the remaining capacity is enough.
+
+43
+00:02:08,530 --> 00:02:11,910
+This information passed from one stage to the next is called the state.
+
+44
+00:02:12,360 --> 00:02:15,480
+In our problem, the state is simply the remaining capacity.
+
+45
+00:02:15,930 --> 00:02:18,760
+Now imagine that we leave parcel A behind instead.
+
+46
+00:02:19,210 --> 00:02:22,890
+The van remains empty, so all five spaces are still available.
+
+47
+00:02:23,340 --> 00:02:25,700
+The next stage then receives a state of five.
+
+48
+00:02:26,150 --> 00:02:30,310
+Your turn. Suppose four spaces are available, and we take parcel A.
+
+49
+00:02:30,760 --> 00:02:33,420
+How much capacity remains after taking this parcel?
+
+50
+00:02:33,870 --> 00:02:40,870
+Your turn: subtract the weight of parcel A from four.
+
+51
+00:02:41,320 --> 00:02:42,260
+Let us check together.
+
+52
+00:02:42,710 --> 00:02:44,320
+Parcel A weighs two units.
+
+53
+00:02:44,770 --> 00:02:46,240
+Four minus two equals two.
+
+54
+00:02:46,690 --> 00:02:48,540
+So two spaces remain available.
+
+55
+00:02:48,990 --> 00:02:53,490
+The rule is simple: taking a parcel reduces the remaining capacity by its weight.
+
+56
+00:02:53,940 --> 00:02:57,420
+Leaving a parcel behind does not change the remaining capacity.
+
+57
+00:02:57,870 --> 00:03:00,880
+Remember, the stage tells us which parcel we consider.
+
+58
+00:03:01,330 --> 00:03:03,730
+The state tells us how much capacity remains.
+
+59
+00:03:04,180 --> 00:03:07,740
+Now we can start building a table using these two pieces of information.
+
+60
+00:03:08,190 --> 00:03:12,000
+Now we want to find the best possible earnings from every remaining capacity.
+
+61
+00:03:12,450 --> 00:03:13,560
+Look at this empty table.
+
+62
+00:03:14,010 --> 00:03:17,410
+The columns represent remaining capacities from zero to five.
+
+63
+00:03:17,860 --> 00:03:20,310
+The rows represent the different decision stages.
+
+64
+00:03:20,760 --> 00:03:24,620
+Each cell will contain the best future earnings from that stage and capacity.
+
+65
+00:03:25,070 --> 00:03:26,570
+Why do we say future earnings?
+
+66
+00:03:27,020 --> 00:03:30,850
+Because money earned from earlier parcels is not included in these cells.
+
+67
+00:03:31,300 --> 00:03:32,970
+We only count what we can still earn.
+
+68
+00:03:33,420 --> 00:03:36,280
+To fill this table, we begin after the final parcel.
+
+69
+00:03:36,730 --> 00:03:39,930
+Imagine that we have already decided about A, B and C.
+
+70
+00:03:40,380 --> 00:03:42,890
+There are no more parcels waiting outside the van.
+
+71
+00:03:43,340 --> 00:03:45,500
+Suppose two spaces are still available.
+
+72
+00:03:45,950 --> 00:03:48,550
+How much additional money can those empty spaces earn?
+
+73
+00:03:49,000 --> 00:03:51,980
+Zero, because there are no parcels left to deliver.
+
+74
+00:03:52,430 --> 00:03:55,440
+Even five empty spaces cannot earn additional money now.
+
+75
+00:03:55,890 --> 00:03:58,220
+So every cell in the last row contains zero.
+
+76
+00:03:58,670 --> 00:03:59,840
+This is our starting row.
+
+77
+00:04:00,290 --> 00:04:02,250
+Now let us move backward to parcel C.
+
+78
+00:04:02,700 --> 00:04:05,250
+Parcel C weighs four units and earns six coins.
+
+79
+00:04:05,700 --> 00:04:09,560
+Look at the columns with capacities zero, one, two and three.
+
+80
+00:04:10,010 --> 00:04:12,340
+None of these capacities can hold parcel C.
+
+81
+00:04:12,790 --> 00:04:16,120
+We must leave C behind, so the future earnings are zero.
+
+82
+00:04:16,570 --> 00:04:19,290
+At capacity four, parcel C fits exactly.
+
+83
+00:04:19,740 --> 00:04:23,350
+Taking C earns six coins, and no further earnings are possible.
+
+84
+00:04:23,800 --> 00:04:25,730
+Six plus zero equals six.
+
+85
+00:04:26,180 --> 00:04:29,040
+At capacity five, parcel C also fits.
+
+86
+00:04:29,490 --> 00:04:31,720
+Five minus four leaves one empty space.
+
+87
+00:04:32,170 --> 00:04:35,010
+There are no more parcels, so that space earns nothing.
+
+88
+00:04:35,460 --> 00:04:38,030
+Again, six plus zero equals six.
+
+89
+00:04:38,480 --> 00:04:44,360
+So the row for parcel C contains zero, zero, zero, zero, six and six.
+
+90
+00:04:44,810 --> 00:04:48,080
+Remember, unused capacity alone does not earn money.
+
+91
+00:04:48,530 --> 00:04:51,720
+We now know the best future earnings when only parcel C remains.
+
+92
+00:04:52,170 --> 00:04:55,420
+Next, we use these known values to decide about parcel B.
+
+93
+00:04:55,870 --> 00:04:58,960
+Now we reach parcel B, and parcel C is still waiting.
+
+94
+00:04:59,410 --> 00:05:02,310
+We already know the best earnings available from parcel C.
+
+95
+00:05:02,760 --> 00:05:05,500
+That information helps us make a better decision about B.
+
+96
+00:05:05,950 --> 00:05:09,260
+Look at parcel B and the column for remaining capacity three.
+
+97
+00:05:09,710 --> 00:05:12,370
+Parcel B weighs three units and earns four coins.
+
+98
+00:05:12,820 --> 00:05:14,650
+This is the important part of our method.
+
+99
+00:05:15,100 --> 00:05:18,490
+We compare two choices: leave B behind, or take B.
+
+100
+00:05:18,940 --> 00:05:21,320
+First, suppose we leave B behind.
+
+101
+00:05:21,770 --> 00:05:23,770
+Our remaining capacity stays at three.
+
+102
+00:05:24,220 --> 00:05:26,750
+Look directly below, at the row for parcel C.
+
+103
+00:05:27,200 --> 00:05:30,200
+With three spaces available, parcel C cannot fit.
+
+104
+00:05:30,650 --> 00:05:33,520
+The table tells us that the best future earnings are zero.
+
+105
+00:05:33,970 --> 00:05:36,330
+So leaving B behind gives us zero coins.
+
+106
+00:05:36,780 --> 00:05:38,650
+Now let us examine the second choice.
+
+107
+00:05:39,100 --> 00:05:40,540
+Suppose we take parcel B.
+
+108
+00:05:40,990 --> 00:05:43,660
+Three minus three equals zero spaces remaining.
+
+109
+00:05:44,110 --> 00:05:46,870
+Look at the cell for parcel C with capacity zero.
+
+110
+00:05:47,320 --> 00:05:49,660
+It contains zero coins of future earnings.
+
+111
+00:05:50,110 --> 00:05:52,450
+But taking parcel B itself earns four coins.
+
+112
+00:05:52,900 --> 00:05:54,410
+So we add four plus zero.
+
+113
+00:05:54,860 --> 00:05:56,390
+The result is four coins.
+
+114
+00:05:56,840 --> 00:05:59,910
+Which choice is better, zero coins or four coins?
+
+115
+00:06:00,360 --> 00:06:02,840
+Four coins is better, so we choose to take B.
+
+116
+00:06:03,290 --> 00:06:05,630
+Write four in the cell for B with capacity three.
+
+117
+00:06:06,080 --> 00:06:08,410
+We also mark this cell with the decision to take B.
+
+118
+00:06:08,860 --> 00:06:12,010
+Later, this mark will help us recover the actual parcels.
+
+119
+00:06:12,460 --> 00:06:14,230
+Now we can describe the general rule.
+
+120
+00:06:14,680 --> 00:06:18,130
+Leaving a parcel gives the next row's value at the same capacity.
+
+121
+00:06:18,580 --> 00:06:22,950
+Taking a parcel gives its earnings plus the next row's value at the reduced capacity.
+
+122
+00:06:23,400 --> 00:06:25,350
+We choose the larger of these two values.
+
+123
+00:06:25,800 --> 00:06:30,480
+Careful: we compare total future earnings, not just the earnings of the current parcel.
+
+124
+00:06:30,930 --> 00:06:33,380
+And we only consider taking a parcel when it fits.
+
+125
+00:06:33,830 --> 00:06:37,530
+So remember: compare leaving with taking, and keep the larger total.
+
+126
+00:06:37,980 --> 00:06:40,660
+Next, we repeat this rule to complete the table.
+
+127
+00:06:41,110 --> 00:06:42,180
+Look at our table again.
+
+128
+00:06:42,630 --> 00:06:45,840
+We will finish the row for parcel B before moving to parcel A.
+
+129
+00:06:46,290 --> 00:06:50,210
+At capacities zero, one and two, parcel B cannot fit.
+
+130
+00:06:50,660 --> 00:06:53,330
+So we copy the corresponding values from row C.
+
+131
+00:06:53,780 --> 00:06:55,830
+Each of these three values is zero.
+
+132
+00:06:56,280 --> 00:06:59,290
+We have already found that capacity three gives four coins.
+
+133
+00:06:59,740 --> 00:07:01,380
+Now consider capacity four.
+
+134
+00:07:01,830 --> 00:07:04,890
+Leaving B behind gives the value below, which is six.
+
+135
+00:07:05,340 --> 00:07:08,290
+Taking B leaves four minus three, or one space.
+
+136
+00:07:08,740 --> 00:07:10,880
+Parcel C earns zero with one space.
+
+137
+00:07:11,330 --> 00:07:14,390
+So taking B gives four plus zero, which equals four.
+
+138
+00:07:14,840 --> 00:07:18,320
+Six is greater than four, so we write six and mark Leave.
+
+139
+00:07:18,770 --> 00:07:22,430
+Your turn. What should we write for parcel B with capacity five?
+
+140
+00:07:22,880 --> 00:07:25,030
+Compare leaving B behind with taking B.
+
+141
+00:07:25,480 --> 00:07:32,480
+Your turn: calculate both choices using the row for parcel C.
+
+142
+00:07:32,930 --> 00:07:33,880
+Let us check together.
+
+143
+00:07:34,330 --> 00:07:36,580
+Leaving B gives six coins from the row below.
+
+144
+00:07:37,030 --> 00:07:40,210
+Taking B leaves five minus three, or two spaces.
+
+145
+00:07:40,660 --> 00:07:43,250
+At capacity two, parcel C gives zero.
+
+146
+00:07:43,700 --> 00:07:45,640
+Four plus zero equals four coins.
+
+147
+00:07:46,090 --> 00:07:47,560
+Six is greater than four.
+
+148
+00:07:48,010 --> 00:07:49,770
+So we write six and mark Leave.
+
+149
+00:07:50,220 --> 00:07:55,730
+Our completed B row contains zero, zero, zero, four, six and six.
+
+150
+00:07:56,180 --> 00:07:57,920
+Now we move upward to parcel A.
+
+151
+00:07:58,370 --> 00:08:01,090
+Parcel A weighs two units and earns three coins.
+
+152
+00:08:01,540 --> 00:08:04,650
+At capacities zero and one, A cannot fit.
+
+153
+00:08:05,100 --> 00:08:07,020
+We copy both zeros from row B.
+
+154
+00:08:07,470 --> 00:08:10,190
+At capacity two, leaving A gives zero coins.
+
+155
+00:08:10,640 --> 00:08:13,530
+Taking A leaves two minus two, or zero spaces.
+
+156
+00:08:13,980 --> 00:08:15,740
+Three plus zero equals three.
+
+157
+00:08:16,190 --> 00:08:17,860
+So we write three and mark Take.
+
+158
+00:08:18,310 --> 00:08:20,900
+At capacity three, leaving A gives four coins.
+
+159
+00:08:21,350 --> 00:08:24,100
+Taking A leaves three minus two, or one space.
+
+160
+00:08:24,550 --> 00:08:26,310
+Three plus zero equals three.
+
+161
+00:08:26,760 --> 00:08:30,050
+Four is greater than three, so we write four and mark Leave.
+
+162
+00:08:30,500 --> 00:08:33,190
+At capacity four, leaving A gives six coins.
+
+163
+00:08:33,640 --> 00:08:36,400
+Taking A leaves four minus two, or two spaces.
+
+164
+00:08:36,850 --> 00:08:38,610
+Three plus zero equals three.
+
+165
+00:08:39,059 --> 00:08:40,809
+So we write six and mark Leave.
+
+166
+00:08:41,260 --> 00:08:45,040
+Finally, look at capacity five, the starting capacity of our van.
+
+167
+00:08:45,490 --> 00:08:47,700
+Leaving A gives six coins from the row below.
+
+168
+00:08:48,150 --> 00:08:51,050
+Taking A leaves five minus two, or three spaces.
+
+169
+00:08:51,500 --> 00:08:53,960
+Look at parcel B's value for capacity three.
+
+170
+00:08:54,410 --> 00:08:55,970
+That cell contains four coins.
+
+171
+00:08:56,420 --> 00:08:59,130
+We add the three coins from A to these four future coins.
+
+172
+00:08:59,580 --> 00:09:01,270
+Three plus four equals seven.
+
+173
+00:09:01,720 --> 00:09:05,250
+Seven is greater than six, so we write seven and mark Take.
+
+174
+00:09:05,700 --> 00:09:09,120
+The best possible earnings from all three parcels are seven coins.
+
+175
+00:09:09,570 --> 00:09:11,730
+This method is called dynamic programming.
+
+176
+00:09:12,180 --> 00:09:16,330
+We solve smaller problems first and use their answers to solve larger problems.
+
+177
+00:09:16,780 --> 00:09:20,750
+Here, we start with no parcels and work backward through the decision stages.
+
+178
+00:09:21,200 --> 00:09:24,810
+Remember, every cell stores the best possible future earnings.
+
+179
+00:09:25,260 --> 00:09:28,750
+The table now gives us the best value, but which parcels produce it?
+
+180
+00:09:29,200 --> 00:09:31,290
+We have found the largest possible earnings.
+
+181
+00:09:31,740 --> 00:09:33,760
+But the driver needs more than the number seven.
+
+182
+00:09:34,210 --> 00:09:36,540
+The driver needs to know which parcels to load.
+
+183
+00:09:36,990 --> 00:09:38,970
+Look at the top row of our completed table.
+
+184
+00:09:39,420 --> 00:09:42,310
+We begin at parcel A with remaining capacity five.
+
+185
+00:09:42,760 --> 00:09:45,590
+This cell contains seven coins and the decision Take.
+
+186
+00:09:46,040 --> 00:09:48,380
+So our first decision is to take parcel A.
+
+187
+00:09:48,830 --> 00:09:50,780
+Watch the blue parcel move into the van.
+
+188
+00:09:51,230 --> 00:09:53,050
+We earn three coins immediately.
+
+189
+00:09:53,500 --> 00:09:56,100
+The remaining capacity becomes five minus two.
+
+190
+00:09:56,550 --> 00:09:57,480
+That equals three.
+
+191
+00:09:57,930 --> 00:10:01,120
+Now follow the arrow to parcel B with remaining capacity three.
+
+192
+00:10:01,570 --> 00:10:04,240
+This cell contains four coins and the decision Take.
+
+193
+00:10:04,690 --> 00:10:06,230
+So we also load parcel B.
+
+194
+00:10:06,680 --> 00:10:09,940
+Parcel B earns four coins and occupies three spaces.
+
+195
+00:10:10,390 --> 00:10:13,060
+Three minus three equals zero spaces remaining.
+
+196
+00:10:13,510 --> 00:10:16,830
+Now follow the next arrow to parcel C with capacity zero.
+
+197
+00:10:17,280 --> 00:10:18,450
+Can we take parcel C?
+
+198
+00:10:18,900 --> 00:10:21,050
+No, there is no space left in the van.
+
+199
+00:10:21,500 --> 00:10:23,240
+So we leave parcel C behind.
+
+200
+00:10:23,690 --> 00:10:25,100
+Let us check the complete load.
+
+201
+00:10:25,550 --> 00:10:29,220
+Parcel A weighs two units, and parcel B weighs three units.
+
+202
+00:10:29,670 --> 00:10:32,390
+Two plus three equals five units of total weight.
+
+203
+00:10:32,840 --> 00:10:36,020
+The van can carry five units, so our load is allowed.
+
+204
+00:10:36,470 --> 00:10:37,620
+Now let us check the money.
+
+205
+00:10:38,070 --> 00:10:41,720
+Parcel A earns three coins, and parcel B earns four coins.
+
+206
+00:10:42,170 --> 00:10:44,300
+Three plus four equals seven coins.
+
+207
+00:10:44,750 --> 00:10:46,960
+This agrees with the best value in our table.
+
+208
+00:10:47,410 --> 00:10:51,290
+So the driver should load parcels A and B and earn seven coins.
+
+209
+00:10:51,740 --> 00:10:54,260
+Notice that parcel C alone earns six coins.
+
+210
+00:10:54,710 --> 00:10:58,830
+Choosing the parcel with the highest individual earnings would therefore give a worse result.
+
+211
+00:10:59,280 --> 00:11:03,480
+Dynamic programming finds the better combination by considering future choices.
+
+212
+00:11:03,930 --> 00:11:07,210
+Recovering the decisions from the completed table is called tracing.
+
+213
+00:11:07,660 --> 00:11:10,760
+Tracing means following the winning choices from the starting cell.
+
+214
+00:11:11,210 --> 00:11:13,080
+Remember the two directions of our method.
+
+215
+00:11:13,530 --> 00:11:17,520
+We calculate the values backward, from the last stage to the first stage.
+
+216
+00:11:17,970 --> 00:11:22,300
+Then we trace the winning decisions forward, from the first stage to the last stage.
+
+217
+00:11:22,750 --> 00:11:25,050
+We have solved the van loading problem completely.
+
+218
+00:11:25,500 --> 00:11:27,830
+Now let us see the same method in a different setting.
+
+219
+00:11:28,280 --> 00:11:29,940
+Look at this small repair workshop.
+
+220
+00:11:30,390 --> 00:11:33,660
+The worker has three hours available before the workshop closes.
+
+221
+00:11:34,110 --> 00:11:35,550
+Two repair jobs are waiting.
+
+222
+00:11:36,000 --> 00:11:38,660
+The blue job is a small repair that takes one hour.
+
+223
+00:11:39,110 --> 00:11:40,990
+Completing this job earns two coins.
+
+224
+00:11:41,440 --> 00:11:44,500
+The orange job is a larger repair that takes three hours.
+
+225
+00:11:44,950 --> 00:11:47,310
+Completing the larger repair earns five coins.
+
+226
+00:11:47,760 --> 00:11:50,410
+Each job must be completed in full to earn its money.
+
+227
+00:11:50,860 --> 00:11:53,010
+We cannot complete the same job twice.
+
+228
+00:11:53,460 --> 00:11:56,690
+The worker must choose which jobs to complete within three hours.
+
+229
+00:11:57,140 --> 00:12:00,980
+Notice that both jobs together need one plus three, or four hours.
+
+230
+00:12:01,430 --> 00:12:03,710
+Four hours is more than the three hours available.
+
+231
+00:12:04,160 --> 00:12:06,450
+So completing both jobs is impossible.
+
+232
+00:12:06,900 --> 00:12:10,300
+We can solve this problem using exactly the same method as before.
+
+233
+00:12:10,750 --> 00:12:12,860
+Our stages are the two repair jobs.
+
+234
+00:12:13,310 --> 00:12:15,750
+Our state is the number of working hours remaining.
+
+235
+00:12:16,200 --> 00:12:19,220
+Look at the new table, with capacities zero through three.
+
+236
+00:12:19,670 --> 00:12:22,810
+First, we fill the row after the final job with zeros.
+
+237
+00:12:23,260 --> 00:12:25,110
+There are no more jobs at that stage.
+
+238
+00:12:25,560 --> 00:12:27,660
+Now we move backward to the larger repair.
+
+239
+00:12:28,110 --> 00:12:29,620
+This job needs three hours.
+
+240
+00:12:30,070 --> 00:12:33,270
+It cannot fit into zero, one or two available hours.
+
+241
+00:12:33,720 --> 00:12:35,790
+So the first three cells contain zero.
+
+242
+00:12:36,240 --> 00:12:38,520
+At capacity three, the job fits.
+
+243
+00:12:38,970 --> 00:12:42,370
+Taking it earns five plus zero, which equals five coins.
+
+244
+00:12:42,820 --> 00:12:44,360
+Leaving it gives zero coins.
+
+245
+00:12:44,810 --> 00:12:47,750
+Five is better, so we write five and mark Take.
+
+246
+00:12:48,200 --> 00:12:50,260
+Now we move upward to the smaller repair.
+
+247
+00:12:50,710 --> 00:12:53,110
+This job needs one hour and earns two coins.
+
+248
+00:12:53,560 --> 00:12:55,830
+At capacity zero, we cannot take it.
+
+249
+00:12:56,280 --> 00:12:57,370
+So we write zero.
+
+250
+00:12:57,820 --> 00:13:00,550
+At capacity one, leaving it gives zero coins.
+
+251
+00:13:01,000 --> 00:13:03,740
+Taking it gives two plus zero, which equals two.
+
+252
+00:13:04,190 --> 00:13:05,950
+We write two and mark Take.
+
+253
+00:13:06,400 --> 00:13:09,150
+At capacity two, leaving it also gives zero.
+
+254
+00:13:09,600 --> 00:13:12,040
+Taking it leaves two minus one, or one hour.
+
+255
+00:13:12,490 --> 00:13:15,250
+The larger repair cannot fit into that remaining hour.
+
+256
+00:13:15,700 --> 00:13:19,520
+Two plus zero equals two, so we write two and mark Take.
+
+257
+00:13:19,970 --> 00:13:22,960
+Finally, consider the starting capacity of three hours.
+
+258
+00:13:23,410 --> 00:13:26,810
+Your turn. Should we take the smaller repair or leave it for today?
+
+259
+00:13:27,260 --> 00:13:30,330
+Calculate both choices using the row for the larger repair.
+
+260
+00:13:30,780 --> 00:13:37,780
+Your turn: compare leaving the small repair with taking it.
+
+261
+00:13:38,230 --> 00:13:39,170
+Let us check together.
+
+262
+00:13:39,620 --> 00:13:42,310
+Leaving the small repair keeps all three hours available.
+
+263
+00:13:42,760 --> 00:13:45,760
+The next row tells us that three hours can earn five coins.
+
+264
+00:13:46,210 --> 00:13:49,760
+Taking the small repair leaves three minus one, or two hours.
+
+265
+00:13:50,210 --> 00:13:52,740
+The larger repair cannot fit into two hours.
+
+266
+00:13:53,190 --> 00:13:56,790
+So taking the smaller repair gives two plus zero, or two coins.
+
+267
+00:13:57,240 --> 00:13:59,530
+Which is better, five coins or two coins?
+
+268
+00:13:59,980 --> 00:14:03,310
+Five coins is better, so we write five and mark Leave.
+
+269
+00:14:03,760 --> 00:14:05,230
+Now we trace the decisions.
+
+270
+00:14:05,680 --> 00:14:09,230
+First, we leave the small repair and keep three hours available.
+
+271
+00:14:09,680 --> 00:14:12,420
+Then we take the larger repair and use all three hours.
+
+272
+00:14:12,870 --> 00:14:15,350
+Three minus three equals zero hours remaining.
+
+273
+00:14:15,800 --> 00:14:17,940
+The worker earns five coins in total.
+
+274
+00:14:18,390 --> 00:14:20,670
+Notice the difference between our two examples.
+
+275
+00:14:21,120 --> 00:14:24,690
+In the van problem, taking two smaller parcels was the best choice.
+
+276
+00:14:25,140 --> 00:14:28,300
+In the workshop, taking one larger job is the best choice.
+
+277
+00:14:28,750 --> 00:14:30,300
+We did not need a different method.
+
+278
+00:14:30,750 --> 00:14:34,630
+Dynamic programming compared the choices correctly in both situations.
+
+279
+00:14:35,080 --> 00:14:36,970
+Now let us remember the complete method.
+
+280
+00:14:37,420 --> 00:14:40,830
+First, identify the stages and the remaining capacity.
+
+281
+00:14:41,280 --> 00:14:44,540
+Next, write zero future earnings after the final stage.
+
+282
+00:14:44,990 --> 00:14:48,110
+Then work backward, comparing leaving each item with taking it.
+
+283
+00:14:48,560 --> 00:14:50,980
+Keep the larger value and remember its decision.
+
+284
+00:14:51,430 --> 00:14:55,200
+Finally, trace those decisions forward to recover the best combination.
+
+285
+00:14:55,650 --> 00:14:57,680
+Calculate backward, and trace forward.
+
+286
+00:14:58,130 --> 00:15:01,500
+This type of problem is often called the zero-one knapsack problem.
+
+287
+00:15:01,950 --> 00:15:05,600
+Zero-one means each item is either left behind or taken once.
+
+288
+00:15:06,050 --> 00:15:10,870
+The items can be parcels, repair jobs, or many other limited resources.
+
+289
+00:15:11,320 --> 00:15:15,640
+Try changing a parcel's weight, its earnings, or the van's total capacity.
+
+290
+00:15:16,090 --> 00:15:19,400
+Fill the table backward again, and trace your new winning decisions.
+
+291
+00:15:19,850 --> 00:15:23,740
+To practise this yourself, open the application with the link in the description.

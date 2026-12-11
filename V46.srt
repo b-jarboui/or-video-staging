@@ -1,0 +1,335 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:08,890
+This is part 4 of decision analysis. If you have not watched part 1, watch it first using the link in the description.
+
+3
+00:00:09,340 --> 00:00:14,620
+Look at the service desk, where a manager must choose one roster, or work schedule, for the day.
+
+4
+00:00:15,070 --> 00:00:19,590
+The manager wants to spend at most thirty coins on wages and serve at least twenty calls.
+
+5
+00:00:20,040 --> 00:00:26,040
+Roster A costs twenty-four coins and serves sixteen calls, so it costs less and serves fewer calls.
+
+6
+00:00:26,490 --> 00:00:32,140
+Roster B costs thirty coins and serves twenty calls, exactly matching both targets shown on the screen.
+
+7
+00:00:32,590 --> 00:00:37,760
+Roster C costs thirty-four coins and serves nineteen calls, so it misses both targets.
+
+8
+00:00:38,210 --> 00:00:38,910
+Now we start.
+
+9
+00:00:39,360 --> 00:00:44,500
+Put daily wages across the graph and calls served per day up the graph to compare both results.
+
+10
+00:00:44,950 --> 00:00:50,530
+Look from C to B. Thirty-four minus thirty is four coins, and twenty minus nineteen is one call.
+
+11
+00:00:50,980 --> 00:00:55,200
+So B costs four coins less than C and serves one more call in the same day.
+
+12
+00:00:55,650 --> 00:01:00,620
+We can set C aside because B does better on both goals. Now let us compare A and B.
+
+13
+00:01:01,070 --> 00:01:05,269
+Look at the two bright dots, because we need to know what the extra service from B costs.
+
+14
+00:01:05,720 --> 00:01:11,150
+A sits farther left, so A has lower wages. B sits higher, so B serves more calls.
+
+15
+00:01:11,600 --> 00:01:16,540
+Your turn. Use the two dots to find how many extra coins and extra calls we get with B.
+
+16
+00:01:16,990 --> 00:01:23,990
+Your turn. Find the wage difference and the difference in calls served.
+
+17
+00:01:24,440 --> 00:01:29,520
+Let us check the move to the right. Thirty minus twenty-four equals six extra coins in wages.
+
+18
+00:01:29,970 --> 00:01:34,830
+Now check the move up. Twenty minus sixteen equals four extra calls served during the day.
+
+19
+00:01:35,280 --> 00:01:38,990
+So moving from A to B buys four extra calls for six extra coins.
+
+20
+00:01:39,440 --> 00:01:44,860
+Could we get those extra calls without paying more by choosing C? No, C costs more than B.
+
+21
+00:01:45,310 --> 00:01:50,680
+We call A and B efficient because among these rosters, neither has another choice that beats it overall.
+
+22
+00:01:51,130 --> 00:01:56,240
+Here, beating a roster means doing at least as well on both goals and better on one or both.
+
+23
+00:01:56,690 --> 00:02:01,900
+C is dominated, meaning B beats it by that rule. A and B give us a real choice.
+
+24
+00:02:02,350 --> 00:02:07,440
+Since one saves money and the other serves more calls, we need a shared scale to compare their gains.
+
+25
+00:02:07,890 --> 00:02:12,580
+Look at the two rulers, because adding coins to calls would mix two different kinds of numbers.
+
+26
+00:02:13,030 --> 00:02:17,880
+First, we make a savings score that gives zero to the higher wage and one to the lower wage.
+
+27
+00:02:18,330 --> 00:02:23,800
+The wage gap is thirty minus twenty-four, or six coins. That full gap is worth one point.
+
+28
+00:02:24,250 --> 00:02:30,550
+For A, thirty minus twenty-four is six. Six divided by six is one, the full savings score.
+
+29
+00:02:31,000 --> 00:02:37,870
+For B, thirty minus thirty is zero. Zero divided by six is zero, since B saves nothing against thirty.
+
+30
+00:02:38,320 --> 00:02:43,330
+So for A and B, subtract the wage from thirty, then divide that result by six.
+
+31
+00:02:43,780 --> 00:02:49,690
+Now look at calls served. Twenty minus sixteen is four calls, so four extra calls are worth one point.
+
+32
+00:02:50,140 --> 00:02:56,710
+For A, sixteen minus sixteen is zero. Zero divided by four is zero, the lower coverage score.
+
+33
+00:02:57,160 --> 00:03:02,890
+For B, twenty minus sixteen is four. Four divided by four is one, the higher coverage score.
+
+34
+00:03:03,340 --> 00:03:08,240
+For coverage, subtract sixteen from the calls served, then divide that result by four.
+
+35
+00:03:08,690 --> 00:03:13,890
+A gets one for savings and zero for coverage. B gets zero for savings and one for coverage.
+
+36
+00:03:14,340 --> 00:03:19,710
+Both scores now run from zero to one for these two choices. Next we decide how much each matters.
+
+37
+00:03:20,160 --> 00:03:25,210
+Look at the four equal blocks, because our shared scale still leaves us to say which goal matters more.
+
+38
+00:03:25,660 --> 00:03:30,740
+Suppose the manager gives coverage three blocks of importance for every one block given to savings.
+
+39
+00:03:31,190 --> 00:03:37,180
+AHP is short for Analytic Hierarchy Process, a way to set weights by comparing goals two at a time.
+
+40
+00:03:37,630 --> 00:03:42,830
+Here we have only two goals to compare. Three blocks plus one block gives four blocks of importance.
+
+41
+00:03:43,280 --> 00:03:49,100
+Three divided by four is zero point seven five, so coverage gets three quarters of the total weight.
+
+42
+00:03:49,550 --> 00:03:54,560
+One divided by four is zero point two five, so savings gets the remaining quarter.
+
+43
+00:03:55,010 --> 00:04:01,300
+For A, one times zero point two five gives zero point two five, and zero times its weight gives zero.
+
+44
+00:04:01,750 --> 00:04:07,500
+Zero point two five plus zero is zero point two five, so A scores only for its savings.
+
+45
+00:04:07,950 --> 00:04:14,560
+For B, zero times its weight gives zero, and one times zero point seven five gives zero point seven five.
+
+46
+00:04:15,010 --> 00:04:20,839
+Zero plus zero point seven five is zero point seven five, so B scores only for its coverage.
+
+47
+00:04:21,290 --> 00:04:26,720
+B scores higher with these weights. Multiply each score by its own weight, then add the two results.
+
+48
+00:04:27,170 --> 00:04:33,080
+These scores express what the manager values. Next we will measure how far each roster falls from the targets.
+
+49
+00:04:33,530 --> 00:04:37,780
+Look at the twenty-call line, because the manager may want to count each missed call directly.
+
+50
+00:04:38,230 --> 00:04:44,840
+A reaches sixteen calls. Twenty minus sixteen equals four, so A serves four calls fewer than the target.
+
+51
+00:04:45,290 --> 00:04:50,180
+We call those four missing calls a shortfall. A surplus means calls served above the target.
+
+52
+00:04:50,630 --> 00:04:55,340
+To make the numbers balance, we add the shortfall to calls served and take away any surplus.
+
+53
+00:04:55,790 --> 00:05:01,250
+On screen we write calls served plus shortfall minus surplus equals twenty, the daily call target.
+
+54
+00:05:01,700 --> 00:05:08,480
+For A, sixteen plus four equals twenty, and twenty minus zero still equals twenty. A has no surplus.
+
+55
+00:05:08,930 --> 00:05:14,090
+Why add the shortfall? The four fills the gap in the equation and records four calls still missing.
+
+56
+00:05:14,540 --> 00:05:20,320
+For B, twenty plus zero minus zero equals twenty, so there is no shortfall and no surplus.
+
+57
+00:05:20,770 --> 00:05:26,090
+For wages, look at the thirty-coin line. We measure any savings below it and any excess above it.
+
+58
+00:05:26,540 --> 00:05:33,050
+The wage equation is wages plus savings minus excess wages equals thirty, using amounts of zero or more.
+
+59
+00:05:33,500 --> 00:05:38,680
+Goal programming means choosing a roster by measuring these gaps and deciding which gaps count against it.
+
+60
+00:05:39,130 --> 00:05:44,310
+We count missing calls and excess wages against a roster. Next we give each of those gaps a price.
+
+61
+00:05:44,760 --> 00:05:50,150
+Look at the penalty meter, because counting points lets us compare missing calls with coins of excess wages.
+
+62
+00:05:50,600 --> 00:05:55,760
+The manager gives two penalty points for each missed call and one point for each coin of excess wages.
+
+63
+00:05:56,210 --> 00:06:01,820
+A misses four calls, so four times two is eight points. Its wages of twenty-four are below thirty.
+
+64
+00:06:02,270 --> 00:06:07,830
+Zero excess wage coins times one is zero. Eight plus zero is eight penalty points for A.
+
+65
+00:06:08,280 --> 00:06:14,770
+B meets both targets. Zero missed calls times two and zero excess wage coins times one both give zero.
+
+66
+00:06:15,220 --> 00:06:18,920
+Zero plus zero is zero, so B has no penalty points.
+
+67
+00:06:19,370 --> 00:06:25,760
+Your turn. C serves nineteen calls and costs thirty-four coins. What penalty does C get from both gaps?
+
+68
+00:06:26,210 --> 00:06:33,210
+Your turn. Find C's missing calls and excess wages, then add their penalty points.
+
+69
+00:06:33,660 --> 00:06:39,160
+Twenty minus nineteen is one missed call. Thirty-four minus thirty is four coins of excess wages.
+
+70
+00:06:39,610 --> 00:06:45,130
+One times two is two, and four times one is four. Two plus four is six points for C.
+
+71
+00:06:45,580 --> 00:06:51,550
+We choose the smallest penalty, so B wins with zero points, compared with eight for A and six for C.
+
+72
+00:06:52,000 --> 00:06:57,640
+A common mistake is charging points for wages below target. Next we compare the gaps in a fixed order.
+
+73
+00:06:58,090 --> 00:07:04,930
+Look at the call target first. Giving missed calls first priority means finding the fewest missed calls before comparing wages.
+
+74
+00:07:05,380 --> 00:07:11,210
+A misses four, C misses one, and B misses zero, so only B remains after the first check.
+
+75
+00:07:11,660 --> 00:07:17,750
+We compare excess wages only among rosters tied for the fewest missed calls. B also meets the wage target.
+
+76
+00:07:18,200 --> 00:07:23,180
+Now look at a print shop choosing a supplier, with targets of ten coins and fifty copies.
+
+77
+00:07:23,630 --> 00:07:30,560
+Supplier D costs eight coins and delivers forty-nine copies. Supplier E costs thirteen coins and delivers fifty.
+
+78
+00:07:31,010 --> 00:07:38,530
+For D, fifty minus forty-nine is one missing copy. Eight is below ten, so excess wages were zero in the roster's terms.
+
+79
+00:07:38,980 --> 00:07:45,350
+For E, fifty minus fifty is zero missing copies. Thirteen minus ten is three coins over target.
+
+80
+00:07:45,800 --> 00:07:51,600
+At two points per missing copy, D gets one times two, or two. E gets zero times two, or zero.
+
+81
+00:07:52,050 --> 00:07:58,440
+At one point per extra coin, D adds zero times one, or zero. E adds three times one, or three.
+
+82
+00:07:58,890 --> 00:08:04,750
+Two plus zero is two for D, and zero plus three is three for E. The penalty picks D.
+
+83
+00:08:05,200 --> 00:08:12,190
+Giving missing copies first priority picks E because zero missing copies beats one. Try changing the weights or goal priorities.
+
+84
+00:08:12,640 --> 00:08:16,520
+To practise this yourself, open the application with the link in the description.

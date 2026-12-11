@@ -1,0 +1,1083 @@
+1
+00:00:00,800 --> 00:00:05,210
+Welcome. Today we help a small fund split its money between two projects.
+
+2
+00:00:05,660 --> 00:00:13,000
+This is part 5 of From a decision to a linear program. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:13,450 --> 00:00:17,390
+Look at this tray. It holds one hundred tokens, in ten rows of ten.
+
+4
+00:00:17,840 --> 00:00:21,820
+Each token is a small piece of our money. We call the whole tray the fund.
+
+5
+00:00:22,270 --> 00:00:28,160
+Beside the tray are two boxes. The teal box is Project One. The violet box is Project Two.
+
+6
+00:00:28,610 --> 00:00:32,509
+Our job is to divide all one hundred tokens between these two projects.
+
+7
+00:00:32,960 --> 00:00:36,640
+Why all of them? Because tokens left in the tray earn nothing for us.
+
+8
+00:00:37,090 --> 00:00:40,610
+Let us try one split. Watch six rows move into Project One.
+
+9
+00:00:41,060 --> 00:00:46,080
+Six rows of ten is sixty tokens. So Project One now holds sixty tokens.
+
+10
+00:00:46,530 --> 00:00:50,990
+The other four rows move into Project Two. Four rows of ten is forty tokens.
+
+11
+00:00:51,440 --> 00:00:55,270
+Look at the tray now. It is empty. Every token is in a box.
+
+12
+00:00:55,720 --> 00:00:58,490
+The number of tokens in one project is called its holding.
+
+13
+00:00:58,940 --> 00:01:03,290
+So Project One has a holding of sixty. Project Two has a holding of forty.
+
+14
+00:01:03,740 --> 00:01:07,650
+We will change these holdings many times. So we give them short names.
+
+15
+00:01:08,100 --> 00:01:11,930
+Let x be the holding in Project One. Let y be the holding in Project Two.
+
+16
+00:01:12,380 --> 00:01:16,390
+See the labels under the boxes: x equals sixty, and y equals forty.
+
+17
+00:01:16,840 --> 00:01:20,190
+But this is only one split. We are free to try other amounts.
+
+18
+00:01:20,640 --> 00:01:23,070
+Now a question: why does the split matter at all?
+
+19
+00:01:23,520 --> 00:01:27,680
+Because each project can earn extra tokens for us, and they do not earn the same.
+
+20
+00:01:28,130 --> 00:01:32,320
+Look at the card on the teal box. Project One has a gain rate of four percent.
+
+21
+00:01:32,770 --> 00:01:36,990
+Four percent means four extra tokens for every one hundred tokens we place there.
+
+22
+00:01:37,440 --> 00:01:42,150
+Now look at the card on the violet box. Project Two has a gain rate of seven percent.
+
+23
+00:01:42,600 --> 00:01:47,410
+In the same way, seven percent means seven extra tokens for every one hundred tokens.
+
+24
+00:01:47,860 --> 00:01:50,900
+The extra tokens we hope to earn are called the projected gain.
+
+25
+00:01:51,350 --> 00:01:55,290
+Projected means estimated. It is our best guess, not a promise.
+
+26
+00:01:55,740 --> 00:02:01,110
+The real gain could be higher or lower. See the small note: expected, not guaranteed.
+
+27
+00:02:01,560 --> 00:02:05,610
+Before we go on, ask yourself: which project has the higher gain rate?
+
+28
+00:02:06,060 --> 00:02:10,910
+The answer is Project Two, with seven percent, against four percent for Project One.
+
+29
+00:02:11,360 --> 00:02:14,200
+So why not put all one hundred tokens into Project Two?
+
+30
+00:02:14,650 --> 00:02:17,510
+Because in our story, the higher rate is also less certain.
+
+31
+00:02:17,960 --> 00:02:21,780
+If Project Two does badly, we do not want to lose too much in one place.
+
+32
+00:02:22,230 --> 00:02:26,170
+So the fund has a safety rule. See the shield beside the violet box.
+
+33
+00:02:26,620 --> 00:02:30,970
+This rule says we cannot put too much into Project Two. We will measure it soon.
+
+34
+00:02:31,420 --> 00:02:35,740
+Here is its number: Project Two may hold at most forty percent of the whole fund.
+
+35
+00:02:36,190 --> 00:02:41,460
+Now look at the goal card. Find the split with the largest projected gain, while following every rule.
+
+36
+00:02:41,910 --> 00:02:46,680
+This is an operations research problem: we look for the best choice among the allowed choices.
+
+37
+00:02:47,130 --> 00:02:52,600
+A family sharing its savings, or a company sharing its budget, faces this same kind of choice.
+
+38
+00:02:53,050 --> 00:02:58,920
+So, remember: one fund of one hundred tokens, two holdings x and y, and two gain rates.
+
+39
+00:02:59,370 --> 00:03:03,460
+And one safety limit: at most forty percent of the fund goes to Project Two.
+
+40
+00:03:03,910 --> 00:03:07,860
+First, let us make sure that every token really goes into one of the two boxes.
+
+41
+00:03:08,310 --> 00:03:13,780
+Look at the two boxes again. Project One holds sixty tokens, and Project Two holds forty.
+
+42
+00:03:14,230 --> 00:03:19,000
+Why check this? Because a split must use the whole fund, no more and no less.
+
+43
+00:03:19,450 --> 00:03:23,320
+Let us add the two holdings. Sixty plus forty equals one hundred.
+
+44
+00:03:23,770 --> 00:03:27,920
+One hundred is exactly the size of our fund. So we used every token.
+
+45
+00:03:28,370 --> 00:03:32,530
+We can also check with subtraction. Start with one hundred and take away sixty.
+
+46
+00:03:32,980 --> 00:03:38,190
+One hundred minus sixty is forty. So if Project One gets sixty, Project Two gets forty.
+
+47
+00:03:38,640 --> 00:03:41,610
+So once we choose x, the fund fixes the value of y.
+
+48
+00:03:42,060 --> 00:03:46,620
+Now let us try another split. Watch ten tokens move from Project Two to Project One.
+
+49
+00:03:47,070 --> 00:03:51,800
+Look at the tray. Nothing new is added. We only move tokens between the boxes.
+
+50
+00:03:52,250 --> 00:03:56,230
+Project One had sixty tokens. Sixty plus ten is seventy.
+
+51
+00:03:56,680 --> 00:04:00,440
+Project Two had forty tokens. Forty minus ten is thirty.
+
+52
+00:04:00,890 --> 00:04:04,580
+So our new holdings are seventy and thirty. Let us check the total.
+
+53
+00:04:05,030 --> 00:04:09,930
+Seventy plus thirty equals one hundred. Every token is still in one of the two boxes.
+
+54
+00:04:10,380 --> 00:04:13,630
+So the split seventy, thirty also uses the whole fund.
+
+55
+00:04:14,080 --> 00:04:17,550
+Careful: many beginners make a mistake here. Let us look at it.
+
+56
+00:04:18,000 --> 00:04:22,430
+Imagine we give Project One seventy tokens, but we leave forty in Project Two.
+
+57
+00:04:22,880 --> 00:04:25,460
+Seventy plus forty equals one hundred and ten.
+
+58
+00:04:25,910 --> 00:04:30,770
+See the ten pale ghost tokens? We do not have them. That is ten tokens too many.
+
+59
+00:04:31,220 --> 00:04:34,760
+So whenever one holding goes up, the other must go down by the same amount.
+
+60
+00:04:35,210 --> 00:04:40,970
+Before we go on, ask yourself: if Project One gets eighty tokens, how many go to Project Two?
+
+61
+00:04:41,420 --> 00:04:44,870
+The answer is twenty, because one hundred minus eighty is twenty.
+
+62
+00:04:45,320 --> 00:04:49,120
+And eighty plus twenty equals one hundred. So the whole fund is used.
+
+63
+00:04:49,570 --> 00:04:51,780
+Now let us write this rule with our two letters.
+
+64
+00:04:52,230 --> 00:04:56,400
+Remember: x is the holding in Project One, and y is the holding in Project Two.
+
+65
+00:04:56,850 --> 00:04:59,640
+Our budget rule is: x plus y equals one hundred.
+
+66
+00:05:00,090 --> 00:05:04,770
+Look at the equals sign. It means exactly one hundred, not more and not less.
+
+67
+00:05:05,220 --> 00:05:08,570
+In other words, the two holdings always add up to the whole fund.
+
+68
+00:05:09,020 --> 00:05:12,340
+There is one more simple rule. Neither holding can be negative.
+
+69
+00:05:12,790 --> 00:05:18,270
+We cannot put minus five tokens into a real box. The smallest possible holding is zero.
+
+70
+00:05:18,720 --> 00:05:23,920
+So x must be zero or greater. In the same way, y must be zero or greater.
+
+71
+00:05:24,370 --> 00:05:29,230
+We write: x is greater than or equal to zero, and y is greater than or equal to zero.
+
+72
+00:05:29,680 --> 00:05:34,640
+Before we go on, ask yourself: does the split one hundred and zero follow these rules?
+
+73
+00:05:35,090 --> 00:05:39,720
+Yes. One hundred plus zero is one hundred, and zero is not negative.
+
+74
+00:05:40,170 --> 00:05:44,150
+So that split puts every token in Project One, and nothing in Project Two.
+
+75
+00:05:44,600 --> 00:05:49,290
+So, remember: x plus y equals one hundred, and neither holding goes below zero.
+
+76
+00:05:49,740 --> 00:05:53,780
+These rules tell us how to divide the fund. But not every split is allowed yet.
+
+77
+00:05:54,230 --> 00:05:56,970
+Next, we look at the special limit on Project Two.
+
+78
+00:05:57,420 --> 00:06:01,520
+Look at the violet box. A bright line appears at the top of the fourth row.
+
+79
+00:06:01,970 --> 00:06:07,530
+Each row holds ten tokens. Four rows of ten is forty. So the line marks forty tokens.
+
+80
+00:06:07,980 --> 00:06:10,730
+This line shows the most we may put into Project Two.
+
+81
+00:06:11,180 --> 00:06:14,810
+Why do we need it? Because Project Two is the less certain project.
+
+82
+00:06:15,260 --> 00:06:17,190
+We call this line the exposure limit.
+
+83
+00:06:17,640 --> 00:06:20,780
+Exposure means how much of our fund we place in one project.
+
+84
+00:06:21,230 --> 00:06:24,610
+So the exposure limit stops us from putting too much in one place.
+
+85
+00:06:25,060 --> 00:06:29,780
+The fund's rule says: Project Two may hold at most forty percent of the whole fund.
+
+86
+00:06:30,230 --> 00:06:34,420
+Careful: this forty percent is a part of the fund. It is not a gain rate.
+
+87
+00:06:34,870 --> 00:06:37,570
+Let us turn forty percent into a number of tokens.
+
+88
+00:06:38,020 --> 00:06:41,580
+First, forty divided by one hundred equals zero point four.
+
+89
+00:06:42,030 --> 00:06:47,070
+The whole fund has one hundred tokens. So we multiply zero point four by one hundred.
+
+90
+00:06:47,520 --> 00:06:50,100
+Zero point four times one hundred equals forty.
+
+91
+00:06:50,550 --> 00:06:55,060
+So Project Two may hold at most forty tokens. That matches the bright line.
+
+92
+00:06:55,510 --> 00:06:57,590
+Now let us test some holdings against the line.
+
+93
+00:06:58,040 --> 00:07:02,760
+Thirty tokens is allowed, because thirty is less than forty. See the green check.
+
+94
+00:07:03,210 --> 00:07:07,810
+Exactly forty is also allowed. The words at most mean forty or less.
+
+95
+00:07:08,260 --> 00:07:12,350
+But forty-one is not allowed. Look: one token sits above the line.
+
+96
+00:07:12,800 --> 00:07:16,610
+We write the exposure limit as: y is less than or equal to forty.
+
+97
+00:07:17,060 --> 00:07:22,040
+Careful: the limit is not a target. Project Two does not have to hold exactly forty.
+
+98
+00:07:22,490 --> 00:07:25,130
+Any holding from zero to forty passes this check.
+
+99
+00:07:25,580 --> 00:07:29,760
+Now we have three kinds of rules. To see them together, let us draw a graph.
+
+100
+00:07:30,210 --> 00:07:34,350
+Look at the line across the bottom. It shows x, the holding in Project One.
+
+101
+00:07:34,800 --> 00:07:38,490
+Now look up the side. It shows y, the holding in Project Two.
+
+102
+00:07:38,940 --> 00:07:42,260
+Each point on this graph is one split, one pair of holdings.
+
+103
+00:07:42,710 --> 00:07:48,110
+For example, find the point seventy, thirty. Go seventy across, then thirty up.
+
+104
+00:07:48,560 --> 00:07:52,540
+That point means seventy tokens in Project One and thirty in Project Two.
+
+105
+00:07:52,990 --> 00:07:58,890
+Now look at the diagonal line. It joins the point zero, one hundred to the point one hundred, zero.
+
+106
+00:07:59,340 --> 00:08:03,910
+Every point on it has x plus y equal to one hundred. So it uses the whole fund.
+
+107
+00:08:04,360 --> 00:08:09,220
+Points away from this line use too few or too many tokens. So we leave them out.
+
+108
+00:08:09,670 --> 00:08:14,020
+Next, see the dashed guide going across at forty. That is the exposure limit.
+
+109
+00:08:14,470 --> 00:08:18,510
+We only keep points where y is forty or less, so on the guide or below it.
+
+110
+00:08:18,960 --> 00:08:22,200
+So we colour green the part of the diagonal at or below forty.
+
+111
+00:08:22,650 --> 00:08:28,200
+Look at the green line. It runs from the point one hundred, zero up to the point sixty, forty.
+
+112
+00:08:28,650 --> 00:08:33,940
+Both ends are included. Sixty, forty sits exactly on the limit, and that is allowed.
+
+113
+00:08:34,390 --> 00:08:37,159
+A split that follows every rule is called feasible.
+
+114
+00:08:37,610 --> 00:08:41,600
+In other words, a feasible split is one the fund is really allowed to make.
+
+115
+00:08:42,049 --> 00:08:45,620
+So every point on the green line is feasible, and no other point is.
+
+116
+00:08:46,070 --> 00:08:50,710
+Your turn. Look at the split fifty-five and forty-five. Is it feasible?
+
+117
+00:08:51,160 --> 00:08:58,160
+Your turn: check the total, then check the limit on Project Two.
+
+118
+00:08:58,610 --> 00:09:04,600
+Let us check together. Fifty-five plus forty-five equals one hundred. So the budget rule passes.
+
+119
+00:09:05,050 --> 00:09:08,960
+But forty-five is more than forty. So the exposure limit fails.
+
+120
+00:09:09,410 --> 00:09:14,770
+So fifty-five, forty-five is not feasible. On the graph, it sits above the green line.
+
+121
+00:09:15,220 --> 00:09:19,290
+In the same way, fifty, fifty breaks the limit. See the red cross.
+
+122
+00:09:19,740 --> 00:09:25,030
+But seventy, thirty and sixty, forty are both feasible. See the two green dots.
+
+123
+00:09:25,480 --> 00:09:31,680
+So, remember: the feasible splits form the green line, from one hundred, zero to sixty, forty.
+
+124
+00:09:32,130 --> 00:09:36,390
+Now we know which splits are allowed. Next, we compare how much they could earn.
+
+125
+00:09:36,840 --> 00:09:41,820
+Look at the boxes again: sixty tokens in Project One, and forty in Project Two.
+
+126
+00:09:42,270 --> 00:09:46,180
+Now a new question. Among the feasible splits, which one earns the most?
+
+127
+00:09:46,630 --> 00:09:50,070
+To answer it, we first compute the projected gain of one split.
+
+128
+00:09:50,520 --> 00:09:54,270
+Look at the teal rate card. Project One has a gain rate of four percent.
+
+129
+00:09:54,720 --> 00:09:57,760
+To calculate with a percent, we divide it by one hundred.
+
+130
+00:09:58,210 --> 00:10:01,530
+Four divided by one hundred equals zero point zero four.
+
+131
+00:10:01,980 --> 00:10:08,300
+In the same way, Project Two has seven percent. Seven divided by one hundred equals zero point zero seven.
+
+132
+00:10:08,750 --> 00:10:16,410
+So one token in Project One earns zero point zero four tokens. One token in Project Two earns zero point zero seven.
+
+133
+00:10:16,860 --> 00:10:21,020
+Now we multiply each holding by its own rate. Let us start with Project One.
+
+134
+00:10:21,470 --> 00:10:27,390
+Project One holds sixty tokens. Sixty times zero point zero four equals two point four.
+
+135
+00:10:27,840 --> 00:10:31,430
+So Project One brings a projected gain of two point four tokens.
+
+136
+00:10:31,880 --> 00:10:36,410
+See the teal counter? It can show part of a token, because a gain can be a fraction.
+
+137
+00:10:36,860 --> 00:10:39,850
+Next, Project Two. It holds forty tokens.
+
+138
+00:10:40,300 --> 00:10:43,600
+Forty times zero point zero seven equals two point eight.
+
+139
+00:10:44,050 --> 00:10:47,610
+So Project Two brings a projected gain of two point eight tokens.
+
+140
+00:10:48,060 --> 00:10:52,920
+Now we add the two gains. Two point four plus two point eight equals five point two.
+
+141
+00:10:53,370 --> 00:10:57,460
+So the split sixty, forty has a projected gain of five point two tokens.
+
+142
+00:10:57,910 --> 00:11:02,100
+Remember, this is an estimate. It is not a promise of what we will really earn.
+
+143
+00:11:02,550 --> 00:11:06,370
+Now let us compare it with another feasible split: seventy and thirty.
+
+144
+00:11:06,820 --> 00:11:12,170
+Watch ten tokens move from violet to teal. The rates stay the same. Only the holdings change.
+
+145
+00:11:12,620 --> 00:11:16,190
+Seventy times zero point zero four equals two point eight.
+
+146
+00:11:16,640 --> 00:11:19,870
+Thirty times zero point zero seven equals two point one.
+
+147
+00:11:20,320 --> 00:11:23,910
+Two point eight plus two point one equals four point nine tokens.
+
+148
+00:11:24,360 --> 00:11:28,570
+So the split seventy, thirty has a projected gain of four point nine tokens.
+
+149
+00:11:29,020 --> 00:11:33,640
+Look at the two cards side by side. Five point two, against four point nine.
+
+150
+00:11:34,090 --> 00:11:41,340
+Which one is larger? Five point two. The difference is five point two minus four point nine, which is zero point three.
+
+151
+00:11:41,790 --> 00:11:46,490
+So sixty, forty earns zero point three tokens more than seventy, thirty.
+
+152
+00:11:46,940 --> 00:11:51,320
+Your turn. Take the split eighty and twenty. What is its projected gain?
+
+153
+00:11:51,770 --> 00:11:58,770
+Your turn: multiply each holding by its rate, then add.
+
+154
+00:11:59,220 --> 00:12:03,920
+Let us check together. Eighty times zero point zero four equals three point two.
+
+155
+00:12:04,370 --> 00:12:07,730
+Twenty times zero point zero seven equals one point four.
+
+156
+00:12:08,180 --> 00:12:11,970
+Three point two plus one point four equals four point six tokens.
+
+157
+00:12:12,420 --> 00:12:17,090
+So eighty, twenty earns four point six. That is even less than seventy, thirty.
+
+158
+00:12:17,540 --> 00:12:22,870
+Careful: a common mistake is to add four percent and seven percent. That tells us nothing.
+
+159
+00:12:23,320 --> 00:12:26,450
+Each rate must be multiplied by the holding in its own project.
+
+160
+00:12:26,900 --> 00:12:30,820
+We do not want to repeat this work for every split. So we write one rule.
+
+161
+00:12:31,270 --> 00:12:35,800
+For x tokens in Project One, the gain is zero point zero four times x.
+
+162
+00:12:36,250 --> 00:12:41,720
+In the same way, for y tokens in Project Two, the gain is zero point zero seven times y.
+
+163
+00:12:42,170 --> 00:12:47,600
+So the projected gain equals zero point zero four x, plus zero point zero seven y.
+
+164
+00:12:48,050 --> 00:12:51,940
+This formula is called the objective function. Objective means goal.
+
+165
+00:12:52,390 --> 00:12:55,510
+Our goal is to make the projected gain as large as possible.
+
+166
+00:12:55,960 --> 00:13:03,650
+Let us test the formula on sixty, forty. That is zero point zero four times sixty, plus zero point zero seven times forty.
+
+167
+00:13:04,100 --> 00:13:08,310
+Two point four plus two point eight is five point two, the same as before.
+
+168
+00:13:08,760 --> 00:13:14,680
+So, remember: the projected gain is zero point zero four x plus zero point zero seven y.
+
+169
+00:13:15,130 --> 00:13:17,970
+But we must still follow the budget rule and the exposure limit.
+
+170
+00:13:18,420 --> 00:13:22,890
+Next, we use this formula to find the best split, not just compare a few.
+
+171
+00:13:23,340 --> 00:13:27,040
+Look at the green line again. Every point on it is a feasible split.
+
+172
+00:13:27,490 --> 00:13:33,220
+We know sixty, forty earns more than seventy, thirty. But is sixty, forty really the best?
+
+173
+00:13:33,670 --> 00:13:37,680
+We cannot test every split by hand. So let us think about one small move.
+
+174
+00:13:38,130 --> 00:13:43,120
+Start again at seventy tokens in Project One and thirty in Project Two. See the marker.
+
+175
+00:13:43,570 --> 00:13:47,600
+Its projected gain is four point nine tokens. Look at the gain counter.
+
+176
+00:13:48,050 --> 00:13:50,640
+Now move one token from Project One to Project Two.
+
+177
+00:13:51,090 --> 00:13:56,340
+The new split is sixty-nine and thirty-one. Sixty-nine plus thirty-one is still one hundred.
+
+178
+00:13:56,790 --> 00:14:00,560
+And thirty-one is below forty. So the new split is still feasible.
+
+179
+00:14:01,010 --> 00:14:04,350
+What happens to the projected gain? Let us think token by token.
+
+180
+00:14:04,800 --> 00:14:09,540
+Project One loses one token. So its gain falls by zero point zero four.
+
+181
+00:14:09,990 --> 00:14:14,860
+Project Two receives that token. So its gain rises by zero point zero seven.
+
+182
+00:14:15,310 --> 00:14:19,430
+So the change is zero point zero seven minus zero point zero four.
+
+183
+00:14:19,880 --> 00:14:25,210
+That equals zero point zero three. See the tag: plus zero point zero three.
+
+184
+00:14:25,660 --> 00:14:29,620
+So one move raises the gain from four point nine to four point nine three.
+
+185
+00:14:30,070 --> 00:14:33,580
+This is the important idea of this video. Listen carefully.
+
+186
+00:14:34,030 --> 00:14:37,980
+Every token we move to Project Two adds zero point zero three to the gain.
+
+187
+00:14:38,430 --> 00:14:41,820
+In other words, each move toward the better rate earns a little more.
+
+188
+00:14:42,270 --> 00:14:45,290
+So we want to make this move as many times as the rules allow.
+
+189
+00:14:45,740 --> 00:14:50,080
+How many times can we do it? Project Two starts at thirty, and the limit is forty.
+
+190
+00:14:50,530 --> 00:14:54,090
+Forty minus thirty is ten. So we can move ten tokens.
+
+191
+00:14:54,540 --> 00:15:00,050
+Your turn. Ten moves, each worth zero point zero three. What is the new projected gain?
+
+192
+00:15:00,500 --> 00:15:07,500
+Your turn: multiply, then add the result to four point nine.
+
+193
+00:15:07,950 --> 00:15:12,880
+Let us check together. Ten times zero point zero three equals zero point three.
+
+194
+00:15:13,330 --> 00:15:16,870
+Four point nine plus zero point three equals five point two.
+
+195
+00:15:17,320 --> 00:15:21,820
+And where are we now? Sixty tokens in Project One, and forty in Project Two.
+
+196
+00:15:22,270 --> 00:15:27,100
+So walking along the green line, the gain climbs from four point nine to five point two.
+
+197
+00:15:27,550 --> 00:15:30,860
+Could one more move help? It would give fifty-nine and forty-one.
+
+198
+00:15:31,310 --> 00:15:36,920
+But forty-one is greater than forty. That breaks the exposure limit. See the red ghost marker.
+
+199
+00:15:37,370 --> 00:15:41,500
+So we must stop at sixty, forty. The limit stops us, not the gain.
+
+200
+00:15:41,950 --> 00:15:45,840
+Now let us also check the other end of the green line: one hundred and zero.
+
+201
+00:15:46,290 --> 00:15:52,880
+One hundred times zero point zero four equals four. Zero times zero point zero seven equals zero.
+
+202
+00:15:53,330 --> 00:15:57,840
+Four plus zero equals four tokens. That is the smallest gain on the green line.
+
+203
+00:15:58,290 --> 00:16:02,330
+Before we go on, ask yourself: which end of the green line is best?
+
+204
+00:16:02,780 --> 00:16:07,190
+The answer is sixty, forty, because every move toward Project Two adds gain.
+
+205
+00:16:07,640 --> 00:16:12,330
+So the best feasible split is sixty tokens in Project One and forty in Project Two.
+
+206
+00:16:12,780 --> 00:16:18,500
+Its projected gain is five point two tokens. Sixty, forty, with five point two tokens.
+
+207
+00:16:18,950 --> 00:16:22,570
+Finding the largest value while obeying every rule is called maximising.
+
+208
+00:16:23,020 --> 00:16:27,730
+Notice where the best split sits: at the end of the green line, right on the exposure limit.
+
+209
+00:16:28,180 --> 00:16:30,420
+Now let us write the whole problem in one place.
+
+210
+00:16:30,870 --> 00:16:35,090
+Maximise zero point zero four x plus zero point zero seven y.
+
+211
+00:16:35,540 --> 00:16:39,390
+The rules are: x plus y equals one hundred, and y is at most forty.
+
+212
+00:16:39,840 --> 00:16:44,350
+And x and y are both zero or greater. These rules are called constraints.
+
+213
+00:16:44,800 --> 00:16:50,960
+This is a linear program: an objective and constraints, built only from fixed numbers times x and y.
+
+214
+00:16:51,410 --> 00:16:56,720
+So, remember: use the whole fund, and put as much as the limit allows into the better rate.
+
+215
+00:16:57,170 --> 00:17:00,930
+Next, let us use the same idea in a new place: a garden.
+
+216
+00:17:01,380 --> 00:17:05,349
+Look at this sunny garden. It has two water taps and a tray of tokens.
+
+217
+00:17:05,800 --> 00:17:10,000
+A gardener looks after these plants. In summer, they need a lot of water.
+
+218
+00:17:10,450 --> 00:17:13,950
+The water is not free. The gardener pays for it with tokens.
+
+219
+00:17:14,400 --> 00:17:19,210
+Here we do not earn extra tokens. We buy water, and our goal is the most water.
+
+220
+00:17:19,660 --> 00:17:22,450
+We have fifty tokens, and we must spend all fifty.
+
+221
+00:17:22,900 --> 00:17:27,010
+Why all fifty? Because tokens left in the tray buy no water for the plants.
+
+222
+00:17:27,460 --> 00:17:30,900
+So what does the gardener decide? How many tokens go to each tap.
+
+223
+00:17:31,350 --> 00:17:33,660
+Now let us see what one token buys at each tap.
+
+224
+00:17:34,110 --> 00:17:38,430
+See the label on the teal tap, Tap One: two litres of water for each token.
+
+225
+00:17:38,880 --> 00:17:43,200
+And see the label on the violet tap, Tap Two: three litres for each token.
+
+226
+00:17:43,650 --> 00:17:47,170
+So one token at Tap Two buys more water than one token at Tap One.
+
+227
+00:17:47,620 --> 00:17:50,950
+But look at the shield on the violet tap. Tap Two has a limit.
+
+228
+00:17:51,400 --> 00:17:55,850
+Tap Two takes its water from a small rain tank, and that tank must not run dry.
+
+229
+00:17:56,300 --> 00:17:59,730
+So Tap Two may receive at most twenty percent of the fifty tokens.
+
+230
+00:18:00,180 --> 00:18:04,380
+Tap One has no limit of its own. It can take any part of the fifty tokens.
+
+231
+00:18:04,830 --> 00:18:10,410
+So here is the garden case: fifty tokens to spend, two taps, and one limit on Tap Two.
+
+232
+00:18:10,860 --> 00:18:13,060
+Now we build its model, step by step.
+
+233
+00:18:13,510 --> 00:18:17,110
+First, what do we decide? The number of tokens for each tap.
+
+234
+00:18:17,560 --> 00:18:21,020
+Let x be the tokens for Tap One, and y the tokens for Tap Two.
+
+235
+00:18:21,470 --> 00:18:24,260
+So our budget rule is: x plus y equals fifty.
+
+236
+00:18:24,710 --> 00:18:27,780
+Next, the water. Let us read the two labels again.
+
+237
+00:18:28,230 --> 00:18:32,120
+Look at the teal tap. Tap One gives two litres of water for each token.
+
+238
+00:18:32,570 --> 00:18:36,230
+Now the violet tap. Tap Two gives three litres for each token.
+
+239
+00:18:36,680 --> 00:18:40,020
+Which tap is better? Tap Two, by one litre per token.
+
+240
+00:18:40,470 --> 00:18:44,980
+But Tap Two has a limit. It may receive at most twenty percent of the fifty tokens.
+
+241
+00:18:45,430 --> 00:18:50,250
+Let us turn this into tokens. Twenty divided by one hundred equals zero point two.
+
+242
+00:18:50,700 --> 00:18:55,820
+Zero point two times fifty equals ten. So Tap Two may receive at most ten tokens.
+
+243
+00:18:56,270 --> 00:18:58,310
+We write it as: y is at most ten.
+
+244
+00:18:58,760 --> 00:19:03,080
+Our objective function is the total water: two x plus three y litres.
+
+245
+00:19:03,530 --> 00:19:06,910
+Now we use the same method as with the fund. We start at one end.
+
+246
+00:19:07,360 --> 00:19:11,650
+Give all fifty tokens to Tap One. Fifty times two equals one hundred litres.
+
+247
+00:19:12,100 --> 00:19:14,300
+Now move one token from Tap One to Tap Two.
+
+248
+00:19:14,750 --> 00:19:19,300
+We lose two litres and gain three litres. Three minus two is one extra litre.
+
+249
+00:19:19,750 --> 00:19:23,580
+So each move adds one litre. See the tag: plus one litre.
+
+250
+00:19:24,030 --> 00:19:28,700
+How many moves are allowed? Tap Two may take ten tokens. So ten moves.
+
+251
+00:19:29,150 --> 00:19:34,560
+Ten moves times one litre gives ten extra litres. One hundred plus ten is one hundred and ten.
+
+252
+00:19:35,010 --> 00:19:40,140
+Where do we stop? Fifty minus ten leaves forty tokens for Tap One, and ten for Tap Two.
+
+253
+00:19:40,590 --> 00:19:45,800
+Your turn. Forty tokens at Tap One, ten at Tap Two. Check the water directly.
+
+254
+00:19:46,250 --> 00:19:53,250
+Your turn: work out two times forty, plus three times ten.
+
+255
+00:19:53,700 --> 00:19:58,560
+Let us check together. Forty times two equals eighty litres. See the first jug.
+
+256
+00:19:59,010 --> 00:20:02,550
+Ten times three equals thirty litres. See the second jug.
+
+257
+00:20:03,000 --> 00:20:07,840
+Eighty plus thirty equals one hundred and ten litres. It is the same answer as before.
+
+258
+00:20:08,290 --> 00:20:12,490
+So the best feasible split is forty tokens at Tap One, and ten at Tap Two.
+
+259
+00:20:12,940 --> 00:20:15,050
+It gives one hundred and ten litres of water.
+
+260
+00:20:15,500 --> 00:20:19,040
+Again, the best split sits exactly on the limit of the better option.
+
+261
+00:20:19,490 --> 00:20:23,370
+Look at both stories side by side. They follow the same four moves.
+
+262
+00:20:23,820 --> 00:20:27,580
+First, divide the whole budget. Second, respect the limit.
+
+263
+00:20:28,030 --> 00:20:32,940
+Third, calculate the result of a split. Fourth, choose the best feasible split.
+
+264
+00:20:33,390 --> 00:20:34,780
+Let us recap the whole lesson.
+
+265
+00:20:35,230 --> 00:20:40,290
+We split one hundred tokens between two projects, so x plus y equals one hundred.
+
+266
+00:20:40,740 --> 00:20:44,530
+Project Two could hold at most forty tokens, so y is at most forty.
+
+267
+00:20:44,980 --> 00:20:51,810
+The objective function, zero point zero four x plus zero point zero seven y, measured the projected gain.
+
+268
+00:20:52,260 --> 00:20:57,600
+The best feasible split was sixty and forty, with a projected gain of five point two tokens.
+
+269
+00:20:58,050 --> 00:21:02,810
+The rule to remember: fill the better option up to its limit, and give the rest to the other.
+
+270
+00:21:03,260 --> 00:21:08,510
+In the application, try a new rate or a new limit. Then move tokens and compare the gains.
+
+271
+00:21:08,960 --> 00:21:12,850
+To practise this yourself, open the application with the link in the description.

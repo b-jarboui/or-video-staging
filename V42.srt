@@ -1,0 +1,383 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:10,510
+This is part 3 of Dynamic Programming, Scheduling and Games. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:10,960 --> 00:00:15,060
+Look at the two players at the table, one named Row and the other named Column.
+
+4
+00:00:15,510 --> 00:00:19,510
+Each player has an A card and a B card, and they choose one card each.
+
+5
+00:00:19,960 --> 00:00:25,040
+They keep their choices hidden until both cards are down, so neither player can react to the other.
+
+6
+00:00:25,490 --> 00:00:30,960
+Watch this round: Row shows B, Column shows A, and one coin moves from Column to Row.
+
+7
+00:00:31,410 --> 00:00:35,990
+Every coin one player gains is lost by the other, so their gains always add to zero.
+
+8
+00:00:36,440 --> 00:00:40,810
+That is why we call this a zero-sum game, and why the table only needs Row's gains.
+
+9
+00:00:41,260 --> 00:00:46,670
+Read across Row A: it gains three coins against Column A and zero coins against Column B.
+
+10
+00:00:47,120 --> 00:00:52,090
+Read across Row B: it gains one coin against Column A and two coins against Column B.
+
+11
+00:00:52,540 --> 00:00:53,250
+Now we start.
+
+12
+00:00:53,700 --> 00:00:58,340
+Each cell shows what Row gains and Column pays, so let's find a gain Row can count on.
+
+13
+00:00:58,790 --> 00:01:03,420
+Look along the top row, where the three and the zero show what can happen if Row chooses A.
+
+14
+00:01:03,870 --> 00:01:08,320
+Row wants a gain it can count on, even if Column picks the card that pays Row least.
+
+15
+00:01:08,770 --> 00:01:15,430
+Which is smaller, three or zero? Zero is smaller, so choosing A guarantees Row at least zero coins.
+
+16
+00:01:15,880 --> 00:01:19,770
+Look at Row B, where the two possible gains are one coin and two coins.
+
+17
+00:01:20,220 --> 00:01:24,640
+Your turn. Find the worst gain for B, then compare it with the worst gain for A.
+
+18
+00:01:25,090 --> 00:01:32,090
+Your turn: find the smaller gain in Row B.
+
+19
+00:01:32,540 --> 00:01:38,010
+Let's check together. One is smaller than two, so B guarantees at least one coin against either card.
+
+20
+00:01:38,460 --> 00:01:44,000
+Now compare the two smallest gains, zero and one. One is larger, so Row chooses B.
+
+21
+00:01:44,450 --> 00:01:49,930
+This rule is called maximin: find the smallest gain in each row, then choose the largest of those gains.
+
+22
+00:01:50,380 --> 00:01:54,680
+Picking B gives Row a floor of one coin, meaning its gain cannot fall below one.
+
+23
+00:01:55,130 --> 00:01:59,870
+A common mistake is to choose A for its three coins, which Column can avoid by choosing B.
+
+24
+00:02:00,320 --> 00:02:05,690
+Row can secure one coin with a single card. Next, let's see how much Column can avoid paying.
+
+25
+00:02:06,140 --> 00:02:10,479
+Look down Column A this time, because Column needs to know the most it might have to pay.
+
+26
+00:02:10,930 --> 00:02:15,940
+If Column uses A, it pays three coins against Row A and one coin against Row B.
+
+27
+00:02:16,390 --> 00:02:21,830
+Which payment is larger? Three is larger than one, so Column A could cost as much as three coins.
+
+28
+00:02:22,280 --> 00:02:27,400
+Now look down Column B, where Row A receives zero coins and Row B receives two coins.
+
+29
+00:02:27,850 --> 00:02:31,780
+Two is larger than zero, so Column B could cost as much as two coins.
+
+30
+00:02:32,230 --> 00:02:38,310
+Compare the largest payments, three and two. Two is smaller, so Column chooses B to limit its payment.
+
+31
+00:02:38,760 --> 00:02:44,730
+This rule is called minimax: find the largest payment in each column, then choose the smallest of those payments.
+
+32
+00:02:45,180 --> 00:02:50,150
+Row takes the smaller number across each row, and Column takes the larger number down each column.
+
+33
+00:02:50,600 --> 00:02:56,920
+Look at the two highlighted results. Row can secure one coin, and Column can keep its payment at two or less.
+
+34
+00:02:57,370 --> 00:03:01,910
+Do these guarantees meet? One is smaller than two, so there is still a gap between them.
+
+35
+00:03:02,360 --> 00:03:07,510
+One is Row's best single-card guarantee, and two is Column's smallest single-card payment limit.
+
+36
+00:03:07,960 --> 00:03:11,550
+Next, we'll change one entry to see what happens when those two numbers meet.
+
+37
+00:03:12,000 --> 00:03:15,860
+Look at the bottom-right cell as we lower its payment from two coins to one coin.
+
+38
+00:03:16,310 --> 00:03:20,930
+We change just this payment so we can see what happens when both players can secure the same amount.
+
+39
+00:03:21,380 --> 00:03:27,080
+Across Row A, zero is smaller than three, so the smallest gain in Row A is still zero.
+
+40
+00:03:27,530 --> 00:03:33,240
+Across Row B, both gains are one, so the smallest gain there is one, including the highlighted cell.
+
+41
+00:03:33,690 --> 00:03:38,590
+One is larger than zero, so B still gives Row its best single-card guarantee of one coin.
+
+42
+00:03:39,040 --> 00:03:43,940
+Down Column A, three is larger than one, so its largest payment is still three coins.
+
+43
+00:03:44,390 --> 00:03:48,990
+Down Column B, one is larger than zero, so its largest payment is now one coin.
+
+44
+00:03:49,440 --> 00:03:54,630
+One is smaller than three, so B gives Column its smallest single-card payment limit of one coin.
+
+45
+00:03:55,080 --> 00:04:01,340
+Look where the two B cards meet. The cell is a smallest gain across its row and a largest payment down its column.
+
+46
+00:04:01,790 --> 00:04:06,820
+We call such a cell a saddle point, and its payment is the game value: one coin per round.
+
+47
+00:04:07,270 --> 00:04:11,820
+Row can secure at least one coin, and Column can hold the payment to at most one coin.
+
+48
+00:04:12,270 --> 00:04:17,760
+The two guarantees meet here. Next, we'll restore the original payment and check an extra Row card.
+
+49
+00:04:18,209 --> 00:04:22,450
+Look at the table as we put two back in the bottom-right cell and add a third Row card.
+
+50
+00:04:22,900 --> 00:04:28,200
+The new card, C, gains zero against Column A and gains minus one against Column B.
+
+51
+00:04:28,650 --> 00:04:33,420
+Minus one means Row pays one coin to Column, so the coin moves in the other direction.
+
+52
+00:04:33,870 --> 00:04:39,760
+Why check C before mixing cards? A card that always pays less than another cannot improve Row's plan.
+
+53
+00:04:40,210 --> 00:04:45,530
+Start with Column A. The original B pays Row one coin, and C pays Row zero coins.
+
+54
+00:04:45,980 --> 00:04:50,630
+One is greater than zero, so switching from C to B gives Row a larger gain against A.
+
+55
+00:04:51,080 --> 00:04:56,480
+Now look at Column B. The original B pays Row two coins, and C makes Row lose one coin.
+
+56
+00:04:56,930 --> 00:05:01,440
+Two is greater than minus one, so the switch from C to B also helps against Column B.
+
+57
+00:05:01,890 --> 00:05:07,340
+We call C a dominated card because another card, B, pays Row more against every Column card.
+
+58
+00:05:07,790 --> 00:05:13,040
+If a mix gives C any chance, Row can give that chance to B and improve against either Column card.
+
+59
+00:05:13,490 --> 00:05:18,320
+B beats C in both columns, so we can remove C and keep the original two cards.
+
+60
+00:05:18,770 --> 00:05:23,260
+With A and B back on the table, we can ask what Row gains by using both.
+
+61
+00:05:23,710 --> 00:05:29,490
+Look at the spinner beside Row's two cards. A random choice can keep Column from knowing which card will appear.
+
+62
+00:05:29,940 --> 00:05:34,510
+Let p be the chance of top card A. The chance of bottom card B is one minus p.
+
+63
+00:05:34,960 --> 00:05:40,080
+The two chances add to one, and Column may know those chances before Row's card is revealed.
+
+64
+00:05:40,530 --> 00:05:45,440
+We need the average gain over many rounds, so we multiply each gain by the chance of getting it.
+
+65
+00:05:45,890 --> 00:05:51,020
+Against Column A, Row gets three coins with chance p and one coin with chance one minus p.
+
+66
+00:05:51,470 --> 00:05:56,050
+Three times p plus one times one minus p gives three p plus one minus p.
+
+67
+00:05:56,500 --> 00:06:01,740
+Three p minus p is two p, so the average against Column A is one plus two p coins.
+
+68
+00:06:02,190 --> 00:06:07,460
+Against Column B, Row gets zero coins with chance p and two coins with chance one minus p.
+
+69
+00:06:07,910 --> 00:06:12,790
+Zero times p is zero, and two times one minus p gives two minus two p.
+
+70
+00:06:13,240 --> 00:06:18,280
+So the average against Column B is two minus two p coins, and it falls as p rises.
+
+71
+00:06:18,730 --> 00:06:23,410
+The same spinner gives two possible averages, and Row can count on the smaller of the two.
+
+72
+00:06:23,860 --> 00:06:29,160
+A common mistake is to average the two columns together. Let's draw both gains to see which is lower.
+
+73
+00:06:29,610 --> 00:06:34,300
+Look at the graph. The blue gain against A rises, and the orange gain against B falls.
+
+74
+00:06:34,750 --> 00:06:39,990
+At each chance p, follow the lower line, because Column can choose the card that gives Row less.
+
+75
+00:06:40,440 --> 00:06:46,800
+To the left of the crossing, blue is lower and rises. To the right, orange is lower and falls.
+
+76
+00:06:47,250 --> 00:06:52,400
+Your turn. At the crossing, the gains are equal. Find p by setting the two gains equal.
+
+77
+00:06:52,850 --> 00:06:59,850
+Your turn: solve one plus two p equals two minus two p.
+
+78
+00:07:00,300 --> 00:07:05,140
+Let's check. Subtract one from both sides to get two p equals one minus two p.
+
+79
+00:07:05,590 --> 00:07:10,720
+Now add two p to both sides. Two p plus two p gives four p, which equals one.
+
+80
+00:07:11,170 --> 00:07:17,680
+Divide both sides by four. One divided by four is one quarter, so Row uses A one quarter of the time.
+
+81
+00:07:18,130 --> 00:07:23,850
+Two times one quarter is one half. The chance of B is one minus one quarter, or three quarters.
+
+82
+00:07:24,300 --> 00:07:31,020
+Against A, one plus one half is one and a half. Against B, two minus one half is also one and a half.
+
+83
+00:07:31,470 --> 00:07:36,820
+The highest point on the lower line gives Row one and a half coins per round on average against either card.
+
+84
+00:07:37,270 --> 00:07:43,160
+Row uses A one quarter of the time and B three quarters. Next, we'll write the two limits as rules.
+
+85
+00:07:43,610 --> 00:07:47,560
+Look at the gold point. We need a way to describe its height using the two lines.
+
+86
+00:07:48,010 --> 00:07:52,690
+Call the guaranteed average gain v. It can be at most one plus two p against Column A.
+
+87
+00:07:53,140 --> 00:07:57,980
+Against Column B, v can be at most two minus two p, so both limits must hold.
+
+88
+00:07:58,430 --> 00:08:03,800
+Choose p between zero and one, including both ends, and make v as large as possible.
+
+89
+00:08:04,250 --> 00:08:10,760
+Can Column hold Row to that value? With equal chances, Row A averages three plus zero, divided by two.
+
+90
+00:08:11,210 --> 00:08:17,370
+Row B averages one plus two, divided by two. Both are three divided by two, or one and a half.
+
+91
+00:08:17,820 --> 00:08:22,530
+So Row can secure one and a half coins per round on average, and Column can cap it there.
+
+92
+00:08:22,980 --> 00:08:28,630
+Now picture a penalty drill. The keeper pays the kicker four tokens for scoring, and zero for a save.
+
+93
+00:08:29,080 --> 00:08:35,580
+Both secretly choose left or right. Matching sides means a save, so opposite sides earn the four tokens.
+
+94
+00:08:36,030 --> 00:08:42,340
+If p is the chance of shooting left, guarding right pays four p, and guarding left pays four times one minus p.
+
+95
+00:08:42,789 --> 00:08:49,910
+At equal chances both pay four times one half, or two tokens. Any unequal split makes the smaller gain fall below two.
+
+96
+00:08:50,360 --> 00:08:54,250
+To practise this yourself, open the application with the link in the description.

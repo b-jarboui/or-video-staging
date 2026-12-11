@@ -1,0 +1,1171 @@
+1
+00:00:00,800 --> 00:00:05,470
+Welcome. Today we meet some special cases that can surprise us in the simplex method.
+
+2
+00:00:05,920 --> 00:00:12,320
+This is part 4 of the simplex method. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:12,770 --> 00:00:14,050
+Let us remember our case.
+
+4
+00:00:14,500 --> 00:00:19,420
+Look at this small bakery. It makes two products: standard trays and rich trays.
+
+5
+00:00:19,870 --> 00:00:24,160
+Each standard tray earns three coins. Each rich tray earns two coins.
+
+6
+00:00:24,610 --> 00:00:29,160
+Now look at the graph. The horizontal axis, x, counts standard trays.
+
+7
+00:00:29,610 --> 00:00:32,229
+The vertical axis, y, counts rich trays.
+
+8
+00:00:32,680 --> 00:00:35,860
+The bakery has three limits. Let us read them one by one.
+
+9
+00:00:36,310 --> 00:00:40,560
+Standard dough is enough for four standard trays. So x is at most four.
+
+10
+00:00:41,010 --> 00:00:44,870
+Rich dough is enough for three rich trays. So y is at most three.
+
+11
+00:00:45,320 --> 00:00:49,800
+The mixer holds five trays in total. So x plus y is at most five.
+
+12
+00:00:50,250 --> 00:00:54,180
+See the green area. It holds every plan that obeys all three limits.
+
+13
+00:00:54,630 --> 00:00:57,310
+Let us write this case as a model, step by step.
+
+14
+00:00:57,760 --> 00:01:02,220
+x is the number of standard trays per day. y is the number of rich trays per day.
+
+15
+00:01:02,670 --> 00:01:06,460
+We want the most coins. So we maximize three x plus two y.
+
+16
+00:01:06,910 --> 00:01:11,350
+The limits: x at most four, y at most three, and x plus y at most five.
+
+17
+00:01:11,800 --> 00:01:15,690
+And no amount can be negative. So x and y are at least zero.
+
+18
+00:01:16,140 --> 00:01:19,410
+To find the best plan, we use a table called the simplex tableau.
+
+19
+00:01:19,860 --> 00:01:22,850
+It has one row for each limit, and one row for the profit.
+
+20
+00:01:23,300 --> 00:01:26,480
+In a limit row, the slack is the amount that is still unused.
+
+21
+00:01:26,930 --> 00:01:30,480
+In the profit row, a gain tells how many coins one more unit adds.
+
+22
+00:01:30,930 --> 00:01:34,520
+A positive gain means that variable can enter and raise the profit.
+
+23
+00:01:34,970 --> 00:01:37,380
+Then the ratio test tells us how far it can go.
+
+24
+00:01:37,830 --> 00:01:40,600
+We divide each slack by the amount that one unit uses.
+
+25
+00:01:41,050 --> 00:01:44,710
+The smallest ratio wins. Its row is the first limit we hit.
+
+26
+00:01:45,160 --> 00:01:49,270
+This swap, one variable in and one variable out, is called a pivot.
+
+27
+00:01:49,720 --> 00:01:53,200
+Usually, pivot after pivot, the method climbs to the best plan.
+
+28
+00:01:53,650 --> 00:01:54,360
+Now we start.
+
+29
+00:01:54,810 --> 00:01:59,550
+Today we ask: what can surprise us? Our first case is a profit with no end.
+
+30
+00:02:00,000 --> 00:02:02,900
+Look at the green area. It has an edge on every side.
+
+31
+00:02:03,350 --> 00:02:06,010
+These limits keep our plans inside a closed area.
+
+32
+00:02:06,460 --> 00:02:08,630
+Now imagine that we remove two limits.
+
+33
+00:02:09,080 --> 00:02:11,760
+We remove the standard dough limit and the mixer limit.
+
+34
+00:02:12,210 --> 00:02:16,430
+Only the rich dough limit stays. We can still make at most three rich trays.
+
+35
+00:02:16,880 --> 00:02:20,890
+Look at the graph. The allowed area now stretches to the right, with no end.
+
+36
+00:02:21,340 --> 00:02:24,250
+Let us write this new case as a model, step by step.
+
+37
+00:02:24,700 --> 00:02:28,820
+The variables stay the same: x standard trays and y rich trays, per day.
+
+38
+00:02:29,270 --> 00:02:32,660
+The goal stays the same: maximize three x plus two y.
+
+39
+00:02:33,110 --> 00:02:37,030
+Only one limit is left: rich dough. So y is at most three.
+
+40
+00:02:37,480 --> 00:02:41,360
+And no amount can be negative. So x and y are at least zero.
+
+41
+00:02:41,810 --> 00:02:45,350
+Why does this matter? Let us follow one plan and watch the profit.
+
+42
+00:02:45,800 --> 00:02:50,400
+Start at zero standard trays and zero rich trays. The profit is zero.
+
+43
+00:02:50,850 --> 00:02:54,700
+Now move right along the bottom of the graph. We keep y equal to zero.
+
+44
+00:02:55,150 --> 00:02:58,530
+One standard tray earns one times three, or three coins.
+
+45
+00:02:58,980 --> 00:03:02,350
+Two standard trays earn two times three, or six coins.
+
+46
+00:03:02,800 --> 00:03:06,240
+Ten standard trays earn ten times three, or thirty coins.
+
+47
+00:03:06,690 --> 00:03:09,580
+See the blue point move right, and the coin counter climb.
+
+48
+00:03:10,030 --> 00:03:15,110
+Your turn. Twenty standard trays and no rich trays: how many coins? Take a pen.
+
+49
+00:03:15,560 --> 00:03:22,560
+Your turn: multiply twenty by three on paper.
+
+50
+00:03:23,010 --> 00:03:28,230
+Let us check together. Twenty times three is sixty. So this plan earns sixty coins.
+
+51
+00:03:28,680 --> 00:03:33,170
+And nothing stops us. Twenty-one trays earn sixty-three coins, and so on.
+
+52
+00:03:33,620 --> 00:03:36,220
+So the profit keeps growing, as long as x grows.
+
+53
+00:03:36,670 --> 00:03:39,590
+Now, how does the tableau show this? Let us look at it.
+
+54
+00:03:40,040 --> 00:03:43,800
+Look at the x column. In the profit row, the gain is plus three.
+
+55
+00:03:44,250 --> 00:03:48,920
+Plus three is positive. So more x means more profit. So x can enter.
+
+56
+00:03:49,370 --> 00:03:53,300
+Now look down the column. Only one limit row is left: rich dough.
+
+57
+00:03:53,750 --> 00:03:56,990
+See the circled zero? That is the number under x in this row.
+
+58
+00:03:57,440 --> 00:04:01,050
+Why zero? Because making standard trays uses no rich dough.
+
+59
+00:04:01,500 --> 00:04:05,840
+Normally, we divide the slack by this number, to see how far the row lets us move.
+
+60
+00:04:06,290 --> 00:04:10,980
+But we never divide by zero. Only a positive number in the column can stop the move.
+
+61
+00:04:11,430 --> 00:04:13,200
+Now look closely at what this means.
+
+62
+00:04:13,650 --> 00:04:17,029
+No row can stop x, and every extra standard tray adds profit.
+
+63
+00:04:17,480 --> 00:04:20,600
+So the profit has no maximum. We call this unbounded.
+
+64
+00:04:21,050 --> 00:04:24,160
+Unbounded means: no limit stops the profit from growing.
+
+65
+00:04:24,610 --> 00:04:29,630
+In the tableau, it looks like this: a positive gain, and no positive number below it.
+
+66
+00:04:30,080 --> 00:04:33,640
+Careful: an endless area does not always mean an endless profit.
+
+67
+00:04:34,090 --> 00:04:36,450
+Let us see a contrast case in the same bakery.
+
+68
+00:04:36,900 --> 00:04:41,590
+Imagine that standard trays now earn zero coins. Rich trays still earn two.
+
+69
+00:04:42,040 --> 00:04:46,270
+So the model of this contrast case is: maximize zero x plus two y.
+
+70
+00:04:46,720 --> 00:04:51,070
+The limits stay the same: y at most three, and x and y at least zero.
+
+71
+00:04:51,520 --> 00:04:54,240
+Now making more standard trays adds no profit at all.
+
+72
+00:04:54,690 --> 00:04:56,880
+The best we can do is three rich trays.
+
+73
+00:04:57,330 --> 00:04:59,240
+Three times two equals six coins.
+
+74
+00:04:59,690 --> 00:05:03,430
+Look: the blue point moves right, but the counter stays at six.
+
+75
+00:05:03,880 --> 00:05:09,710
+Ask yourself: is this problem unbounded? The answer is no. The best profit is six coins.
+
+76
+00:05:10,160 --> 00:05:15,210
+Why? The gain of x is now zero, not positive. So moving right helps nothing.
+
+77
+00:05:15,660 --> 00:05:20,560
+So unbounded profit needs two things: an improving move, and no limit that stops it.
+
+78
+00:05:21,010 --> 00:05:26,460
+So, remember: a positive gain with no positive number below it means an unbounded profit.
+
+79
+00:05:26,910 --> 00:05:30,940
+Next, we bring the limits back and meet a different surprise: a tie.
+
+80
+00:05:31,390 --> 00:05:33,670
+Now both removed limits come back to the graph.
+
+81
+00:05:34,120 --> 00:05:38,220
+But we change one number. The mixer now holds four trays, not five.
+
+82
+00:05:38,670 --> 00:05:44,140
+So standard dough allows four trays. Rich dough allows three. The mixer allows four in total.
+
+83
+00:05:44,590 --> 00:05:47,500
+Let us write this new case as a model, step by step.
+
+84
+00:05:47,950 --> 00:05:51,070
+x and y still count standard trays and rich trays per day.
+
+85
+00:05:51,520 --> 00:05:54,900
+The goal is the same: maximize three x plus two y.
+
+86
+00:05:55,350 --> 00:05:59,610
+Standard dough: x is at most four. Rich dough: y is at most three.
+
+87
+00:06:00,060 --> 00:06:02,300
+The new mixer: x plus y is at most four.
+
+88
+00:06:02,750 --> 00:06:06,640
+And no amount can be negative. So x and y are at least zero.
+
+89
+00:06:07,090 --> 00:06:11,450
+Why change the mixer? Because now two limits meet the bottom axis at the same point.
+
+90
+00:06:11,900 --> 00:06:14,690
+Look at the new green area. It has four corners.
+
+91
+00:06:15,140 --> 00:06:21,760
+The corners are zero, zero; four, zero; one, three; and zero, three.
+
+92
+00:06:22,210 --> 00:06:26,360
+Start again with no trays. The blue point sits at zero, zero.
+
+93
+00:06:26,810 --> 00:06:31,490
+Nothing is used yet. So four standard dough portions and four mixer places are left.
+
+94
+00:06:31,940 --> 00:06:35,840
+Three rich dough portions are left too. Making only x does not use them.
+
+95
+00:06:36,290 --> 00:06:39,650
+Remember the word slack: the unused amount in each limit row.
+
+96
+00:06:40,100 --> 00:06:44,270
+Look at the tableau. It starts with three slack variables, one for each limit.
+
+97
+00:06:44,720 --> 00:06:48,850
+We name them s one for standard dough, s two for rich dough, s three for the mixer.
+
+98
+00:06:49,300 --> 00:06:54,130
+Their values: s one is four, s two is three, and s three is four.
+
+99
+00:06:54,580 --> 00:06:58,770
+Now we want to increase the number of standard trays. Its gain is plus three.
+
+100
+00:06:59,220 --> 00:07:02,150
+Look at the x column: one, zero, one.
+
+101
+00:07:02,600 --> 00:07:06,680
+Each standard tray uses one standard dough portion and one mixer place.
+
+102
+00:07:07,130 --> 00:07:09,620
+It uses no rich dough. That is the zero.
+
+103
+00:07:10,070 --> 00:07:14,220
+Now the ratio test. We divide each slack by the amount one tray uses.
+
+104
+00:07:14,670 --> 00:07:17,360
+The ratio tells how far that row lets x grow.
+
+105
+00:07:17,810 --> 00:07:25,750
+Your turn. Standard dough: slack four, one per tray. Mixer: slack four, one per tray. Find both ratios.
+
+106
+00:07:26,200 --> 00:07:33,200
+Your turn: divide each slack by one, and compare the two ratios.
+
+107
+00:07:33,650 --> 00:07:38,340
+Let us check together. Standard dough gives four divided by one, which equals four.
+
+108
+00:07:38,790 --> 00:07:42,390
+The mixer gives four divided by one, which also equals four.
+
+109
+00:07:42,840 --> 00:07:45,950
+We skip the rich dough row, because its x entry is zero.
+
+110
+00:07:46,400 --> 00:07:51,440
+So which ratio is the smallest? Both valid ratios are four. They are equal.
+
+111
+00:07:51,890 --> 00:07:55,560
+When two ratios are equal at the smallest value, we call it a tie.
+
+112
+00:07:56,010 --> 00:07:58,640
+A tie means two limits are reached at the same moment.
+
+113
+00:07:59,090 --> 00:08:04,420
+Picture the bakery: at four standard trays, the dough runs out and the mixer is full, together.
+
+114
+00:08:04,870 --> 00:08:09,140
+Now we must choose one row to leave. Each row of the tableau tracks one variable.
+
+115
+00:08:09,590 --> 00:08:14,400
+The tracked variables are called basic variables. Their values sit on the right side.
+
+116
+00:08:14,850 --> 00:08:17,920
+At the start, the three slacks are the basic variables.
+
+117
+00:08:18,370 --> 00:08:23,700
+We choose x to become basic. And standard dough slack, s one, stops being basic.
+
+118
+00:08:24,150 --> 00:08:27,350
+Later in this video, we will see a clear rule for this choice.
+
+119
+00:08:27,800 --> 00:08:33,049
+Now make four standard trays and no rich trays. The blue point moves to four, zero.
+
+120
+00:08:33,500 --> 00:08:37,000
+Standard dough slack is four minus four, which equals zero.
+
+121
+00:08:37,450 --> 00:08:41,630
+Mixer slack is four minus four minus zero, which also equals zero.
+
+122
+00:08:42,080 --> 00:08:47,280
+Ask yourself: is the mixer slack still basic? Yes. It still has its own row.
+
+123
+00:08:47,730 --> 00:08:50,920
+So the mixer slack is basic, but its value is zero.
+
+124
+00:08:51,370 --> 00:08:54,480
+A basic variable equal to zero is called degeneracy.
+
+125
+00:08:54,930 --> 00:08:59,450
+In other words: degeneracy means a row variable that holds the value zero.
+
+126
+00:08:59,900 --> 00:09:04,100
+Look at the graph at four, zero. Let us count the lines that pass through it.
+
+127
+00:09:04,550 --> 00:09:09,700
+The standard dough line, one. The mixer line, two. The bottom axis, three.
+
+128
+00:09:10,150 --> 00:09:14,120
+On a flat graph, two lines are enough to make a corner. Here we have three.
+
+129
+00:09:14,570 --> 00:09:17,720
+So our plan sits where more limits meet than we need to make the corner.
+
+130
+00:09:18,170 --> 00:09:20,990
+The plan is still allowed. Nothing is wrong with it.
+
+131
+00:09:21,440 --> 00:09:23,890
+But the next pivot may behave in a surprising way.
+
+132
+00:09:24,340 --> 00:09:30,240
+So, remember: a tie in the ratio test leaves a basic variable at zero. That is degeneracy.
+
+133
+00:09:30,690 --> 00:09:34,150
+Next, we pivot again from this corner, and watch what happens.
+
+134
+00:09:34,600 --> 00:09:39,040
+Look at the graph. Our point is at four standard trays and zero rich trays.
+
+135
+00:09:39,490 --> 00:09:43,990
+The first pivot is done. Now one row tracks x, instead of standard dough slack.
+
+136
+00:09:44,440 --> 00:09:49,680
+Look at the new mixer row. It reads: y minus s one plus s three equals zero.
+
+137
+00:09:50,130 --> 00:09:54,560
+Where does it come from? We took the mixer row and subtracted the standard dough row.
+
+138
+00:09:55,010 --> 00:09:58,310
+See the zero on the right side. That is the degenerate row.
+
+139
+00:09:58,760 --> 00:10:02,470
+Now a question: is this the best plan? Let us look at the profit row.
+
+140
+00:10:02,920 --> 00:10:07,350
+The y column shows a gain of plus two. It is positive, so y can enter.
+
+141
+00:10:07,800 --> 00:10:11,260
+Why plus two? Because each extra rich tray adds two coins.
+
+142
+00:10:11,710 --> 00:10:15,010
+We keep standard dough slack at zero, so x stays at four.
+
+143
+00:10:15,460 --> 00:10:19,110
+Each rich tray uses one rich dough portion and one mixer place.
+
+144
+00:10:19,560 --> 00:10:24,630
+Now the ratio test for y. The standard dough row has zero under y, so we skip it.
+
+145
+00:10:25,080 --> 00:10:32,530
+Your turn. Rich dough: slack three. Mixer: slack zero. One per tray in each. Find both ratios.
+
+146
+00:10:32,980 --> 00:10:39,980
+Your turn: divide three by one, then zero by one.
+
+147
+00:10:40,430 --> 00:10:44,890
+Let us check together. Rich dough gives three divided by one, which equals three.
+
+148
+00:10:45,340 --> 00:10:50,430
+The mixer has no free places. It gives zero divided by one, which equals zero.
+
+149
+00:10:50,880 --> 00:10:54,770
+Careful: many people skip this zero ratio. Do not skip it.
+
+150
+00:10:55,220 --> 00:10:59,180
+We are dividing by one, not by zero. So the ratio counts.
+
+151
+00:10:59,630 --> 00:11:03,990
+Which is smaller, three or zero? Zero is the smallest ratio.
+
+152
+00:11:04,440 --> 00:11:08,850
+So y enters, and mixer slack leaves. But y can grow only by zero.
+
+153
+00:11:09,300 --> 00:11:13,330
+In other words, the mixer is full, so not even one rich tray fits.
+
+154
+00:11:13,780 --> 00:11:18,700
+Now a row tracks y. But look at the graph: the point is still at four, zero.
+
+155
+00:11:19,150 --> 00:11:20,180
+Let us check the profit.
+
+156
+00:11:20,630 --> 00:11:22,550
+Four times three equals twelve coins.
+
+157
+00:11:23,000 --> 00:11:25,320
+Zero times two equals zero coins.
+
+158
+00:11:25,770 --> 00:11:27,980
+Twelve plus zero equals twelve coins.
+
+159
+00:11:28,430 --> 00:11:31,790
+So the profit is twelve coins, the same as before this pivot.
+
+160
+00:11:32,240 --> 00:11:34,330
+This is the important part of today's lesson.
+
+161
+00:11:34,780 --> 00:11:38,450
+The tableau has changed, but our production plan and profit have not.
+
+162
+00:11:38,900 --> 00:11:40,590
+This is called a degenerate pivot.
+
+163
+00:11:41,040 --> 00:11:45,680
+A degenerate pivot changes the basic variables without moving to a different production point.
+
+164
+00:11:46,130 --> 00:11:50,070
+Said simply: the table changes, but the bakery makes the same trays.
+
+165
+00:11:50,520 --> 00:11:55,720
+Look at the comparison card. Tableau: changed. Production point: unchanged.
+
+166
+00:11:56,170 --> 00:12:00,780
+Here the story ends well. After this pivot, no gain in the profit row is positive.
+
+167
+00:12:01,230 --> 00:12:05,630
+So twelve coins is the best profit: four standard trays and no rich trays.
+
+168
+00:12:06,080 --> 00:12:11,240
+Let us check one other corner, one, three. One times three plus three times two.
+
+169
+00:12:11,690 --> 00:12:16,390
+Three plus six is nine coins. Nine is less than twelve, so it is worse.
+
+170
+00:12:16,840 --> 00:12:20,240
+So one pivot that stays in place is not a problem by itself.
+
+171
+00:12:20,690 --> 00:12:25,530
+The danger is that such pivots may repeat, again and again, without progress.
+
+172
+00:12:25,980 --> 00:12:31,350
+So, remember: a degenerate pivot changes the table, but not the plan and not the profit.
+
+173
+00:12:31,800 --> 00:12:34,950
+Next, let us see what can happen when the method keeps repeating.
+
+174
+00:12:35,400 --> 00:12:39,240
+Why do we worry about repeated pivots? Because the method could get stuck.
+
+175
+00:12:39,690 --> 00:12:44,160
+Sometimes the method returns to the same basic variables and repeats its choices.
+
+176
+00:12:44,610 --> 00:12:45,750
+This is called cycling.
+
+177
+00:12:46,200 --> 00:12:50,800
+Look at the three tableau cards on a circle. The glowing marker goes from card to card.
+
+178
+00:12:51,250 --> 00:12:54,770
+See? After the third card, it comes back to the first one.
+
+179
+00:12:55,220 --> 00:13:00,010
+Each card is a different tableau. But the bakery point in the small graph does not move.
+
+180
+00:13:00,460 --> 00:13:03,770
+So the method could repeat forever, without finding a new plan.
+
+181
+00:13:04,220 --> 00:13:08,390
+Cycling is rare in real problems. But a computer must never get stuck.
+
+182
+00:13:08,840 --> 00:13:10,590
+So we need a rule that prevents this.
+
+183
+00:13:11,040 --> 00:13:14,490
+Bland's rule, named after Robert Bland, prevents cycling.
+
+184
+00:13:14,940 --> 00:13:17,740
+It gives each variable a fixed number that never changes.
+
+185
+00:13:18,190 --> 00:13:21,610
+For our bakery, x is number one, and y is number two.
+
+186
+00:13:22,060 --> 00:13:28,110
+Standard dough slack is number three. Rich dough slack is number four. Mixer slack is number five.
+
+187
+00:13:28,560 --> 00:13:33,830
+Look at the badges above the columns: one, two, three, four, five.
+
+188
+00:13:34,280 --> 00:13:37,880
+These numbers stay with the variables, even when the tableau rows change.
+
+189
+00:13:38,330 --> 00:13:41,750
+Now let us go back to the starting tableau, with the mixer of four trays.
+
+190
+00:13:42,200 --> 00:13:45,710
+The gain for x is plus three. The gain for y is plus two.
+
+191
+00:13:46,160 --> 00:13:50,050
+Both gains are positive. So either variable could improve the profit.
+
+192
+00:13:50,500 --> 00:13:53,880
+Under Bland's rule, we choose the variable with the smallest number.
+
+193
+00:13:54,330 --> 00:13:58,440
+Which badge is smaller, one or two? One. So x enters.
+
+194
+00:13:58,890 --> 00:14:03,040
+Careful: its larger profit is not the reason. Only its number counts.
+
+195
+00:14:03,490 --> 00:14:06,300
+Next, we apply the ratio test in the usual way.
+
+196
+00:14:06,750 --> 00:14:09,320
+Two rows tie, with a ratio of four each.
+
+197
+00:14:09,770 --> 00:14:14,340
+Bland's rule also breaks this tie. We compare the numbers of their basic variables.
+
+198
+00:14:14,790 --> 00:14:18,630
+Standard dough slack is number three. Mixer slack is number five.
+
+199
+00:14:19,080 --> 00:14:24,240
+Which is smaller, three or five? Three. So standard dough slack leaves.
+
+200
+00:14:24,690 --> 00:14:27,720
+That is exactly the choice we made earlier in this video.
+
+201
+00:14:28,170 --> 00:14:30,110
+So here is the rule, in two parts.
+
+202
+00:14:30,560 --> 00:14:34,100
+To enter: choose the lowest-numbered variable with a positive gain.
+
+203
+00:14:34,550 --> 00:14:39,920
+To leave: among rows tied at the smallest ratio, choose the lowest-numbered basic variable.
+
+204
+00:14:40,370 --> 00:14:44,340
+Said again in plain words: when there is a choice, take the smallest number.
+
+205
+00:14:44,790 --> 00:14:48,110
+This fixed order prevents the method from repeating the same cycle.
+
+206
+00:14:48,560 --> 00:14:53,100
+So, remember: Bland's rule picks by fixed number, not by the size of the gain.
+
+207
+00:14:53,550 --> 00:14:58,550
+Later, we will use this rule in a second shop. First, one more bakery case.
+
+208
+00:14:59,000 --> 00:15:01,300
+Now we restore the original bakery limits.
+
+209
+00:15:01,750 --> 00:15:07,230
+Standard dough allows four trays. Rich dough allows three. The mixer allows five in total.
+
+210
+00:15:07,680 --> 00:15:11,740
+Look at the green area again. See the gold edge, where the mixer is full.
+
+211
+00:15:12,190 --> 00:15:16,610
+This time, we change the profit. Both tray types earn three coins each.
+
+212
+00:15:17,060 --> 00:15:22,070
+Why does this matter? Now every tray earns the same, so only the total number counts.
+
+213
+00:15:22,520 --> 00:15:25,430
+Let us write this new case as a model, step by step.
+
+214
+00:15:25,880 --> 00:15:29,000
+x and y still count standard trays and rich trays per day.
+
+215
+00:15:29,450 --> 00:15:34,180
+Both trays earn three coins. So now we maximize three x plus three y.
+
+216
+00:15:34,630 --> 00:15:39,650
+The limits are back: x at most four, y at most three, and x plus y at most five.
+
+217
+00:15:40,100 --> 00:15:43,980
+And no amount can be negative. So x and y are at least zero.
+
+218
+00:15:44,430 --> 00:15:48,420
+A full mixer earns five times three, which equals fifteen coins.
+
+219
+00:15:48,870 --> 00:15:53,560
+Start with four standard trays and one rich tray. See the point at four, one.
+
+220
+00:15:54,010 --> 00:15:56,960
+Four plus one equals five, so the mixer is full.
+
+221
+00:15:57,410 --> 00:15:59,320
+Four times three equals twelve coins.
+
+222
+00:15:59,770 --> 00:16:01,740
+One times three equals three coins.
+
+223
+00:16:02,190 --> 00:16:04,520
+Twelve plus three equals fifteen coins.
+
+224
+00:16:04,970 --> 00:16:09,160
+Imagine the simplex method has just reached this corner. Let us read its tableau.
+
+225
+00:16:09,610 --> 00:16:13,430
+Now look at the profit row. The gain of standard dough slack is zero.
+
+226
+00:16:13,880 --> 00:16:18,030
+A zero gain means: if this variable enters, the profit stays the same.
+
+227
+00:16:18,480 --> 00:16:24,530
+The other gain, for mixer slack, is minus three. So no gain is positive: fifteen is the best.
+
+228
+00:16:24,980 --> 00:16:26,540
+Let the standard dough slack enter.
+
+229
+00:16:26,990 --> 00:16:30,820
+This means we make fewer standard trays and leave some standard dough unused.
+
+230
+00:16:31,270 --> 00:16:35,640
+The mixer is full. Each standard tray we drop makes room for one rich tray.
+
+231
+00:16:36,090 --> 00:16:39,530
+Because both trays earn three coins, the profit stays the same.
+
+232
+00:16:39,980 --> 00:16:42,510
+Now the ratio test. How far can we go?
+
+233
+00:16:42,960 --> 00:16:46,090
+Rich dough has three minus one, or two portions left.
+
+234
+00:16:46,540 --> 00:16:50,390
+So the rich dough ratio is two divided by one, which equals two.
+
+235
+00:16:50,840 --> 00:16:54,250
+Standard production can fall by four before it reaches zero.
+
+236
+00:16:54,700 --> 00:16:58,780
+So the other valid ratio is four divided by one, which equals four.
+
+237
+00:16:59,230 --> 00:17:03,750
+Which is smaller, two or four? Two. So rich dough slack leaves.
+
+238
+00:17:04,200 --> 00:17:07,290
+We move two trays from standard production to rich production.
+
+239
+00:17:07,740 --> 00:17:10,130
+Four minus two equals two standard trays.
+
+240
+00:17:10,579 --> 00:17:12,750
+One plus two equals three rich trays.
+
+241
+00:17:13,200 --> 00:17:18,030
+Look: the point glides along the gold edge, from four, one to two, three.
+
+242
+00:17:18,480 --> 00:17:24,690
+Your turn. Two standard trays and three rich trays, three coins each. How many coins in total?
+
+243
+00:17:25,140 --> 00:17:32,140
+Your turn: work out the profit of the plan two, three on paper.
+
+244
+00:17:32,590 --> 00:17:35,840
+Let us check together. Two times three equals six coins.
+
+245
+00:17:36,290 --> 00:17:38,280
+Three times three equals nine coins.
+
+246
+00:17:38,730 --> 00:17:41,680
+Six plus nine equals fifteen coins, again.
+
+247
+00:17:42,130 --> 00:17:45,830
+So both plans earn fifteen coins. Both are best plans.
+
+248
+00:17:46,280 --> 00:17:51,660
+In fact, every point on the gold edge earns fifteen. Three, two gives nine plus six.
+
+249
+00:17:52,110 --> 00:17:55,600
+This pivot has zero gain, but it moves us to another best plan.
+
+250
+00:17:56,050 --> 00:18:00,520
+Compare it with our degenerate pivot at four, zero, where the plan did not move.
+
+251
+00:18:00,970 --> 00:18:03,860
+A zero-gain pivot can move between different best plans.
+
+252
+00:18:04,310 --> 00:18:07,580
+A degenerate pivot can change the tableau while the plan stays still.
+
+253
+00:18:08,030 --> 00:18:12,340
+For the baker, this is good news: two different plans give the same best profit.
+
+254
+00:18:12,790 --> 00:18:16,320
+Now let us use Bland's rule in a new place: a small print shop.
+
+255
+00:18:16,770 --> 00:18:19,370
+Before any table, let us meet this shop from zero.
+
+256
+00:18:19,820 --> 00:18:23,970
+Look at the picture. It is a small shop with one printer and a stack of paper.
+
+257
+00:18:24,420 --> 00:18:28,330
+Each day, the owner decides how many posters and how many cards to print.
+
+258
+00:18:28,780 --> 00:18:33,950
+Look at the coin tags. Each poster earns three coins. Each card earns one coin.
+
+259
+00:18:34,400 --> 00:18:38,310
+Now the limits. Today the shop has only two sheets of poster paper.
+
+260
+00:18:38,760 --> 00:18:42,860
+Each poster uses one sheet. So the paper is enough for two posters.
+
+261
+00:18:43,310 --> 00:18:47,920
+Cards are printed on thick card. The shop has plenty of it, so cards use no paper.
+
+262
+00:18:48,370 --> 00:18:51,290
+Now look at the printer. It has two free slots today.
+
+263
+00:18:51,740 --> 00:18:55,450
+Each poster takes one slot. Each card also takes one slot.
+
+264
+00:18:55,900 --> 00:18:58,980
+So the shop has two limits: the paper, and the printer.
+
+265
+00:18:59,430 --> 00:19:01,810
+Now let us build its model, step by step.
+
+266
+00:19:02,260 --> 00:19:06,220
+Let x be the number of posters, and y the number of cards, in one day.
+
+267
+00:19:06,670 --> 00:19:10,260
+We want the most coins. So we maximize three x plus y.
+
+268
+00:19:10,710 --> 00:19:15,880
+Paper: each poster uses one sheet, and we have two. So x is at most two.
+
+269
+00:19:16,330 --> 00:19:21,470
+Printer: posters and cards share two slots. So x plus y is at most two.
+
+270
+00:19:21,920 --> 00:19:26,140
+And we cannot print a negative amount. So x and y are at least zero.
+
+271
+00:19:26,590 --> 00:19:32,460
+So, remember: maximize three x plus y, with x at most two, and x plus y at most two.
+
+272
+00:19:32,910 --> 00:19:37,600
+The shop makes posters and cards. Posters are number one, cards are number two.
+
+273
+00:19:38,050 --> 00:19:42,100
+Its paper is enough for two posters. Its printer has two free slots.
+
+274
+00:19:42,550 --> 00:19:45,770
+Each poster uses one sheet of paper and one printer slot.
+
+275
+00:19:46,220 --> 00:19:49,970
+So paper slack is number three, and printer slack is number four.
+
+276
+00:19:50,420 --> 00:19:54,260
+Both gains are positive: three for posters, and one for cards.
+
+277
+00:19:54,710 --> 00:19:59,750
+Bland's rule: the smallest number enters. Posters are number one, so posters enter.
+
+278
+00:20:00,200 --> 00:20:03,130
+We want more posters. Let us do the ratio test.
+
+279
+00:20:03,580 --> 00:20:06,420
+Paper gives two divided by one, which equals two.
+
+280
+00:20:06,870 --> 00:20:10,250
+The printer also gives two divided by one, which equals two.
+
+281
+00:20:10,700 --> 00:20:13,130
+The ratios tie. So which row leaves?
+
+282
+00:20:13,580 --> 00:20:17,520
+Bland's rule: take the smallest number. Three is smaller than four.
+
+283
+00:20:17,970 --> 00:20:22,540
+So paper slack leaves. Same rule, new shop, same simple choice.
+
+284
+00:20:22,990 --> 00:20:27,650
+And see: after two posters, the paper is used up and the printer is full.
+
+285
+00:20:28,100 --> 00:20:32,370
+Printer slack stays basic with value zero. So this is degeneracy again.
+
+286
+00:20:32,820 --> 00:20:34,550
+So, let us recap the whole lesson.
+
+287
+00:20:35,000 --> 00:20:40,180
+First: if a positive gain has no positive number below it, the profit is unbounded.
+
+288
+00:20:40,630 --> 00:20:46,040
+Second: a tie in the ratio test leaves a basic variable at zero. That is degeneracy.
+
+289
+00:20:46,490 --> 00:20:52,490
+Third: a degenerate pivot changes the table but not the plan. Repeated, it can cause cycling.
+
+290
+00:20:52,940 --> 00:20:56,580
+Bland's rule, smallest number first, prevents that repetition.
+
+291
+00:20:57,030 --> 00:21:01,550
+Fourth: a zero-gain pivot that moves to another point can show another best plan.
+
+292
+00:21:02,000 --> 00:21:06,450
+Try changing a limit or a profit, and watch how the tableau and the graph respond.
+
+293
+00:21:06,900 --> 00:21:10,790
+To practise this yourself, open the application with the link in the description.

@@ -1,0 +1,239 @@
+1
+00:00:00,800 --> 00:00:06,130
+Look at the boxes on the workshop shelf. We run this workshop, and we need one kit for each order.
+
+2
+00:00:06,580 --> 00:00:12,130
+Tomorrow we will get either one order or three orders. The two order sizes are equally likely.
+
+3
+00:00:12,580 --> 00:00:18,940
+Today the supplier offers kits for two coins each. Tomorrow we can still buy any kits we need for five coins each.
+
+4
+00:00:19,390 --> 00:00:25,040
+Any kit left over has no value. We pay for every kit we reserve, even if it stays on the shelf.
+
+5
+00:00:25,490 --> 00:00:30,120
+Why reserve anything today? A kit that we know we will use costs less if we buy it early.
+
+6
+00:00:30,570 --> 00:00:36,260
+But look at the closed order envelope. We must choose how many kits to reserve before we know the order size.
+
+7
+00:00:36,710 --> 00:00:42,010
+Let's try reserving two kits. Look at the two blue boxes, each with a price tag of two coins.
+
+8
+00:00:42,460 --> 00:00:47,630
+Two times two equals four coins. So we pay four coins today, when we make the reservation.
+
+9
+00:00:48,080 --> 00:00:53,570
+Now follow the line from the shelf. It splits into two paths, one for each possible order size.
+
+10
+00:00:54,020 --> 00:00:58,680
+Why does the same four-coin bill appear on both paths? We paid it before the line split.
+
+11
+00:00:59,130 --> 00:01:05,489
+There is one reservation before the order arrives. Both paths start with the same two kits and the same four-coin bill.
+
+12
+00:01:05,940 --> 00:01:10,430
+Now let's open the envelope on each path. We want to see whether the two kits cover the order.
+
+13
+00:01:10,880 --> 00:01:16,630
+Look at the upper path first. The envelope opens and shows one order, so the workshop needs one kit.
+
+14
+00:01:17,080 --> 00:01:21,600
+We have two kits on the shelf. Use one to fill the order, and leave the other on the shelf.
+
+15
+00:01:22,050 --> 00:01:27,520
+Two minus one leaves one spare kit. The spare kit has no value, so it brings no money back.
+
+16
+00:01:27,970 --> 00:01:33,010
+How many extra kits do we buy on this path? Zero, because the one order is already filled.
+
+17
+00:01:33,460 --> 00:01:39,200
+Zero times five is zero. Add that to the four coins we already paid, and the total stays four.
+
+18
+00:01:39,650 --> 00:01:45,390
+Now look at the lower path. The envelope shows three orders, and we still start with two reserved kits.
+
+19
+00:01:45,840 --> 00:01:51,120
+Your turn. How many kits are missing, and what is the total bill if each missing kit costs five coins?
+
+20
+00:01:51,570 --> 00:01:58,570
+Your turn: find the number of missing kits and the total bill.
+
+21
+00:01:59,020 --> 00:02:04,860
+Let's check. Three minus two equals one, so we need to buy one extra kit to fill all three orders.
+
+22
+00:02:05,310 --> 00:02:12,130
+One times five equals five coins. Four plus five equals nine coins, so nine is the whole bill on this path.
+
+23
+00:02:12,580 --> 00:02:18,660
+Both paths start with four coins already paid. Only the path with three orders adds a five-coin purchase.
+
+24
+00:02:19,110 --> 00:02:26,040
+So the two possible bills are four and nine coins. To compare reservations fairly, we need a single number for both bills.
+
+25
+00:02:26,490 --> 00:02:31,280
+Look at the two bills side by side. Each is just as likely, so each gets half the weight.
+
+26
+00:02:31,730 --> 00:02:35,920
+Let's add the two bills first. Four plus nine equals thirteen coins.
+
+27
+00:02:36,370 --> 00:02:40,200
+Now divide thirteen by two. That gives six and a half coins.
+
+28
+00:02:40,650 --> 00:02:46,370
+We call this average the expected cost. It tells us what we would pay per day on average over many days.
+
+29
+00:02:46,820 --> 00:02:52,300
+Could one day's bill be six and a half coins? Here, the bill will be either four coins or nine coins.
+
+30
+00:02:52,750 --> 00:02:57,430
+Now let's find the same average by following the money. Look at the four-coin part of each bill.
+
+31
+00:02:57,880 --> 00:03:03,680
+Those four coins are paid every time. The extra five coins are paid only when three orders arrive.
+
+32
+00:03:04,130 --> 00:03:09,850
+Half of five is two and a half. So the extra purchase adds two and a half coins to the average.
+
+33
+00:03:10,300 --> 00:03:15,290
+Four plus two and a half equals six and a half coins. We get the same answer either way.
+
+34
+00:03:15,740 --> 00:03:20,090
+The rule is to multiply each possible bill by its chance, then add the results.
+
+35
+00:03:20,540 --> 00:03:27,740
+For equal chances, that means taking half of each bill. Here, half of four is two, and half of nine is four and a half.
+
+36
+00:03:28,190 --> 00:03:34,820
+Two plus four and a half gives six and a half again. Next, let's see whether another reservation costs less on average.
+
+37
+00:03:35,270 --> 00:03:41,790
+Look at the four reservation choices. To find the cheapest one on average, we need both possible bills for each choice.
+
+38
+00:03:42,240 --> 00:03:47,890
+Start at zero reserved kits. We pay nothing in advance, so every kit we use costs five coins.
+
+39
+00:03:48,340 --> 00:03:58,330
+For one order, one times five is five. For three orders, three times five is fifteen. Five plus fifteen is twenty, and twenty divided by two is ten.
+
+40
+00:03:58,780 --> 00:04:05,180
+Now reserve one kit for two coins. It fills the small order, so that bill is two plus zero, or two coins.
+
+41
+00:04:05,630 --> 00:04:15,540
+For three orders, three minus one leaves two kits to buy. Two times five is ten. Two plus ten is twelve. Two plus twelve is fourteen, and half is seven.
+
+42
+00:04:15,990 --> 00:04:21,180
+Your turn. If we reserve three kits, what do we pay on each path, and what is the average?
+
+43
+00:04:21,630 --> 00:04:28,630
+Your turn: work out both bills for three reserved kits, then average them.
+
+44
+00:04:29,080 --> 00:04:38,170
+Let's check. Three times two is six. Both orders fit, so each bill is six plus zero. Six plus six is twelve, and half is six.
+
+45
+00:04:38,620 --> 00:04:46,470
+Read the averages from left to right. Zero costs ten, one costs seven, two costs six and a half, and three costs six.
+
+46
+00:04:46,920 --> 00:04:53,860
+Could four or more do better? Three kits already cover every order, and each extra kit adds two coins without saving anything.
+
+47
+00:04:54,310 --> 00:05:03,680
+A common mistake is to reserve the average order size. One plus three is four, and half of four is two. Yet six is half a coin less than six and a half.
+
+48
+00:05:04,130 --> 00:05:10,540
+So three kits give the lowest average cost, six coins. Next, let's see how much earlier information could save.
+
+49
+00:05:10,990 --> 00:05:16,340
+Look at the order envelope moving to the left of the reservation. What could we save if we could read it before buying?
+
+50
+00:05:16,790 --> 00:05:21,560
+We call this perfect foresight. It means knowing exactly what will happen before we choose.
+
+51
+00:05:22,010 --> 00:05:31,350
+If we see one order, we reserve one kit. One times two is two coins. If we see three orders, we reserve three. Three times two is six coins.
+
+52
+00:05:31,800 --> 00:05:40,180
+Two plus six is eight. Eight divided by two is four coins on average. We cover every order at the lower price and leave no kits unused.
+
+53
+00:05:40,630 --> 00:05:51,310
+Our best plan without early information costs six coins on average. Six minus four equals two. So knowing the exact order ahead of time can save at most two coins per day on average.
+
+54
+00:05:51,760 --> 00:05:58,670
+Now look at a flower stall. It needs one bunch for each order. Tomorrow's order is for one bunch or two, with equal chances.
+
+55
+00:05:59,120 --> 00:06:06,680
+A bunch costs two coins today or three tomorrow. We can always buy any missing bunches tomorrow. Leftover bunches have no value.
+
+56
+00:06:07,130 --> 00:06:17,480
+Let's compare the stall's choices. With zero reserved, one times three is three, and two times three is six. Three plus six is nine. Half is four and a half.
+
+57
+00:06:17,930 --> 00:06:31,460
+With one reserved, the small bill is two. The large order needs two minus one, or one extra bunch. One times three is three, so two plus three is five. Two plus five is seven. Half is three and a half.
+
+58
+00:06:31,910 --> 00:06:43,170
+With two reserved, two times two is four for either order. Four plus four is eight, and half is four. Buying more only adds cost, so one bunch is best at three and a half coins on average.
+
+59
+00:06:43,620 --> 00:06:59,140
+With perfect foresight, one bunch costs two and two bunches cost four. Two plus four is six, and half is three. Three and a half minus three is half a coin. In both shops, choose one reservation for all possible orders unless the order is known first.
+
+60
+00:06:59,590 --> 00:07:03,480
+To practise this yourself, open the application with the link in the description.

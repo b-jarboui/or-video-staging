@@ -1,0 +1,767 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:04,580
+This is part 3 of integer programming.
+
+3
+00:00:05,030 --> 00:00:08,950
+If you have not watched part 1, watch it first: the link is in the description.
+
+4
+00:00:09,400 --> 00:00:13,340
+Look at this workshop, where two machines produce two different types of batches.
+
+5
+00:00:13,790 --> 00:00:18,630
+The blue batches earn five coins each, and the orange batches earn four coins each.
+
+6
+00:00:19,080 --> 00:00:21,810
+Each machine is available for seven hours every day.
+
+7
+00:00:22,260 --> 00:00:26,390
+A blue batch needs two hours on the first machine and one hour on the second machine.
+
+8
+00:00:26,840 --> 00:00:31,170
+An orange batch needs one hour on the first machine and two hours on the second machine.
+
+9
+00:00:31,620 --> 00:00:35,710
+Let x count blue batches, and let y count orange batches produced each day.
+
+10
+00:00:36,160 --> 00:00:40,650
+Our profit is five x plus four y, and we want the largest possible profit.
+
+11
+00:00:41,100 --> 00:00:47,140
+Both amounts must be zero or positive whole numbers, because the workshop cannot produce partial batches.
+
+12
+00:00:47,590 --> 00:00:52,490
+So we have two machines, two products, and one goal: find the best whole-batch plan.
+
+13
+00:00:52,940 --> 00:00:57,540
+Look at the graph of our workshop, with blue batches across and orange batches going up.
+
+14
+00:00:57,990 --> 00:01:03,380
+If fractions are allowed, the best point is seven thirds, seven thirds, earning twenty-one coins.
+
+15
+00:01:03,830 --> 00:01:08,100
+But seven thirds is not a whole number, so the workshop cannot use this plan.
+
+16
+00:01:08,550 --> 00:01:09,260
+Now we start.
+
+17
+00:01:09,710 --> 00:01:14,140
+We want to remove this fractional winner without removing any possible whole-batch plan.
+
+18
+00:01:14,590 --> 00:01:17,560
+First, look at the two seven-hour bars and bring them together.
+
+19
+00:01:18,010 --> 00:01:23,420
+Seven plus seven equals fourteen, so both machines provide fourteen machine-hours in total.
+
+20
+00:01:23,870 --> 00:01:27,610
+Each blue batch uses two plus one, which equals three machine-hours.
+
+21
+00:01:28,060 --> 00:01:32,040
+Each orange batch uses one plus two, which also equals three machine-hours.
+
+22
+00:01:32,490 --> 00:01:36,660
+Adding the two original limits gives three x plus three y, at most fourteen.
+
+23
+00:01:37,110 --> 00:01:41,500
+So every batch uses three hours from our combined supply of fourteen machine-hours.
+
+24
+00:01:41,950 --> 00:01:45,430
+Remember this combined limit, because we will now use the whole-number rule.
+
+25
+00:01:45,880 --> 00:01:50,620
+Now look at the fourteen available machine-hours, divided into fourteen equal spaces.
+
+26
+00:01:51,070 --> 00:01:55,900
+Why did we combine the machine limits? Because every complete batch uses three of these spaces.
+
+27
+00:01:56,350 --> 00:01:59,990
+Let us place one batch into the bar, using the first three spaces.
+
+28
+00:02:00,440 --> 00:02:04,040
+A second batch uses three more hours, bringing the total to six.
+
+29
+00:02:04,490 --> 00:02:07,850
+A third batch adds another three hours, bringing the total to nine.
+
+30
+00:02:08,300 --> 00:02:11,560
+A fourth batch adds three more hours, bringing the total to twelve.
+
+31
+00:02:12,010 --> 00:02:16,410
+Fourteen minus twelve equals two, so only two machine-hours remain available.
+
+32
+00:02:16,860 --> 00:02:20,700
+Your turn: can we fit a fifth complete batch into the remaining two hours?
+
+33
+00:02:21,150 --> 00:02:28,150
+Your turn: calculate five times three and compare the result with fourteen.
+
+34
+00:02:28,600 --> 00:02:33,380
+Let us check together: five times three equals fifteen, which is one more than fourteen.
+
+35
+00:02:33,830 --> 00:02:38,640
+So five complete batches cannot fit, regardless of which type of batches we choose.
+
+36
+00:02:39,090 --> 00:02:43,920
+Remember: four batches may fit, but five cannot fit inside our combined limit.
+
+37
+00:02:44,370 --> 00:02:48,040
+We now need to express this result using the two amounts, x and y.
+
+38
+00:02:48,490 --> 00:02:52,460
+Look at our combined limit: three x plus three y is at most fourteen.
+
+39
+00:02:52,910 --> 00:02:57,370
+Both terms contain three, so we can divide every part of the limit by three.
+
+40
+00:02:57,820 --> 00:03:02,260
+Three x divided by three gives x, and three y divided by three gives y.
+
+41
+00:03:02,710 --> 00:03:05,730
+Fourteen divided by three gives four and two thirds.
+
+42
+00:03:06,180 --> 00:03:11,000
+So the total number of batches, x plus y, cannot exceed four and two thirds.
+
+43
+00:03:11,450 --> 00:03:15,350
+But x and y are whole numbers, so their sum must also be a whole number.
+
+44
+00:03:15,800 --> 00:03:19,950
+Look at the number line: four is allowed, but five is already too large.
+
+45
+00:03:20,400 --> 00:03:24,270
+Therefore, we can replace four and two thirds with the whole number four.
+
+46
+00:03:24,720 --> 00:03:28,080
+We write our new limit: x plus y is less than or equal to four.
+
+47
+00:03:28,530 --> 00:03:33,060
+A new limit like this is called a cut, because it removes unwanted fractional plans.
+
+48
+00:03:33,510 --> 00:03:37,470
+Remember: we round the upper bound down, not the values of x and y.
+
+49
+00:03:37,920 --> 00:03:41,750
+Now we must check whether our new cut really removes the old fractional winner.
+
+50
+00:03:42,200 --> 00:03:45,630
+Look at the point where the two original machine lines meet on the graph.
+
+51
+00:03:46,080 --> 00:03:50,500
+At this point, x equals seven thirds, and y also equals seven thirds.
+
+52
+00:03:50,950 --> 00:03:55,660
+First, check the first machine: two times seven thirds equals fourteen thirds.
+
+53
+00:03:56,110 --> 00:04:00,880
+Adding seven thirds gives twenty-one thirds, and twenty-one divided by three equals seven.
+
+54
+00:04:01,330 --> 00:04:06,420
+For the second machine, seven thirds plus fourteen thirds also gives exactly seven hours.
+
+55
+00:04:06,870 --> 00:04:12,580
+Both machines respect their original limits, so the fractional point belongs to the original shaded region.
+
+56
+00:04:13,030 --> 00:04:17,399
+But does this point respect our new cut? Let us calculate its total number of batches.
+
+57
+00:04:17,850 --> 00:04:22,720
+Seven thirds plus seven thirds equals fourteen thirds, or four and two thirds.
+
+58
+00:04:23,170 --> 00:04:27,310
+Four and two thirds is greater than four, so the point breaks our new limit.
+
+59
+00:04:27,760 --> 00:04:31,850
+The old winner passed both machine checks, but it fails the new whole-batch limit.
+
+60
+00:04:32,300 --> 00:04:35,750
+So our cut removes this fractional winner, exactly as we wanted.
+
+61
+00:04:36,200 --> 00:04:40,340
+Removing the fractional winner is useful, but we must ask another important question.
+
+62
+00:04:40,790 --> 00:04:44,900
+Could our new cut accidentally remove a whole-batch plan that the workshop can really produce?
+
+63
+00:04:45,350 --> 00:04:48,600
+Look at all the whole-number points inside the original shaded region.
+
+64
+00:04:49,050 --> 00:04:53,610
+Every one of these points represents whole batches that respect both original machine limits.
+
+65
+00:04:54,060 --> 00:04:59,780
+Adding those original limits shows that every possible plan uses at most fourteen combined machine-hours.
+
+66
+00:05:00,230 --> 00:05:05,020
+Since each batch uses three hours, no whole-batch plan can contain more than four batches.
+
+67
+00:05:05,470 --> 00:05:10,400
+Therefore, every whole-batch plan already respects our new cut, even before we draw it.
+
+68
+00:05:10,850 --> 00:05:14,290
+Now watch the small triangular region disappear above the green line.
+
+69
+00:05:14,740 --> 00:05:19,990
+Some fractional points disappear, but every original whole-number point stays exactly where it was.
+
+70
+00:05:20,440 --> 00:05:24,740
+This is the important rule: a cut must never remove a possible whole-number plan.
+
+71
+00:05:25,190 --> 00:05:31,590
+In other words, we remove unnecessary fractional possibilities while protecting all the original integer possibilities.
+
+72
+00:05:32,040 --> 00:05:35,820
+Now that our region is smaller, we can search for the largest profit again.
+
+73
+00:05:36,270 --> 00:05:39,610
+Now we want to find the best point inside our smaller shaded region.
+
+74
+00:05:40,060 --> 00:05:44,290
+Look at the gold profit line: every point on this line earns the same amount.
+
+75
+00:05:44,740 --> 00:05:48,730
+We slide this line toward larger profits, keeping its direction unchanged.
+
+76
+00:05:49,180 --> 00:05:53,110
+Notice where the line touches the region for the last time, near the right side.
+
+77
+00:05:53,560 --> 00:05:56,920
+This new corner lies where our first machine line meets the green cut.
+
+78
+00:05:57,370 --> 00:06:00,640
+The first machine line says two x plus y equals seven.
+
+79
+00:06:01,090 --> 00:06:03,710
+The green line says x plus y equals four.
+
+80
+00:06:04,160 --> 00:06:08,000
+To find the corner, we subtract the second equation from the first equation.
+
+81
+00:06:08,450 --> 00:06:11,770
+Two x minus x gives x, and y minus y gives zero.
+
+82
+00:06:12,220 --> 00:06:15,410
+Seven minus four equals three, so x equals three.
+
+83
+00:06:15,860 --> 00:06:20,250
+Substituting into x plus y equals four gives three plus y equals four.
+
+84
+00:06:20,700 --> 00:06:25,820
+Four minus three equals one, so our new corner is three blue batches and one orange batch.
+
+85
+00:06:26,270 --> 00:06:30,900
+Before accepting this corner, let us check that the workshop can really produce these four batches.
+
+86
+00:06:31,350 --> 00:06:35,210
+Look at the first machine, and place three blue batches into its schedule.
+
+87
+00:06:35,660 --> 00:06:39,650
+Three times two equals six hours, and the orange batch needs one more hour.
+
+88
+00:06:40,100 --> 00:06:44,560
+Six plus one equals seven, so the first machine uses all its available time.
+
+89
+00:06:45,010 --> 00:06:50,030
+For the second machine, three blue batches use three times one, which equals three hours.
+
+90
+00:06:50,480 --> 00:06:54,650
+The orange batch adds two hours, giving three plus two, or five hours.
+
+91
+00:06:55,100 --> 00:06:59,280
+Seven minus five equals two, so the second machine has two hours remaining.
+
+92
+00:06:59,730 --> 00:07:04,370
+Our plan respects both original limits, and both production amounts are whole numbers.
+
+93
+00:07:04,820 --> 00:07:09,210
+Your turn: calculate the profit from three blue batches and one orange batch.
+
+94
+00:07:09,660 --> 00:07:16,660
+Your turn: calculate five times three plus four times one.
+
+95
+00:07:17,110 --> 00:07:22,790
+Five times three gives fifteen, four times one gives four, and fifteen plus four equals nineteen.
+
+96
+00:07:23,240 --> 00:07:28,570
+So this possible whole-batch plan earns nineteen coins, with two unused hours on the second machine.
+
+97
+00:07:29,020 --> 00:07:34,580
+Finding nineteen coins is encouraging, but how can we prove that no better whole-batch plan exists?
+
+98
+00:07:35,030 --> 00:07:40,340
+Remember that the new shaded region still contains every possible whole-batch plan from the original problem.
+
+99
+00:07:40,790 --> 00:07:45,280
+The gold line suggests that nineteen coins is the largest profit in this smaller region.
+
+100
+00:07:45,730 --> 00:07:50,590
+Let us confirm this result using our two limits, without depending on the accuracy of the drawing.
+
+101
+00:07:51,040 --> 00:07:53,220
+Our cut says x plus y is at most four.
+
+102
+00:07:53,670 --> 00:07:58,240
+Multiplying both sides by three gives three x plus three y, at most twelve.
+
+103
+00:07:58,690 --> 00:08:02,210
+Our first machine limit says two x plus y is at most seven.
+
+104
+00:08:02,660 --> 00:08:07,080
+Adding these two limits gives five x plus four y, at most twelve plus seven.
+
+105
+00:08:07,530 --> 00:08:12,630
+Twelve plus seven equals nineteen, and five x plus four y is exactly our profit.
+
+106
+00:08:13,080 --> 00:08:17,110
+Therefore, no point in the smaller region can earn more than nineteen coins.
+
+107
+00:08:17,560 --> 00:08:21,740
+Our whole-batch plan earns exactly nineteen, so it reaches this upper bound.
+
+108
+00:08:22,190 --> 00:08:26,660
+We have proven that three blue batches and one orange batch form an optimal integer plan.
+
+109
+00:08:27,110 --> 00:08:30,530
+Look once more at the original region, before we added the new cut.
+
+110
+00:08:30,980 --> 00:08:35,940
+Its fractional winner was seven thirds of each type of batch, which the workshop cannot produce.
+
+111
+00:08:36,390 --> 00:08:40,620
+Let us calculate the profit at that old fractional point to compare the two results.
+
+112
+00:08:41,070 --> 00:08:47,060
+Five times seven thirds equals thirty-five thirds, and four times seven thirds equals twenty-eight thirds.
+
+113
+00:08:47,510 --> 00:08:52,920
+Adding thirty-five and twenty-eight gives sixty-three, so the total profit is sixty-three thirds.
+
+114
+00:08:53,370 --> 00:08:58,970
+Sixty-three divided by three equals twenty-one coins, but this profit requires fractional batches.
+
+115
+00:08:59,420 --> 00:09:04,220
+After adding our cut, the largest possible profit falls from twenty-one to nineteen coins.
+
+116
+00:09:04,670 --> 00:09:08,310
+The difference is twenty-one minus nineteen, which equals two coins.
+
+117
+00:09:08,760 --> 00:09:12,110
+Did our cut destroy a real opportunity to earn those two extra coins?
+
+118
+00:09:12,560 --> 00:09:17,460
+No, because every possible whole-batch plan was protected when we removed the fractional region.
+
+119
+00:09:17,910 --> 00:09:22,390
+So the smaller region gives a better upper bound, and its winner is now a whole-batch plan.
+
+120
+00:09:22,840 --> 00:09:27,130
+We have completed the workshop problem, and we can now try the method in a different setting.
+
+121
+00:09:27,580 --> 00:09:32,260
+Now imagine a small packing centre preparing two types of complete boxes for delivery.
+
+122
+00:09:32,710 --> 00:09:37,480
+Look at the blue food boxes and the orange clothing boxes waiting beside two workstations.
+
+123
+00:09:37,930 --> 00:09:41,810
+Every box must first be packed, and then checked before it can leave the centre.
+
+124
+00:09:42,260 --> 00:09:47,110
+Each workstation has eight hours available every day, giving us two separate time limits.
+
+125
+00:09:47,560 --> 00:09:51,070
+A food box needs two hours for packing and one hour for checking.
+
+126
+00:09:51,520 --> 00:09:55,030
+A clothing box needs one hour for packing and two hours for checking.
+
+127
+00:09:55,480 --> 00:10:00,420
+Each complete food box earns four coins, and each complete clothing box earns three coins.
+
+128
+00:10:00,870 --> 00:10:05,970
+The centre cannot deliver an unfinished box, so both production amounts must be whole numbers.
+
+129
+00:10:06,420 --> 00:10:10,350
+Let a count food boxes, and let b count clothing boxes completed each day.
+
+130
+00:10:10,800 --> 00:10:14,760
+We want to maximize four a plus three b, which measures our daily profit.
+
+131
+00:10:15,210 --> 00:10:20,500
+Both a and b must be zero or positive, because negative production is impossible.
+
+132
+00:10:20,950 --> 00:10:25,440
+So we have another whole-number problem, with different profits and more time at each workstation.
+
+133
+00:10:25,890 --> 00:10:30,260
+Now let us translate the packing centre's information into two mathematical limits.
+
+134
+00:10:30,710 --> 00:10:35,660
+Look at the packing workstation: each food box requires two hours, giving two a hours.
+
+135
+00:10:36,110 --> 00:10:40,000
+Each clothing box requires one packing hour, giving another b hours.
+
+136
+00:10:40,450 --> 00:10:45,030
+Together, the packing time is two a plus b, which cannot exceed eight hours.
+
+137
+00:10:45,480 --> 00:10:48,810
+For checking, each food box needs one hour, giving a hours.
+
+138
+00:10:49,260 --> 00:10:53,060
+Each clothing box needs two checking hours, giving another two b hours.
+
+139
+00:10:53,510 --> 00:10:56,840
+So a plus two b cannot exceed the eight available checking hours.
+
+140
+00:10:57,290 --> 00:11:01,200
+Look at the graph formed by these two limits and the nonnegative production amounts.
+
+141
+00:11:01,650 --> 00:11:05,400
+Where the lines meet, both workstations are using exactly eight hours.
+
+142
+00:11:05,850 --> 00:11:09,210
+Adding their equations gives three a plus three b equals sixteen.
+
+143
+00:11:09,660 --> 00:11:14,330
+The two equations also give equal amounts of a and b, each equal to eight thirds.
+
+144
+00:11:14,780 --> 00:11:19,340
+So their meeting point is fractional, and we will now use the whole-box rule to tighten this region.
+
+145
+00:11:19,790 --> 00:11:23,930
+We already know why combining the two time limits is useful for complete boxes.
+
+146
+00:11:24,380 --> 00:11:27,780
+Look at the two eight-hour bars and join them into one sixteen-hour bar.
+
+147
+00:11:28,230 --> 00:11:32,790
+Eight plus eight equals sixteen, giving the combined supply of workstation hours.
+
+148
+00:11:33,240 --> 00:11:37,030
+Every food box needs two plus one hours, giving three hours in total.
+
+149
+00:11:37,480 --> 00:11:41,740
+Every clothing box needs one plus two hours, also giving three hours in total.
+
+150
+00:11:42,190 --> 00:11:46,510
+Adding the two mathematical limits gives three a plus three b, at most sixteen.
+
+151
+00:11:46,960 --> 00:11:51,340
+Dividing every term by three gives a plus b, at most sixteen thirds.
+
+152
+00:11:51,790 --> 00:11:57,010
+Sixteen thirds equals five and one third, but the total number of boxes must be whole.
+
+153
+00:11:57,460 --> 00:12:02,070
+Your turn: what is the largest whole number that does not exceed five and one third?
+
+154
+00:12:02,520 --> 00:12:09,520
+Your turn: write the new limit for a plus b.
+
+155
+00:12:09,970 --> 00:12:15,360
+The answer is five, because five is below five and one third, but six is above it.
+
+156
+00:12:15,810 --> 00:12:21,250
+So the new cut is a plus b, at most five, and every possible whole-box plan survives.
+
+157
+00:12:21,700 --> 00:12:25,780
+Now look at the green line representing our new limit of five complete boxes.
+
+158
+00:12:26,230 --> 00:12:31,380
+The old fractional point has a total of eight thirds plus eight thirds, or sixteen thirds.
+
+159
+00:12:31,830 --> 00:12:36,470
+Sixteen thirds is more than five, so the green cut removes that fractional point.
+
+160
+00:12:36,920 --> 00:12:41,810
+Every possible whole-box plan remains inside the smaller region, just as in our workshop.
+
+161
+00:12:42,260 --> 00:12:46,380
+Let us slide the profit line for four a plus three b toward larger profits.
+
+162
+00:12:46,830 --> 00:12:50,020
+The last point it touches is where the packing limit meets our new cut.
+
+163
+00:12:50,470 --> 00:12:55,310
+At this point, two a plus b equals eight, and a plus b equals five.
+
+164
+00:12:55,760 --> 00:12:59,380
+Subtracting the second equation from the first leaves a on the left side.
+
+165
+00:12:59,830 --> 00:13:02,780
+Eight minus five equals three, so a equals three.
+
+166
+00:13:03,230 --> 00:13:07,100
+Substituting into the second equation gives three plus b equals five.
+
+167
+00:13:07,550 --> 00:13:10,530
+Five minus three equals two, so b equals two.
+
+168
+00:13:10,980 --> 00:13:16,240
+Our new candidate is three food boxes and two clothing boxes, making five complete boxes.
+
+169
+00:13:16,690 --> 00:13:22,080
+Before accepting our new plan, we must check both original workstation limits and calculate its profit.
+
+170
+00:13:22,530 --> 00:13:26,660
+For packing, three food boxes use three times two, or six hours.
+
+171
+00:13:27,110 --> 00:13:31,690
+Two clothing boxes use two hours, giving six plus two, or eight packing hours.
+
+172
+00:13:32,140 --> 00:13:37,090
+For checking, three food boxes use three hours, and two clothing boxes use four hours.
+
+173
+00:13:37,540 --> 00:13:41,840
+Three plus four equals seven, so both workstation limits are respected.
+
+174
+00:13:42,290 --> 00:13:45,480
+The food boxes earn four times three, or twelve coins.
+
+175
+00:13:45,930 --> 00:13:49,100
+The clothing boxes earn three times two, or six coins.
+
+176
+00:13:49,550 --> 00:13:54,610
+Twelve plus six equals eighteen coins, so our possible whole-box plan earns eighteen.
+
+177
+00:13:55,060 --> 00:14:00,010
+To prove it is best, multiply our cut by two, giving two a plus two b at most ten.
+
+178
+00:14:00,460 --> 00:14:04,500
+Adding the packing limit gives four a plus three b, at most eight plus ten.
+
+179
+00:14:04,950 --> 00:14:10,490
+Eight plus ten equals eighteen, so no possible whole-box plan can earn more than eighteen coins.
+
+180
+00:14:10,940 --> 00:14:16,550
+Our plan earns exactly eighteen, proving that three food boxes and two clothing boxes are optimal.
+
+181
+00:14:17,000 --> 00:14:20,830
+Let us finish by remembering the method that solved both of our whole-number problems.
+
+182
+00:14:21,280 --> 00:14:27,160
+First, we combined two original limits to find another limit that every possible plan already respects.
+
+183
+00:14:27,610 --> 00:14:32,880
+Then we divided by three, because each complete batch or box required three combined hours.
+
+184
+00:14:33,330 --> 00:14:38,050
+Because the total production was a whole number, we could round its fractional upper bound down.
+
+185
+00:14:38,500 --> 00:14:43,930
+This created a new cut that removed fractional points without removing any possible whole-number plan.
+
+186
+00:14:44,380 --> 00:14:49,330
+Careful: rounding the upper bound is not the same as rounding the coordinates of a fractional winner.
+
+187
+00:14:49,780 --> 00:14:54,170
+Also, rounding down works here because the expression on the left must be a whole number.
+
+188
+00:14:54,620 --> 00:14:58,610
+Sometimes one cut is enough, as we saw in our workshop and packing centre.
+
+189
+00:14:59,060 --> 00:15:04,300
+Sometimes the new best point is still fractional, and we need additional valid cuts or other methods.
+
+190
+00:15:04,750 --> 00:15:10,680
+The essential rule stays unchanged: every cut must protect every originally possible whole-number plan.
+
+191
+00:15:11,130 --> 00:15:15,710
+Try adding the original limits, rounding the new bound, and moving the profit line yourself.
+
+192
+00:15:16,160 --> 00:15:20,050
+To practise this yourself, open the application with the link in the description.

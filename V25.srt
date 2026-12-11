@@ -1,0 +1,1259 @@
+1
+00:00:00,800 --> 00:00:04,250
+Today we study two special cases of the transportation problem.
+
+2
+00:00:04,700 --> 00:00:11,670
+This is part 5 of transportation problems. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:12,120 --> 00:00:16,149
+The first case: a route that carries zero crates, but still matters.
+
+4
+00:00:16,600 --> 00:00:21,000
+The second case: two different plans that cost exactly the same lowest amount.
+
+5
+00:00:21,450 --> 00:00:25,590
+Let us first meet our case. We build it from zero, step by step.
+
+6
+00:00:26,040 --> 00:00:30,100
+Look at this shipping map. Two depots, A and B, are on the left.
+
+7
+00:00:30,550 --> 00:00:34,170
+Three shops are on the right. The depots send crates to the shops.
+
+8
+00:00:34,620 --> 00:00:37,990
+Depot A has five crates. Depot B has seven crates.
+
+9
+00:00:38,440 --> 00:00:41,880
+Together they supply five plus seven, which is twelve crates.
+
+10
+00:00:42,330 --> 00:00:46,690
+Now look at the shops. Shop one needs four crates. Shop two needs three.
+
+11
+00:00:47,140 --> 00:00:48,920
+And shop three needs five crates.
+
+12
+00:00:49,370 --> 00:00:53,260
+How many crates do the shops need in total? Four plus three is seven.
+
+13
+00:00:53,710 --> 00:00:57,340
+Seven plus five is twelve. So the shops need twelve crates.
+
+14
+00:00:57,790 --> 00:01:02,530
+Twelve supplied and twelve needed. So the supply exactly matches the total demand.
+
+15
+00:01:02,980 --> 00:01:06,760
+Now, what do we decide? Each depot can send crates to each shop.
+
+16
+00:01:07,210 --> 00:01:11,740
+Two depots and three shops give two times three, which is six possible routes.
+
+17
+00:01:12,190 --> 00:01:14,590
+We decide how many crates travel on each route.
+
+18
+00:01:15,040 --> 00:01:18,600
+Why does this choice matter? Because every crate we ship costs money.
+
+19
+00:01:19,050 --> 00:01:23,130
+Look at the cost table. Each box shows the cost of one crate on one route.
+
+20
+00:01:23,580 --> 00:01:27,790
+Look at the row of depot A. To shop one, a crate costs three coins.
+
+21
+00:01:28,240 --> 00:01:32,810
+To shop two, it costs five coins. To shop three, only two coins.
+
+22
+00:01:33,260 --> 00:01:37,420
+Now the row of depot B. To shop one, a crate costs four coins.
+
+23
+00:01:37,870 --> 00:01:42,390
+To shop two, it costs one coin. To shop three, it costs six coins.
+
+24
+00:01:42,840 --> 00:01:47,120
+Which route is the cheapest? Depot B to shop two, at one coin per crate.
+
+25
+00:01:47,570 --> 00:01:51,500
+So our goal is clear: deliver all the crates for the smallest total bill.
+
+26
+00:01:51,950 --> 00:01:56,450
+Now the limits. Depot A can send five crates, and depot B can send seven.
+
+27
+00:01:56,900 --> 00:02:01,980
+Each shop must receive exactly what it needs: four, three, and five crates.
+
+28
+00:02:02,430 --> 00:02:05,110
+Let us write this case as a model, step by step.
+
+29
+00:02:05,560 --> 00:02:10,699
+First, the unknowns. We use one unknown amount for each route. That makes six amounts.
+
+30
+00:02:11,150 --> 00:02:16,860
+Second, the goal. Multiply each amount by its cost, then add. We minimize this total.
+
+31
+00:02:17,310 --> 00:02:22,010
+Third, the depot limits. The three amounts of depot A add up to five.
+
+32
+00:02:22,460 --> 00:02:25,680
+In the same way, the three amounts of depot B add up to seven.
+
+33
+00:02:26,130 --> 00:02:30,350
+Fourth, the shop limits. The two amounts that reach shop one add up to four.
+
+34
+00:02:30,800 --> 00:02:34,360
+For shop two they add up to three. For shop three they add up to five.
+
+35
+00:02:34,810 --> 00:02:40,520
+Why do we write equal signs? Because supply matches demand, so every depot sends all its crates.
+
+36
+00:02:40,970 --> 00:02:45,110
+Last, no amount can be negative. We cannot ship minus two crates.
+
+37
+00:02:45,560 --> 00:02:51,120
+Before we go on, ask yourself: how many limits does this model have, apart from the signs?
+
+38
+00:02:51,570 --> 00:02:54,980
+The answer is five: two depot limits and three shop limits.
+
+39
+00:02:55,430 --> 00:03:00,880
+So, remember: six amounts to choose, one total cost to minimize, and five limits.
+
+40
+00:03:01,330 --> 00:03:04,780
+Before we search for the best plan, let us look at one proposed plan.
+
+41
+00:03:05,230 --> 00:03:08,930
+Now follow the three bright routes. These are the shipments of our plan.
+
+42
+00:03:09,380 --> 00:03:14,010
+We name a route by its depot and its shop. A3 means depot A to shop three.
+
+43
+00:03:14,460 --> 00:03:16,270
+Route A3 carries five crates.
+
+44
+00:03:16,720 --> 00:03:19,560
+Route B1 carries four crates from depot B to shop one.
+
+45
+00:03:20,010 --> 00:03:22,900
+Route B2 carries three crates from depot B to shop two.
+
+46
+00:03:23,350 --> 00:03:28,180
+Why check the plan first? Because a plan must respect every depot and every shop.
+
+47
+00:03:28,630 --> 00:03:34,540
+Check the depots. A sends five, all its crates. B sends four plus three, which is seven.
+
+48
+00:03:34,990 --> 00:03:40,090
+Check the shops. Shop one gets four, shop two gets three, and shop three gets five.
+
+49
+00:03:40,540 --> 00:03:45,700
+So this plan is feasible. Feasible means every depot and every shop is satisfied.
+
+50
+00:03:46,150 --> 00:03:50,280
+Now we start. The shipments are correct, but our method needs one more thing.
+
+51
+00:03:50,730 --> 00:03:54,420
+To check the cost, the method needs routes that connect all five sites.
+
+52
+00:03:54,870 --> 00:03:59,200
+Here is the first idea. A basic route is a link we keep for the calculation.
+
+53
+00:03:59,650 --> 00:04:03,220
+A basic route may carry crates. It may also stay empty.
+
+54
+00:04:03,670 --> 00:04:06,270
+The set of all basic routes is called the basis.
+
+55
+00:04:06,720 --> 00:04:08,600
+The basic routes must form a tree.
+
+56
+00:04:09,050 --> 00:04:12,860
+A tree is a network that connects every site, without any closed loop.
+
+57
+00:04:13,310 --> 00:04:17,019
+How many links does a tree need? Always the number of sites, minus one.
+
+58
+00:04:17,470 --> 00:04:20,910
+We have two depots and three shops. That is five sites.
+
+59
+00:04:21,360 --> 00:04:24,750
+Five minus one is four. So our tree needs four links.
+
+60
+00:04:25,200 --> 00:04:29,290
+But look: our plan uses only three routes. One link is missing.
+
+61
+00:04:29,740 --> 00:04:33,960
+See the two coloured parts. Depot A and shop three form one part.
+
+62
+00:04:34,410 --> 00:04:37,560
+Depot B, shop one and shop two form another part.
+
+63
+00:04:38,010 --> 00:04:41,890
+No route joins these two parts. So the network is broken in two.
+
+64
+00:04:42,340 --> 00:04:47,070
+Now look at the thin purple line. This is route B3, from depot B to shop three.
+
+65
+00:04:47,520 --> 00:04:51,280
+We add route B3 with zero crates. It joins the two parts.
+
+66
+00:04:51,730 --> 00:04:55,890
+Does it make a loop? No. It only connects the two parts into one tree.
+
+67
+00:04:56,340 --> 00:05:03,260
+Now count the links: A3, B1, B2 and B3. Four links. That is our tree.
+
+68
+00:05:03,710 --> 00:05:07,350
+And every shipment stays exactly the same. B3 carries nothing.
+
+69
+00:05:07,800 --> 00:05:11,210
+This situation has a name. We call it a degenerate basis.
+
+70
+00:05:11,660 --> 00:05:16,040
+A degenerate basis means: at least one basic route carries zero crates.
+
+71
+00:05:16,490 --> 00:05:19,890
+In other words, one link of our tree is empty, but we keep it.
+
+72
+00:05:20,340 --> 00:05:25,700
+Careful: this is a common mistake. Many people delete B3, because it carries nothing.
+
+73
+00:05:26,150 --> 00:05:30,220
+Look what happens when B3 fades. The tree splits into two parts again.
+
+74
+00:05:30,670 --> 00:05:35,020
+Then the next calculation cannot reach depot B. We will see this in the next step.
+
+75
+00:05:35,470 --> 00:05:40,030
+And what does B3 cost us? Zero crates times any price is zero coins.
+
+76
+00:05:40,480 --> 00:05:44,520
+So the real shipments still total twelve crates, and the empty route adds nothing.
+
+77
+00:05:44,970 --> 00:05:50,020
+So, remember: a basic route can carry zero crates. It keeps the tree connected.
+
+78
+00:05:50,470 --> 00:05:54,620
+Next, we compute the bill of this plan, and we check if it is the cheapest.
+
+79
+00:05:55,070 --> 00:05:58,470
+Why do we need the costs? Because our goal is the cheapest plan.
+
+80
+00:05:58,920 --> 00:06:03,020
+Look at the small coin badges on the routes. Each shows the cost of one crate.
+
+81
+00:06:03,470 --> 00:06:05,640
+Route A3 costs two coins per crate.
+
+82
+00:06:06,090 --> 00:06:10,750
+Route B1 costs four coins per crate. Route B2 costs one coin per crate.
+
+83
+00:06:11,200 --> 00:06:14,010
+And our empty route B3 costs six coins per crate.
+
+84
+00:06:14,460 --> 00:06:18,120
+Now let us build the bill, one route at a time. Look at the receipt.
+
+85
+00:06:18,570 --> 00:06:23,520
+Route A3: five crates times two coins. Five times two is ten coins.
+
+86
+00:06:23,970 --> 00:06:28,830
+Route B1: four crates times four coins. Four times four is sixteen coins.
+
+87
+00:06:29,280 --> 00:06:34,070
+Route B2: three crates times one coin. Three times one is three coins.
+
+88
+00:06:34,520 --> 00:06:39,030
+Route B3: zero crates times six coins. That is zero coins.
+
+89
+00:06:39,480 --> 00:06:42,570
+Now we add. Ten plus sixteen is twenty-six.
+
+90
+00:06:43,020 --> 00:06:45,100
+Twenty-six plus three is twenty-nine.
+
+91
+00:06:45,550 --> 00:06:48,930
+So this plan costs twenty-nine coins. This is our bill.
+
+92
+00:06:49,380 --> 00:06:52,250
+Now a question: is twenty-nine the cheapest bill possible?
+
+93
+00:06:52,700 --> 00:06:57,170
+We check it with a method called MODI. MODI is short for modified distribution.
+
+94
+00:06:57,620 --> 00:07:01,280
+MODI gives every site a number. This number is called a potential.
+
+95
+00:07:01,730 --> 00:07:05,330
+Here is the rule. Listen carefully, because it is the key of MODI.
+
+96
+00:07:05,780 --> 00:07:10,490
+On every basic route, the depot potential plus the shop potential equals the route cost.
+
+97
+00:07:10,940 --> 00:07:15,060
+We may choose one starting potential freely. Let us set depot A to zero.
+
+98
+00:07:15,510 --> 00:07:17,300
+See the zero badge on depot A.
+
+99
+00:07:17,750 --> 00:07:21,440
+Now route A3. It costs two. Depot A has zero.
+
+100
+00:07:21,890 --> 00:07:26,320
+Zero plus what equals two? Two. So shop three gets potential two.
+
+101
+00:07:26,770 --> 00:07:31,220
+Next, route B3. It costs six. Shop three now has two.
+
+102
+00:07:31,670 --> 00:07:35,320
+Six minus two is four. So depot B gets potential four.
+
+103
+00:07:35,770 --> 00:07:38,690
+Look here. This is where the zero route does its job.
+
+104
+00:07:39,140 --> 00:07:44,960
+Without B3, no basic route joins depot B to the part of depot A. We could not reach depot B.
+
+105
+00:07:45,410 --> 00:07:49,060
+Now route B1. It costs four. Depot B has four.
+
+106
+00:07:49,510 --> 00:07:53,310
+Four minus four is zero. So shop one gets potential zero.
+
+107
+00:07:53,760 --> 00:07:57,300
+Then route B2. It costs one. Depot B has four.
+
+108
+00:07:57,750 --> 00:08:02,310
+One minus four is negative three. So shop two gets potential negative three.
+
+109
+00:08:02,760 --> 00:08:06,580
+Now every site has a potential. A has zero, B has four.
+
+110
+00:08:07,030 --> 00:08:10,010
+The shops have zero, negative three, and two.
+
+111
+00:08:10,460 --> 00:08:14,750
+Careful: a potential is only a helper number. It is not a freight charge.
+
+112
+00:08:15,200 --> 00:08:19,690
+Now we test the two unused routes, A1 and A2. See their dashed lines.
+
+113
+00:08:20,140 --> 00:08:23,030
+Why test them? Because one of them might make the bill smaller.
+
+114
+00:08:23,480 --> 00:08:27,420
+For an unused route, take its cost and subtract both site potentials.
+
+115
+00:08:27,870 --> 00:08:29,820
+The result is called the reduced cost.
+
+116
+00:08:30,270 --> 00:08:34,380
+The reduced cost tells how the bill changes for each crate we move onto that route.
+
+117
+00:08:34,830 --> 00:08:37,679
+Let us start with route A1. It costs three coins.
+
+118
+00:08:38,130 --> 00:08:40,799
+Depot A has zero. Shop one has zero.
+
+119
+00:08:41,250 --> 00:08:45,990
+Three minus zero minus zero is three. So the reduced cost of A1 is three.
+
+120
+00:08:46,440 --> 00:08:49,770
+This means each crate on A1 would raise the bill by three coins.
+
+121
+00:08:50,220 --> 00:08:57,490
+Your turn. Route A2 costs five. Depot A has zero, and shop two has negative three. Find its reduced cost.
+
+122
+00:08:57,940 --> 00:09:04,940
+Your turn: compute five minus zero minus negative three on paper.
+
+123
+00:09:05,390 --> 00:09:08,430
+Let us check together. Five minus zero is five.
+
+124
+00:09:08,880 --> 00:09:13,350
+Now we subtract negative three. Subtracting a negative number means adding it.
+
+125
+00:09:13,800 --> 00:09:17,790
+So five plus three is eight. The reduced cost of A2 is eight.
+
+126
+00:09:18,240 --> 00:09:21,370
+Both reduced costs are positive: three and eight.
+
+127
+00:09:21,820 --> 00:09:24,920
+Positive means that using either route would only raise the bill.
+
+128
+00:09:25,370 --> 00:09:30,980
+So here is the rule again, in simple words. No negative reduced cost means no saving is left.
+
+129
+00:09:31,430 --> 00:09:33,920
+So our twenty-nine-coin plan is the cheapest plan.
+
+130
+00:09:34,370 --> 00:09:40,040
+So, remember: potentials come from the basic routes, and reduced costs test the unused routes.
+
+131
+00:09:40,490 --> 00:09:44,580
+Next, we go back in time. We see how this zero route was created.
+
+132
+00:09:45,030 --> 00:09:50,000
+Why go back? Because zero routes do not appear by magic. One move creates them.
+
+133
+00:09:50,450 --> 00:09:53,830
+Let us replay the earlier move, the one that created the zero route.
+
+134
+00:09:54,280 --> 00:09:57,560
+Look at the earlier plan on the map. It uses different routes.
+
+135
+00:09:58,010 --> 00:10:01,680
+Depot A sent four crates to shop one, and one crate to shop three.
+
+136
+00:10:02,130 --> 00:10:05,920
+Depot B sent three crates to shop two, and four crates to shop three.
+
+137
+00:10:06,370 --> 00:10:10,730
+Let us check this plan. Depot A: four plus one is five. Good.
+
+138
+00:10:11,180 --> 00:10:14,410
+Depot B: three plus four is seven. Good.
+
+139
+00:10:14,860 --> 00:10:17,760
+Shop one receives four. Shop two receives three.
+
+140
+00:10:18,210 --> 00:10:21,820
+Shop three receives one plus four, which is five. Good.
+
+141
+00:10:22,270 --> 00:10:24,480
+So this earlier plan is also feasible.
+
+142
+00:10:24,930 --> 00:10:32,080
+Its basic routes are A1, A3, B2 and B3. Four links, and they connect all five sites.
+
+143
+00:10:32,530 --> 00:10:35,910
+So here the tree is complete. No zero route is needed yet.
+
+144
+00:10:36,360 --> 00:10:39,160
+First, its bill. Look at the receipt again.
+
+145
+00:10:39,610 --> 00:10:43,030
+A1: four crates times three coins. That is twelve.
+
+146
+00:10:43,480 --> 00:10:46,870
+A3: one crate times two coins. That is two.
+
+147
+00:10:47,320 --> 00:10:50,740
+B2: three crates times one coin. That is three.
+
+148
+00:10:51,190 --> 00:10:54,920
+B3: four crates times six coins. That is twenty-four.
+
+149
+00:10:55,370 --> 00:11:00,410
+Now we add. Twelve plus two is fourteen. Fourteen plus three is seventeen.
+
+150
+00:11:00,860 --> 00:11:03,050
+Seventeen plus twenty-four is forty-one.
+
+151
+00:11:03,500 --> 00:11:07,570
+So the earlier plan cost forty-one coins. That is more than twenty-nine.
+
+152
+00:11:08,020 --> 00:11:10,290
+Now the potentials, with the same MODI rule.
+
+153
+00:11:10,740 --> 00:11:16,110
+Remember the rule: on each basic route, depot potential plus shop potential equals the cost.
+
+154
+00:11:16,560 --> 00:11:21,050
+Set depot A to zero. Route A1 costs three, so shop one gets three.
+
+155
+00:11:21,500 --> 00:11:24,320
+Route A3 costs two, so shop three gets two.
+
+156
+00:11:24,770 --> 00:11:29,670
+Route B3 costs six. Six minus two is four, so depot B gets four.
+
+157
+00:11:30,120 --> 00:11:35,740
+Route B2 costs one. One minus four is negative three, so shop two gets negative three.
+
+158
+00:11:36,190 --> 00:11:41,670
+Which routes are unused here? A2 and B1. Let us test B1, the interesting one.
+
+159
+00:11:42,120 --> 00:11:47,320
+Your turn. Route B1 costs four. Depot B has four. Shop one has three.
+
+160
+00:11:47,770 --> 00:11:50,260
+Take the cost, then subtract both potentials.
+
+161
+00:11:50,710 --> 00:11:57,710
+Your turn: compute four minus four minus three.
+
+162
+00:11:58,160 --> 00:12:01,120
+Let us check together. Four minus four is zero.
+
+163
+00:12:01,570 --> 00:12:06,830
+Zero minus three is negative three. So the reduced cost of B1 is negative three.
+
+164
+00:12:07,280 --> 00:12:10,600
+Look at the orange badge on B1. It shows negative three.
+
+165
+00:12:11,050 --> 00:12:15,280
+What does negative three mean? Each crate moved onto B1 saves three coins.
+
+166
+00:12:15,730 --> 00:12:19,110
+So the earlier plan was not the cheapest. We can improve it.
+
+167
+00:12:19,560 --> 00:12:24,350
+To move crates onto B1, we add B1 to the tree. This creates one closed loop.
+
+168
+00:12:24,800 --> 00:12:30,510
+Follow the thick loop: from B1 to A1, then A3, then B3, and back to B1.
+
+169
+00:12:30,960 --> 00:12:36,600
+Now we mark the loop. B1 plus, A1 minus, A3 plus, B3 minus.
+
+170
+00:12:37,050 --> 00:12:40,620
+Plus means we add crates. Minus means we remove crates.
+
+171
+00:12:41,070 --> 00:12:45,660
+Why this pattern? Look at shop one. B1 goes up, and A1 goes down.
+
+172
+00:12:46,110 --> 00:12:50,250
+Now look at depot A. A1 goes down, and A3 goes up.
+
+173
+00:12:50,700 --> 00:12:55,100
+At every depot and shop on the loop, one shipment goes up and one goes down.
+
+174
+00:12:55,550 --> 00:12:58,600
+So every depot total and every shop total stays the same.
+
+175
+00:12:59,050 --> 00:13:04,180
+So, remember: a negative reduced cost shows a saving, and the loop tells us how to shift.
+
+176
+00:13:04,630 --> 00:13:08,320
+Next, we find how many crates we can move, and we meet a tie.
+
+177
+00:13:08,770 --> 00:13:12,250
+How many crates can we move around the loop? This is the important part.
+
+178
+00:13:12,700 --> 00:13:16,670
+Look at the two minus routes. They lose crates, so they limit the move.
+
+179
+00:13:17,120 --> 00:13:20,770
+A1 carries four crates. B3 also carries four crates.
+
+180
+00:13:21,220 --> 00:13:25,890
+We cannot remove more crates than a route carries. A route cannot go below zero.
+
+181
+00:13:26,340 --> 00:13:31,350
+So the largest safe shift is the smaller load. Both are four, so the shift is four.
+
+182
+00:13:31,800 --> 00:13:34,270
+Now let us move four crates, one route at a time.
+
+183
+00:13:34,720 --> 00:13:37,740
+Add four to B1. Zero plus four is four.
+
+184
+00:13:38,190 --> 00:13:41,580
+Subtract four from A1. Four minus four is zero.
+
+185
+00:13:42,030 --> 00:13:45,030
+Add four to A3. One plus four is five.
+
+186
+00:13:45,480 --> 00:13:49,170
+Subtract four from B3. Four minus four is also zero.
+
+187
+00:13:49,620 --> 00:13:53,250
+Look at the map. A1 and B3 both glow at zero.
+
+188
+00:13:53,700 --> 00:13:57,730
+Both minus routes reached zero at the same time. This is called a tie.
+
+189
+00:13:58,180 --> 00:14:01,650
+Now a question: can both A1 and B3 leave the tree?
+
+190
+00:14:02,100 --> 00:14:05,020
+No. Only one route may leave the basis.
+
+191
+00:14:05,470 --> 00:14:09,790
+Remember, the basis is simply the set of basic routes, the links of our tree.
+
+192
+00:14:10,240 --> 00:14:14,470
+B1 joined the tree, so one route must leave. Then we keep four links.
+
+193
+00:14:14,920 --> 00:14:18,800
+If both left, the tree would have only three links. That is not enough.
+
+194
+00:14:19,250 --> 00:14:23,930
+So we choose A1 to leave. We keep B3 as a basic route with zero crates.
+
+195
+00:14:24,380 --> 00:14:30,360
+Why keep B3? Without it, A3, B1 and B2 could not connect all five sites.
+
+196
+00:14:30,810 --> 00:14:33,960
+This is exactly the map we saw at the start of this video.
+
+197
+00:14:34,410 --> 00:14:37,730
+Could we choose B3 to leave instead? Yes, we could.
+
+198
+00:14:38,180 --> 00:14:40,700
+Then A1 would stay basic with zero crates.
+
+199
+00:14:41,150 --> 00:14:44,200
+Either choice is correct. Both give the same shipments.
+
+200
+00:14:44,650 --> 00:14:48,250
+Let us say two ideas clearly, because people often mix them up.
+
+201
+00:14:48,700 --> 00:14:50,730
+A route that carries crates is a shipment.
+
+202
+00:14:51,180 --> 00:14:54,660
+A basic route is a link in the calculation. It can be empty.
+
+203
+00:14:55,110 --> 00:14:57,250
+An empty basic route is our zero route.
+
+204
+00:14:57,700 --> 00:15:00,780
+Now the saving. Each moved crate saves three coins.
+
+205
+00:15:01,230 --> 00:15:05,080
+We moved four crates. Four times three is twelve coins saved.
+
+206
+00:15:05,530 --> 00:15:09,370
+The old bill was forty-one. Forty-one minus twelve is twenty-nine.
+
+207
+00:15:09,820 --> 00:15:13,100
+That matches the bill we found at the start: twenty-nine coins.
+
+208
+00:15:13,550 --> 00:15:17,810
+So the check works. The move saved exactly what the reduced cost promised.
+
+209
+00:15:18,260 --> 00:15:23,580
+So, remember: a tie makes two routes empty. One leaves, and the other stays at zero.
+
+210
+00:15:24,030 --> 00:15:27,850
+In other words, a tie in the shift is one way a degenerate basis appears.
+
+211
+00:15:28,300 --> 00:15:32,100
+Next, a new surprise: two different plans with the same lowest bill.
+
+212
+00:15:32,550 --> 00:15:35,750
+Sometimes two different shipping plans have the same lowest cost.
+
+213
+00:15:36,200 --> 00:15:40,050
+Why does this matter? Because then the manager has a free choice between them.
+
+214
+00:15:40,500 --> 00:15:43,200
+We call such plans alternative optimal solutions.
+
+215
+00:15:43,650 --> 00:15:48,120
+Alternative means another choice. Optimal means the best, here the cheapest.
+
+216
+00:15:48,570 --> 00:15:50,040
+Let us build one on our freight map.
+
+217
+00:15:50,490 --> 00:15:54,470
+Look at route A1. Imagine the carrier offers free shipping on A1.
+
+218
+00:15:54,920 --> 00:15:58,130
+See the price tag: it falls from three coins to zero.
+
+219
+00:15:58,580 --> 00:16:00,370
+All other route costs stay the same.
+
+220
+00:16:00,820 --> 00:16:05,170
+Our current plan does not use A1. So it still costs twenty-nine coins.
+
+221
+00:16:05,620 --> 00:16:09,790
+Do the potentials change? No, because A1 is not a basic route.
+
+222
+00:16:10,240 --> 00:16:14,040
+Potentials come only from basic routes, and their costs did not change.
+
+223
+00:16:14,490 --> 00:16:17,820
+So depot A still has zero, and shop one still has zero.
+
+224
+00:16:18,270 --> 00:16:21,550
+Now the new reduced cost of A1. Its cost is zero.
+
+225
+00:16:22,000 --> 00:16:27,340
+Zero minus zero minus zero is zero. The reduced cost of A1 is now zero.
+
+226
+00:16:27,790 --> 00:16:29,540
+See the gold ring around this zero.
+
+227
+00:16:29,990 --> 00:16:34,420
+And A2? Its cost did not change, so its reduced cost is still eight.
+
+228
+00:16:34,870 --> 00:16:38,900
+No reduced cost is negative. So twenty-nine is still the lowest bill.
+
+229
+00:16:39,350 --> 00:16:41,460
+But look at this zero. What does it mean?
+
+230
+00:16:41,910 --> 00:16:45,860
+A negative reduced cost saves money. A positive one costs money.
+
+231
+00:16:46,310 --> 00:16:50,400
+A zero reduced cost means: moving crates there leaves the bill unchanged.
+
+232
+00:16:50,850 --> 00:16:54,260
+Let us try it. We add A1 to the tree and follow the loop.
+
+233
+00:16:54,710 --> 00:16:59,010
+From A1 to B1, then B3, then A3, and back to A1.
+
+234
+00:16:59,460 --> 00:17:04,200
+Mark A1 plus, B1 minus, B3 plus, and A3 minus.
+
+235
+00:17:04,650 --> 00:17:08,150
+Now the cost change for one moved crate. Let us walk around the loop.
+
+236
+00:17:08,599 --> 00:17:11,920
+A1 adds zero coins. B1 removes four coins.
+
+237
+00:17:12,369 --> 00:17:15,640
+B3 adds six coins. A3 removes two coins.
+
+238
+00:17:16,089 --> 00:17:19,910
+Zero minus four is negative four. Adding six gives two.
+
+239
+00:17:20,359 --> 00:17:24,579
+Subtracting two gives zero. So the change is zero coins per crate.
+
+240
+00:17:25,030 --> 00:17:28,480
+This matches the reduced cost of A1. Both say zero.
+
+241
+00:17:28,930 --> 00:17:31,900
+So moving crates around this loop leaves the bill unchanged.
+
+242
+00:17:32,350 --> 00:17:36,730
+How many crates can we move? Look at the minus routes, B1 and A3.
+
+243
+00:17:37,180 --> 00:17:40,560
+B1 carries four crates. A3 carries five crates.
+
+244
+00:17:41,010 --> 00:17:44,230
+The smaller load is four. So we can move four crates.
+
+245
+00:17:44,680 --> 00:17:50,100
+Notice: this time there is no tie. Only B1 reaches zero, so B1 leaves.
+
+246
+00:17:50,550 --> 00:17:55,330
+Now we move them. A1 goes from zero to four. B1 goes from four to zero.
+
+247
+00:17:55,780 --> 00:18:01,050
+B3 goes from zero to four. A3 goes from five to one. B2 stays at three.
+
+248
+00:18:01,500 --> 00:18:05,190
+Let us check the new plan. Depot A: four plus one is five.
+
+249
+00:18:05,640 --> 00:18:08,770
+Depot B: zero plus three plus four is seven.
+
+250
+00:18:09,220 --> 00:18:14,640
+Shop one gets four. Shop two gets three. Shop three gets one plus four, which is five.
+
+251
+00:18:15,090 --> 00:18:18,510
+Every total still matches. So the new plan is feasible.
+
+252
+00:18:18,960 --> 00:18:22,810
+Your turn. Find the bill of this new plan, with the free route A1.
+
+253
+00:18:23,260 --> 00:18:29,000
+The loads are: A1 four, A3 one, B2 three, and B3 four.
+
+254
+00:18:29,450 --> 00:18:36,450
+Your turn: multiply each load by its cost, then add.
+
+255
+00:18:36,900 --> 00:18:41,680
+Let us check together. Four crates on A1 cost four times zero, which is zero.
+
+256
+00:18:42,130 --> 00:18:46,080
+One crate on A3 costs two. Three crates on B2 cost three.
+
+257
+00:18:46,530 --> 00:18:49,950
+Four crates on B3 cost four times six, which is twenty-four.
+
+258
+00:18:50,400 --> 00:18:55,080
+Zero plus two plus three is five. Five plus twenty-four is twenty-nine.
+
+259
+00:18:55,530 --> 00:18:59,990
+The first plan costs twenty-nine. The second plan also costs twenty-nine.
+
+260
+00:19:00,440 --> 00:19:04,320
+So both are cheapest. These are two alternative optimal solutions.
+
+261
+00:19:04,770 --> 00:19:09,780
+In real life, the manager can pick either one, for example the plan that uses fewer routes.
+
+262
+00:19:10,230 --> 00:19:15,580
+Here is the rule again: at the cheapest plan, a zero reduced cost can give another cheapest plan.
+
+263
+00:19:16,030 --> 00:19:19,850
+But careful: a zero reduced cost does not always give a new plan.
+
+264
+00:19:20,300 --> 00:19:24,780
+If a minus route already carries zero crates, the largest safe shift is zero.
+
+265
+00:19:25,230 --> 00:19:28,780
+Then the basic routes change, but every crate stays on the same route.
+
+266
+00:19:29,230 --> 00:19:33,380
+So we get a new tree, but the same shipments. That is not a new plan.
+
+267
+00:19:33,830 --> 00:19:40,850
+So, remember: zero reduced cost, a positive safe shift, the same bill. Then we have a second cheapest plan.
+
+268
+00:19:41,300 --> 00:19:45,470
+Next, we see the same idea in a very small example, and then we sum up.
+
+269
+00:19:45,920 --> 00:19:49,490
+Now let us use the same idea in a new place: books in a school.
+
+270
+00:19:49,940 --> 00:19:54,100
+Here is the story. A school wants to move books before the reading hour starts.
+
+271
+00:19:54,550 --> 00:19:57,690
+Look at the left side. Two classrooms each send one book.
+
+272
+00:19:58,140 --> 00:20:00,880
+On the right, two reading rooms each need one book.
+
+273
+00:20:01,330 --> 00:20:04,890
+There are four routes. The two direct routes go straight across.
+
+274
+00:20:05,340 --> 00:20:08,070
+The two crossed routes go diagonally, to the other room.
+
+275
+00:20:08,520 --> 00:20:12,170
+Look at the price tags. Every route costs two coins per book.
+
+276
+00:20:12,620 --> 00:20:16,200
+A helper carries the books, and the school pays these coins for each book.
+
+277
+00:20:16,650 --> 00:20:20,180
+What do we decide? How many books travel on each of the four routes.
+
+278
+00:20:20,630 --> 00:20:24,040
+And what is our goal? The smallest total cost, as before.
+
+279
+00:20:24,490 --> 00:20:27,870
+Now the limits. Each classroom has only one book to send.
+
+280
+00:20:28,320 --> 00:20:31,050
+And each reading room must receive exactly one book.
+
+281
+00:20:31,500 --> 00:20:35,200
+Let us write the model. We use four unknown amounts, one for each route.
+
+282
+00:20:35,650 --> 00:20:40,550
+The goal: multiply each amount by two coins, then add. We minimize this total.
+
+283
+00:20:41,000 --> 00:20:45,180
+Classroom one: its two amounts add up to one. The same for classroom two.
+
+284
+00:20:45,630 --> 00:20:50,070
+Reading room one: its two amounts add up to one. The same for reading room two.
+
+285
+00:20:50,520 --> 00:20:54,090
+And no amount can be negative. Now we can test plans with this model.
+
+286
+00:20:54,540 --> 00:20:57,170
+Plan one: send both books on the direct routes.
+
+287
+00:20:57,620 --> 00:21:01,160
+Two plus two is four. So plan one costs four coins.
+
+288
+00:21:01,610 --> 00:21:04,260
+Plan two: send both books on the crossed routes.
+
+289
+00:21:04,710 --> 00:21:08,050
+Does each room still get one book? Yes, one book each.
+
+290
+00:21:08,500 --> 00:21:12,600
+Two plus two is still four. So plan two also costs four coins.
+
+291
+00:21:13,050 --> 00:21:17,220
+Can any plan be cheaper? No. Every book costs at least two coins.
+
+292
+00:21:17,670 --> 00:21:21,290
+So two books cost at least four coins, and both plans reach four.
+
+293
+00:21:21,740 --> 00:21:25,630
+So both plans are cheapest. They are alternative optimal solutions.
+
+294
+00:21:26,080 --> 00:21:30,440
+Now let us change the prices. The crossed routes now cost three coins per book.
+
+295
+00:21:30,890 --> 00:21:33,430
+Your turn. What does the crossed plan cost now?
+
+296
+00:21:33,880 --> 00:21:40,880
+Your turn: add the costs of the two crossed books.
+
+297
+00:21:41,330 --> 00:21:44,620
+Let us check together. Three plus three is six coins.
+
+298
+00:21:45,070 --> 00:21:50,020
+The direct plan did not change. It still costs two plus two, which is four coins.
+
+299
+00:21:50,470 --> 00:21:54,130
+Four is less than six. So now only the direct plan is cheapest.
+
+300
+00:21:54,580 --> 00:22:00,090
+So equal-cost plans depend on the actual prices. Change one price, and the tie can go away.
+
+301
+00:22:00,540 --> 00:22:04,640
+Now let us return to our freight map and put the two ideas side by side.
+
+302
+00:22:05,090 --> 00:22:09,730
+First idea: look at the purple B3 link. It is a zero basic route.
+
+303
+00:22:10,180 --> 00:22:14,510
+It stays in the calculation without carrying crates. It keeps the tree connected.
+
+304
+00:22:14,960 --> 00:22:18,660
+It often comes from a tie, when two minus routes reach zero together.
+
+305
+00:22:19,110 --> 00:22:24,280
+Second idea: look at the dashed A1 route, with free shipping and its zero badge.
+
+306
+00:22:24,730 --> 00:22:27,270
+It is an unused route with a zero reduced cost.
+
+307
+00:22:27,720 --> 00:22:32,070
+Moving crates there leaves the bill unchanged. It can give a second cheapest plan.
+
+308
+00:22:32,520 --> 00:22:38,270
+These are different ideas: zero crates on a basic route, or zero reduced cost on an unused route.
+
+309
+00:22:38,720 --> 00:22:41,300
+Both matter when we solve transportation problems.
+
+310
+00:22:41,750 --> 00:22:44,350
+So let us recap the whole lesson in three sentences.
+
+311
+00:22:44,800 --> 00:22:49,270
+A tie in the shift can leave a basic route with zero crates. We keep it in the tree.
+
+312
+00:22:49,720 --> 00:22:54,360
+At the cheapest plan, a zero reduced cost can lead to another plan with the same bill.
+
+313
+00:22:54,810 --> 00:22:59,760
+Before you claim another cheapest plan, check the loop, the safe shift and the final bill.
+
+314
+00:23:00,210 --> 00:23:03,550
+This was the last part of our series on transportation problems.
+
+315
+00:23:04,000 --> 00:23:07,880
+To practise this yourself, open the application with the link in the description.

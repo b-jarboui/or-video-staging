@@ -1,0 +1,1219 @@
+1
+00:00:00,800 --> 00:00:03,710
+Look at this workshop. Three repairs are waiting today.
+
+2
+00:00:04,160 --> 00:00:06,070
+And three technicians are free to do them.
+
+3
+00:00:06,520 --> 00:00:09,510
+Today we will learn how to give each repair to the right technician.
+
+4
+00:00:09,960 --> 00:00:13,400
+First we build a table. Then we learn a smart method to choose.
+
+5
+00:00:13,850 --> 00:00:17,810
+Here is the first rule. Each technician can do exactly one repair.
+
+6
+00:00:18,260 --> 00:00:20,620
+And each repair needs exactly one technician.
+
+7
+00:00:21,070 --> 00:00:24,100
+So we must make pairs: one technician with one repair.
+
+8
+00:00:24,550 --> 00:00:27,760
+Now each technician tells us how many hours each repair would take.
+
+9
+00:00:28,210 --> 00:00:31,340
+We call these numbers bids. A bid is a promised time.
+
+10
+00:00:31,790 --> 00:00:33,160
+Let us put the bids in a table.
+
+11
+00:00:33,610 --> 00:00:37,900
+Look at the rows. Each row is one technician: A, B and C.
+
+12
+00:00:38,350 --> 00:00:43,180
+Look at the columns. Each column is one repair: one, two and three.
+
+13
+00:00:43,630 --> 00:00:47,290
+Look at the first row, the cyan row. This is technician A.
+
+14
+00:00:47,740 --> 00:00:53,060
+A bids four hours for repair one, one hour for repair two, and three hours for repair three.
+
+15
+00:00:53,510 --> 00:00:57,900
+Now the pink row. Technician B bids two, zero and five hours.
+
+16
+00:00:58,350 --> 00:01:01,730
+See the zero? It means repair two takes B almost no time.
+
+17
+00:01:02,180 --> 00:01:04,959
+Maybe B has done this repair many times before.
+
+18
+00:01:05,410 --> 00:01:09,760
+Now the violet row. Technician C bids three, two and two hours.
+
+19
+00:01:10,210 --> 00:01:14,820
+So we have nine numbers. Each one says how long one technician needs for one repair.
+
+20
+00:01:15,270 --> 00:01:18,380
+Now our goal. We give every repair to one technician.
+
+21
+00:01:18,830 --> 00:01:21,330
+And we want the total time to be as small as possible.
+
+22
+00:01:21,780 --> 00:01:27,000
+Why does it matter? Fewer hours mean lower costs, and customers get their machines back sooner.
+
+23
+00:01:27,450 --> 00:01:29,830
+A problem like this is called an assignment problem.
+
+24
+00:01:30,280 --> 00:01:32,700
+To assign means to give each task to one person.
+
+25
+00:01:33,150 --> 00:01:34,970
+Now we place name cards on the table.
+
+26
+00:01:35,420 --> 00:01:38,590
+A card on a cell means: this technician does this repair.
+
+27
+00:01:39,040 --> 00:01:43,150
+In the maths, we write one for a cell with a card, and zero for an empty cell.
+
+28
+00:01:43,600 --> 00:01:48,380
+Look at the glowing bands. A complete assignment has exactly one card in every row.
+
+29
+00:01:48,830 --> 00:01:51,150
+And it has exactly one card in every column.
+
+30
+00:01:51,600 --> 00:01:54,550
+We also call a complete assignment a plan, for short.
+
+31
+00:01:55,000 --> 00:01:58,820
+Why one card per row? Because no technician may do two repairs.
+
+32
+00:01:59,270 --> 00:02:02,690
+Why one card per column? Because no repair should be done twice.
+
+33
+00:02:03,140 --> 00:02:07,070
+Before we go on, ask yourself: can one row hold two cards?
+
+34
+00:02:07,520 --> 00:02:11,640
+The answer is no. Two cards in one row give one technician two repairs.
+
+35
+00:02:12,090 --> 00:02:14,360
+Now look at the small tags beside the rows.
+
+36
+00:02:14,810 --> 00:02:18,340
+Each technician can give one job. We call this a supply of one.
+
+37
+00:02:18,790 --> 00:02:22,040
+Each repair needs one job. We call this a demand of one.
+
+38
+00:02:22,490 --> 00:02:26,770
+Supplies and demands like these make a transport problem. Here it is a very small one.
+
+39
+00:02:27,220 --> 00:02:29,870
+But for this special case, there is a faster method.
+
+40
+00:02:30,320 --> 00:02:35,100
+It is called the Hungarian method. It is named after two Hungarian mathematicians.
+
+41
+00:02:35,550 --> 00:02:40,640
+So, remember: one card per row, one card per column, and the smallest total time.
+
+42
+00:02:41,090 --> 00:02:44,690
+Before the method, let us try a simple guess and see what it costs.
+
+43
+00:02:45,140 --> 00:02:48,270
+Why start with a guess? Because a guess gives us a number to beat.
+
+44
+00:02:48,720 --> 00:02:52,060
+Let us put the cards on the diagonal, from top left to bottom right.
+
+45
+00:02:52,510 --> 00:02:56,700
+So A does repair one, B does repair two, and C does repair three.
+
+46
+00:02:57,150 --> 00:03:02,000
+Is this a complete assignment? Yes. One card in each row, and one in each column.
+
+47
+00:03:02,450 --> 00:03:04,290
+Now we read the hours under the cards.
+
+48
+00:03:04,740 --> 00:03:10,430
+A on repair one bids four. B on repair two bids zero. C on repair three bids two.
+
+49
+00:03:10,880 --> 00:03:14,180
+Four plus zero is four. Four plus two is six.
+
+50
+00:03:14,630 --> 00:03:17,400
+So the diagonal plan takes six hours in total.
+
+51
+00:03:17,850 --> 00:03:21,090
+Six hours is our first number to beat. Can we do better?
+
+52
+00:03:21,540 --> 00:03:23,890
+Careful: here many students make a mistake.
+
+53
+00:03:24,340 --> 00:03:26,670
+They let each technician take their own smallest bid.
+
+54
+00:03:27,120 --> 00:03:31,120
+Let us see what happens. A's smallest bid is one hour, for repair two.
+
+55
+00:03:31,570 --> 00:03:35,860
+B's smallest bid is zero hours. Look: it is also for repair two.
+
+56
+00:03:36,310 --> 00:03:40,060
+Now there are two cards in the same column. See column two flash red.
+
+57
+00:03:40,510 --> 00:03:43,750
+Two technicians on one repair. That breaks the column rule.
+
+58
+00:03:44,200 --> 00:03:48,180
+So taking the smallest bid in each row does not always give a complete assignment.
+
+59
+00:03:48,630 --> 00:03:54,560
+Your turn. Price this plan: A on repair two, B on repair three, C on repair one.
+
+60
+00:03:55,010 --> 00:04:02,010
+Your turn: read the three bids and add them on paper.
+
+61
+00:04:02,460 --> 00:04:05,510
+Let us check together. A on repair two bids one hour.
+
+62
+00:04:05,960 --> 00:04:10,240
+B on repair three bids five hours. C on repair one bids three hours.
+
+63
+00:04:10,690 --> 00:04:14,160
+One plus five is six. Six plus three is nine.
+
+64
+00:04:14,610 --> 00:04:18,110
+So this plan takes nine hours. That is worse than our six.
+
+65
+00:04:18,560 --> 00:04:22,440
+We could try every plan, one by one. But how many plans are there?
+
+66
+00:04:22,890 --> 00:04:25,240
+Repair one can go to any of the three technicians.
+
+67
+00:04:25,690 --> 00:04:28,060
+Then repair two can go to one of the two who are left.
+
+68
+00:04:28,510 --> 00:04:30,850
+Then repair three goes to the last technician.
+
+69
+00:04:31,300 --> 00:04:34,900
+So there are three times two times one plans. That is six.
+
+70
+00:04:35,350 --> 00:04:37,370
+Six plans are easy to check by hand.
+
+71
+00:04:37,820 --> 00:04:41,790
+But with ten technicians, there are more than three and a half million plans.
+
+72
+00:04:42,240 --> 00:04:44,000
+Listing them all is far too slow.
+
+73
+00:04:44,450 --> 00:04:47,740
+The Hungarian method finds the best plan without listing them all.
+
+74
+00:04:48,190 --> 00:04:53,710
+So, remember: the diagonal costs six hours, and the smallest-bid trick can break the rules.
+
+75
+00:04:54,160 --> 00:04:57,140
+Now we start the method, with its first simple idea.
+
+76
+00:04:57,590 --> 00:05:01,440
+Here is the first idea. We subtract the same number from a whole row.
+
+77
+00:05:01,890 --> 00:05:04,510
+Why is this allowed? Let us think about it slowly.
+
+78
+00:05:04,960 --> 00:05:08,210
+Every complete assignment uses exactly one cell in each row.
+
+79
+00:05:08,660 --> 00:05:12,840
+Look at row A. Every plan has exactly one card somewhere in this row.
+
+80
+00:05:13,290 --> 00:05:17,740
+So if we subtract one hour from row A, every plan loses exactly one hour.
+
+81
+00:05:18,190 --> 00:05:22,030
+All totals drop by the same amount. So the best plan stays the best.
+
+82
+00:05:22,480 --> 00:05:26,920
+Think of a race where every runner gets one minute taken off. The winner stays the winner.
+
+83
+00:05:27,370 --> 00:05:29,370
+This is the important rule of this video.
+
+84
+00:05:29,820 --> 00:05:33,740
+Subtracting the same number from a whole row does not change the best assignment.
+
+85
+00:05:34,190 --> 00:05:38,480
+Now, which number do we subtract? In each row, we subtract the smallest bid.
+
+86
+00:05:38,930 --> 00:05:42,280
+We call it the row minimum. Minimum means the smallest number.
+
+87
+00:05:42,730 --> 00:05:47,370
+Why the smallest? So that no cell becomes negative, and at least one zero appears.
+
+88
+00:05:47,820 --> 00:05:52,660
+Let us start. Row A has four, one and three. The smallest is one.
+
+89
+00:05:53,110 --> 00:05:56,670
+So the row minimum of A is one. We subtract one from each cell.
+
+90
+00:05:57,120 --> 00:06:02,180
+Four minus one is three. One minus one is zero. Three minus one is two.
+
+91
+00:06:02,630 --> 00:06:05,170
+So row A becomes three, zero, two.
+
+92
+00:06:05,620 --> 00:06:09,790
+Row B has two, zero and five. The minimum is zero.
+
+93
+00:06:10,240 --> 00:06:15,390
+Subtracting zero changes nothing. So row B stays two, zero, five.
+
+94
+00:06:15,840 --> 00:06:19,350
+Row C has three, two and two. The minimum is two.
+
+95
+00:06:19,800 --> 00:06:24,870
+Three minus two is one. Two minus two is zero, and the last two also gives zero.
+
+96
+00:06:25,320 --> 00:06:28,180
+So row C becomes one, zero, zero.
+
+97
+00:06:28,630 --> 00:06:33,620
+How much did we remove? One, plus zero, plus two. That is three hours.
+
+98
+00:06:34,070 --> 00:06:37,510
+So every complete assignment now costs three hours less than before.
+
+99
+00:06:37,960 --> 00:06:39,660
+Now we do the same for each column.
+
+100
+00:06:40,110 --> 00:06:43,720
+Why can we? Because each column also holds exactly one card.
+
+101
+00:06:44,170 --> 00:06:49,040
+In other words: a whole column can lose the same number, and the winner does not change.
+
+102
+00:06:49,490 --> 00:06:54,660
+Your turn. Column one now holds three, two and one. Subtract its minimum.
+
+103
+00:06:55,110 --> 00:07:02,110
+Your turn: find the smallest number, then subtract it from each cell.
+
+104
+00:07:02,560 --> 00:07:06,600
+Let us check together. The smallest of three, two and one is one.
+
+105
+00:07:07,050 --> 00:07:11,980
+Three minus one is two. Two minus one is one. One minus one is zero.
+
+106
+00:07:12,430 --> 00:07:15,120
+So column one becomes two, one, zero.
+
+107
+00:07:15,570 --> 00:07:19,350
+Now look at columns two and three. Each one already has a zero.
+
+108
+00:07:19,800 --> 00:07:22,530
+So their minimum is zero, and they do not change.
+
+109
+00:07:22,980 --> 00:07:27,140
+Here is the result. We call it the reduced table, because its numbers got smaller.
+
+110
+00:07:27,590 --> 00:07:28,920
+Let us read it row by row.
+
+111
+00:07:29,370 --> 00:07:38,510
+Row A: two, zero, two. Row B: one, zero, five. Row C: zero, zero, zero.
+
+112
+00:07:38,960 --> 00:07:43,310
+How much did we remove in total? Three from the rows, plus one from the column.
+
+113
+00:07:43,760 --> 00:07:45,750
+Three plus one equals four hours.
+
+114
+00:07:46,200 --> 00:07:50,140
+Now notice something. Every cell of the reduced table is zero or more.
+
+115
+00:07:50,590 --> 00:07:53,900
+So in the reduced table, no plan can cost less than zero.
+
+116
+00:07:54,350 --> 00:07:58,700
+That means, in the original table, no plan can cost less than four hours.
+
+117
+00:07:59,150 --> 00:08:04,290
+We call four a lower bound. A lower bound is a floor: the total cannot go below it.
+
+118
+00:08:04,740 --> 00:08:09,490
+Check it with the diagonal plan. It costs six hours, and six is above four.
+
+119
+00:08:09,940 --> 00:08:15,500
+So, remember: we subtracted row and column minimums, and every plan lost four hours.
+
+120
+00:08:15,950 --> 00:08:19,760
+Next, we use the zeros to look for a plan that costs exactly four.
+
+121
+00:08:20,210 --> 00:08:23,780
+Why do we like zeros? Look at the green cells in the reduced table.
+
+122
+00:08:24,230 --> 00:08:27,620
+A card on a zero adds no extra hours to the four we removed.
+
+123
+00:08:28,070 --> 00:08:32,380
+So if all three cards sit on zeros, the plan costs exactly four hours.
+
+124
+00:08:32,830 --> 00:08:36,260
+And four is the lower bound. So that plan must be the best.
+
+125
+00:08:36,710 --> 00:08:40,600
+This is the goal of the whole method: three cards, all on zeros.
+
+126
+00:08:41,049 --> 00:08:44,600
+But careful. The zeros must not share a row or a column.
+
+127
+00:08:45,050 --> 00:08:47,420
+Zeros like this are called independent zeros.
+
+128
+00:08:47,870 --> 00:08:51,130
+Independent zeros use different technicians and different repairs.
+
+129
+00:08:51,580 --> 00:08:55,840
+Look at row C. It has three zeros, but only one card can go there.
+
+130
+00:08:56,290 --> 00:08:59,290
+A set of cards on independent zeros is called a matching.
+
+131
+00:08:59,740 --> 00:09:02,140
+Our matching must grow until it has three cards.
+
+132
+00:09:02,590 --> 00:09:07,720
+Let us place cards one by one. C has three zeros. Let us put C on repair two.
+
+133
+00:09:08,170 --> 00:09:09,560
+Now the matching has one card.
+
+134
+00:09:10,010 --> 00:09:15,760
+Next, look at row A: two, zero, two. A's only zero is in column two.
+
+135
+00:09:16,210 --> 00:09:19,500
+But repair two is already taken by C. What can we do?
+
+136
+00:09:19,950 --> 00:09:22,350
+Do not give up yet. Look at row C again.
+
+137
+00:09:22,800 --> 00:09:25,820
+C has other zeros, in column one and in column three.
+
+138
+00:09:26,270 --> 00:09:29,660
+Let us use column one. C can move from repair two to repair one.
+
+139
+00:09:30,110 --> 00:09:32,510
+Then repair two is free, and A can take it.
+
+140
+00:09:32,960 --> 00:09:38,020
+Follow the amber arrow. It goes from A to repair two, then to C, then to repair one.
+
+141
+00:09:38,470 --> 00:09:42,950
+We call this chain a flip path. Along the path, each card moves one place.
+
+142
+00:09:43,400 --> 00:09:47,580
+Why is it useful? One card steps aside, and a new card finds room.
+
+143
+00:09:48,030 --> 00:09:50,600
+Now A has repair two, and C has repair one.
+
+144
+00:09:51,050 --> 00:09:56,260
+Check it: A two is zero, and C one is zero. Both cards sit on zeros.
+
+145
+00:09:56,710 --> 00:10:00,300
+They use different rows and different columns. So they are independent.
+
+146
+00:10:00,750 --> 00:10:04,660
+Before we go on, ask yourself: how many cards are in the matching now?
+
+147
+00:10:05,110 --> 00:10:08,680
+The answer is two. The matching grew from one card to two cards.
+
+148
+00:10:09,130 --> 00:10:14,090
+So, remember: we want independent zeros, and a flip path can make room for a new card.
+
+149
+00:10:14,540 --> 00:10:18,640
+One technician still has no card. Next, we try to find room for B.
+
+150
+00:10:19,090 --> 00:10:22,080
+Look at row B. It is the only row without a card.
+
+151
+00:10:22,530 --> 00:10:25,320
+So B is free, and we search for a repair for B.
+
+152
+00:10:25,770 --> 00:10:29,740
+While we search, we put a small tick on every row and column we visit.
+
+153
+00:10:30,190 --> 00:10:33,460
+Why the ticks? Later, they tell us where to draw lines.
+
+154
+00:10:33,910 --> 00:10:35,410
+First, we tick row B.
+
+155
+00:10:35,860 --> 00:10:41,810
+Row B is one, zero, five. Its only zero is in column two. We tick column two.
+
+156
+00:10:42,260 --> 00:10:45,650
+Is repair two free? No. Its card belongs to A.
+
+157
+00:10:46,100 --> 00:10:49,410
+So we follow A's card back to row A. We tick row A.
+
+158
+00:10:49,860 --> 00:10:55,110
+Now, can A move to another zero? Look at row A: two, zero, two.
+
+159
+00:10:55,560 --> 00:10:58,320
+A has no other zero. So A cannot move.
+
+160
+00:10:58,770 --> 00:11:02,060
+The search is stuck. No path reaches a free repair.
+
+161
+00:11:02,510 --> 00:11:05,550
+So right now, a third card cannot fit on a zero.
+
+162
+00:11:06,000 --> 00:11:09,750
+Let us read the ticks. We ticked row B, column two and row A.
+
+163
+00:11:10,200 --> 00:11:12,330
+Now we draw lines, with a simple rule.
+
+164
+00:11:12,780 --> 00:11:16,010
+Draw a line through each row with no tick. That is row C.
+
+165
+00:11:16,460 --> 00:11:19,780
+Draw a line through each column with a tick. That is column two.
+
+166
+00:11:20,230 --> 00:11:23,990
+See the violet line across row C, and the amber line down column two?
+
+167
+00:11:24,440 --> 00:11:27,100
+Check it with me: do these two lines cover every zero?
+
+168
+00:11:27,550 --> 00:11:32,990
+Zeros in row C: C one, C two, C three. All are on the violet line.
+
+169
+00:11:33,440 --> 00:11:38,090
+Zeros in column two: A two and B two. Both are on the amber line.
+
+170
+00:11:38,540 --> 00:11:40,780
+So yes, two lines cover every zero.
+
+171
+00:11:41,230 --> 00:11:44,810
+Now we count the lines. Two lines, but three technicians.
+
+172
+00:11:45,260 --> 00:11:46,510
+Two is fewer than three.
+
+173
+00:11:46,960 --> 00:11:49,720
+That tells us three independent zeros do not exist yet.
+
+174
+00:11:50,170 --> 00:11:55,600
+Why? One line can cover at most one independent zero. So two lines allow at most two.
+
+175
+00:11:56,050 --> 00:11:58,940
+So we must create a new zero. That is the next step.
+
+176
+00:11:59,390 --> 00:12:04,710
+So, remember: tick the search, then draw lines on rows without ticks and columns with ticks.
+
+177
+00:12:05,160 --> 00:12:08,190
+If there are fewer lines than technicians, we shift the zeros.
+
+178
+00:12:08,640 --> 00:12:12,860
+Why shift? Because we need a new zero in a place that no line touches.
+
+179
+00:12:13,310 --> 00:12:16,430
+Look at the cells that no line covers. They glow amber.
+
+180
+00:12:16,880 --> 00:12:20,510
+They are A one, A three, B one and B three.
+
+181
+00:12:20,960 --> 00:12:23,460
+Their values are two, two, one and five.
+
+182
+00:12:23,910 --> 00:12:26,480
+Which is the smallest? One, at B one.
+
+183
+00:12:26,930 --> 00:12:30,120
+Now the rule. We subtract one from every uncovered cell.
+
+184
+00:12:30,570 --> 00:12:32,920
+A one becomes two minus one, which is one.
+
+185
+00:12:33,370 --> 00:12:36,810
+In the same way, A three becomes two minus one, also one.
+
+186
+00:12:37,260 --> 00:12:41,830
+B one becomes one minus one, which is zero. Look: this is our new zero.
+
+187
+00:12:42,280 --> 00:12:45,020
+B three becomes five minus one, which is four.
+
+188
+00:12:45,470 --> 00:12:47,790
+Next, find the cell covered by two lines.
+
+189
+00:12:48,240 --> 00:12:51,640
+It is C two, where the violet line and the amber line cross.
+
+190
+00:12:52,090 --> 00:12:55,900
+We add one to it. C two becomes zero plus one, which is one.
+
+191
+00:12:56,350 --> 00:12:58,810
+Cells covered by only one line stay the same.
+
+192
+00:12:59,260 --> 00:13:03,360
+So A two, B two, C one and C three all stay zero.
+
+193
+00:13:03,810 --> 00:13:06,440
+Why is this fair? Let us look at it in another way.
+
+194
+00:13:06,890 --> 00:13:11,410
+It is the same as subtracting one from rows A and B, then adding one to column two.
+
+195
+00:13:11,860 --> 00:13:15,220
+Check C two. It is not in row A or row B.
+
+196
+00:13:15,670 --> 00:13:18,060
+But it is in column two. So it gains one.
+
+197
+00:13:18,510 --> 00:13:23,740
+Now A two. It loses one with its row, then gains one with its column. So it stays.
+
+198
+00:13:24,190 --> 00:13:25,900
+Now think of any complete assignment.
+
+199
+00:13:26,350 --> 00:13:30,070
+It has one cell in row A, one in row B, and one in column two.
+
+200
+00:13:30,520 --> 00:13:33,420
+So it loses one, loses one, and gains one.
+
+201
+00:13:33,870 --> 00:13:39,420
+Minus one, minus one, plus one makes minus one. Every total drops by exactly one hour.
+
+202
+00:13:39,870 --> 00:13:45,140
+Here is our key rule again, in short: every plan changes the same, so the best stays best.
+
+203
+00:13:45,590 --> 00:13:49,150
+Now we have removed four plus one, which is five hours in total.
+
+204
+00:13:49,600 --> 00:13:51,670
+So the new lower bound is five hours.
+
+205
+00:13:52,120 --> 00:13:56,030
+Here is the new table. Row A: one, zero, one.
+
+206
+00:13:56,480 --> 00:14:02,690
+Row B: zero, zero, four. Row C: zero, one, zero.
+
+207
+00:14:03,140 --> 00:14:09,840
+So, remember: take the smallest uncovered number. Subtract it from uncovered cells. Add it where lines cross.
+
+208
+00:14:10,290 --> 00:14:12,780
+Now we search again for three independent zeros.
+
+209
+00:14:13,230 --> 00:14:15,520
+Look at the new table. Where are the zeros now?
+
+210
+00:14:15,970 --> 00:14:20,280
+A two. Then B one and B two. Then C one and C three.
+
+211
+00:14:20,730 --> 00:14:23,040
+Let us start with the row that has the fewest zeros.
+
+212
+00:14:23,490 --> 00:14:27,420
+Why? Because that row has no choice. So we serve it first.
+
+213
+00:14:27,870 --> 00:14:32,250
+Row A has only one zero, at repair two. So A gets repair two.
+
+214
+00:14:32,700 --> 00:14:35,380
+Row B has zeros at repair one and repair two.
+
+215
+00:14:35,830 --> 00:14:39,000
+Repair two is taken by A. So B gets repair one.
+
+216
+00:14:39,450 --> 00:14:42,370
+Row C has zeros at repair one and repair three.
+
+217
+00:14:42,820 --> 00:14:46,240
+Repair one is taken by B. So C gets repair three.
+
+218
+00:14:46,690 --> 00:14:51,010
+Now count: three cards, in three different rows and three different columns.
+
+219
+00:14:51,460 --> 00:14:54,780
+All three cards sit on zeros. So the method is finished.
+
+220
+00:14:55,230 --> 00:14:57,290
+Careful: now comes a common mistake.
+
+221
+00:14:57,740 --> 00:15:00,780
+Some students add the numbers of the reduced table under the cards.
+
+222
+00:15:01,230 --> 00:15:05,760
+But those numbers are all zero. Zero hours makes no sense for real repairs.
+
+223
+00:15:06,210 --> 00:15:11,320
+We must go back to the original bids. Look: the table changes back to the first numbers.
+
+224
+00:15:11,770 --> 00:15:15,670
+Your turn. Read the original bids under the three cards, and add them.
+
+225
+00:15:16,120 --> 00:15:23,120
+Your turn: A on repair two, B on repair one, C on repair three.
+
+226
+00:15:23,570 --> 00:15:26,630
+Let us check together. A on repair two bids one hour.
+
+227
+00:15:27,080 --> 00:15:31,300
+B on repair one bids two hours. C on repair three bids two hours.
+
+228
+00:15:31,750 --> 00:15:34,910
+One plus two is three. Three plus two is five.
+
+229
+00:15:35,360 --> 00:15:37,150
+So this plan takes five hours.
+
+230
+00:15:37,600 --> 00:15:41,480
+Now compare it with what we removed. We removed five hours in total.
+
+231
+00:15:41,930 --> 00:15:46,600
+Every plan costs at least five hours. And this plan costs exactly five.
+
+232
+00:15:47,050 --> 00:15:50,810
+So no plan can beat it. Five hours is the minimum total time.
+
+233
+00:15:51,260 --> 00:15:53,080
+Let us read the answer in real words.
+
+234
+00:15:53,530 --> 00:15:57,510
+A does repair two, B does repair one, and C does repair three.
+
+235
+00:15:57,960 --> 00:16:01,030
+Together, the three repairs use five hours of work.
+
+236
+00:16:01,480 --> 00:16:05,800
+Our first guess on the diagonal cost six hours. So we saved one hour.
+
+237
+00:16:06,250 --> 00:16:11,860
+So, remember: place the cards on zeros, then add the original bids, never the reduced numbers.
+
+238
+00:16:12,310 --> 00:16:14,530
+Now let us use the same method in a new setting.
+
+239
+00:16:14,980 --> 00:16:18,760
+Why a second example? To see that the same steps work in any setting.
+
+240
+00:16:19,210 --> 00:16:22,090
+Let us present this new case first, before any table.
+
+241
+00:16:22,540 --> 00:16:24,950
+Look at this small delivery company in a busy town.
+
+242
+00:16:25,400 --> 00:16:28,590
+This morning, three parcels must go to three different homes.
+
+243
+00:16:29,040 --> 00:16:32,470
+We call them delivery one, delivery two and delivery three.
+
+244
+00:16:32,920 --> 00:16:36,620
+Now look at the yard. Three vans are ready, each with its own driver.
+
+245
+00:16:37,070 --> 00:16:40,820
+Three drivers, D, E and F, must each take one delivery.
+
+246
+00:16:41,270 --> 00:16:44,390
+So what do we decide? Which driver takes which delivery.
+
+247
+00:16:44,840 --> 00:16:48,820
+Why does this choice matter? Each driver starts from a different place in town.
+
+248
+00:16:49,270 --> 00:16:52,500
+So a home that is near one driver can be far from another driver.
+
+249
+00:16:52,950 --> 00:16:57,100
+Look at the route from driver D to delivery one. It takes only five minutes.
+
+250
+00:16:57,550 --> 00:17:01,240
+But the route from D to delivery two is longer. It takes eight minutes.
+
+251
+00:17:01,690 --> 00:17:06,089
+And see driver F. Delivery three is very close: only three minutes.
+
+252
+00:17:06,540 --> 00:17:10,470
+So here we do not pay in coins or hours. We pay in minutes of driving.
+
+253
+00:17:10,920 --> 00:17:15,710
+Now the limits. Each parcel is large, so a van can carry only one parcel.
+
+254
+00:17:16,160 --> 00:17:20,040
+So each driver takes exactly one delivery. That is a supply of one.
+
+255
+00:17:20,490 --> 00:17:24,250
+And each home waits for exactly one parcel. That is a demand of one.
+
+256
+00:17:24,700 --> 00:17:28,420
+Now we organise these times. We build the model step by step.
+
+257
+00:17:28,870 --> 00:17:31,390
+Their times are in minutes. Look at the green table.
+
+258
+00:17:31,840 --> 00:17:38,580
+Each row is one driver: D, E and F. Each column is one delivery: one, two and three.
+
+259
+00:17:39,030 --> 00:17:43,990
+Driver D needs five, eight and six minutes for deliveries one, two and three.
+
+260
+00:17:44,440 --> 00:17:47,280
+Driver E needs seven, four and nine minutes.
+
+261
+00:17:47,730 --> 00:17:50,670
+Driver F needs six, seven and three minutes.
+
+262
+00:17:51,120 --> 00:17:55,600
+See the five, the eight and the three we met on the map? They are in the table too.
+
+263
+00:17:56,050 --> 00:17:59,200
+A card on a cell means: this driver takes this delivery.
+
+264
+00:17:59,650 --> 00:18:03,770
+In the maths, we write one for a cell with a card, and zero for an empty cell.
+
+265
+00:18:04,220 --> 00:18:08,420
+The rules are the same: one delivery per driver, and one driver per delivery.
+
+266
+00:18:08,870 --> 00:18:13,100
+In the table, this means one card in every row, and one card in every column.
+
+267
+00:18:13,550 --> 00:18:15,960
+Our goal is the smallest total time in minutes.
+
+268
+00:18:16,410 --> 00:18:21,290
+So this is again an assignment problem: three drivers, three deliveries and nine times.
+
+269
+00:18:21,740 --> 00:18:25,880
+Before we go on, ask yourself: can driver D take two deliveries?
+
+270
+00:18:26,330 --> 00:18:30,260
+The answer is no. Two cards in row D would give D two parcels.
+
+271
+00:18:30,710 --> 00:18:36,670
+So, remember: the drivers are the rows, the deliveries are the columns, and we want the fewest minutes.
+
+272
+00:18:37,120 --> 00:18:40,530
+Now the case is ready. Let us solve it with the Hungarian method.
+
+273
+00:18:40,980 --> 00:18:43,380
+First step: we subtract the row minimums.
+
+274
+00:18:43,830 --> 00:18:45,990
+Row D: the smallest is five.
+
+275
+00:18:46,440 --> 00:18:51,800
+Five minus five is zero. Eight minus five is three. Six minus five is one.
+
+276
+00:18:52,250 --> 00:18:55,070
+So row D becomes zero, three, one.
+
+277
+00:18:55,520 --> 00:18:57,560
+Row E: the smallest is four.
+
+278
+00:18:58,010 --> 00:19:03,520
+Seven minus four is three. Four minus four is zero. Nine minus four is five.
+
+279
+00:19:03,970 --> 00:19:06,860
+So row E becomes three, zero, five.
+
+280
+00:19:07,310 --> 00:19:11,540
+Your turn. Row F is six, seven and three. Reduce it.
+
+281
+00:19:11,990 --> 00:19:18,990
+Your turn: find the smallest time, then subtract it from each cell.
+
+282
+00:19:19,440 --> 00:19:22,650
+Let us check together. The smallest time in row F is three.
+
+283
+00:19:23,100 --> 00:19:28,710
+Six minus three is three. Seven minus three is four. Three minus three is zero.
+
+284
+00:19:29,160 --> 00:19:31,820
+So row F becomes three, four, zero.
+
+285
+00:19:32,270 --> 00:19:36,120
+Next, the columns. Look: each column already has a zero.
+
+286
+00:19:36,570 --> 00:19:40,340
+So every column minimum is zero, and the column step changes nothing.
+
+287
+00:19:40,790 --> 00:19:45,690
+Now we look for independent zeros. They sit at D one, E two and F three.
+
+288
+00:19:46,140 --> 00:19:49,750
+Different rows and different columns. So they are already independent.
+
+289
+00:19:50,200 --> 00:19:54,470
+So we place three cards at once. We need no lines and no shift this time.
+
+290
+00:19:54,920 --> 00:19:57,820
+Now we read the original times, never the reduced ones.
+
+291
+00:19:58,270 --> 00:20:03,840
+D on delivery one takes five. E on delivery two takes four. F on delivery three takes three.
+
+292
+00:20:04,290 --> 00:20:07,980
+Five plus four is nine. Nine plus three is twelve minutes.
+
+293
+00:20:08,430 --> 00:20:13,150
+And we removed five, four and three. That is also twelve, our lower bound.
+
+294
+00:20:13,600 --> 00:20:16,670
+So twelve minutes is the minimum. No plan can do better.
+
+295
+00:20:17,120 --> 00:20:21,840
+In real words: D takes delivery one, E takes two, and F takes three.
+
+296
+00:20:22,290 --> 00:20:27,240
+Compare this with the repairs. There, the zeros shared a column, so we needed one shift.
+
+297
+00:20:27,690 --> 00:20:31,280
+Here the zeros were independent from the start. So the method was shorter.
+
+298
+00:20:31,730 --> 00:20:33,120
+Let us recap the whole lesson.
+
+299
+00:20:33,570 --> 00:20:37,680
+First, reduce: subtract each row minimum, then each column minimum.
+
+300
+00:20:38,130 --> 00:20:42,970
+Second, match: place cards on independent zeros, and use flip paths to make room.
+
+301
+00:20:43,420 --> 00:20:48,960
+Third, if a technician stays free, tick the search, cover the zeros, and shift the numbers.
+
+302
+00:20:49,410 --> 00:20:53,600
+Repeat until every row has a card. Then add the original numbers under the cards.
+
+303
+00:20:54,050 --> 00:20:59,500
+The key idea: changing a whole row or column by the same number never changes the best plan.
+
+304
+00:20:59,950 --> 00:21:03,380
+The steps are the same in every setting. Only the numbers change.
+
+305
+00:21:03,830 --> 00:21:07,710
+To practise this yourself, open the application with the link in the description.

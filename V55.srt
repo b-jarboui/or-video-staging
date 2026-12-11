@@ -1,0 +1,143 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:09,910
+This is part 3 of queueing theory and service capacity. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:10,360 --> 00:00:18,780
+Look at the service desk with one clerk. Customers join one line, and the clerk takes the person at the front. The line has room for everyone who arrives.
+
+4
+00:00:19,230 --> 00:00:28,880
+On average, six customers arrive per hour. Arrivals are independent, so the line can grow quickly even in an ordinary hour. We call this pattern Poisson arrivals.
+
+5
+00:00:29,330 --> 00:00:43,910
+A busy clerk serves at an average rate of eight customers per hour. Service times vary independently, and we assume they follow a pattern called exponential service. With this pattern, time already spent on a service leaves the same chance of finishing in the next moment.
+
+6
+00:00:44,360 --> 00:00:56,640
+We count waiting time from arrival until service begins. With one clerk, the average wait was twenty-two and a half minutes. Each hour a customer spends waiting costs four coins, so all that waiting costs nine coins per hour.
+
+7
+00:00:57,090 --> 00:01:03,730
+Now we start. The second clerk would cost eight coins per hour. Can sharing the work save enough waiting cost to cover that wage?
+
+8
+00:01:04,180 --> 00:01:13,340
+Watch the second clerk take a place beside the first. Both clerks take customers from the front of the same line. When either clerk finishes, the next customer can start.
+
+9
+00:01:13,790 --> 00:01:23,490
+Look at the empty desk first. With nobody there, the departure rate is zero. With one customer, one clerk is busy, so the departure rate rises to eight per hour.
+
+10
+00:01:23,940 --> 00:01:29,880
+Your turn: three customers are at the desk. Work out how many are being served and the total departure rate.
+
+11
+00:01:30,330 --> 00:01:37,330
+Your turn: count the busy clerks and add their rates.
+
+12
+00:01:37,780 --> 00:01:57,830
+Two customers are in service, and the third is waiting. Eight plus eight gives sixteen departures per hour at the current rate. More people waiting leave that rate at sixteen, because both clerks are already busy. So one line feeds both clerks. The departure rate depends on how many clerks are busy. Next, let's find how often both are busy.
+
+13
+00:01:58,280 --> 00:02:11,690
+To tell how often someone must wait, let's find how often both clerks are busy. Look at the circles numbered zero, one, two, and three. Each circle is a state, meaning the number of customers at the desk, including anyone waiting.
+
+14
+00:02:12,140 --> 00:02:20,990
+We call this model M/M/2. The first M marks Poisson arrivals, the second marks exponential service, and the two counts the clerks.
+
+15
+00:02:21,440 --> 00:02:32,490
+An arrival moves us one circle to the right, at a rate of six per hour. A departure moves us one circle to the left. Look at the left arrows: eight from state one, then sixteen from state two onward.
+
+16
+00:02:32,940 --> 00:02:44,630
+Look between zero and one. Over a long time, crossings to the right and left balance, because every trip out needs a trip back. So the chance of zero times six equals the chance of one times eight.
+
+17
+00:02:45,080 --> 00:02:53,330
+Divide by eight to find the chance of one. Six divided by eight is three quarters, so state one gets three quarters as much time as state zero.
+
+18
+00:02:53,780 --> 00:03:05,440
+Now look between one and two. The right arrow still says six, but the left arrow says sixteen. Six divided by sixteen is three eighths. State two gets three eighths as much time as state one.
+
+19
+00:03:05,890 --> 00:03:14,490
+From there, each circle gets three eighths as much time as the circle before it. This works because every left arrow beyond state one has the same rate of sixteen.
+
+20
+00:03:14,940 --> 00:03:24,000
+Look at all the circles from two onward. Shift that whole group one circle left. Now it begins at one, and each original piece is three eighths of its matching piece.
+
+21
+00:03:24,450 --> 00:03:40,830
+So the group's chance equals three eighths of the chance of one plus three eighths of the group's own chance. Take away those three eighths. Five eighths of the group's chance equals three eighths of the chance of one. Multiply by eight, then divide by five. The group's chance is three fifths of the chance of one.
+
+22
+00:03:41,280 --> 00:03:53,970
+Let's give state zero a bar of twenty equal pieces. Three quarters of twenty is fifteen, so state one gets fifteen pieces. Three fifths of fifteen is nine, so all states from two onward get nine pieces together.
+
+23
+00:03:54,420 --> 00:04:08,060
+Twenty plus fifteen is thirty-five, and thirty-five plus nine is forty-four. The empty desk gets twenty out of forty-four, or five elevenths. One busy clerk gets fifteen out of forty-four. Both busy gets nine out of forty-four.
+
+24
+00:04:08,510 --> 00:04:26,120
+Does an arrival have to wait when just one clerk is busy? No, the other clerk can start at once. Arrivals come independently of the state, so they see those same shares over time. The delay chance is nine out of forty-four. That covers every state with both clerks busy. Next, let's turn that chance into minutes.
+
+25
+00:04:26,570 --> 00:04:54,660
+Let's put the original clerk on screen before we compare. The one-clerk model gives an average visit of one divided by the difference between service and arrival rates. Eight minus six is two per hour. One divided by two is half an hour, and half of sixty minutes is thirty minutes. Average service takes sixty divided by eight, or seven and a half minutes. Thirty minus seven and a half gives twenty-two and a half minutes of waiting. We use waiting time because that is the time the desk pays for here.
+
+26
+00:04:55,110 --> 00:05:20,340
+Now look at a new customer arriving when both clerks are busy. The customer may see nobody in line, or may see people waiting ahead. To find the wait, we need to know how many service completions will free a place. Recall the circles from state two onward. State two means nobody is waiting ahead, and state three means one person is waiting ahead. Each extra person ahead moves us one circle right, where the chance is three eighths as large.
+
+27
+00:05:20,790 --> 00:05:52,230
+Among arrivals who must wait, the share with someone ahead is three eighths. See how removing the first circle leaves the same pattern, scaled down by three eighths. Within that smaller group, the number ahead is one plus a count with the same average as before. Call the average number ahead A. So A equals three eighths times one plus A, with the one and A inside parentheses. That gives eight A equals three plus three A. Subtract three A to get five A equals three. Divide by five to get three fifths of a person ahead, on average.
+
+28
+00:05:52,680 --> 00:05:58,290
+Your turn: add one to three fifths to find the average number of completions needed before service starts.
+
+29
+00:05:58,740 --> 00:06:05,740
+Your turn: add one and three fifths.
+
+30
+00:06:06,190 --> 00:06:36,160
+Let's check together. One is five fifths, and five fifths plus three fifths is eight fifths. We add one because the last completion frees a clerk for the arriving customer. Both clerks remain busy until that completion, so the combined rate stays sixteen per hour. The average time to the next completion is one sixteenth of an hour. Multiply eight fifths by one sixteenth to get eight eightieths, or one tenth of an hour. So customers who have to wait average six minutes, because sixty times one tenth is six.
+
+31
+00:06:36,610 --> 00:07:12,850
+Now we'll average over everyone who arrives. The thirty-five out of forty-four who start at once contribute zero minutes. The nine out of forty-four who wait contribute six minutes each on average. Nine times six is fifty-four, and fifty-four divided by forty-four is about one point two three minutes. In hours, nine forty-fourths times one tenth is nine four-hundred-fortieths. Keep that exact fraction for the cost calculation. A common mistake is to use the six-minute average for everyone. Look at all the customers who start right away. Including them brings the average down from twenty-two and a half minutes to about one point two three.
+
+32
+00:07:13,300 --> 00:07:48,310
+This is the important part. To price waiting, multiply arrivals per hour by average waiting hours, then by the cost per waiting hour. Start with one clerk. Twenty-two and a half divided by sixty is three eighths of an hour. Six times three eighths is eighteen eighths, or two and a quarter customer-hours of waiting per hour. Multiply two and a quarter by four to get nine coins per hour. With two clerks, six times nine four-hundred-fortieths gives fifty-four four-hundred-fortieths. Multiply by four to get two hundred sixteen four-hundred-fortieths, or about zero point four nine coins per hour.
+
+33
+00:07:48,760 --> 00:08:20,820
+Look at the two hourly cost bars. The current clerk's wage is the same in both plans, so we can compare the costs that change. One clerk has nine coins of waiting cost per hour. Two clerks have about zero point four nine coins of waiting cost plus eight coins in added wages. That makes about eight point four nine coins per hour. Nine minus zero point four nine gives about eight point five one coins in waiting savings. Subtract the eight-coin wage and we still save about zero point five one coins per hour. At this desk, the second clerk pays for itself.
+
+34
+00:08:21,270 --> 00:08:49,010
+Now look at a bike rental counter with one attendant and room for everyone to wait. Six renters arrive per hour on average, with the same random arrival pattern. Each busy attendant serves at an average rate of eight per hour, with independent exponential service times. The next renter always goes to the first free attendant. The shop could hire a second attendant for eight coins per hour. Here each hour of a renter's waiting costs the shop three coins. We want to see whether a shorter line is worth paying for at this shop.
+
+35
+00:08:49,460 --> 00:09:28,790
+The rates match the service desk, so the waiting times match as well. Look at the hours of waiting carried over into the bike shop calculation. One attendant gives nine quarters of a waiting hour per hour. Multiply by three to get twenty-seven quarters, or six point seven five coins per hour. Two attendants give fifty-four four-hundred-fortieths of a waiting hour per hour. Multiply by three to get one hundred sixty-two four-hundred-fortieths, or about zero point three seven coins per hour. Six point seven five minus zero point three seven gives about six point three eight coins in hourly waiting savings. The extra wage is eight, so hiring raises the hourly cost by about one point six two coins.
+
+36
+00:09:29,240 --> 00:10:07,740
+So remember, a shared second clerk can cut the delay chance and the average wait. For the hiring decision, the hourly waiting savings need to cover the added hourly wage. The desk clears that test, and the bike shop saves more money with one attendant. In the application, compare one clerk with two and watch both the delay chance and total hourly cost. With one clerk, six divided by eight is three quarters, the chance that an arrival finds the clerk busy. With two clerks, that chance falls to nine out of forty-four for finding both busy. Try changing the wage and see where the cheaper plan changes. To practise this yourself, open the application with the link in the description.

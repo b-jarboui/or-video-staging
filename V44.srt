@@ -1,0 +1,287 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:09,100
+This is part 2 of decision analysis. If you have not watched part 1, watch it first: the link is in the description.
+
+3
+00:00:09,550 --> 00:00:14,430
+Look at the market stall, where a seller must book a small or large tent before seeing the crowd.
+
+4
+00:00:14,880 --> 00:00:19,140
+The small tent earns four coins on a quiet day and six coins on a busy day.
+
+5
+00:00:19,590 --> 00:00:24,290
+The large tent loses two coins on a quiet day and earns twelve coins on a busy day.
+
+6
+00:00:24,740 --> 00:00:29,690
+With equal chances for quiet and busy days, the two tents tied at five coins on average.
+
+7
+00:00:30,140 --> 00:00:30,850
+Now we start.
+
+8
+00:00:31,300 --> 00:00:37,020
+To estimate the chances, look at the ten day cards, with four busy in blue and six quiet in gold.
+
+9
+00:00:37,470 --> 00:00:43,940
+Four divided by ten gives zero point four for busy, and six divided by ten gives zero point six for quiet.
+
+10
+00:00:44,390 --> 00:00:50,600
+We call each estimated chance a probability, and the two probabilities add to one because every day has one crowd type.
+
+11
+00:00:51,050 --> 00:00:56,190
+So we estimate a forty percent chance of a busy day and a sixty percent chance of a quiet day.
+
+12
+00:00:56,640 --> 00:01:01,270
+We will use those chances for the next market day, assuming the past ten days are a fair guide.
+
+13
+00:01:01,720 --> 00:01:05,760
+Look at the large tent in the middle of the screen, with one path leading to each crowd.
+
+14
+00:01:06,210 --> 00:01:11,130
+We need both paths because the seller books the tent before learning which crowd will actually arrive.
+
+15
+00:01:11,580 --> 00:01:16,690
+Follow the gold path to the quiet crowd, where the large tent has a profit of minus two coins.
+
+16
+00:01:17,140 --> 00:01:21,890
+Minus two means the seller loses two coins that day, after the costs of running the stall.
+
+17
+00:01:22,340 --> 00:01:26,770
+Now move the zero point six chance from the quiet day cards onto that same gold path.
+
+18
+00:01:27,220 --> 00:01:31,960
+Follow the blue path to the busy crowd, where the large tent earns twelve coins in profit.
+
+19
+00:01:32,410 --> 00:01:37,230
+In the same way, move the zero point four chance onto the blue path beside the twelve coins.
+
+20
+00:01:37,680 --> 00:01:41,750
+Which profit goes with the larger chance for the large tent, the loss or the gain?
+
+21
+00:01:42,200 --> 00:01:48,050
+The loss does, because the quiet crowd has a chance of zero point six, greater than zero point four.
+
+22
+00:01:48,500 --> 00:01:53,380
+Now show the small tent with the same two chances, and put four on quiet and six on busy.
+
+23
+00:01:53,830 --> 00:01:58,700
+The crowd chances stay the same for either tent, and each tent has its own profit on each path.
+
+24
+00:01:59,150 --> 00:02:03,730
+Now that each profit sits beside its chance, we can find what each tent earns on average.
+
+25
+00:02:04,180 --> 00:02:09,330
+Look at six gold loss cards and four blue gain cards, arranged as ten days with the large tent.
+
+26
+00:02:09,780 --> 00:02:14,470
+We want one number to compare the tents, so let each profit count in proportion to its chance.
+
+27
+00:02:14,920 --> 00:02:21,110
+For the six quiet days, minus two times six tenths is minus twelve tenths, or minus one point two coins.
+
+28
+00:02:21,560 --> 00:02:27,000
+For the four busy days, twelve times four tenths is forty eight tenths, or four point eight coins.
+
+29
+00:02:27,450 --> 00:02:32,900
+Four point eight minus one point two gives three point six coins of expected profit for the large tent.
+
+30
+00:02:33,350 --> 00:02:38,640
+Expected profit means the average profit per day over many similar days with these same chances.
+
+31
+00:02:39,090 --> 00:02:44,530
+Your turn, use four coins for quiet and six for busy to find the small tent's expected profit.
+
+32
+00:02:44,980 --> 00:02:51,980
+Your turn. Multiply each profit by its chance, then add.
+
+33
+00:02:52,430 --> 00:02:57,470
+Four times six tenths is twenty four tenths, or two point four coins, from quiet days.
+
+34
+00:02:57,920 --> 00:03:04,190
+Six times four tenths also gives twenty four tenths, and two point four plus two point four is four point eight.
+
+35
+00:03:04,640 --> 00:03:09,830
+The common mistake is to give both profits equal weight, although quiet days are more likely here.
+
+36
+00:03:10,280 --> 00:03:16,270
+Multiply each profit by its own chance and add, then ask how the answer changes when busy days become more likely.
+
+37
+00:03:16,720 --> 00:03:22,270
+Look at the two profit lines as we move the busy chance, called p, along the bottom of the graph.
+
+38
+00:03:22,720 --> 00:03:27,760
+The quiet chance is one minus p because some crowd must arrive and the two chances add to one.
+
+39
+00:03:28,210 --> 00:03:33,530
+For the small tent, multiply four by one minus p, then add six times p for busy days.
+
+40
+00:03:33,980 --> 00:03:38,880
+Opening the brackets gives four minus four p plus six p, which is four plus two p.
+
+41
+00:03:39,330 --> 00:03:44,870
+For the large tent, multiply minus two by one minus p, then add twelve times p for busy days.
+
+42
+00:03:45,320 --> 00:03:51,190
+Opening the brackets gives minus two plus two p plus twelve p, which is minus two plus fourteen p.
+
+43
+00:03:51,640 --> 00:03:57,760
+Where the lines meet, four plus two p equals minus two plus fourteen p, so both averages match.
+
+44
+00:03:58,210 --> 00:04:03,990
+Add two to both sides to get six plus two p equals fourteen p, then subtract two p from both.
+
+45
+00:04:04,440 --> 00:04:09,890
+Six equals twelve p, so divide six by twelve to get one half, or zero point five.
+
+46
+00:04:10,340 --> 00:04:15,040
+At one half, two times one half is one, and four plus one gives five for small.
+
+47
+00:04:15,490 --> 00:04:21,730
+Fourteen times one half is seven, and minus two plus seven gives five for large, so both average five coins.
+
+48
+00:04:22,180 --> 00:04:27,870
+Small leads below one half and large leads above it, but the graph leaves one question about daily swings.
+
+49
+00:04:28,320 --> 00:04:33,940
+Look at the large tent's two profit dots at the original chances, with the average marked at three point six.
+
+50
+00:04:34,390 --> 00:04:39,890
+The average helps us compare earnings, and now we want a number that shows how far daily profits can swing.
+
+51
+00:04:40,340 --> 00:04:46,140
+From the average to the quiet profit, minus two minus three point six is minus five point six.
+
+52
+00:04:46,590 --> 00:04:51,390
+From the average to the busy profit, twelve minus three point six is eight point four.
+
+53
+00:04:51,840 --> 00:04:57,280
+We square each difference, meaning we multiply it by itself, so both directions count toward the spread.
+
+54
+00:04:57,730 --> 00:05:03,380
+Minus five point six times minus five point six gives thirty one point three six for the quiet day.
+
+55
+00:05:03,830 --> 00:05:08,220
+Eight point four times eight point four gives seventy point five six for the busy day.
+
+56
+00:05:08,670 --> 00:05:17,690
+Times zero point six, the quiet square gives eighteen point eight one six. The busy square times zero point four gives twenty eight point two two four.
+
+57
+00:05:18,140 --> 00:05:23,990
+Add eighteen point eight one six and twenty eight point two two four to get forty seven point zero four.
+
+58
+00:05:24,440 --> 00:05:30,820
+We call this variance, the average squared difference from the expected profit, with each square counted according to its chance.
+
+59
+00:05:31,270 --> 00:05:36,760
+So the large tent's variance is forty seven point zero four in squared coins, a measure of its spread.
+
+60
+00:05:37,210 --> 00:05:42,450
+Variance tells us about the swing in profit, and next we ask how much the seller cares about a loss.
+
+61
+00:05:42,900 --> 00:05:47,650
+Look at the seller's score strip, which shows how much the seller values each possible profit.
+
+62
+00:05:48,100 --> 00:05:55,920
+We call this score utility, and the seller chooses zero, six, seven and nine for minus two, four, six and twelve coins.
+
+63
+00:05:56,370 --> 00:06:01,760
+Notice that moving from a loss to four coins adds six points, and moving from six to twelve adds two.
+
+64
+00:06:02,210 --> 00:06:08,450
+The chances stay at six tenths quiet and four tenths busy, so we multiply each utility by its own chance.
+
+65
+00:06:08,900 --> 00:06:14,940
+For small, six times six tenths is three point six, and seven times four tenths is two point eight.
+
+66
+00:06:15,390 --> 00:06:21,520
+Three point six plus two point eight gives six point four points of expected utility, the average utility score.
+
+67
+00:06:21,970 --> 00:06:29,270
+For large, zero times six tenths is zero, and nine times four tenths is three point six, giving three point six.
+
+68
+00:06:29,720 --> 00:06:35,740
+At these chances the small tent leads in expected profit, and with these scores it also leads in expected utility.
+
+69
+00:06:36,190 --> 00:06:42,150
+Now picture a snack seller choosing a sure three coins or a cart paying zero or eight with equal chances.
+
+70
+00:06:42,600 --> 00:06:48,350
+For the cart, half of zero is zero and half of eight is four, so its expected profit beats three.
+
+71
+00:06:48,800 --> 00:06:58,180
+Multiply each result by its chance and add, for coins or utility points. Try changing the busy chance or the utility scores, then compare the two averages.
+
+72
+00:06:58,630 --> 00:07:02,520
+To practise this yourself, open the application with the link in the description.

@@ -1,0 +1,287 @@
+1
+00:00:00,800 --> 00:00:02,080
+Let us remember our case.
+
+2
+00:00:02,530 --> 00:00:06,140
+This is part 3 of Simulation and Testing an Operating Policy.
+
+3
+00:00:06,590 --> 00:00:10,510
+If you have not watched part 1, watch it first: the link is in the description.
+
+4
+00:00:10,960 --> 00:00:16,700
+Look at this service desk, open all day and all night, with one clerk helping one person at a time.
+
+5
+00:00:17,150 --> 00:00:20,780
+The logs tell us when each person arrives and how long their service takes.
+
+6
+00:00:21,230 --> 00:00:25,660
+We use those records to build a pretend desk, where we can test adding a second clerk.
+
+7
+00:00:26,110 --> 00:00:26,820
+Now we start.
+
+8
+00:00:27,270 --> 00:00:32,000
+Look across the hourly bars from several days, because a daily average can hide a busy hour.
+
+9
+00:00:32,450 --> 00:00:37,750
+The mean is six arrivals per hour, and the variance, a measure of spread, is five point eight.
+
+10
+00:00:38,200 --> 00:00:44,130
+Poisson six is a rule for random counts with mean six and variance six, just zero point two higher.
+
+11
+00:00:44,580 --> 00:00:49,300
+Do the peaks repeat at the same hours each day? If so, use rates that change by hour.
+
+12
+00:00:49,750 --> 00:00:54,480
+So we check both spread and timing, then ask what the desk looks like when our simulation begins.
+
+13
+00:00:54,930 --> 00:00:59,360
+To choose how we begin the simulation, look at what happens when the clock changes to a new day.
+
+14
+00:00:59,810 --> 00:01:05,160
+First, picture a desk that closes each evening after serving everyone and opens again the next morning.
+
+15
+00:01:05,610 --> 00:01:10,850
+If nobody is waiting and the clerk is free at opening, the first person can start service at once.
+
+16
+00:01:11,300 --> 00:01:16,390
+That person waits zero minutes, because we count waiting only from arrival until service begins.
+
+17
+00:01:16,840 --> 00:01:20,880
+Now look at our desk, where one clerk is still serving someone just before midnight.
+
+18
+00:01:21,330 --> 00:01:25,410
+Two more people are already waiting, and neither leaves when the clock reaches midnight.
+
+19
+00:01:25,860 --> 00:01:31,010
+One more person arrives just after midnight, so two plus one makes three people waiting in line.
+
+20
+00:01:31,460 --> 00:01:36,300
+Where does the new person stand? Third in line, behind the two people who were already waiting.
+
+21
+00:01:36,750 --> 00:01:40,700
+If we cleared the desk at midnight, that new person could start at once instead.
+
+22
+00:01:41,150 --> 00:01:45,860
+That clean start would give the person an early wait of zero, even though the real desk was busy.
+
+23
+00:01:46,310 --> 00:01:51,510
+An empty start can describe a desk opening for business, and the overnight desk carries its queue forward.
+
+24
+00:01:51,960 --> 00:01:57,400
+Our simulation still needs a first moment, so next we check how much an empty start changes the waits.
+
+25
+00:01:57,850 --> 00:02:02,500
+To see how long the empty start matters, look at waits grouped by the hour when people arrived.
+
+26
+00:02:02,950 --> 00:02:07,490
+We compare the same clock hours with a longer run that has already carried a queue through midnight.
+
+27
+00:02:07,940 --> 00:02:12,340
+In this check, the empty start gives two minutes on average in each of the first two hours.
+
+28
+00:02:12,790 --> 00:02:18,220
+At those same hours, the longer run gives six minutes on average, with the earlier queue still in place.
+
+29
+00:02:18,670 --> 00:02:23,000
+Your turn. How many minutes lower are the early waits in the run that started empty?
+
+30
+00:02:23,450 --> 00:02:30,450
+Your turn: subtract two minutes from six minutes.
+
+31
+00:02:30,900 --> 00:02:35,780
+Six minus two is four minutes, so the empty start makes the desk look four minutes faster here.
+
+32
+00:02:36,230 --> 00:02:41,400
+From the third hour onward, the bars are close in this check, so we leave out the first two hours.
+
+33
+00:02:41,850 --> 00:02:46,520
+We call those first two hours the warm-up, the time we give the simulated desk to get going.
+
+34
+00:02:46,970 --> 00:02:52,560
+Keep serving people during warm-up and carry the queue forward, then count waits for people who arrive after it.
+
+35
+00:02:53,010 --> 00:02:58,780
+Check the cutoff in several practice runs for both staffing plans, then use the same measurement window for both.
+
+36
+00:02:59,230 --> 00:03:04,270
+Warm-up changes which waits we count, and now we need several runs to see how those waits vary.
+
+37
+00:03:04,720 --> 00:03:09,050
+To see how much one day can differ from another, first watch three runs with one clerk.
+
+38
+00:03:09,500 --> 00:03:14,990
+Each run uses its own streams, or fresh sequences of random numbers for arrivals and service times.
+
+39
+00:03:15,440 --> 00:03:19,610
+A seed is the starting number used to make a stream, so we can repeat a run later.
+
+40
+00:03:20,060 --> 00:03:25,280
+Use separate streams across runs, so the busy period in one run cannot carry into the next run.
+
+41
+00:03:25,730 --> 00:03:31,350
+After the same two-hour warm-up, we follow arrivals across a full day and record when their service starts.
+
+42
+00:03:31,800 --> 00:03:36,910
+We follow even the last arrival until service starts, so a long wait can still enter the mean.
+
+43
+00:03:37,360 --> 00:03:44,050
+Look at the first run: say 144 arrivals in that window wait 864 minutes in total.
+
+44
+00:03:44,500 --> 00:03:52,670
+Eight hundred and sixty-four divided by 144 is six, because 144 times six is 864.
+
+45
+00:03:53,120 --> 00:03:58,290
+That is six minutes per person in the first run, and the next two run means are seven and eight.
+
+46
+00:03:58,740 --> 00:04:03,190
+Why keep just one mean per run? People in the same queue can share the effects of one delay.
+
+47
+00:04:03,640 --> 00:04:09,410
+For our calculation, the separate runs give us three means: six, seven, and eight minutes.
+
+48
+00:04:09,860 --> 00:04:14,790
+Those three values show how much the result moves from run to run, so next we measure that spread.
+
+49
+00:04:15,240 --> 00:04:20,209
+Look at the three dots, because their spread helps us judge how much the average might change across runs.
+
+50
+00:04:20,660 --> 00:04:28,040
+Six plus seven is thirteen, and thirteen plus eight is twenty-one, so twenty-one divided by three gives seven minutes.
+
+51
+00:04:28,490 --> 00:04:33,970
+Subtract seven from each mean: six gives minus one, seven gives zero, and eight gives one.
+
+52
+00:04:34,420 --> 00:04:39,680
+Multiply each difference by itself to get one, zero, and one, then add them to get two.
+
+53
+00:04:40,130 --> 00:04:45,940
+Why divide by two? Once the average is fixed, two differences leave us enough information to find the third.
+
+54
+00:04:46,390 --> 00:04:50,990
+Three runs minus one gives two degrees of freedom, and two divided by two is one.
+
+55
+00:04:51,440 --> 00:04:57,010
+The square root of one is one minute, our standard deviation, which measures spread among the run means.
+
+56
+00:04:57,460 --> 00:05:02,630
+The standard error measures how much their average varies, and is one divided by the square root of three.
+
+57
+00:05:03,080 --> 00:05:10,630
+For a 95 percent t interval with two degrees of freedom, multiply that standard error by about four point three zero three.
+
+58
+00:05:11,080 --> 00:05:18,670
+That gives about two point four eight four minutes, so seven minus and plus that amount gives four point five two to nine point four eight.
+
+59
+00:05:19,120 --> 00:05:25,300
+Under the interval's assumptions, about 95 percent of intervals made this way would cover the true simulated average.
+
+60
+00:05:25,750 --> 00:05:30,620
+That is the range for one clerk's average wait, and next we build a range for the saving itself.
+
+61
+00:05:31,070 --> 00:05:36,610
+Look at both staffing plans on the same simulated day, because we want to measure what the second clerk changes.
+
+62
+00:05:37,060 --> 00:05:42,810
+Within each pair, each person arrives at the same time and needs the same service time in both plans.
+
+63
+00:05:43,260 --> 00:05:50,340
+Across pairs, use fresh streams. Your turn. With two clerks averaging four minutes each day, find the three savings.
+
+64
+00:05:50,790 --> 00:05:57,790
+Your turn: subtract four from six, seven, and eight.
+
+65
+00:05:58,240 --> 00:06:04,190
+Six minus four is two, seven minus four is three, and eight minus four is four minutes saved.
+
+66
+00:06:04,640 --> 00:06:11,060
+Two plus three is five, and five plus four is nine, so nine divided by three gives three minutes saved.
+
+67
+00:06:11,510 --> 00:06:19,290
+The savings are one below, right at, and one above three, so the same calculation gives a margin of about two point four eight four.
+
+68
+00:06:19,740 --> 00:06:26,200
+Subtract and add that margin to three to get zero point five two to five point four eight, all above zero.
+
+69
+00:06:26,650 --> 00:06:33,660
+Now picture a café testing a second server, with the same orders, arrival times, and preparation times in both runs.
+
+70
+00:06:34,110 --> 00:06:39,870
+If one server averages nine minutes and two average six, nine minus six gives three minutes saved for that pair.
+
+71
+00:06:40,320 --> 00:06:46,410
+Compare within each pair first, then use separate pairs for the interval. Try setting the warm-up and seeds yourself.
+
+72
+00:06:46,860 --> 00:06:50,750
+To practise this yourself, open the application with the link in the description.
